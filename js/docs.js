@@ -498,11 +498,13 @@
   document.body.classList.add('sc-routed');
 
   // Снимки примеров в галерее каталога. Их делает публикация на Pages
-  // (tools/capture-previews.mjs); локально и до первой публикации снимков
-  // нет — запрос молча не находит manifest.json, остаются значки.
+  // (tools/capture-previews.mjs) и ставит в index.html метку dk-previews.
+  // Без метки (локально, в проверках) манифест не запрашивается вовсе:
+  // 404 в консоли проверка ТЕЛЕФОН считает ошибкой. Остаются значки.
   var gallery = overview && document.querySelector('#catalog .sc-gallery');
-  if (gallery && window.fetch) {
-    fetch('assets/previews/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+  var previews = document.querySelector('meta[name="dk-previews"]');
+  if (gallery && previews && window.fetch) {
+    fetch(previews.getAttribute('content')).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
       if (!m || !Array.isArray(m.slugs)) return;
       var have = {}; m.slugs.forEach(function (s) { have[s] = true; });
       document.querySelectorAll('#catalog .sc-gallery__card').forEach(function (card) {
