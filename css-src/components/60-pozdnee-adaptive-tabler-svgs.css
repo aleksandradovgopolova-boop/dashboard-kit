@@ -1,0 +1,8 @@
+/* Adaptive Tabler SVGs: compact mouse UI / regular touch UI. */
+.dk-i.dk-i--adaptive{ width:24px; height:24px; }
+.dk-btn--sm .dk-i.dk-i--adaptive,.dk-iconbtn--sm .dk-i.dk-i--adaptive{ width:20px; height:20px; }
+@media(hover:hover) and (pointer:fine){
+  .dk-i.dk-i--adaptive{ width:20px; height:20px; }
+  .dk-btn--sm .dk-i.dk-i--adaptive,.dk-iconbtn--sm .dk-i.dk-i--adaptive{ width:16px; height:16px; }
+}
+

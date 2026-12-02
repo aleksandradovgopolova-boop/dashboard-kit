@@ -1,0 +1,81 @@
+/* --- постраничная навигация ------------------------------------------------
+   Сначала объём, потом кнопки: «Показано 21–40 из 89» отвечает на три вопроса
+   сразу — где я, сколько вижу, сколько есть. Пагинация из одних стрелок
+   оставляет человека листать вслепую: он не знает, десять там записей или
+   десять тысяч.                                                              */
+
+.dk-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-group);
+  flex-wrap: wrap;
+  padding: var(--space-5) 0 0;
+}
+
+.dk-pager__count { font-size: var(--text-caption); color: var(--ink-2); }
+.dk-pager__count b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.dk-pager__nav { display: flex; align-items: center; gap: var(--space-2); }
+
+.dk-pager__pages { display: flex; align-items: center; gap: var(--space-2); }
+
+.dk-pager__p {
+  min-width: var(--control-sm);
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-pager__p:hover { background: var(--surface-2); color: var(--ink); }
+}
+
+.dk-pager__p:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+/* Текущая страница — заливкой, а не только цветом цифры. */
+.dk-pager__p[aria-current] {
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-ui-strong);
+}
+
+.dk-pager__gap { color: var(--ink-3); padding: 0 var(--space-2); }
+
+/* Отключённая кнопка остаётся на месте: исчезнувшая сдвигает соседнюю под
+   курсор, и следующий щелчок попадает не туда, куда целились. */
+.dk-pager .dk-iconbtn[disabled] { opacity: .4; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .dk-pager .dk-iconbtn[disabled]:hover { background: none; }
+}
+
+
+.dk-pager__short { display: none; font-size: var(--text-caption); color: var(--ink-2); }
+
+.dk-pager__size {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+.dk-pager__size select { height: var(--control-sm); padding: var(--space-4); }
+@media (pointer: coarse) {
+  .dk-pager__size select { min-height: var(--control-md); }
+}
+
+/* На узком экране номера страниц не помещаются и всё равно бесполезны: пальцем
+   в цифру шириной 28 пикселей не попасть. Остаются стрелки и «3 из 12». */
+@media (max-width: 767px) {
+  .dk-pager { justify-content: center; }
+  .dk-pager__pages { display: none; }
+  .dk-pager__short { display: inline; order: 0; }
+}
+

@@ -1,0 +1,6 @@
+/* Optional rank comparison: track is normalized to one explicit shared scale. */
+.dk-rank__meter { --value:0%; flex:0 1 30%; min-width:var(--space-9); height:var(--space-4); background:var(--surface-3); border-radius:var(--radius-full); overflow:hidden; }
+.dk-rank__meter > span { display:block; height:100%; width:var(--value,0%); background:var(--fill,var(--ink-3)); border-radius:inherit; }
+@media(max-width:767px) { .dk-rank__meter { flex-basis:20%; } .dk-rank__row { min-height:44px; } }
+
+

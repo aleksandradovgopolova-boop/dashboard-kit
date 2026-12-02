@@ -1,0 +1,212 @@
+/* --- выбор периода --------------------------------------------------------
+   Внутри лежит Air Datepicker (vendor/), и вся его внешность собрана здесь,
+   из наших токенов. Библиотека отдаёт наружу семьдесят CSS-переменных —
+   ровно ради этого она и выбрана: цвет остаётся в одном месте, а не
+   расползается в чужой файл, который мы не правим.
+
+   Переменные объявлены НА САМОМ .air-datepicker, поэтому перекрыть их
+   наследованием от родителя нельзя — собственное объявление элемента всегда
+   сильнее. Отсюда селектор .dk-period .air-datepicker: он специфичнее
+   библиотечного и потому выигрывает.                                        */
+
+.dk-period__menu {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: none;
+  padding: var(--space-4);
+}
+
+.dk-period__presets {
+  width: 188px;
+  flex: none;
+  max-height: none;
+}
+
+/* Пресет выбран — галочка и акцент. Галочка обязательна: цвет видят не все. */
+.dk-period__presets .dk-menu__item[aria-pressed="true"] { color: var(--ink); }
+.dk-period__presets .dk-menu__item[aria-pressed="true"] .dk-menu__mark { opacity: 1; }
+
+.dk-period .dk-select__trigger > .dk-i:first-child { color: var(--ink-3); flex: none; }
+
+/* Календарь отделён от пресетов воздухом, а не линией: «границ нет» — общее
+   правило кита, и всплывашка ему не исключение. Расстояние взято на ступень
+   больше, чем между самими пресетами: внутри списка шаг мелкий, между разными
+   способами выбрать период — крупный, и уровни перестают слипаться.
+
+   (Первую версию этого правила я написал с border-top, а в комментарии над
+   ним — «а не линией». Комментарий был прав, код нет.) */
+.dk-period__cal {
+  flex: none;
+  margin-top: var(--space-6);
+}
+
+.dk-period .air-datepicker {
+  /* каркас */
+  --adp-font-family: var(--font-sans);
+  --adp-font-size: var(--text-body);
+  --adp-width: 280px;
+  --adp-padding: 0;
+  --adp-background-color: var(--surface);
+  --adp-color: var(--ink);
+  --adp-color-secondary: var(--ink-3);
+  --adp-border-radius: var(--radius-md);
+  --adp-cell-border-radius: var(--radius-sm);
+
+  /* обводок нет: календарь уже лежит внутри всплывающего слоя, и вторая
+     рамка внутри первой — это шум, а не разделение */
+  --adp-border-color: transparent;
+  --adp-border-color-inner: transparent;
+  --adp-border-color-inline: transparent;
+
+  /* Выбранные даты — тем же серым, что всё выбранное управление, а не
+     акцентом: календарь периода — это фильтр, а не данные (токены, 2а).
+     Сегодняшняя дата отмечена цветом текста --ink, а не акцентом. */
+  --adp-accent-color: var(--control-on);
+  --adp-color-current-date: var(--ink);
+  --adp-cell-background-color-selected: var(--control-on);
+  --adp-cell-background-color-selected-hover: var(--control-on-hover);
+  --adp-background-color-selected-other-month: var(--control-on);
+  --adp-background-color-selected-other-month-focused: var(--control-on-hover);
+  /* Дни внутри диапазона. Ступень взята не на глаз: кит требует разницы не
+     меньше 1.12:1 между соседними поверхностями (проверка СТУПЕНИ).
+     --control-soft даёт 1.27 в тёмной и 1.19 в светлой (проверка ТИШИНА).
+     Наведение внутри диапазона заливаем целиком: щелчок здесь начнёт новый
+     отсчёт, и заливка заранее показывает, чем это кончится. */
+  --adp-cell-background-color-in-range: var(--control-soft);
+  --adp-cell-background-color-in-range-hover: var(--control-on);
+  --adp-background-color-in-range: var(--control-soft);
+  --adp-background-color-in-range-focused: var(--control-on);
+  --adp-cell-border-color-in-range: transparent;
+
+  /* наведение и нажатие — ступени поверхности, как у всего остального */
+  --adp-background-color-hover: var(--surface-2);
+  --adp-background-color-active: var(--surface-3);
+
+  /* приглушённое: чужой месяц, закрытые дни, шапка недели. Выходные в
+     оригинале оранжевые — это смысловой цвет, а смысловыми цветами у нас
+     распоряжается только риск, не день недели */
+  --adp-color-disabled: var(--ink-3);
+  --adp-color-disabled-in-range: var(--ink-3);
+  --adp-color-other-month: var(--ink-3);
+  --adp-color-other-month-hover: var(--ink-2);
+  --adp-day-name-color: var(--ink-3);
+  --adp-day-name-color-hover: var(--ink-2);
+  --adp-nav-arrow-color: var(--ink-2);
+  --adp-nav-color-secondary: var(--ink-3);
+
+  /* размеры чётные, как у всех элементов управления */
+  --adp-day-cell-height: 32px;
+  --adp-month-cell-height: 40px;
+  --adp-year-cell-height: 56px;
+  --adp-nav-height: var(--control-md);
+  --adp-nav-action-size: var(--control-md);
+  --adp-btn-height: var(--control-md);
+  --adp-transition-duration: var(--duration-fast);
+}
+
+/* Текст на залитой выбранной дате. В библиотеке он задан белым значением —
+   единственное место, куда переменные не дотянулись. */
+.dk-period .air-datepicker-cell.-selected-,
+.dk-period .-selected-.air-datepicker-cell.-day-.-other-month-,
+.dk-period .air-datepicker-cell.-in-range-.-focus- { color: var(--control-on-ink); }
+
+/* Заголовок месяца — как надпись над группой, а не как ссылка. */
+.dk-period .air-datepicker-nav--title { color: var(--ink); border-radius: var(--radius-sm); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-period .air-datepicker-nav--title:hover { background: var(--surface-2); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dk-period .air-datepicker-nav--action:hover { background: var(--surface-2); border-radius: var(--radius-sm); }
+}
+
+.dk-period .air-datepicker-nav { padding-bottom: var(--space-2); }
+
+/* Кольцо фокуса — общее для всего кита: без него человек без мыши теряет
+   своё место в сетке дней. */
+.dk-period .air-datepicker-cell:focus-visible,
+.dk-period .air-datepicker-nav--action:focus-visible,
+.dk-period .air-datepicker-nav--title:focus-visible {
+  outline: var(--focus-width) solid var(--brand);
+  outline-offset: -2px;
+}
+
+/* ДИАПАЗОН — СПЛОШНАЯ ПОЛОСА СО СКРУГЛЁННЫМИ КОНЦАМИ. Раньше каждый день
+   внутри диапазона был отдельной серой клеткой со своим скруглением, а начало
+   и конец — тёмными квадратами: неделя с диапазоном выглядела рублеными
+   кусками (разбор 29.09). Теперь дни внутри стоят встык без скругления, а
+   скругляются только края: начало и конец диапазона снаружи и края недели,
+   где полоса переходит на следующую строку. Полоса читается одним отрезком
+   времени — тем, чем диапазон и является. */
+.dk-period .air-datepicker-cell.-day-.-in-range- { border-radius: 0; }
+.dk-period .air-datepicker-cell.-day-.-range-from- { border-radius: var(--radius-full) 0 0 var(--radius-full); }
+.dk-period .air-datepicker-cell.-day-.-range-to- { border-radius: 0 var(--radius-full) var(--radius-full) 0; }
+.dk-period .air-datepicker-cell.-day-.-range-from-.-range-to- { border-radius: var(--radius-full); }
+.dk-period .air-datepicker-body--cells.-days- > .air-datepicker-cell:nth-child(7n+1):is(.-in-range-, .-range-to-) {
+  border-top-left-radius: var(--radius-full); border-bottom-left-radius: var(--radius-full);
+}
+.dk-period .air-datepicker-body--cells.-days- > .air-datepicker-cell:nth-child(7n):is(.-in-range-, .-range-from-) {
+  border-top-right-radius: var(--radius-full); border-bottom-right-radius: var(--radius-full);
+}
+
+/* На узком экране пресеты встают над календарём: рядом они не помещаются.
+
+   ЧЕГО ЗДЕСЬ БОЛЬШЕ НЕТ: растягивания календаря на всю ширину. Стояло
+   --adp-width: 100%, и всплывашка вместе с календарём разъезжалась во всю
+   доступную ширину — 423 пикселя вместо 280. У календаря семь колонок и
+   естественная ширина; растянутый, он даёт ячейки 55 на 32, то есть плоские
+   прямоугольники вместо квадратов, а стрелки «назад» и «вперёд» оказываются
+   на противоположных краях в двадцати сантиметрах друг от друга. Календарь
+   не резиновый — он сетка, и сетке положено держать пропорции.
+
+   Пресеты в узкой раскладке равняются по календарю, а не по всплывашке: два
+   блока одной ширины читаются как один список, разной — как случайно
+   слипшиеся. */
+@media (max-width: 767px) {
+  .dk-period__menu {
+    flex-direction: column;
+    width: max-content;
+    max-width: 100%;
+    /* .dk-menu тянется до ширины своего поля (min-width: 100%) — так и надо
+       выпадающему списку: его пункты продолжают строку поля. Но у календаря
+       ширина своя, содержательная, и растянутая до поля всплывашка оставляла
+       полторы сотни пикселей пустоты справа от сетки дат. */
+    min-width: 0;
+  }
+  .dk-period__cal { width: var(--adp-width, 280px); margin-top: 0; }
+
+  /* Пресеты на телефоне — строка пилюль, которая листается вбок, как строка
+     фильтров, а не столбец. Столбцом четыре пресета занимали 190 px над
+     календарём, и всплывашка вырастала до 466 — выше половины экрана (разбор
+     29.09). В два ряда не выходит: «Последние 365 дней» с «Последние 7 дней»
+     в 280 px не встают, и пилюли снова вставали столбцом. Выбранный — залит,
+     как всё выбранное управление, и с галочкой: цвет видят не все. У
+     невыбранных галочки нет совсем, а не прозрачная: прозрачная держала место
+     и раздувала пилюлю. */
+  .dk-period__presets {
+    width: var(--adp-width, 280px);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: var(--space-3);
+  }
+  .dk-period__presets::-webkit-scrollbar { display: none; }
+  .dk-period__presets > li { flex: none; }
+  .dk-period__presets .dk-menu__item {
+    width: auto;
+    height: var(--control-sm);
+    padding: var(--space-4);
+    gap: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--surface-2);
+  }
+  .dk-period__presets .dk-menu__item .dk-menu__mark { display: none; }
+  .dk-period__presets .dk-menu__item[aria-pressed="true"] {
+    background: var(--control-on);
+    color: var(--control-on-ink);
+  }
+  .dk-period__presets .dk-menu__item[aria-pressed="true"] .dk-menu__mark { display: inline-block; }
+}
+

@@ -1,0 +1,20 @@
+/* --- чипы легенды с изменением --------------------------------------------
+   «Высокий 25 +1»: точка цвета, название, число, изменение. Не кнопка — это
+   подпись, поэтому высота числом и под пальцем не растёт (--control-sm на
+   таче становится 44, а подпись нажимать незачем). */
+.dk-keys { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.dk-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-7);
+  padding: 0;
+  background: transparent;
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.dk-key__dot { width: 8px; height: 8px; flex: none; border-radius: var(--radius-full); background: var(--swatch, var(--ink-3)); }
+.dk-key b { color: var(--ink); font-weight: var(--weight-ui-strong); font-variant-numeric: tabular-nums; }
+.dk-key__d { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+

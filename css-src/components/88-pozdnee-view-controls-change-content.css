@@ -1,0 +1,8 @@
+/* View controls change contents, never the widget's configured frame. */
+.dk-widget--stable-view { --view-frame-height:auto; height:var(--view-frame-height); box-sizing:border-box; min-width:0; min-height:0; }
+.dk-widget--stable-view > :not(.dk-widget__viewport) { flex:0 0 auto; }
+.dk-widget--stable-view > .dk-widget__viewport { flex:1 1 0; min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.dk-map.dk-widget--stable-view .dk-map__canvas { height:100%; min-height:0; max-height:none; aspect-ratio:auto; }
+.dk-map.dk-widget--stable-view .dk-map__list { max-height:none; overflow:visible; }
+.dk-map.dk-widget--stable-view .dk-map__pan { height:100%; max-height:none; }
+

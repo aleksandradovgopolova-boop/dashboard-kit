@@ -1,0 +1,194 @@
+/* --- регионы: карта и плитки ----------------------------------------------
+   Два вида на одних данных. На карте площадь региона перебивает его значение:
+   Якутия занимает пятую часть страны, Москва — точку. Карта отвечает на вопрос
+   «где» и отвечает хорошо; на вопрос «у кого хуже» она отвечает неправильно.
+   Плитки дают каждому субъекту равный вес — одна клетка на один регион.
+
+   Переключатель поэтому не настройка, а часть виджета. Заодно он решает вторую
+   задачу: карта нарисована на canvas и с клавиатуры недоступна, а плитки —
+   обычные кнопки. Человек без мыши получает те же данные, а не их пересказ.  */
+
+.dk-map { display: flex; flex-direction: column; gap: var(--gap-group); min-width: 0; }
+
+/* Шапка карты: в ней остался только переключатель вида, поэтому он
+   прижимается вправо — туда же, где стоят действия у обычного виджета. */
+.dk-map__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--gap-group);
+  flex-wrap: wrap;
+}
+
+/* Легенда стоит под картой — см. пояснение в dk-map.js. По центру, а не по
+   левому краю: под симметричной картой прижатая влево строка читается как
+   забытая. */
+.dk-map__legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-inline);
+  flex-wrap: wrap;
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+/* Порог назван числом: «мало / средне / много» — это не легенда, а обещание,
+   что читатель сам угадает, сколько это. */
+.dk-map__key { display: inline-flex; align-items: center; gap: var(--space-3); font-variant-numeric: tabular-nums; }
+
+.dk-map__key i {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+  flex: none;
+}
+
+.dk-map__unit { color: var(--ink-3); }
+
+/* Рамка — по пропорциям самой карты, а не фиксированной высоты. Было 420 px
+   на десктопе и 280 на телефоне, и страна (1.87 : 1) занимала в рамке 80%
+   ширины: сверху и снизу стояли пустые полосы по 70–90 px (замер 29.09 на
+   regions.html и mobile.html). Теперь рамка 1.9 : 1, не выше 420, а карта
+   заполняет её почти целиком (layoutSize в dk-map.js). */
+.dk-map__canvas { width: 100%; height: auto; aspect-ratio: 1.9; max-height: 420px; min-width: 0; }
+
+/* Плитки. Раскладка задана в данных (19×11) и подобрана руками: алгоритм её
+   не воспроизведёт, поэтому строки и колонки приходят из файла, а не считаются
+   здесь. Клетка квадратная — иначе север выглядит вытянутым без причины. */
+.dk-map__tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 19), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 11), auto);
+  gap: var(--space-1);
+}
+
+.dk-map__tile {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--fill, var(--nodata));
+  border: 0;
+  /* Квадратные плитки с лёгким скруглением: это плиточная картограмма, а не
+     россыпь точек — тайл должен читаться как ячейка карты (решение владельца
+     14.10, разворот круглых точек от 10.10). */
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+/* Сокращение и значение внутри плитки. Значение — то, ради чего плитки и
+   рисуют: они отвечают на вопрос «у кого хуже», и держать ответ в подсказке
+   по наведению значит не отвечать ни пальцу, ни клавиатуре.
+
+   Эти два правила долго стояли ВНУТРИ блока «только для мыши» — скобка
+   открывалась над ними, а не над наведением. На телефоне число в плитке
+   поэтому не выделялось весом: ровно там, где плитки нужнее всего (разбор
+   29.09). */
+.dk-map__abbr { font-weight: var(--weight-ui); opacity: .75; }
+.dk-map__val { font-weight: var(--weight-ui-strong); font-variant-numeric: tabular-nums; }
+
+/* Вид «Список» карты — ранжированные строки-кнопки от 44px: доступная
+   альтернатива плиткам (по ячейкам картограммы пальцем не попасть) и просто
+   чтение «у кого хуже» сверху вниз. Разделяются ритмом и наведением, не
+   линейками, — как рейтинг. */
+.dk-map__list { display: flex; flex-direction: column; overflow: auto; max-height: min(60dvh, 520px); overscroll-behavior: contain; }
+.dk-map__li {
+  display: flex; align-items: center; gap: var(--gap-inline);
+  min-height: 44px; padding: var(--space-4);
+  border: 0; background: none; color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm);
+}
+.dk-map__li-rank { min-width: 2.5ch; text-align: right; font: var(--type-caption); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dk-map__li-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--fill, var(--nodata)); }
+.dk-map__li-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-map__li-val { white-space: nowrap; font-weight: var(--weight-ui-strong); font-variant-numeric: tabular-nums; }
+.dk-map__li--out { opacity: .45; }
+.dk-map__li:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: calc(-1 * var(--focus-width)); }
+@media (hover: hover) and (pointer: fine) { .dk-map__li:hover { background: var(--surface-2); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .dk-map__tile:hover { transform: scale(1.12); }
+}
+
+/* УВЕЛИЧЕНИЕ. Сетка шире рамки в --zoom раз и листается внутри неё (обе
+   оси), кнопки + и − стоят в правом нижнем углу поверх плиток — как на
+   мониторинге-образце. Рамка держит высоту сетки при первой ступени, чтобы
+   виджет не рос вместе с увеличением: растёт то, что внутри, а не страница. */
+.dk-map__body { position: relative; }
+.dk-map__pan {
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  max-height: min(60dvh, 520px);
+}
+.dk-map__pan::-webkit-scrollbar { display: none; }
+.dk-map__pan > .dk-map__tiles { width: calc(100% * var(--zoom, 1)); }
+.dk-map__zoom {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 48px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--edge-float);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.dk-map__zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.dk-map__zoom button + button { border-top: 1px solid var(--rule); }
+.dk-map__zoom button:disabled { color: var(--ink-3); cursor: default; }
+.dk-map__zoom button:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .dk-map__zoom button:not(:disabled):hover { background: var(--surface-2); }
+}
+
+.dk-map__tile:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+
+/* Вне среза: регион не в фильтре — приглушён, а не перекрашен. Цвет значения
+   остаётся, чтобы с фильтром и без один цвет значил одно и то же; легенда и
+   подпись говорят «вне среза» словами. Нажимается по-прежнему: регион вне
+   фильтра можно открыть. */
+.dk-map__tile--out { opacity: .25; }
+.dk-map__key--out i { opacity: .35; }   /* светлый оттенок шкалы приглушён — не спутать с серым «нет данных» */
+
+/* В узкой карте в клетку не влезает и сокращение, и число. Прячем
+   сокращение, значение оставляем: оно и есть ответ. Прятать сами клетки
+   нельзя: это и есть данные.
+   02.12.2026: правило смотрит на ширину самой карты, а не окна. Карта
+   в виджете на треть широкого экрана (плитка ~17 px) раньше получала
+   полный кегль и обрезала подписи («СПб» → «СПо»). 560 px ≈ 19 плиток
+   по 28 px — меньше два ряда подписи не помещаются. */
+.dk-map__body { container: dk-map / inline-size; }
+@container dk-map (max-width: 560px) {
+  /* Кегль растёт с увеличением: 8 при первой ступени, 10 — при полуторной,
+     12 — при двойной, 16 — при тройной. Шаги чётные, как вся шкала. */
+  .dk-map__tile { font-size: calc(4px + 4px * var(--zoom, 1)); }
+  .dk-map__tiles[data-zoom="1"] .dk-map__abbr { display: none; }
+}
+

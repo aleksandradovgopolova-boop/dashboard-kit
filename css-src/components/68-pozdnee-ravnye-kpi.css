@@ -1,0 +1,37 @@
+/* Равные KPI: подпись, число и изменение стоят на общих линиях ряда. */
+.dk-wrap--monitor .dk-tile--compact { display: flex; }
+.dk-wrap--monitor .dk-tile--compact .dk-tile__head { min-height: 0; }
+.dk-wrap--monitor .dk-tile--compact .dk-tile__row { flex: none; justify-content: flex-start; }
+@media (min-width: 1200px) {
+  .dk-grid--overview .dk-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-8);
+  }
+  .dk-grid--overview .dk-hero__label { grid-column: 1; grid-row: 1; }
+  .dk-grid--overview .dk-hero__row { grid-column: 1; grid-row: 2; }
+  .dk-grid--overview .dk-hero__n { font: var(--type-metric-xl); }
+  .dk-grid--overview .dk-keys { grid-column: 2; grid-row: 1; align-self: end; }
+  .dk-grid--overview .dk-split { grid-column: 2; grid-row: 2; align-self: center; }
+}
+
+.dk-region-result:empty { display: none; }
+/* Monitoring KPI share a readable title/value/trend structure. The reserve
+   grows with text; labels remain complete and sparklines share the bottom. */
+.dk-wrap--monitor .dk-tile { display: flex; flex-direction: column; align-items: stretch; }
+.dk-wrap--monitor .dk-tile__head {
+  font: var(--type-widget-title);
+  min-height: 3lh;
+  align-items: center;
+}
+.dk-wrap--monitor .dk-tile__row {
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.dk-wrap--monitor .dk-tile > .dk-chart--spark { margin-top: auto; flex: none; }
+@media (min-width: 1024px) {
+  .dk-wrap--monitor .dk-tile__head { min-height: 2lh; }
+}
+

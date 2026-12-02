@@ -1,0 +1,117 @@
+/* --- форма ----------------------------------------------------------------
+   Дашборд не только показывает, но и принимает: заявку, работу, комментарий.
+   Форма в дашборде почти всегда короткая, и правила у неё жёстче обычных —
+   человек заполняет её между двумя срочными делами.
+
+   ПОДПИСЬ СТОИТ НАД ПОЛЕМ, А НЕ ВНУТРИ. Плейсхолдер исчезает при вводе: стоит
+   отвлечься на звонок — и человек смотрит на заполненное поле, не понимая, что
+   в нём. Внутри поля живёт ПРИМЕР значения, а не его название.                */
+
+.dk-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-section) var(--gap-group);
+}
+
+.dk-form--one { grid-template-columns: minmax(0, 1fr); }
+.dk-ff--wide { grid-column: 1 / -1; }
+
+@media (max-width: 767px) {
+  .dk-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Поле целиком: подпись, управление, подсказка или ошибка. */
+.dk-ff { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+
+.dk-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+}
+
+/* Отмечаем то, чего меньше. Если обязательны почти все поля, звёздочка у
+   каждого превращается в шум; тогда помечают необязательные. Поэтому здесь
+   два класса, а не один обязательный порядок. */
+.dk-label__req { color: var(--crit-ink); }
+.dk-label__opt { color: var(--ink-3); }
+
+/* Подсказка объясняет требование ЗАРАНЕЕ. Требование, о котором человек узнаёт
+   из ошибки, — это требование, о котором ему не сказали вовремя. */
+.dk-hint { font-size: var(--text-caption); color: var(--ink-3); }
+
+/* Ошибка живёт под полем, а не в углу экрана: сообщение вдали от поля
+   заставляет искать, к чему оно относится. Со значком — потому что одним
+   цветом состояние не передают. */
+.dk-err {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--crit-ink);
+}
+
+.dk-err .dk-i { flex: none; margin-top: var(--space-1); }
+
+.dk-ff[data-invalid] .dk-field { background: color-mix(in srgb, var(--crit) 14%, var(--surface-2)); }
+.dk-ff[data-invalid] .dk-field:focus-within { outline-color: var(--crit); }
+
+/* Многострочное поле. Высота по содержимому, но не меньше трёх строк: поле в
+   одну строку обещает короткий ответ, и человек его и напишет. */
+.dk-area {
+  width: 100%;
+  min-height: 84px;
+  padding: var(--control-pad-sm);
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+
+.dk-area::placeholder { color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-area:hover { background: var(--surface-3); }
+}
+
+.dk-area:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+
+/* Группа полей со своим заголовком: длинную форму читают по частям. */
+.dk-fieldset { border: 0; margin: 0; padding: 0; display: contents; }
+
+.dk-fieldset__legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  color: var(--ink-3);
+}
+
+/* Ряд кнопок формы. Основное действие справа: слева от него — отказ, и
+   порядок этот не меняется от формы к форме, иначе человек промахивается. */
+.dk-form__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-tight);
+}
+
+/* Сводка ошибок над формой — для длинной формы и для скринридера: без неё
+   человек, отправивший форму, не понимает, почему ничего не произошло. */
+.dk-form__alarm {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-tight);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit-ink);
+  font-size: var(--text-body);
+}
+
+.dk-form__alarm[hidden] { display: none; }
+

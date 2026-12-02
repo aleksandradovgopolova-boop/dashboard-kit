@@ -1,0 +1,44 @@
+/* --- уведомление -----------------------------------------------------------
+   Тост подтверждает ДЕЙСТВИЕ ЧЕЛОВЕКА: «срез сброшен», «работа добавлена».
+   Он не годится для новостей системы и тем более для ошибок, которые надо
+   решать: то, что требует решения, обязано остаться на экране, а тост уезжает
+   сам через несколько секунд.                                                */
+
+.dk-toasts {
+  position: fixed;
+  right: max(var(--page-pad), env(safe-area-inset-right));
+  bottom: max(var(--page-pad), env(safe-area-inset-bottom));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-4);
+  max-width: 380px;
+  pointer-events: none;
+}
+
+.dk-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--ink);
+  box-shadow: var(--elev-overlay);
+  font-size: var(--text-body);
+  pointer-events: auto;
+}
+
+.dk-toast .dk-i { flex: none; color: var(--accent, var(--calm)); }
+.dk-toast__text { flex: 1; min-width: 0; }
+/* calm — вид по умолчанию, и он же значится классом: dk-notify.js ставит
+   dk-toast--calm, пример на странице его пишет, а правила не было — класс
+   висел пустышкой, и проверка КЛАССЫ не могла отличить его от опечатки. */
+.dk-toast--calm { --accent: var(--calm); }
+.dk-toast--crit { --accent: var(--crit); }
+.dk-toast--high { --accent: var(--high); }
+
+@media (max-width: 767px) {
+  .dk-toasts { left: var(--page-pad); right: var(--page-pad); max-width: none; }
+}
+

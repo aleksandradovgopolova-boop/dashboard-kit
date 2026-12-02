@@ -1,0 +1,10 @@
+/* One control scale for dashboard filter toolbars. */
+.dk-toolbar :is(.dk-field, .dk-select__trigger, .dk-iconbtn) {
+  height: var(--control-lg);
+  border-radius: var(--radius-md);
+  border: 0;
+  box-shadow: none;
+}
+.dk-toolbar .dk-iconbtn { width: var(--control-lg); flex: none; background: var(--surface-2); }
+.dk-toolbar .dk-select__trigger { justify-content: space-between; }
+

@@ -1,0 +1,5 @@
+/* Единый крупный значок внутри виджетов: контур на мягком круге. */
+.dk-widget-icon { --icon-tone: var(--link); display: inline-flex; align-items: center; justify-content: center; width: var(--control-lg); height: var(--control-lg); flex: none; border-radius: var(--radius-full); color: var(--icon-tone); background: color-mix(in srgb, var(--icon-tone) 9%, var(--surface)); }
+.dk-widget-icon--crit { --icon-tone: var(--crit-ink); }
+.dk-widget-icon .dk-i { width: var(--space-8); height: var(--space-8); color: inherit; }
+

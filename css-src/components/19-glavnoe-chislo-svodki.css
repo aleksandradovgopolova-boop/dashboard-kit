@@ -1,0 +1,115 @@
+/* --- главное число сводки -------------------------------------------------
+   Выделяется мягкой заливкой своего смыслового цвета, без рамки.            */
+
+/* Акцентный блок — залитая плашка внутри виджета. Правило его применения:
+   НА ЭКРАНЕ ОН ОДИН. Не «не больше трёх» и не «по вкусу» — один.
+
+   Смысл акцента в том, что он отвечает на вопрос «куда смотреть первым».
+   Два таких ответа на одном экране — это отсутствие ответа: глаз мечется между
+   пятнами и в итоге не верит ни одному. На дашборде аварийной службы цена
+   ошибки конкретная: диспетчер видит два красных пятна и тратит секунды на
+   выбор, вместо того чтобы открыть то, что горит.
+
+   Кто главнее, если претендентов несколько: баннер состояния забирает акцент
+   всегда, потому что он говорит о происходящем прямо сейчас. Всё остальное на
+   этом экране обходится цветом числа без заливки — смысл читается, а пятна не
+   возникает.
+
+   В витрине акцентных блоков намеренно несколько: это каталог, а не экран. */
+/* flex-wrap — чтобы на узком виджете счёт уходил на вторую строку, а не за
+   край: на 360 «23/89» стоял правее экрана на 17 px (tools/check-mobile.mjs).
+   Цена: в узком виджете сводка в две строки, и тренд с числом больше не
+   читаются одной фразой. */
+.dk-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-7);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 12%, transparent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+/* Тот же блок без заливки — для экранов, где акцент уже занят. Поля и радиус
+   сохраняются: иначе при смене варианта поедет вся раскладка виджета. */
+.dk-summary--plain { background: var(--surface-2); }
+
+.dk-score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-score__v {
+  font: var(--type-metric-xl);
+  letter-spacing: var(--type-metric-xl-track);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--ink));
+}
+
+.dk-score__of { font-size: var(--text-body); color: var(--ink-3); }
+
+/* Тренд — пилюля, а не просто цветная строчка. Причина не в моде: рядом с
+   числом KPI цветной текст без формы читается как часть этого числа, и глаз
+   пытается прочесть «23 ↑ +18%» одной величиной. Залитая пилюля отделяет
+   изменение от значения — это разные вещи, и выглядеть они должны по-разному.
+
+   Заливка собирается из того же --accent, что и текст: отдельного токена под
+   каждый оттенок заводить незачем, а 12% дают подложку, которая видна и не
+   спорит с самим числом. */
+.dk-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding:var(--space-1);
+  border-radius: var(--radius-full);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-ui-strong);
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--accent, var(--ink-2)) 12%, transparent);
+  white-space: nowrap;
+}
+
+/* Главная карточка отличается иерархией числа. Нейтральная поверхность,
+   без декоративных рамок и теней — уточнение 09.10.2026. */
+.dk-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  padding: var(--space-7);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: none;
+  border: 0;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.dk-hero__label { font: var(--type-widget-title); color: var(--ink-2); }
+
+/* Число и метка на одной строке: метка прижата вправо и стоит по низу числа,
+   а не по центру — рядом с числом в 56 центр метки висел бы в воздухе. На
+   узкой карточке метка уходит под число, а не за край. */
+.dk-hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+}
+
+.dk-hero__value { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
+.dk-hero__n {
+  font: var(--type-metric-hero);
+  letter-spacing: var(--type-metric-hero-track);
+}
+/* «из 89» — знаменатель, а не второе число: вдвое мельче и серее. */
+.dk-hero__of { font: var(--type-h2); letter-spacing: var(--type-h2-track); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Метка в карточке крупнее обычной пилюли тренда: рядом с числом в 56
+   пилюля в 20 px терялась. Отступ снизу поднимает её над базовой линией
+   числа к середине его высоты. */
+.dk-hero .dk-trend { min-height: 26px; padding:var(--space-2); margin-bottom: var(--space-4); }
+

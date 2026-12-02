@@ -1,0 +1,58 @@
+/* --- появление всплывающего слоя -------------------------------------------
+   Сто двадцать миллисекунд, ease-out, лёгкий сдвиг сверху. Это не украшение, а
+   ответ на вопрос «откуда это взялось»: слой, возникающий мгновенно из ничего,
+   читается как подмена страницы, и человек теряет место, на которое смотрел.
+
+   Сделано на @starting-style и transition-behavior: allow-discrete — то есть
+   без единой строки JS. Под системной настройкой «меньше движения» токен
+   длительности обнуляется, и слой просто появляется.
+
+   Масштаб начинается с 0.97, а не с нуля: из ничего в природе ничего не
+   появляется, и scale(0) выглядит как фокус, а не как открытие.              */
+
+.dk-menu,
+.dk-pop {
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    display var(--duration-fast) allow-discrete;
+}
+
+.dk-menu:not([hidden]),
+.dk-pop:not([hidden]) { opacity: 1; transform: none; }
+
+.dk-menu[hidden],
+.dk-pop[hidden] { opacity: 0; transform: translateY(-4px); }
+
+@starting-style {
+  .dk-menu:not([hidden]),
+  .dk-pop:not([hidden]) { opacity: 0; transform: translateY(-4px); }
+}
+
+.dk-modal {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.dk-modal:not([open]) { opacity: 0; transform: scale(.97); }
+
+@starting-style {
+  .dk-modal[open] { opacity: 0; transform: scale(.97); }
+}
+
+.dk-modal::backdrop {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.dk-modal:not([open])::backdrop { opacity: 0; }
+
+@starting-style {
+  .dk-modal[open]::backdrop { opacity: 0; }
+}
+

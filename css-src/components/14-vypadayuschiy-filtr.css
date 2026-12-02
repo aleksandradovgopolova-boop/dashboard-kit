@@ -1,0 +1,128 @@
+/* --- выпадающий фильтр ----------------------------------------------------
+   Три вида на одной основе: одиночный выбор, множественный и с поиском.
+   Вид выбирается по длине списка, а не по вкусу:
+
+       до  8 значений   одиночный список без поиска
+       до 20 значений   список с поиском
+       больше           поиск обязателен, иначе человек листает вслепую
+
+   ГЛАВНОЕ ПРАВИЛО: выбранное значение видно, НЕ ОТКРЫВАЯ меню. Фильтр,
+   который после выбора продолжает показывать «Все округа», — источник самых
+   дорогих ошибок в дашбордах: человек смотрит на отфильтрованные данные и
+   думает, что видит все.                                                     */
+
+.dk-select {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  flex: none;
+}
+
+/* ПИЛЮЛЯ. Фильтр — кнопка-пилюля по своему содержимому. Где она стоит,
+   решает её вид:
+   - на доске страницы — поверхность виджета, тонкая кромка и тень
+     (--edge-float, --elev-float). Это единственная рамка в ките, и она
+     разрешена только здесь (DECISIONS.md, п. 8): без неё пилюля на тёмной
+     доске читалась дыркой, а не кнопкой;
+   - внутри панели, виджета, окна — вложенная заливка без кромки и тени, как
+     всё внутри блока.
+   Кромка прозрачная и во втором случае: высота пилюли не должна прыгать при
+   переносе фильтра из шапки страницы в панель. */
+.dk-select__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--control-md);
+  max-width: 100%;
+  padding: var(--control-pad-md);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+:where(.dk-panel, .dk-widget, .dk-modal, .dk-menu) .dk-select__trigger {
+  background: var(--surface-2);
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-select__trigger:hover { background: var(--surface-2); }
+  :where(.dk-panel, .dk-widget, .dk-modal, .dk-menu) .dk-select__trigger:hover { background: var(--surface-3); }
+}
+
+
+/* Фильтр, в котором что-то выбрано, отличается заливкой. Это и есть ответ
+   на вопрос «а данные точно все?» — видно через всю страницу.
+   Оттенок серый и лежит ПОВЕРХ обычной заливки поля: на голом виджете он
+   сравнивался бы не с тем, от чего должен отличаться. Заметность та же, что
+   была у синего (1.19–1.28:1 к неактивному полю, проверка ТИШИНА). */
+.dk-select[data-active="true"] .dk-select__trigger {
+  background: linear-gradient(var(--control-soft), var(--control-soft)), var(--surface);
+  color: var(--ink);
+}
+:where(.dk-panel, .dk-widget, .dk-modal, .dk-menu) .dk-select[data-active="true"] .dk-select__trigger {
+  background: linear-gradient(var(--control-soft), var(--control-soft)), var(--surface-2);
+}
+
+.dk-select__trigger[aria-expanded="true"] { background: var(--surface-3); }
+.dk-select__trigger:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+
+.dk-select__label {
+  overflow-wrap: anywhere;
+  
+  white-space: normal;
+  min-width: 0;
+}
+
+/* Сколько значений выбрано — числом, а не «выбрано несколько». */
+.dk-select__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding:var(--space-1);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-ui-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--control-on-ink);
+  background: var(--control-on);
+  border-radius: var(--radius-full);
+  flex: none;
+}
+
+.dk-select__caret { transition: transform var(--duration-fast) var(--ease-out); flex: none; color: var(--ink-3); }
+.dk-select__trigger[aria-expanded="true"] .dk-select__caret { transform: rotate(180deg); }
+
+/* Сброс живёт на самом фильтре, а не внутри меню: убрать фильтр должно быть
+   так же легко, как поставить. */
+.dk-select__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-select__clear:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+.dk-select__clear:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
+
+.dk-select--sm .dk-select__trigger { height: var(--control-sm); padding: var(--control-pad-sm); font-size: var(--text-caption); }
+.dk-select--md .dk-select__trigger { height: var(--control-md); }
+

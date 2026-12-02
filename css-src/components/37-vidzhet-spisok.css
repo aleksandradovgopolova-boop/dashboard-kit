@@ -1,0 +1,87 @@
+/* --- виджет-список --------------------------------------------------------
+   Последние события, ближайшие работы, верх списка чего угодно. От рейтинга
+   отличается тем, что у строки есть вторая, поясняющая строка: «где и когда».
+   Без неё список событий приходится дополнять всплывающей подсказкой, а
+   подсказку не видно на планшете.
+
+   Длина ограничена сознательно: список длиннее семи строк — это таблица,
+   и её надо показывать таблицей, с сортировкой и прокруткой.              */
+
+.dk-list { display: flex; flex-direction: column; }
+
+.dk-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-list__row:hover { background: var(--surface-2); }
+}
+
+.dk-list__row:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+.dk-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 16%, transparent);
+  color: var(--accent, var(--brand));
+}
+
+.dk-list__text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; flex: 1; }
+
+.dk-list__name {
+  font-size: var(--text-body);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  
+  white-space: normal;
+}
+
+.dk-list__sub { font-size: var(--text-caption); color: var(--ink-3); }
+
+.dk-list__v {
+  font-size: var(--text-body);
+  font-weight: var(--weight-ui-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--ink));
+  flex: none;
+}
+
+/* «Показать все» стоит под списком, а не в шапке: человек доходит до конца
+   списка и там понимает, что список неполон. */
+.dk-list__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  font: inherit;
+  font-size: var(--text-caption);
+  color: var(--link);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-list__more:hover { background: var(--surface-2); }
+}
+
+.dk-list__more:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+

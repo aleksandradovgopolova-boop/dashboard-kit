@@ -1,0 +1,111 @@
+/* --- сегментированный переключатель --------------------------------------
+   Дорожка — вложенная поверхность, активный сегмент — акцентная заливка.    */
+
+.dk-seg {
+  --segment-size: var(--control-sm);
+  --segment-pad: var(--space-2);
+  display: inline-flex;
+  gap: var(--space-1);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  /* Отступ дорожки и радиус сегмента связаны: 10 − 4 = 6. См. правило 2. */
+  padding: var(--track-pad);
+  width: max-content;
+  max-width: 100%;
+  flex: none;
+}
+
+.dk-seg button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: calc(var(--segment-size) - 2 * var(--track-pad));
+  padding: var(--segment-pad);
+  font: var(--type-body);
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--duration-fast), background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-seg button:hover { color: var(--ink); }
+}
+
+
+.dk-seg button[aria-pressed="true"],
+.dk-seg button.is-on {
+  /* Серое, не акцент: выбранное управление не спорит с данными за цвет.
+     Видно контрастом (3.44:1 к контейнеру сегмента) и жирностью подписи;
+     акцентом было 2.66:1 — ярче цветом и хуже видно. См. токены, 2а. */
+  background: var(--control-on);
+  color: var(--control-on-ink);
+  font-weight: var(--weight-ui-strong);
+}
+
+.dk-seg button .dk-i { width: var(--icon-size-control); height: var(--icon-size-control); vertical-align: 0; }
+
+/* Сегмент, который не помещается на телефоне, листается вбок — так же, как
+   вкладки: одно поведение на весь интерфейс. Замер на 360: сегмент из четырёх
+   вариантов выходил на 304 px при месте в 296 и делал страницу шире экрана.
+   Переносить варианты на вторую строку нельзя — сегмент перестаёт читаться
+   одним выбором; обрезать подписи многоточием тоже — «Недосту…» не вариант.
+   Кольцо фокуса при этом рисуется внутрь кнопки: прокрутка обрезала бы
+   внешнее, а фокус без кольца — это потерянное место на странице.
+   Цена: крайний вариант может оказаться за краем, и о нём говорит только
+   обрезанная кнопка. Больше трёх вариантов на телефоне — повод взять
+   выпадающий список, а не надеяться на прокрутку. */
+@media (max-width: 767px) {
+  .dk-seg { overflow-x: auto; scrollbar-width: none; }
+  .dk-seg::-webkit-scrollbar { display: none; }
+  .dk-seg button { flex: none; }
+  .dk-seg button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+}
+
+.dk-seg--md { --segment-size: var(--control-md); --segment-pad: var(--space-3); }
+.dk-seg--lg { --segment-size: var(--control-lg); --segment-pad: var(--space-5); }
+
+/* Сегмент значками. Стоит ПОСЛЕ модификаторов размера намеренно: у них та же
+   специфичность, и правило, написанное выше, проигрывало им поля — кнопка
+   выходила 28 на 24 вместо квадрата. Заметно это только линейкой, а не
+   глазом, поэтому и держалось.
+
+   Квадрат делает aspect-ratio, а не вторая цифра ширины. Написать
+   width: var(--control-sm) рядом с height: calc(var(--control-sm) - 2 * var(--track-pad))
+   значит завести два числа, которые обязаны совпадать, — и однажды они
+   разойдутся при смене размера. Здесь ширина следует за высотой сама, каким
+   бы модификатором размера ни пользовались.
+
+   Вариант один. Был второй, --icon, с шириной 34 px цифрой — под высотой 28
+   он выходил 34 × 28, и владелец кита увидел это глазом на переключателе
+   темы (29.09). Убран: два имени одного варианта — и одно из них врёт.
+
+   Подпись в таком сегменте не исчезает, а переезжает в title и aria-label:
+   кнопка без доступного имени для скринридера — просто «кнопка», и человек
+   не узнает, между чем переключается. Значками сегмент делают там, где выбор
+   очевиден из самого содержимого: карта против плиток видна сразу, как только
+   переключишь. Там, где выбор не очевиден, подписи остаются. */
+.dk-seg--icons button {
+  aspect-ratio: 1;
+  width: auto;
+  padding: 0;
+}
+.dk-root .dk-seg button:focus-visible {
+  outline:none;
+  background:var(--control-focus);
+  color:var(--control-focus-ink);
+}
+@media (pointer:coarse) {
+  .dk-seg { --track-pad:0px; --segment-pad:var(--control-pad-lg); }
+}
+@media (forced-colors:active) {
+  .dk-root :is(.dk-btn,.dk-iconbtn,.dk-seg button):focus-visible {
+    outline:var(--focus-width) solid Highlight;
+    outline-offset:var(--focus-offset-tight);
+  }
+}
+
+

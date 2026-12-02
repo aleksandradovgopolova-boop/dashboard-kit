@@ -1,0 +1,46 @@
+/* Обзор по референсу: пять равноправных KPI и два ряда деталей.
+   Отдельный вариант сетки, не меняет четырёхкарточные экраны. */
+/* Flex distributes each actual row, including an incomplete last row.
+   DOM order is preserved; hidden children do not reserve a slot. */
+.dk-grid--five { display: flex; flex-wrap: wrap; align-items: stretch; --kpi-columns: 5; }
+.dk-grid--five > * {
+  flex: 1 1 calc((100% - (var(--kpi-columns) - 1) * var(--grid-gap)) / var(--kpi-columns));
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dk-grid--overview-panels { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; }
+.dk-root .dk-tile--overview { padding: var(--pad-widget); gap: var(--gap-tight); }
+.dk-root .dk-tile--overview > .dk-tile__head { min-height: 0; flex: none; }
+.dk-root .dk-tile--overview .dk-metric-lg { font: var(--type-metric-xl); }
+.dk-root .dk-tile--overview .dk-hero__of { font: var(--type-body); }
+@media (max-width: 1199px) {
+  .dk-grid--overview-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dk-grid--overview-panels > :first-child { grid-column: 1 / -1; }
+  /* Число на обзорной плитке на планшете мельче — так пять KPI помещаются в
+     один ряд, сужаясь, а не переносятся (утверждённое правило: все KPI в одном
+     ряду при ≥768, две колонки на телефоне — check-filter-context). */
+  .dk-root .dk-tile--overview .dk-metric-lg { font: var(--type-metric-lg); }
+}
+@media (max-width: 767px) {
+  .dk-grid--five { --kpi-columns: 2; }
+  .dk-grid--overview-panels { grid-template-columns: minmax(0, 1fr); }
+}
+/* Каждая КПЭ — самостоятельная колонка: строки соседей не дробят её содержимое. */
+.dk-grid--five > .dk-tile--overview {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  grid-row: auto;
+}
+.dk-grid--five > .dk-tile--overview .dk-metric-lg {
+  font: var(--type-metric-lg);
+  white-space: nowrap;
+}
+.dk-grid--five > .dk-tile--overview .dk-tile__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .dk-grid--five { --kpi-columns: 3; }
+}
+

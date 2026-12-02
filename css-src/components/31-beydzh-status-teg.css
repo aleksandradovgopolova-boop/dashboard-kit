@@ -1,0 +1,58 @@
+/* --- бейдж, статус, тег ---------------------------------------------------
+   Три похожих на вид элемента с разной работой. Их путают чаще всего:
+
+     БЕЙДЖ   число или очень короткая метка при чём-то: «12», «новое».
+             Отвечает на вопрос «сколько» или «что за штука».
+
+     СТАТУС  состояние с обязательными значком И подписью: «Авария»,
+             «В работе». Отвечает на вопрос «как дела».
+             Только цветом состояние не показывают никогда — цвет видят не все,
+             а в чёрно-белой печати его нет вовсе.
+
+     ТЕГ     категория, часто снимаемая. Это уже dk-fchip выше.               */
+
+.dk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 20px;
+  height: 20px;
+  padding:var(--space-1);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-ui-strong);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface-3);
+  border-radius: var(--radius-xs);
+  flex: none;
+}
+
+/* Цветной бейдж берёт смысловой цвет мягкой заливкой, а текст — читаемым
+   вариантом того же тона. Насыщенная заливка на таком мелком элементе даёт
+   слишком сильное пятно и перетягивает внимание со строки. */
+.dk-badge--crit { background: color-mix(in srgb, var(--crit) 18%, transparent); color: var(--crit-ink); }
+.dk-badge--high { background: color-mix(in srgb, var(--high) 18%, transparent); color: var(--high-ink); }
+.dk-badge--calm { background: color-mix(in srgb, var(--calm) 18%, transparent); color: var(--calm-ink); }
+.dk-badge--brand { background: var(--brand); color: var(--brand-ink); }
+.dk-badge--pill { border-radius: var(--radius-full); }
+
+.dk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--status-color, var(--ink-2));
+  white-space: nowrap;
+}
+
+.dk-status:has(> .dk-dot) { gap: var(--space-6); }
+
+/* Значок обязателен: он и есть тот второй признак, по которому состояние
+   читается без цвета. */
+.dk-status .dk-i { width: 14px; height: 14px; flex: none; color: var(--accent, var(--ink-3)); }
+.dk-status--crit { --accent: var(--crit-ink); --status-color: var(--crit-ink); }
+.dk-status--high { --accent: var(--high-ink); --status-color: var(--high-ink); }
+.dk-status--calm { --accent: var(--calm-ink); --status-color: var(--calm-ink); }
+

@@ -1,0 +1,19 @@
+/* Native scrolling, styled without intercepting wheel/touch/keyboard. */
+.dk-scrollview{ min-width:0; max-width:100%; max-height:var(--scrollview-height,320px); overflow:auto; scrollbar-gutter:stable; scrollbar-color:var(--ink-3) var(--surface-2); }
+.dk-scrollview:focus-visible{ outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset-tight); }
+.dk-scrollview--horizontal{ max-height:none; overflow-x:auto; overflow-y:hidden; }
+.dk-scrollview--contain{ overscroll-behavior:contain; }
+.dk-scrollview--smooth{ scroll-behavior:smooth; }
+.dk-scrollview--hidden-bar{ scrollbar-width:none; }
+.dk-scrollview--hidden-bar::-webkit-scrollbar{ display:none; }
+@media(prefers-reduced-motion:reduce){ .dk-scrollview--smooth{ scroll-behavior:auto; } }
+@media(forced-colors:active){ .dk-scrollview{ scrollbar-color:auto; } .dk-scrollview--hidden-bar{ scrollbar-width:auto; } .dk-scrollview--hidden-bar::-webkit-scrollbar{ display:block; } }
+/* Auto-size ordinary action icons; explicit sm/lg stay fixed. */
+.dk-btn > .dk-i:not(.dk-i--sm):not(.dk-i--lg),.dk-iconbtn > .dk-i:not(.dk-i--sm):not(.dk-i--lg){ width:24px; height:24px; }
+.dk-btn--sm > .dk-i:not(.dk-i--sm):not(.dk-i--lg),.dk-iconbtn--sm > .dk-i:not(.dk-i--sm):not(.dk-i--lg){ width:20px; height:20px; }
+@media(hover:hover) and (pointer:fine){
+ .dk-btn > .dk-i:not(.dk-i--sm):not(.dk-i--lg),.dk-iconbtn > .dk-i:not(.dk-i--sm):not(.dk-i--lg){ width:20px; height:20px; }
+ .dk-btn--sm > .dk-i:not(.dk-i--sm):not(.dk-i--lg),.dk-iconbtn--sm > .dk-i:not(.dk-i--sm):not(.dk-i--lg){ width:16px; height:16px; }
+}
+.dk-scrollview{ --scrollview-height:320px; }
+

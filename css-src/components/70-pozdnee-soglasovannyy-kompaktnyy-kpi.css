@@ -1,0 +1,68 @@
+/* Согласованный компактный KPI: число и изменение рядом, без спарклайна.
+   Высота определяется полными подписями; крупный текст может перенести дельту. */
+.dk-root .dk-tile--compact {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  grid-template-columns: none;
+  padding: var(--pad-widget);
+  gap: var(--gap-tight);
+  border-radius: var(--radius-md);
+}
+.dk-root .dk-tile--compact > .dk-tile__head {
+  grid-column: auto;
+  align-self: stretch;
+  align-items: center;
+  min-height: 0;
+  gap: var(--space-4);
+  font: var(--type-widget-title);
+}
+.dk-root .dk-tile--compact .dk-tile__label {
+  display: block;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+}
+.dk-root .dk-tile--compact .dk-tile__icon {
+  display: inline-flex;
+  width: var(--icon-size-compact);
+  height: var(--icon-size-compact);
+  margin-top: 0;
+  background: transparent;
+  color: var(--ink-2);
+}
+.dk-root .dk-tile--compact .dk-tile__icon .dk-i {
+  display: block;
+  width: var(--icon-size-compact);
+  height: var(--icon-size-compact);
+}
+.dk-root .dk-tile--compact > .dk-tile__row {
+  grid-column: auto;
+  flex: none;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: var(--space-4);
+}
+.dk-root .dk-tile--compact .dk-metric-lg { font: var(--type-metric-lg); }
+.dk-tile__unit { font: var(--type-caption); color: var(--ink-2); }
+.dk-root .dk-tile--compact .dk-trend {
+  min-height: calc(var(--space-5) * 2);
+  align-self: center;
+  border-radius: var(--radius-sm);
+  font: var(--type-caption);
+  padding:var(--space-1);
+  gap: var(--space-1);
+}
+.dk-root .dk-tile--compact .dk-trend .dk-i { width: var(--space-6); height: var(--space-6); }
+@media (min-width: 768px) {
+  .dk-root .dk-tile--compact { padding: var(--pad-widget); }
+  .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact) { grid-column: span 2; }
+}
+@media (min-width: 1200px) {
+  .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact) { grid-column: span 3; }
+}
+@media (min-width: 1024px) {
+  .dk-root .dk-tile--compact > .dk-tile__head { min-height: 0; }
+}
+

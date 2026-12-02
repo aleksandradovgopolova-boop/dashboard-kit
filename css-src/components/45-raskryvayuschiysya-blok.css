@@ -1,0 +1,40 @@
+/* --- раскрывающийся блок ---------------------------------------------------
+   Нативный <details>: состояние, клавиатура и семантика достаются даром.
+
+   СВЁРНУТЫМ ПРЯЧУТ ПОДРОБНОСТИ, А НЕ ТО, БЕЗ ЧЕГО НЕ ПОНЯТЬ. Если человек
+   обязан развернуть блок, чтобы понять состояние, — это не сворачивание, а
+   сокрытие. Поэтому в заголовке стоит итог: «серверы 4/4 · туннели 3/3».     */
+
+.dk-fold { border-radius: var(--radius-lg); background: var(--surface-2); }
+
+.dk-fold__head {
+  min-height:44px;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  padding: var(--space-5);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-lg);
+}
+
+.dk-fold__head::-webkit-details-marker { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .dk-fold__head:hover { background: var(--surface-3); }
+}
+
+.dk-fold__head:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+.dk-fold__title { flex: 1; min-width: 0; color: var(--ink); }
+.dk-fold__sum { font-size: var(--text-caption); color: var(--ink-2); flex: none; }
+.dk-fold__head .dk-i { flex: none; color: var(--ink-3); transition: transform var(--duration-fast) var(--ease-out); }
+.dk-fold[open] .dk-fold__head .dk-i { transform: rotate(180deg); }
+.dk-fold__body { padding: var(--space-6); }
+
+/* Для определений метрик: раскрытие тише данных, открытое состояние читается
+   по стрелке и разделителю, а не как большая залитая кнопка. */
+.dk-fold--plain { background: transparent; border-radius: 0; border-top: var(--hairline) solid var(--rule); }
+.dk-fold--plain > .dk-fold__head { padding:0; min-height: 44px; border-radius: 0; }
+.dk-fold--plain > .dk-fold__body { padding:0; }
+.dk-fold--plain[open] > .dk-fold__head { border-bottom: var(--hairline) solid var(--rule); }
+

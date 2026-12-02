@@ -1,0 +1,131 @@
+/* --- кнопки --------------------------------------------------------------
+   Кнопка узнаётся заливкой, а не рамкой: своя поверхность на фоне виджета.  */
+
+.dk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Кнопкой бывает и ссылка (<a class="dk-btn">) — на витрине так оформлен
+     переход на страницу компонента, и он рисовался подчёркнутым текстом. */
+  text-decoration: none;
+  gap: var(--space-3);
+  min-height: var(--control-sm);
+  padding: var(--control-pad-sm);
+  font: var(--type-body);
+  font-weight: var(--weight-ui);
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--duration-fast), background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-btn:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+
+/* ЗНАЧОК В КНОПКЕ.
+
+   Размер значка растёт вместе с кеглем, а не живёт своей жизнью: значок
+   крупнее текста выглядит как ошибка, мельче — как грязь на кнопке.
+
+   Значок стоит ПЕРЕД текстом — он называет действие вместе с ним.
+   ПОСЛЕ текста значок ставится только когда он говорит о последствии,
+   а не о действии:
+       ⌄  откроется список          → dk-i--after
+       ↗  уйдём с этой страницы     → dk-i--after
+       →  это шаг, будет следующий  → dk-i--after
+   Двух значков на одной кнопке не бывает: тогда непонятно, какой из них
+   описывает действие.
+
+   Кнопка без подписи обязана иметь aria-label — иначе для скринридера она
+   просто «кнопка». */
+
+.dk-btn .dk-i { width: var(--icon-size-control); height: var(--icon-size-control); vertical-align: 0; }
+.dk-btn--sm .dk-i { width: var(--icon-size-compact); height: var(--icon-size-compact); }
+.dk-btn--lg .dk-i { width: 20px; height: 20px; }
+
+/* Ведомый значок — всегда последним и чуть отодвинут: он не часть подписи. */
+.dk-i--after { margin-left: var(--space-1); }
+
+/* По умолчанию S; M выбирается явно для соседних контролов той же высоты.
+   L для одиночного главного действия на странице. */
+.dk-btn--sm { min-height: var(--control-sm); padding: var(--control-pad-sm); font:var(--type-body); }
+.dk-btn--md { min-height: var(--control-md); padding: var(--control-pad-md); }
+.dk-btn--lg { min-height: var(--control-lg); padding: var(--control-pad-lg); font: var(--type-h3); }
+
+.dk-btn--primary {
+  color: var(--brand-ink);
+  background: var(--brand);
+  font-weight: var(--weight-ui-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-btn--primary:hover { background: var(--brand-hover); color: var(--brand-ink); }
+}
+
+
+/* Тихая кнопка: без собственной поверхности, проявляется при наведении. */
+.dk-btn--ghost { background: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .dk-btn--ghost:hover { background: var(--surface-2); }
+}
+
+
+.dk-btn:disabled,
+.dk-btn[aria-disabled="true"] {
+  color: var(--ink-3);
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.dk-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  padding: var(--control-pad-sm);
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  flex: none;
+  transition: color var(--duration-fast), background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-iconbtn:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+.dk-iconbtn .dk-i { width: var(--icon-size-control); height: var(--icon-size-control); vertical-align: 0; }
+
+.dk-iconbtn--sm { width: var(--control-sm); height: var(--control-sm); }
+.dk-iconbtn--md { width: var(--control-md); height: var(--control-md); padding: var(--control-pad-md); }
+.dk-iconbtn--sm .dk-i { width: var(--icon-size-compact); height: var(--icon-size-compact); }
+.dk-iconbtn--lg { width: var(--control-lg); height: var(--control-lg); padding:var(--control-pad-lg); }
+.dk-iconbtn--lg .dk-i { width: 20px; height: 20px; }
+
+/* ИСКЛЮЧЕНИЕ 1. Кольцо фокуса с клавиатуры.
+   Единственная обводка, которая рисуется всегда. Она появляется только при
+   навигации с клавиатуры и исчезает при работе мышью, так что визуального
+   шума не создаёт — но без неё интерфейс недоступен. Не удалять. */
+.dk-lg:focus-visible,
+.dk-field:focus-within,
+.dk-rank__row:focus-visible,
+.dk-table tbody tr:focus-visible {
+  outline: var(--focus-width) solid var(--brand);
+  outline-offset: var(--focus-offset);
+}
+
+/* Клавиатурный фокус управления — контрастная заливка без контура. */
+.dk-btn:focus-visible,
+.dk-iconbtn:focus-visible,
+.dk-seg button:focus-visible {
+  outline: none;
+  background: var(--control-focus);
+  color: var(--control-focus-ink);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+

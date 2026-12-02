@@ -1783,6 +1783,24 @@ def check_quiet(primitives: str, semantic: str, layers: list[tuple[str, str]]) -
                      "основной кнопке и в поимённых исключениях")
 
 
+def check_css_build() -> None:
+    """components.css — сборка частей css-src/components/ (tools/build-css.py).
+
+    Файл большой, и правят его кусками; потребители подключают один файл.
+    Если кто-то поправил собранный файл, а не часть, следующая сборка молча
+    сотрёт правку. Сверяем побайтно.
+    """
+    src = ROOT / "css-src" / "components"
+    if not src.is_dir():
+        return
+    fresh = "".join(p.read_text("utf-8") for p in sorted(src.glob("*.css")))
+    if (ROOT / "css" / "components.css").read_text("utf-8") != fresh:
+        fail("CSS-СБОРКА", "css/components.css разошёлся с css-src/components/ — правь части "
+                           "и собери: python3 tools/build-css.py")
+    else:
+        notes.append(f"CSS-СБОРКА · components.css собран из {len(list(src.glob('*.css')))} частей")
+
+
 def check_pages() -> None:
     """Страницы компонентов совпадают с генератором, блоки все и по порядку.
 
@@ -2659,6 +2677,7 @@ def main() -> int:
         fail("UIUX", error)
     notes.append("UI/UX: реестр и десять эвристик согласованы; ручное ревью отдельно")
     check_pages()
+    check_css_build()
     check_manifest()
     check_classes()
     check_app_icons()

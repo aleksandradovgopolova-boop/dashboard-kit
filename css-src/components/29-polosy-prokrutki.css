@@ -1,0 +1,60 @@
+/* --- полосы прокрутки -----------------------------------------------------
+   Полосу прокрутки НЕ прячут. Спрятанная полоса скрывает сам факт, что
+   содержимое продолжается: человек видит обрезанный список и уверен, что
+   это весь список. В дашборде это прямая дезинформация.
+
+   Полосу делают тихой, но заметной: тонкой, без дорожки, полупрозрачной —
+   и заметно темнее при наведении, чтобы её можно было поймать курсором.
+
+   Два синтаксиса намеренно. Стандартный (scrollbar-width / scrollbar-color)
+   понимают все современные браузеры; ::-webkit-scrollbar даёт более тонкую
+   настройку там, где он есть. Ширину полосы в раскладке не закладываем: на
+   маке полосы наложенные и появляются только при прокрутке — если верстать
+   под их ширину, на маке останется пустая полоса.                            */
+
+.dk-page,
+.dk-scroll,
+.dk-menu__list,
+.dk-tablewrap {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink-3) 50%, transparent) transparent;
+}
+
+.dk-page::-webkit-scrollbar,
+.dk-scroll::-webkit-scrollbar,
+.dk-menu__list::-webkit-scrollbar,
+.dk-tablewrap::-webkit-scrollbar { width: 10px; height: 10px; }
+
+.dk-page::-webkit-scrollbar-track,
+.dk-scroll::-webkit-scrollbar-track,
+.dk-menu__list::-webkit-scrollbar-track,
+.dk-tablewrap::-webkit-scrollbar-track { background: transparent; }
+
+.dk-page::-webkit-scrollbar-thumb,
+.dk-scroll::-webkit-scrollbar-thumb,
+.dk-menu__list::-webkit-scrollbar-thumb,
+.dk-tablewrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-3) 45%, transparent);
+  border-radius: var(--radius-full);
+  /* Прозрачная рамка цветом фона: большой палец визуально тоньше своей
+     области нажатия — попасть легко, а выглядит аккуратно. */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-page::-webkit-scrollbar-thumb:hover,
+  .dk-scroll::-webkit-scrollbar-thumb:hover,
+  .dk-menu__list::-webkit-scrollbar-thumb:hover,
+  .dk-tablewrap::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ink-3) 80%, transparent);
+    background-clip: content-box;
+  }
+}
+
+
+.dk-page::-webkit-scrollbar-corner,
+.dk-scroll::-webkit-scrollbar-corner { background: transparent; }
+
+/* Область с собственной прокруткой: лента, длинный список, тело виджета. */
+.dk-scroll { overflow-y: auto; overscroll-behavior: contain; }
+

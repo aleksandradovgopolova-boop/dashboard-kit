@@ -1,0 +1,66 @@
+/* --- вкладки раздела -------------------------------------------------------
+   Не путать с сегментами. Сегмент переключает ВИД одних и тех же данных
+   («карта / плитки», «месяц / неделя») и живёт внутри виджета. Вкладка водит
+   по РАЗНЫМ страницам раздела — у неё свой адрес, своя загрузка и своё место:
+   под шапкой, во всю ширину. Перепутать их значит обещать человеку не то:
+   сегмент он ждёт мгновенным, вкладку — новой страницей.                    */
+
+.dk-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dk-tabs::-webkit-scrollbar { display: none; }
+
+.dk-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-lg);
+  padding: var(--control-pad-md);
+  flex: none;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink-2);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  cursor: pointer;
+  transition: color var(--duration-fast), background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-tab:hover { color: var(--ink); background: var(--glass-hover, var(--surface-3)); }
+}
+
+.dk-tab:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+/* Текущая вкладка отмечена подчёркиванием и цветом: одного цвета мало. */
+.dk-tab[aria-selected="true"],
+.dk-tab[aria-current] {
+  color: var(--ink);
+  font-weight: var(--weight-ui-strong);
+}
+
+.dk-tab[aria-selected="true"]::after,
+.dk-tab[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--control-on);
+}
+
+.dk-tab__n {
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+

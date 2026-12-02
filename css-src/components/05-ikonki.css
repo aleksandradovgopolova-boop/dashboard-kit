@@ -1,0 +1,28 @@
+/* --- иконки ---------------------------------------------------------------
+   Tabler Icons, outline. Размер наследуется от текста, цвет — от currentColor,
+   поэтому иконка внутри кнопки автоматически меняется вместе с ней.
+   Толщина штриха фиксирована: 24-я сетка Tabler рассчитана на 2, и при других
+   значениях иконки перестают выглядеть одним набором.
+   Разметка: <svg class="dk-i"><use href="#ti-search"/></svg>                  */
+
+.dk-i {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* Центрирование значков в строках текста, включая многострочные названия. */
+:where(.dk-widget__title, .dk-widget__hint, .dk-tile__icon, .dk-btn, .dk-seg button, .dk-select__trigger) > .dk-i {
+  display: block;
+  align-self: center;
+}
+
+.dk-i--sm { width: 1em; height: 1em; }
+.dk-i--lg { width: 1.4em; height: 1.4em; }
+

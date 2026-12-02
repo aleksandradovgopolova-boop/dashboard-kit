@@ -1,0 +1,5 @@
+/* Текстовое действие в ячейке не создаёт дополнительную плашку. */
+.dk-table td > .dk-btn--ghost{ padding-inline:0; background:transparent; text-align:left; justify-content:flex-start; white-space:normal; height:auto; min-height:var(--control-md); }
+
+@media (pointer:coarse){ .dk-region-tools .dk-search__input{ font-size:var(--text-title); } }
+

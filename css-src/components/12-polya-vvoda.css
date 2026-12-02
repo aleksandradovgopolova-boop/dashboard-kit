@@ -1,0 +1,81 @@
+/* --- поля ввода ----------------------------------------------------------
+   Залитое поле читается как «сюда можно писать» без всякой рамки.           */
+
+.dk-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--control-lg);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0;
+  gap: var(--space-4);
+  min-width: 0;
+  transition: background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-field:hover { background: var(--surface-3); }
+}
+
+
+/* Поле по умолчанию L: в него пишут и в него целятся, мелкое неудобно.
+   M — для плотной панели фильтров, где полей несколько в ряд. */
+.dk-field--md { height: var(--control-md); padding: 0; }
+
+.dk-field .dk-i { width: 16px; height: 16px; color: var(--ink-3); vertical-align: 0; }
+
+/* align-self: stretch — чтобы поле ловило касание по всей высоте. Раньше
+   текст ввода был высотой в строку (22 px) посреди поля в 40–48: палец выше
+   или ниже строки попадал в обёртку-div, и поле не получало фокус. Мышью
+   этого не видно — ею целятся в текст. */
+.dk-field input,
+.dk-field select {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: none;
+  appearance: none;
+}
+
+.dk-field input::placeholder { color: var(--ink-3); }
+
+.dk-field--search { width: 320px; max-width: 100%; }
+
+/* На мобилке поле поиска занимает строку целиком: рядом с ним всё равно
+   ничего не помещается, а обрезанное поле хуже широкого.
+
+   ФИЛЬТРЫ НА ТЕЛЕФОНЕ — СТРОКА ПИЛЮЛЬ, КОТОРАЯ ЛИСТАЕТСЯ ВБОК. Раньше каждый
+   фильтр растягивался на всю ширину и вставал в стопку: «Округ ⌄» слева в
+   полосе на 433 px читался пустой полосой, три фильтра съедали пол-экрана до
+   первого числа. Теперь пилюля по своему содержимому, как на мониторинге-
+   образце (DECISIONS.md, п. 8), а не поместившиеся уходят за край и видны
+   краешком — это и есть подсказка «листай».
+
+   Строка выходит к краям экрана (отрицательное поле на ширину отступа
+   страницы), иначе крайняя пилюля обрезалась бы посреди отступа. Снизу у
+   прокрутки запас на тень: overflow-x обрезает и по вертикали, и без запаса
+   тень пилюли срезалась бы ровно по её низу. Меню из такой строки
+   открывается поверх страницы (dkAnchor в dk-util.js): внутри прокрутки
+   оно было бы обрезано так же, как тень. */
+@media (max-width: 767px) {
+  .dk-field--search { width: 100%; }
+  .dk-toolbar { align-items: stretch; }
+  .dk-toolbar__group { width: 100%; }
+  .dk-toolbar__group:has(> .dk-select) {
+    flex-wrap: nowrap;
+    width: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: calc(var(--space-3) * -1) calc(var(--page-pad) * -1) calc(var(--space-8) * -1);
+    padding: var(--space-3) var(--page-pad) var(--space-8);
+    gap: var(--space-4);
+  }
+  .dk-toolbar__group:has(> .dk-select)::-webkit-scrollbar { display: none; }
+}
+

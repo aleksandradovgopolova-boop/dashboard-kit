@@ -1,0 +1,33 @@
+/* --- аватарки -------------------------------------------------------------
+   Картинка может не загрузиться — всегда есть запасной вариант из инициалов.
+   Аватарка без подписи ничего не сообщает скринридеру, поэтому имя идёт
+   в aria-label или рядом текстом.                                            */
+
+.dk-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-ui-strong);
+  overflow: hidden;
+  flex: none;
+  user-select: none;
+}
+
+.dk-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dk-avatar--sm { width: 24px; height: 24px; font-size: var(--text-caption); }
+.dk-avatar--lg { width: 40px; height: 40px; font-size: var(--text-body); }
+
+/* Группа: перекрытие плюс «ещё N». Кольцо цветом поверхности отделяет
+   соседей друг от друга — обводки у нас нет, но здесь фигуры накладываются,
+   и без разделителя они сливаются в пятно. */
+.dk-avatars { display: inline-flex; align-items: center; }
+.dk-avatars .dk-avatar { margin-left: calc(var(--space-4) * -1); outline: 2px solid var(--surface); outline-offset: -2px; }
+.dk-avatars .dk-avatar:first-child { margin-left: 0; }
+.dk-avatars .dk-avatar--more { background: var(--surface-2); color: var(--ink-3); }
+

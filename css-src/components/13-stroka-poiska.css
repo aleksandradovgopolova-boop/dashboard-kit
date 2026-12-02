@@ -1,0 +1,84 @@
+/* --- строка поиска ------------------------------------------------------
+   Главный поиск экрана: «Регион или округ» и дата, на которую данные. Не
+   поле формы (dk-field--search), а первое, что видит человек на телефоне,
+   поэтому крупнее и лежит на доске пилюлей с кромкой и тенью (DECISIONS.md,
+   п. 8). Внутри панели или виджета — плоская, как пилюля фильтра.
+
+   Дата справа — ответ на «за какой день эти числа», тот же, что «Данные на»
+   в шапке каркаса. Пока человек ищет, дата уступает место крестику: искомое
+   важнее, а дата вернётся, когда поле опустеет.
+
+   Кегль поля 16, а не 14: меньше 16 iOS увеличивает страницу при фокусе, и
+   поиск открывается с прыжком (README, «Телефон и приложения»). */
+.dk-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 56px;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge-float);
+  border-radius: var(--radius-full);
+  box-shadow: none;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+:where(.dk-panel, .dk-widget, .dk-modal) .dk-search {
+  background: var(--surface-2);
+  border-color: transparent;
+  box-shadow: none;
+}
+/* Фокус — общим кольцом кита на всей пилюле: фокус получает поле внутри, а
+   кольцо рисует обёртка, как у составного поля (.dk-field). Кольцо идёт по
+   скруглению пилюли. Своя кромка акцентом была бы вторым языком фокуса. */
+.dk-search:focus-within { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+.dk-search__icon { width: 22px; height: 22px; flex: none; color: var(--ink-2); }
+.dk-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-title);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  appearance: none;
+}
+.dk-search__input::placeholder { color: var(--ink-2); }
+.dk-search__input::-webkit-search-cancel-button { appearance: none; display: none; }
+.dk-search__at {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 32px;
+  padding: var(--space-4);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+/* Крестик — цель 44 px под палец, значок внутри обычный. Очищает поле
+   dk-util.js без подключения: щелчок по .dk-search__clear. */
+.dk-search__clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-md);
+  height: var(--control-md);
+  padding: var(--control-pad-md);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.dk-search__clear:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+.dk-search:has(.dk-search__input:not(:placeholder-shown)) .dk-search__clear { display: inline-flex; }
+.dk-search:has(.dk-search__input:not(:placeholder-shown)) .dk-search__at { display: none; }
+

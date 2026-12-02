@@ -1,0 +1,24 @@
+/* Название службы читается целиком; временная полоса занимает свою строку. */
+.dk-uptime__row:has(.dk-uptime__strip){ display:grid; grid-template-columns:minmax(0,1fr) auto; }
+.dk-uptime__row:has(.dk-uptime__strip) .dk-uptime__name{ width:auto; white-space:normal; overflow:visible; }
+.dk-uptime__row:has(.dk-uptime__strip) .dk-uptime__v{ grid-column:2; grid-row:1; }
+.dk-uptime__strip{ grid-column:1 / -1; width:100%; }
+.dk-uptime__axis{ margin-left:0; margin-right:0; }
+.dk-uptime__now{ padding-left:0; }
+
+.dk-uptime__row:has(.dk-map__legend){ display:block; }
+.dk-uptime__row:has(.dk-map__legend) > .dk-uptime__name,
+.dk-uptime__row:has(.dk-map__legend) > .dk-uptime__v{ display:none; }
+
+@media (pointer: coarse){
+  .dk-seg{ padding:0; }
+  .dk-seg button, .dk-seg--sm button, .dk-seg--lg button, .dk-seg--icons button{ height:var(--control-md); border-radius:var(--radius-md); }
+  .dk-seg button::after{ inset:0; }
+}
+
+@media (max-width:767px){
+  .dk-banner{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; }
+  .dk-banner > .dk-btn{ grid-column:1 / -1; justify-self:start; }
+  .dk-banner__stats{ grid-column:2; width:auto; min-width:0; flex-wrap:wrap; }
+}
+

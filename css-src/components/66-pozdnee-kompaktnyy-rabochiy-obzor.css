@@ -1,0 +1,36 @@
+/* Компактный рабочий обзор. Высота следует окну, содержимое не обрезается.
+   Модификатор opt-in: витрина компонентов и встроенные блоки сохраняют размер. */
+.dk-wrap--monitor {
+  --pad-widget: calc(var(--space-4) * 2);
+  /* Шаг сетки мониторинга — 10px (space-5): утверждённое правило «общий
+     компактный шаг 10px» (layout.md), его проверяет check-filter-context на
+     regions/accidents. dashboard.html задаёт свой space-6 отдельно в page-CSS.
+     (ранее ошибочно поднимал дефолт до space-6 — откат, 11.10) */
+  --grid-gap: var(--space-5);
+  --gap-section: var(--space-4);
+}
+.dk-wrap--monitor .dk-widget--s { padding: var(--pad-widget); }
+.dk-wrap--monitor .dk-hero { padding: var(--pad-widget); gap: var(--gap-tight); }
+.dk-wrap--monitor .dk-chart:not(.dk-chart--spark) { height: clamp(180px, 25svh, 240px); }
+.dk-wrap--monitor .dk-chart--sm { height: clamp(150px, 20svh, 180px); }
+.dk-wrap--monitor .dk-chart--spark { height: 36px; }
+.dk-wrap--monitor .dk-widget__head { flex-wrap: wrap; }
+.dk-wrap--monitor .dk-widget__actions { flex-shrink: 0; }
+.dk-wrap--monitor .dk-grid--metrics { height: auto; }
+.dk-wrap--monitor .dk-caption:empty { display: none; }
+/* На планшете основная диаграмма требует всю строку; боковая сводка тоже
+   занимает строку, чтобы 1/2 + 1/1 не оставляли пустую половину сетки. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .dk-wrap--monitor .dk-col--third:has(+ .dk-col--two-thirds),
+  .dk-wrap--monitor .dk-col--two-thirds + .dk-col--third { grid-column: span 8; }
+}
+@media (min-width: 1200px) {
+  .dk-grid--overview { align-items: start; }
+  .dk-wrap--monitor .dk-grid--metrics > .dk-col--half { grid-column: span 6; }
+}
+@media (max-width: 767px) {
+  .dk-wrap--monitor .dk-chart--spark { height: 48px; }
+  .dk-wrap--monitor .dk-chart:not(.dk-chart--spark) { height: 220px; }
+  .dk-wrap--monitor .dk-chart--sm { height: 180px; }
+}
+

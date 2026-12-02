@@ -1,0 +1,128 @@
+/* --- неделя с часами ------------------------------------------------------ */
+
+.dk-cal__wgrid {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-width: 560px;
+}
+
+.dk-cal[data-view="week"] .dk-cal__body { overflow-x: auto; }
+
+.dk-cal__gutter { grid-column: 1; }
+
+.dk-cal__wd--day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-cal__wd--day:hover { background: var(--surface-2); }
+}
+
+.dk-cal__wd--day:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+/* Полоса «весь день» над часами: событиям без времени и длиннее суток места
+   в сетке часов нет, а прятать их нельзя. */
+.dk-cal__allday {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 20px;
+  gap: var(--space-2);
+  min-height: 20px;
+}
+
+.dk-cal__hours {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(0, 1fr));
+  gap: 0 var(--space-2);
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.dk-cal__hour {
+  grid-column: 1;
+  height: var(--hour, 48px);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  text-align: right;
+  padding-right: var(--space-3);
+}
+
+.dk-cal__hour span { position: relative; top: -6px; }
+
+/* Часовые линии рисуются фоном, а не рядами пустых элементов: двадцать четыре
+   лишних узла на каждый день — это сто шестьдесят восемь узлов ни за чем. */
+.dk-cal__col {
+  grid-row: 1 / span 24;
+  position: relative;
+  border-radius: var(--radius-sm);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--rule) 0, var(--rule) 1px,
+      transparent 1px, transparent var(--hour, 48px)
+    );
+}
+
+.dk-cal__col[data-today="true"] { background-color: var(--brand-wash); }
+
+/* Событие с часами. Высота — это длительность: работа на два часа обязана
+   выглядеть вдвое длиннее часовой, иначе календарь врёт о нагрузке. */
+.dk-cal__t {
+  position: absolute;
+  min-height: 18px;
+  padding:var(--space-1);
+  font: inherit;
+  font-size: var(--text-caption);
+  line-height: 16px;
+  text-align: left;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 26%, transparent);
+  border: 0;
+  border-left: 2px solid var(--accent, var(--brand));
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  overflow: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-cal__t:hover { background: color-mix(in srgb, var(--accent, var(--brand)) 38%, transparent); }
+}
+
+.dk-cal__t:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
+.dk-cal__tt { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* На узком экране месяц не вмещает названий: события становятся полосками,
+   подробности открываются щелчком по дню. Прятать их за наведением нельзя —
+   на тачскрине наведения нет. Неделя вместо этого прокручивается вбок:
+   часы ужать некуда, а врать о длительности нельзя. */
+@media (max-width: 767px) {
+  .dk-cal__row { min-height: 0; }
+  .dk-cal[data-view="month"] .dk-cal__e {
+    height: 6px;
+    padding: 0;
+    border-left: 0;
+    border-radius: var(--radius-full);
+    background: var(--accent, var(--brand));
+    color: transparent;
+    /* Полоска в 6 px — не цель, а отметка: касание проходит сквозь неё в
+       день, и день открывает список. Без этого палец, попавший в полоску,
+       открывал одно событие, а промахнувшийся на пиксель — день, и одно и
+       то же касание делало две разные вещи. */
+    pointer-events: none;
+  }
+  .dk-cal[data-view="month"] .dk-cal__more { display: none; }
+}
+

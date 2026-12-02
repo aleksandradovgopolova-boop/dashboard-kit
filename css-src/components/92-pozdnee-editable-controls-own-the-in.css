@@ -1,0 +1,13 @@
+/* Editable controls own the inset once; the native input is the whole hit box. */
+.dk-field input,.dk-field select,.dk-search__input{ box-sizing:border-box; padding:var(--control-pad-md); padding-inline-start:var(--field-inset); height:auto; min-height:var(--control-md); align-self:center; }
+.dk-field,.dk-search{ height:auto; min-height:var(--control-md); gap:0; }
+.dk-search__clear .dk-i{ width:var(--icon-size-control); height:var(--icon-size-control); }
+.dk-search__at{ height:auto; min-height:var(--control-sm); }
+.dk-field > .dk-i,.dk-search > .dk-i,.dk-search__icon{ margin-inline-start:var(--field-inset); }
+/* Search owns one inset; the input remains a full-size native touch target. */
+.dk-menu__search{ padding:0; gap:0; }
+.dk-menu__search input{ height:auto; min-height:var(--control-md); align-self:center; padding:var(--control-pad-md); }
+.dk-menu__search > .dk-i{ margin-inline-start:var(--field-inset); }
+/* Keep the 48px selection column and its sticky offset in agreement. */
+.dk-table :is(.dk-td-pick,.dk-th-pick) .dk-check{ width:44px; min-width:44px; justify-content:center; }
+

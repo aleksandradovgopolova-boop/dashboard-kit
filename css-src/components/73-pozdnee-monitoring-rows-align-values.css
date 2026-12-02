@@ -1,0 +1,18 @@
+/* Monitoring rows align values after complete, wrapping KPI labels.
+   Consumer-specific strips may set their own heading track. */
+.dk-root .dk-wrap--monitor .dk-tile--compact > .dk-tile__head { min-height:3lh; }
+.dk-wrap--monitor .dk-tile--overview > .dk-tile__spark { margin-top:auto; }
+.dk-wrap--monitor .dk-grid--five > .dk-tile--overview { height:auto; align-self:stretch; }
+@media (min-width:1024px) {
+  .dk-root .dk-wrap--monitor .dk-tile--compact > .dk-tile__head { min-height:2lh; }
+}
+@media (min-width:768px) {
+  .dk-wrap--monitor .dk-grid--five { --kpi-columns:5; }
+}
+@media (min-width:768px) and (max-width:1199px) {
+  .dk-root .dk-wrap--monitor .dk-tile--compact { padding:var(--space-7); }
+  .dk-wrap--monitor .dk-tile--overview > .dk-tile__spark { width:var(--space-8); height:var(--space-8); }
+  .dk-wrap--monitor .dk-tile--overview:has(> .dk-tile__spark) > .dk-tile__row { padding-right:calc(var(--space-8) + var(--space-2)); }
+}
+
+
