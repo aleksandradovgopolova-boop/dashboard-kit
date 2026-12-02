@@ -721,3 +721,26 @@
    примеров. data-style ставит dk-theme.js синхронно, поэтому без JavaScript
    правило не срабатывает и все разделы остаются доступными. */
 html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-sec{ display:none; }
+
+/* Ссылки шапки компонента («Пример · Как выбрать · Код и API») не получали
+   цвет кита и рисовались системным синим/лиловым. */
+.sc-meta a, .sc-meta a:visited{ color:var(--link); text-underline-offset:var(--space-1); }
+
+/* Номер схемы «Из чего состоит» внутри квадратной кнопки-значка сжимался
+   до 7 px и налезал на значок: на схеме кнопка расширяется под номер. */
+.sc-callout{ flex:none; }
+.sc-anatomy .dk-iconbtn:has(> .sc-callout){ width:auto; min-width:0; aspect-ratio:auto; padding-inline:var(--space-3); }
+
+/* Галерея компонентов (02.12.2026): карточки вместо таблицы каталога.
+   Значок и название узнаются быстрее строки таблицы; бейдж — только у
+   экспериментальных и необязательных частей. */
+.sc-gallery{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:var(--space-5); margin:var(--space-5) 0 var(--space-8); padding:0; list-style:none; }
+.sc-gallery > li{ display:flex; min-width:0; }
+.sc-gallery__card{ display:flex; flex-direction:column; gap:var(--space-3); width:100%; min-height:44px; padding:var(--space-7); box-sizing:border-box; border:1px solid var(--rule); border-radius:var(--radius-lg); background:var(--surface); color:var(--ink); text-decoration:none; }
+.sc-gallery__card:visited{ color:var(--ink); }
+.sc-gallery__emoji{ font:var(--type-h2); line-height:1; }
+.sc-gallery__title{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); font:var(--type-body); font-weight:var(--weight-ui-strong); }
+.sc-gallery__purpose{ font:var(--type-caption); color:var(--ink-2); }
+.sc-gallery__status{ font-weight:var(--weight-ui); }
+.sc-gallery__card:focus-visible{ outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset); }
+@media (hover: hover) and (pointer: fine){ .sc-gallery__card:hover{ background:var(--surface-2); border-color:var(--edge-float, var(--rule)); } }
