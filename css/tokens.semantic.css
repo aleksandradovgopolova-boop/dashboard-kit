@@ -893,7 +893,10 @@
 }
 .dk-root[data-theme="light"] {
   --crit: color-mix(in srgb, var(--c-status-red) 90%, var(--c-pearl-ink));
-  --high: var(--c-status-yellow-ink-light);
+  /* 02.12.2026: заливка была цветом текста (#805200) — полосы и пятна
+     читались коричневыми. Текст статуса остаётся на --high-ink.
+     Исключение различимости — MEANING_CVD_EXCEPTIONS в tools/check.py. */
+  --high: var(--c-status-yellow-fill-light);
   --calm: color-mix(in srgb, var(--c-status-green) 90%, var(--c-pearl-ink));
   --control-on: var(--c-gray-400);
   --control-on-hover: color-mix(in srgb, var(--control-on) 80%, var(--ink));
