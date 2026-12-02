@@ -23,7 +23,7 @@ episodes:
   date: '2026-10-06'
   context: Дата записи чернового индекса, не дата исходного решения. Источник имеет
     приоритет.
-  source: DECISIONS.md#1
+  source: docs/archive/DECISIONS-2026-09_2026-12.md#1-встраивание--решено-вариант-б-сделан
   confidence: high
 - id: calm-ux
   question: Как должен выглядеть инструмент?
