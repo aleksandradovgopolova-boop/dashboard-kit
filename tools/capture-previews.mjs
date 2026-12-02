@@ -18,6 +18,10 @@ const index = JSON.parse((await readFile(join(root, 'js/docs-index.js'), 'utf-8'
 const slugs = index.map(p => p.slug);
 const THEMES = ['dark', 'light'];
 const MAX_H = 360;   // CSS-пиксели: карточке нужен верх примера, не вся лента
+// Пример рисуется в 0,4 размера с двойной плотностью: в карточке он стоит
+// в натуральную величину (srcset 2x) — не растянут и не размыт, а широкий
+// пример помещается заметно больше, чем при половине.
+const SCALE = 0.4, DENSITY = 2;
 
 const TYPES = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json',
   '.topojson':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'};
@@ -42,7 +46,7 @@ try {
   const send = (method, params = {}) => browser.send(method, params, sessionId);
   const evaluate = async expression => (await send('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true})).result.value;
   await send('Page.enable'); await send('Runtime.enable');
-  await send('Emulation.setDeviceMetricsOverride', {width: 1280, height: 900, deviceScaleFactor: 1, mobile: false});
+  await send('Emulation.setDeviceMetricsOverride', {width: 1280, height: 900, deviceScaleFactor: DENSITY, mobile: false});
   await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
   for (const slug of slugs) {
     let ok = true;
@@ -58,13 +62,13 @@ try {
       const box = await evaluate(`(()=>{const el=document.querySelector('.sc-playground__canvas');if(!el)return null;
         const r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,width:r.width,height:r.height};})()`);
       if (!loaded || !box || box.width < 40 || box.height < 20) { ok = false; break; }
-      const clip = {x: box.x, y: box.y, width: box.width, height: Math.min(box.height, MAX_H), scale: 0.5};
+      const clip = {x: box.x, y: box.y, width: box.width, height: Math.min(box.height, MAX_H), scale: SCALE};
       const image = await send('Page.captureScreenshot', {format: 'png', clip, captureBeyondViewport: true});
       await writeFile(join(out, `${slug}-${theme}.png`), Buffer.from(image.data, 'base64'));
     }
     (ok ? done : failed).push(slug);
   }
 } finally { await browser.close(); server.close(); }
-await writeFile(join(out, 'manifest.json'), JSON.stringify({generated: new Date().toISOString(), themes: THEMES, slugs: done}, null, 1) + '\n');
+await writeFile(join(out, 'manifest.json'), JSON.stringify({generated: new Date().toISOString(), themes: THEMES, density: DENSITY, slugs: done}, null, 1) + '\n');
 console.log(`снимки: ${done.length} из ${slugs.length}` + (failed.length ? `; без снимка: ${failed.join(', ')}` : ''));
 // Отсутствие части снимков не мешает сайту: у таких карточек остаётся значок.

@@ -752,7 +752,9 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
 /* Снимки живых примеров в галерее (появляются после публикации на Pages).
    Показывается снимок текущей темы; значок уступает место снимку. */
 .sc-gallery__shot{ display:block; height:120px; margin:calc(-1 * var(--space-7)) calc(-1 * var(--space-7)) var(--space-3); overflow:hidden; border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:var(--bg); border-bottom:1px solid var(--rule); }
-.sc-gallery__shot img{ display:block; width:100%; height:100%; object-fit:cover; object-position:left top; }
+/* Натуральный размер снимка (srcset задаёт плотность): маленький пример не
+   растягивается и не мылится, большой обрезается справа и снизу. */
+.sc-gallery__shot img{ display:block; max-width:none; }
 .dk-root[data-theme="dark"] .sc-gallery__shot img[data-shot-theme="light"],
 .dk-root[data-theme="light"] .sc-gallery__shot img[data-shot-theme="dark"]{ display:none; }
 .sc-gallery__card--shot .sc-gallery__emoji{ display:none; }
