@@ -1,0 +1,4 @@
+/* Detail text/status roles are calibrated to surface, not raised control grey. */
+.dk-glass .dk-modal.dk-modal--detail { background:var(--surface); }
+.dk-modal--detail .dk-modal__metrics > .dk-tile { background:var(--surface); }
+

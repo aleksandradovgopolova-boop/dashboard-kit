@@ -1,0 +1,98 @@
+/* --- полоса доступности ----------------------------------------------------
+   Сутки делениями. Каждое деление — равный отрезок времени, и его длину надо
+   назвать: полоса без цены деления не читается.
+
+   ЛЕГЕНДА НУЖНА ДО ТОГО, КАК ПОНАДОБИТСЯ. Пока сбоев нет, полоса сплошь
+   зелёная, и кажется, что объяснять нечего. В момент первого сбоя человек
+   впервые увидит другой цвет — и будет гадать, что он значит, вместо того
+   чтобы действовать. Поэтому «нет данных» и «сбой» названы сразу.           */
+
+.dk-uptime { display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
+
+.dk-uptime__row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+  min-width: 0;
+}
+
+.dk-uptime__name {
+  width: 140px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dk-uptime__strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: var(--space-1);
+  height: 20px;
+}
+
+.dk-uptime__strip:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+
+.dk-uptime__seg {
+  flex: 1;
+  min-width: 0;
+  /* Прямой угол, а не скругление: деление шириной в одиннадцать пикселей со
+     скруглением превращается в лозенг, и ряд из сорока восьми читается как
+     пунктир вместо полосы. */
+  background: var(--nodata);
+}
+
+/* Выбранное деление — то, о котором сейчас говорит строка под полосой. */
+.dk-uptime__seg[data-at] { outline: var(--focus-width) solid var(--ink); outline-offset: var(--focus-offset-tight); }
+
+/* Ось времени: подписи стоят по краям самой полосы, а не в колонках имени и
+   значения — иначе «сейчас» оказывается в столбце процентов и читается как
+   значение. Отступы повторяют ширину колонок, чтобы подписи сели точно под
+   концами полосы. */
+.dk-uptime__axis {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-2) 56px 0 152px;
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+@media (max-width: 767px) {
+  .dk-uptime__axis { margin-left: 100px; margin-right: 44px; }
+}
+
+.dk-uptime__now {
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+  min-height: 16px;
+  padding-left: 152px;
+}
+
+@media (max-width: 767px) {
+  .dk-uptime__now { padding-left: 0; }
+}
+
+.dk-uptime__seg[data-state="up"]   { background: var(--calm); }
+.dk-uptime__seg[data-state="warn"] { background: var(--high); }
+.dk-uptime__seg[data-state="down"] { background: var(--crit); }
+
+.dk-uptime__v {
+  width: 56px;
+  flex: none;
+  text-align: right;
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+@media (max-width: 767px) {
+  .dk-uptime__name { width: 88px; font-size: var(--text-caption); }
+  .dk-uptime__v { width: 44px; }
+}
+

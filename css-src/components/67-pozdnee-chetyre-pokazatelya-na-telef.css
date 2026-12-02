@@ -1,0 +1,34 @@
+/* Четыре показателя на телефоне читаются как сводка 2×2, а не четыре
+   высоких экрана со спарклайнами. Полные подписи переносятся без line-clamp. */
+.dk-wrap--monitor .dk-tile__label { display: block; overflow: visible; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile) { grid-column: span 2; }
+  .dk-wrap--monitor .dk-tile__icon { display: none; }
+  .dk-wrap--monitor .dk-tile__row { flex-direction: column; align-items: flex-start; }
+  .dk-wrap--monitor .dk-tile__row > .dk-metric-lg { max-width: 100%; overflow-wrap: anywhere; }
+  .dk-wrap--monitor .dk-chart--spark { height: 32px; }
+}
+@media (min-width: 768px) {
+  .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile) { grid-column: span calc(var(--grid-cols) / 4); }
+}
+
+@media (min-width: 768px) {
+  .dk-wrap--monitor { --pad-widget: calc(var(--space-5) * 2); }
+  .dk-wrap--monitor .dk-widget--s,
+  .dk-wrap--monitor .dk-hero { padding: var(--pad-widget); }
+}
+
+@media (max-width: 1199px) {
+  .dk-grid--overview > [class*="dk-col--"] { grid-column: 1 / -1; }
+}
+/* Соседи имеют одну высоту по самому высокому содержимому ряда.
+   Без contain:size и внутренних ограничений: длинные подписи остаются видимы. */
+.dk-wrap--monitor .dk-grid { align-items: stretch; }
+.dk-wrap--monitor .dk-grid > [class*="dk-col--"] > .dk-widget,
+.dk-wrap--monitor .dk-grid > [class*="dk-col--"] > .dk-hero,
+.dk-wrap--monitor .dk-grid > [class*="dk-col--"] > .dk-grid--metrics {
+  height: 100%;
+  box-sizing: border-box;
+}
+.dk-wrap--monitor .dk-widget > .dk-chart:not(.dk-chart--spark) { flex-grow: 1; }
+

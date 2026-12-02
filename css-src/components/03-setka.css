@@ -1,0 +1,121 @@
+/* --- сетка ----------------------------------------------------------------
+   Колоночная сетка дашборда: 12 колонок на десктопе, 8 на планшете, 4 на
+   мобилке. Ширина виджета задаётся ДОЛЕЙ, а не числом колонок — «половина»
+   остаётся половиной на всех трёх устройствах, а «четверть» на мобилке честно
+   становится целой строкой, потому что четверть от четырёх колонок нечитаема.
+
+       <div class="dk-grid">
+         <div class="dk-col--half">…</div>
+         <div class="dk-col--quarter">…</div>
+       </div>
+
+   Почему доли, а не span-3 / span-6: числом колонок пришлось бы переписывать
+   разметку на каждой точке перелома. Доля переживает смену сетки сама.        */
+
+.dk-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+/* Колонка — контейнер для запросов по ширине: блок внутри решает, как себя
+   разложить, по месту, которое ему дали, а не по ширине экрана (плитка на
+   широком месте, ниже). Ширину колонке задаёт сетка, так что ограничение
+   «ширина не от содержимого» здесь ничего не меняет. */
+.dk-col--full,
+.dk-col--two-thirds,
+.dk-col--half,
+.dk-col--third,
+.dk-col--quarter { grid-column: span var(--grid-cols); min-width: 0; container: dk-col / inline-size; }
+
+@media (min-width: 768px) {
+  .dk-col--quarter    { grid-column: span 4; }   /* 4 из 8 — половина планшета */
+  .dk-col--third      { grid-column: span 4; }
+  .dk-col--half       { grid-column: span 4; }
+  .dk-col--two-thirds { grid-column: span 8; }
+}
+
+@media (min-width: 1200px) {
+  .dk-col--quarter    { grid-column: span 3; }
+  .dk-col--third      { grid-column: span 4; }
+  .dk-col--half       { grid-column: span 6; }
+  .dk-col--two-thirds { grid-column: span 8; }
+}
+
+/* Раскладка «основное + боковая колонка»: карта слева, сводка и лента справа.
+   Ровно то, как устроена витрина мониторинга. На планшете и мобилке боковая
+   колонка уходит вниз — рядом ей места нет.                                   */
+.dk-layout {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 1200px) {
+  .dk-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
+  .dk-layout--wide-side { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+}
+
+/* Ряд одинаковых плиток, которые сами решают, сколько их влезет в строку.
+   Для KPI и мелких виджетов, где точная доля не важна.                        */
+/* Ряд, в котором виджеты обязаны быть одной высоты. Обычный ряд намеренно
+   выравнивает виджеты по верхнему краю и даёт каждому свою высоту: так короткий
+   виджет не растягивается пустотой ради соседа. Но там, где рядом стоят карта и
+   список к ней, разная высота читается как обрыв — список заканчивается, а под
+   ним остаётся дыра во весь экран. В таком ряду список тянется до высоты карты
+   и прокручивается внутри себя. */
+.dk-grid--stretch { align-items: stretch; }
+/* border-box: без него 100% высоты колонки считались без полей виджета, и
+   поля прибавлялись сверху — виджет вылезал за колонку на 48 px и наезжал на
+   ряд ниже (замер 29.09 на regions.html; нашёл исполнитель проверочной
+   задачи скилла). У кита нет общего box-sizing, поэтому здесь явно. */
+.dk-grid--stretch .dk-widget { height: 100%; box-sizing: border-box; }
+
+/* Высоту ряда задаёт ПЕРВАЯ колонка — карта, — а соседние тянутся до неё и
+   листаются внутри себя, как и обещано выше. Раньше высоту задавал самый
+   высокий, то есть список из четырнадцати строк, и после того как рамка
+   карты стала по пропорциям страны (п. 11), под легендой карты открылась
+   пустота в 300 px (regions.html, 29.09). contain: size обнуляет
+   собственную высоту соседей, и ряд меряется по первой; растяжение отдаёт им
+   высоту ряда обратно. Только на десктопе, где колонки стоят рядом: на
+   телефоне колонка в одну строку с нулевой высотой просто исчезла бы. */
+@media (min-width: 1200px) {
+  .dk-grid--stretch > [class*="dk-col--"]:not(:first-child) { contain: size; }
+  .dk-grid--stretch > [class*="dk-col--"]:not(:first-child) .dk-widget > :last-child { flex: 1 1 0; min-height: 0; overflow: auto; }
+}
+
+.dk-grid--even {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+/* Равная высота карточек одного ряда без ограничения содержимого и прокрутки.
+   dk-grid--stretch оставлен для ряда, где высоту задаёт карта/первый блок. */
+.dk-grid--equal { align-items: stretch; }
+.dk-grid--equal > .dk-widget { height: 100%; box-sizing: border-box; }
+.dk-grid--equal > [class*="dk-col--"] > .dk-widget { height: 100%; box-sizing: border-box; }
+
+/* Равноправные виджеты: каждая строка заполняется по фактическому составу.
+   Не использовать dense/order: визуальный порядок совпадает с чтением и Tab. */
+.dk-grid--balanced {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+.dk-grid--balanced > * {
+  flex: 1 1 min(100%, 320px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dk-grid--balanced > [class*="dk-col--"] { display: flex; flex-direction: column; }
+/* Сохранять естественную высоту содержимого: flex-basis: 0 схлопывает
+   пустой контейнер графика до инициализации ECharts до одного заголовка. */
+.dk-grid--balanced > [class*="dk-col--"] > .dk-widget { flex: 1 1 auto; }
+.dk-grid--balanced .dk-widget__body { flex: 1 1 auto; }
+.dk-grid--balanced .dk-widget__body > .dk-chart:only-child { flex: 1 0 auto; }
+

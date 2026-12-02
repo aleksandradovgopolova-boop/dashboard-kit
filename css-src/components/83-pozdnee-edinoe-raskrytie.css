@@ -1,0 +1,20 @@
+/* Единое раскрытие: без нативных залитых треугольников. Уже размеченные
+   Tabler-шевроны сохраняются; summary без шеврона получает контурный CSS-знак.
+   Правило ограничено корнем кита и не меняет details чужого приложения. */
+.dk-root summary { list-style: none; }
+.dk-root summary::-webkit-details-marker { display: none; }
+.dk-root summary::marker { content: ""; }
+.dk-root summary:not(:has(use[href*="chevron"])):not(.dk-side__profile > summary) {
+  display: flex; align-items: center; gap: var(--space-4);
+}
+.dk-root summary:not(:has(use[href*="chevron"])):not(.dk-side__profile > summary)::after {
+  content: ""; display: inline-block; flex: none; margin-inline-start: auto;
+  width: var(--space-3); height: var(--space-3);
+  border: solid currentColor; border-width: 0 var(--hairline) var(--hairline) 0;
+  background: none; transform: rotate(45deg);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.dk-root details[open] > summary:not(:has(use[href*="chevron"])):not(.dk-side__profile > summary)::after {
+  transform: rotate(225deg);
+}
+

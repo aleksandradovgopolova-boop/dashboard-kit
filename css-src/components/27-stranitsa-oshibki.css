@@ -1,0 +1,97 @@
+/* --- страница ошибки ------------------------------------------------------
+   Ошибка — это тоже экран продукта, а не заглушка. Человек попал сюда не по
+   своей воле, и ему нужно три вещи, ровно в таком порядке:
+
+       1. что произошло      человеческим языком, без кода и стектрейса
+       2. почему это важно   что он сейчас НЕ видит и чем это грозит
+       3. что делать         одно понятное действие, а не список вариантов
+
+   Чего здесь не бывает:
+     · обвинения пользователя — «вы ввели неверный адрес» вместо «страница
+       не найдена». В девяти случаях из десяти виноват не он;
+     · технических подробностей на видном месте. Код ошибки нужен поддержке,
+       а не читателю — поэтому он внизу и мелко, но он ЕСТЬ: без него человек
+       не сможет объяснить, что случилось;
+     · юмора. Смешная картинка на месте сломанного отчёта раздражает того,
+       кому этот отчёт был нужен к совещанию.                                  */
+
+.dk-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  text-align: center;
+  padding: var(--space-7);
+  min-height: 320px;
+}
+
+/* Значок — приглушённый. Он помогает опознать род беды с одного взгляда,
+   но не должен кричать: человеку и так не весело. */
+.dk-error__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--text-title);
+  flex: none;
+}
+
+.dk-error__icon .dk-i { width: 26px; height: 26px; }
+
+/* Род беды задаётся снаружи: --accent красит значок в смысловой цвет.
+   По умолчанию нейтральный — не всякая ошибка является тревогой. */
+.dk-error--alarm .dk-error__icon {
+  background: color-mix(in srgb, var(--crit) 16%, transparent);
+  color: var(--crit-ink);
+}
+
+.dk-error__title {
+  font: var(--type-h2);
+  letter-spacing: var(--type-h2-track);
+  margin: 0;
+  color: var(--ink);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.dk-error__text {
+  font: var(--type-body);
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 52ch;
+}
+
+.dk-error__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+/* Код для поддержки. Мелко и внизу, но обязательно есть: без него человек
+   не сможет сказать, что именно у него сломалось. */
+.dk-error__code {
+  font: var(--type-code);
+  color: var(--ink-3);
+  margin-top: var(--space-5);
+  user-select: all;
+}
+
+/* Внутри виджета ошибка живёт компактнее: остальной дашборд продолжает
+   работать, и незачем ронять всю страницу из-за одного сломавшегося блока. */
+.dk-widget .dk-error,
+.dk-panel .dk-error { min-height: 180px; padding: var(--space-5); gap: var(--space-5); }
+.dk-widget .dk-error__title,
+.dk-panel .dk-error__title { font: var(--type-h3); letter-spacing: var(--type-h3-track); }
+.dk-widget .dk-error__icon,
+.dk-panel .dk-error__icon { width: 40px; height: 40px; }
+.dk-widget .dk-error__icon .dk-i,
+.dk-panel .dk-error__icon .dk-i { width: 20px; height: 20px; }
+

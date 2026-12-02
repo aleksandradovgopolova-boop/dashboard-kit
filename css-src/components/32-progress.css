@@ -1,0 +1,49 @@
+/* --- прогресс -------------------------------------------------------------
+   Полоса без числа — украшение: «примерно две трети» нельзя ни записать,
+   ни обсудить. Поэтому число рядом обязательно.
+   Неопределённый прогресс (не знаем, сколько осталось) числа не имеет
+   и показывается бегущей полосой — врать процентом нельзя.                   */
+
+.dk-progress { display: flex; align-items: center; gap: var(--gap-tight); min-width: 0; }
+
+.dk-progress__track {
+  display: block;
+  flex: 1;
+  min-width: 48px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.dk-progress__fill {
+  display: block;        /* строчному элементу ширина и высота не применяются */
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent, var(--brand));
+  transition: width var(--duration-base);
+}
+
+.dk-progress__value {
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  flex: none;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.dk-progress--indeterminate .dk-progress__fill {
+  width: 35%;
+  animation: dk-run 1.4s ease-in-out infinite;
+}
+
+@keyframes dk-run {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-progress--indeterminate .dk-progress__fill { animation: none; width: 100%; opacity: .4; }
+}
+

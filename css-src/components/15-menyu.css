@@ -1,0 +1,137 @@
+/* --- меню ---------------------------------------------------------------- */
+
+.dk-menu {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  left: 0;
+  z-index: var(--z-dropdown);
+  min-width: 100%;
+  width: max-content;
+  max-width: 320px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-overlay);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dk-menu[hidden] { display: none; }
+
+/* Меню, открытое у правого края, разворачивается влево — иначе уедет за экран. */
+.dk-menu--right { left: auto; right: 0; }
+
+.dk-menu__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-md);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  flex: none;
+}
+
+.dk-menu__search input {
+  flex: 1;
+  align-self: stretch;   /* касание по всей высоте строки поиска — см. .dk-field input */
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.dk-menu__search .dk-i { color: var(--ink-3); }
+
+.dk-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 264px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--control-md);
+  height: auto;
+  flex-shrink: 0;
+  padding: var(--space-4);
+  font: inherit;
+  font-size: var(--text-body);
+  color: var(--ink-2);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-menu__item:hover,
+  .dk-menu__item[data-cursor="true"] { background: var(--surface-2); color: var(--ink); }
+}
+
+.dk-menu__item[aria-selected="true"] { color: var(--ink); }
+.dk-menu__item:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+
+.dk-menu__name { flex: 1; min-width: 0; overflow-wrap: anywhere;  white-space: normal; }
+
+/* Число рядом со значением: сколько записей за ним стоит. Без него человек
+   выбирает вслепую и попадает в пустой результат. */
+.dk-menu__n { font-size: var(--text-caption); color: var(--ink-3); font-variant-numeric: tabular-nums; flex: none; }
+
+/* Отметка выбранного — галочка, а не только цвет: цветом одним обходиться
+   нельзя, его видят не все. */
+.dk-menu__mark { width: 16px; height: 16px; flex: none; color: var(--ink); opacity: 0; }
+.dk-menu__item[aria-selected="true"] .dk-menu__mark { opacity: 1; }
+
+/* Квадратик множественного выбора. */
+.dk-menu__box {
+  width: 16px; height: 16px; flex: none;
+  border-radius: var(--radius-xs);
+  background: var(--surface-3);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--control-on-ink);
+}
+.dk-menu__item[aria-selected="true"] .dk-menu__box { background: var(--control-on); }
+.dk-menu__box .dk-i { opacity: 0; width: 12px; height: 12px; }
+.dk-menu__item[aria-selected="true"] .dk-menu__box .dk-i { opacity: 1; }
+
+.dk-menu__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+.dk-empty__do { color: var(--ink-3); margin-top: var(--space-3); }
+
+.dk-menu__empty { padding: var(--space-5); text-align: center; font-size: var(--text-body); color: var(--ink-2); }
+
+/* На мобилке меню занимает всю ширину, а строки становятся крупнее: в узком
+   всплывающем окне пальцем не попасть. */
+/* Меню на телефоне не шире экрана без отступов и крупнее строками: в узком
+   всплывающем окне пальцем не попасть. Раньше здесь стояло width: 100% — и
+   меню выходило на 16 px шире своего поля: ширина считалась без полей меню,
+   поля прибавлялись сверху (у кита нет общего box-sizing), и меню
+   выпирало за кнопку к самому краю экрана. Где меню стоит, на телефоне
+   решает dkAnchor: он держит его под кнопкой и внутри экрана. */
+@media (max-width: 767px) {
+  .dk-menu { max-width: calc(100vw - var(--page-pad) * 2); }
+  .dk-menu__item { min-height: var(--control-md); height: auto; }
+}
+

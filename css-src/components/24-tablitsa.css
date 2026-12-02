@@ -1,0 +1,277 @@
+/* --- таблица --------------------------------------------------------------
+   По умолчанию сетки нет: шапка отделена своей поверхностью, строки —
+   наведением. На длинных плотных таблицах взгляд теряет строку — тогда
+   включается --zebra (мягче) или --ruled (жёстче). Это ИСКЛЮЧЕНИЕ 2.        */
+
+/* ШИРИНЫ КОЛОНОК ЗАДАЁТ РАЗМЕТКА, А НЕ СОДЕРЖИМОЕ.
+
+   table-layout: fixed — не оптимизация, а исправление настоящего дефекта.
+   При автоматической раскладке браузер считает ширины по тем строкам, которые
+   сейчас в таблице. В постраничной таблице это значит, что на каждой странице
+   ширины СВОИ: измерено на странице аварий — первая колонка меняется на 20
+   пикселей между первой и второй страницей, и все следующие колонки уезжают
+   вместе с ней. Человек листает журнал, и сетка под ним каждый раз дёргается,
+   причём чем длиннее самое длинное название на странице, тем сильнее.
+
+   Плюс к этому длинное число в последней колонке при автораскладке вылезало
+   за край: браузер отдавал место тексту слева, а не числу справа.
+
+   Цена решения названа честно: ширины теперь обязана объявить разметка.
+   Таблица без объявленных ширин разложит колонки поровну, и это будет видно
+   сразу — лучше, чем тихо дёргающаяся сетка. Ширину колонки задаёт первый
+   <th>: процентами для текстовых, пикселями для служебных. */
+/* Единая форма таблиц: прямые края шапки, строк и итогов во всех вариантах. */
+.dk-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-body);
+}
+.dk-table tr > * { border-radius: 0; }
+
+.dk-table th {
+  text-align: left;
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  padding: var(--space-5) var(--space-6);
+  white-space: nowrap;
+}
+
+.dk-table td {
+  padding: var(--space-5) var(--space-6);
+  border: 0;
+}
+
+.dk-table tbody td { transition: background var(--duration-fast); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-table tbody tr:hover > td { background: var(--surface-2); }
+}
+
+
+.dk-table .dk-td-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.dk-table--zebra tbody tr:nth-child(even) > td {
+  background: color-mix(in srgb, var(--ink-3) 7%, transparent);
+}
+
+.dk-table--ruled tbody td { border-bottom: var(--hairline) solid var(--rule); }
+
+/* ЗАКРЕПЛЁННАЯ ШАПКА И ПЕРВАЯ КОЛОНКА. Включаются вручную, как зебра:
+   в короткой таблице им нечего закреплять, а лишний слой поверх строк — это
+   ещё одна поверхность, которую кит обязан проверять.
+
+   Шапке нужен контейнер с ограниченной высотой — .dk-tablewrap--tall: иначе
+   листается страница, а не таблица, и sticky не к чему прилипать. Первой
+   колонке нужна непрозрачная заливка: под ней проезжают остальные ячейки.
+   Заливка — поверхность виджета, а зебра, наведение и выбор кладутся поверх
+   неё вторым слоем, потому что сами они полупрозрачные (см. .dk-table--zebra):
+   на прозрачной ячейке они верны, на закреплённой показали бы проезжающий
+   текст сквозь строку. */
+.dk-tablewrap--tall { max-height: var(--table-max, 480px); overflow-y: auto; }
+.dk-table--sticky-head thead th { position: sticky; top: 0; z-index: 2; }
+.dk-table--sticky-col th:first-child,
+.dk-table--sticky-col td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+.dk-table--sticky-col thead th:first-child { background: var(--surface-2); z-index: 3; }
+/* Есть колонка выбора: закрепляются она и следующая. Вторая встаёт на
+   48 px — ровно ширину колонки выбора (см. «Колонка выбора» ниже: там она
+   объявлена числом и с полями, чтобы это число было правдой). */
+.dk-table--sticky-col .dk-th-pick + th,
+.dk-table--sticky-col .dk-td-pick + td { position: sticky; left: 48px; z-index: 1; background: var(--surface); }
+.dk-table--sticky-col thead .dk-th-pick + th { background: var(--surface-2); z-index: 3; }
+.dk-table--zebra.dk-table--sticky-col tbody tr:nth-child(even) > td:first-child,
+.dk-table--zebra.dk-table--sticky-col tbody tr:nth-child(even) > .dk-td-pick + td {
+  background: linear-gradient(color-mix(in srgb, var(--ink-3) 7%, transparent),
+                              color-mix(in srgb, var(--ink-3) 7%, transparent)), var(--surface);
+}
+.dk-table--sticky-col tbody tr[aria-selected="true"] > td:first-child,
+.dk-table--sticky-col tbody tr[aria-selected="true"] > .dk-td-pick + td {
+  background: linear-gradient(var(--control-soft), var(--control-soft)), var(--surface);
+}
+/* На телефоне закреплённая колонка не шире трети экрана. Замер на 360:
+   «Регион» занимал 234 px, вместе с колонкой выбора 282 из 311 — на
+   прокрутку оставалось 29 px, и таблица с закреплением показывала одни
+   названия. Ширину здесь задаёт первая строка (раскладка фиксированная),
+   поэтому правило стоит на шапке. Цена: длинное название переносится на две-
+   три строки, и строка таблицы на телефоне выше.
+
+   !important — единственный в ките, и намеренно: ширины колонок кит задаёт
+   в разметке, style="width:30%", а атрибут style без !important не
+   перебить. Первая версия правила без него не сработала ни на одной
+   странице — замер показал те же 234 px. */
+@media (max-width: 767px) {
+  .dk-table--sticky-col th:first-child:not(.dk-th-pick),
+  .dk-table--sticky-col .dk-th-pick + th { width: 33vw !important; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-table--sticky-col tbody tr:hover > td:first-child,
+  .dk-table--sticky-col tbody tr:hover > .dk-td-pick + td { background: var(--surface-2); }
+}
+
+/* ТАБЛИЦА КАРТОЧКАМИ НА ТЕЛЕФОНЕ — dk-table--cards (решение владельца
+   29.09, DECISIONS.md, п. 11). Большая таблица на телефоне показывала сразу
+   одну колонку: на 900 px из 390 остальное пряталось за прокруткой вбок, и
+   «состояние» и «людей без услуги» — ради чего таблицу открывают — были не
+   видны (проверочная задача скилла). Теперь строка — карточка:
+   - первая колонка — заголовок карточки, крупнее и без подписи;
+   - остальные — пары «подпись — значение», подписи ставит dkTable
+     (data-label);
+   - шапка — строка текстовых действий сортировки, листается вбок: сортировать можно и на
+     телефоне; колонки без сортировки в ней не нужны;
+   - флажок выбора — в правом верхнем углу карточки.
+   На широком экране это обычная таблица, модификатор ничего не меняет.
+
+   Селекторы усилены повтором класса, а не !important: под карточкой лежат
+   все украшения таблицы — зебра, наведение, закрепление, выбор, — и каждое
+   красит ячейку своим правилом. Сильнее всех из них закреплённая зебра
+   (четыре класса), поэтому здесь их тоже четыре. Ширины колонок из разметки
+   (style="width:24%") без !important не перебить — это та же причина, что у
+   закреплённой колонки выше, и тот же единственный способ. */
+@media (max-width: 767px) {
+  .dk-tablewrap:has(> .dk-table--cards) { overflow: visible; max-height: none; }
+  .dk-tablewrap > .dk-table.dk-table--cards { min-width: 0; }
+  .dk-table.dk-table--cards,
+  .dk-table--cards > tbody,
+  .dk-table--cards > tfoot,
+  .dk-table--cards > thead { display: block; width: 100%; }
+  .dk-table--cards > thead > tr {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .dk-table--cards > thead > tr::-webkit-scrollbar { display: none; }
+  .dk-table--cards.dk-table--cards.dk-table--cards > thead > tr > th:nth-child(n) { display: none; }
+  .dk-table--cards.dk-table--cards.dk-table--cards > thead > tr > th:is([aria-sort], .dk-th-pick) {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    width: auto !important;
+    height: auto;
+    padding: 0;
+    position: static;
+    font: var(--type-caption);
+    font-weight: var(--weight-ui-strong);
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .dk-table--cards > tbody > tr,
+  .dk-table--cards > tfoot > tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    position: relative;
+    margin-bottom: var(--space-4);
+    padding: var(--space-6);
+    background: var(--surface-2);
+    border-radius: 0;
+  }
+  .dk-table--cards > tbody > tr[aria-selected="true"] { background: var(--control-soft); }
+  .dk-table--cards.dk-table--cards.dk-table--cards tr > td:nth-child(n) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: var(--space-2) var(--gap-tight);
+    width: auto !important;
+    min-width: 0;
+    padding: 0;
+    position: static;
+    text-align: right;
+    background: transparent;
+    border-radius: 0;
+  }
+  /* Подпись слева, всё содержимое ячейки — вместе справа: margin-right: auto
+     у подписи, а не space-between, иначе статус и пояснение к нему
+     разъезжались по ширине карточки. */
+  .dk-table--cards td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    margin-right: auto;
+    /* Подпись — текст, а не число: у числовой колонки ячейка набрана
+       моноширинной гарнитурой цифр, и подпись её наследовала. */
+    font-family: var(--font-sans);
+    font-variant-numeric: normal;
+    text-align: left;
+    font-size: var(--text-caption);
+    color: var(--ink-3);
+  }
+  /* Заголовок карточки — первая ячейка данных. */
+  .dk-table--cards.dk-table--cards.dk-table--cards tbody tr > :is(td:first-child:not(.dk-td-pick), .dk-td-pick + td) {
+    display: block;
+    padding-right: 44px;
+    text-align: left;
+    font-weight: var(--weight-ui-strong);
+    color: var(--ink);
+  }
+  .dk-table--cards tbody tr > :is(td:first-child:not(.dk-td-pick), .dk-td-pick + td)::before { content: none; }
+  .dk-table--cards .dk-td-main__sub { font: var(--type-caption); }
+  .dk-table--cards.dk-table--cards.dk-table--cards tr > td.dk-td-pick {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+  .dk-table--cards td.dk-td-pick::before { content: none; }
+  .dk-table--cards > tbody > tr.dk-tr-group { background: none; padding: var(--space-5) 0 var(--space-3); margin: 0; }
+  .dk-table--cards tr.dk-tr-group > td::before { content: none; }
+}
+
+/* ИТОГИ И ГРУППЫ.
+   Строка итога — в <tfoot>: это не «ещё одна строка», а ответ на вопрос
+   «сколько всего», и в закреплённой таблице она прилипает к низу, как шапка
+   к верху. Заливка та же, что у шапки: две опоры таблицы одним цветом.
+   Группа с подытогом — строка с классом dk-tr-group: название группы
+   надписью, как заголовок колонки, подытог — числом обычного веса. Границ
+   нет и здесь: группу отделяет заливка и воздух, а не линейка. */
+.dk-table tfoot td, .dk-table tfoot th {
+  font-weight: var(--weight-ui-strong);
+  color: var(--ink);
+  background: var(--surface-2);
+  padding: var(--space-5) var(--space-6);
+  text-align: left;
+}
+.dk-table tfoot .dk-td-num { text-align: right; }
+.dk-table--sticky-head tfoot td, .dk-table--sticky-head tfoot th { position: sticky; bottom: 0; z-index: 2; }
+.dk-table .dk-tr-group td, .dk-table .dk-tr-group th {
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--ink-3) 7%, transparent);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  text-align: left;
+}
+.dk-table .dk-tr-group .dk-td-num { text-align: right; text-transform: none; letter-spacing: normal; font: var(--type-body-bold); color: var(--ink-2); }
+
+/* Таблицу на узком экране не ломаем и не прячем колонки — оборачиваем в
+   прокрутку. Спрятанная колонка выглядит как отсутствующие данные. */
+.dk-tablewrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* position: relative здесь не ради раскладки. Подпись для скринридера (.dk-vh)
+   в шапке колонки действий стоит position: absolute, а абсолютный элемент
+   подчиняется обрезке прокручиваемого контейнера, только если тот его
+   позиционирует. Без этого подпись вылезала из-под прокрутки на своё
+   «естественное» место справа от таблицы, и страница на телефоне становилась
+   шире экрана: 739 px на дашборде, 959 на авариях при экране 360
+   (tools/check-mobile.mjs). Цена: любой абсолютный слой внутри таблицы теперь
+   обрезается её прокруткой — выпадающее меню в строке придётся выносить в
+   верхний слой, а не класть внутрь ячейки. Сейчас таких меню нет. */
+
+/* Минимальная ширина таблицы — входной параметр, а не константа. Стояло 560:
+   для таблицы из четырёх колонок это разумный пол, для шести — уже нет.
+   Раскладка теперь фиксированная (см. .dk-table), и при нехватке места
+   колонки не «сжимаются как получится», а честно упираются в пол и включают
+   прокрутку. Значит, пол обязан знать про число колонок — а знает про него
+   только разметка. Умолчание рассчитано на четыре-пять колонок. */
+.dk-tablewrap > .dk-table { min-width: var(--table-min, 720px); }
+

@@ -1,0 +1,12 @@
+/* Numeric count inside a label or control; never a standalone KPI. */
+.dk-counter{ display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:var(--space-1); border-radius:var(--radius-full); background:var(--surface-3); color:var(--ink); font:var(--type-caption); font-weight:var(--weight-ui-strong); font-variant-numeric:tabular-nums; flex:none; }
+.dk-counter--sm{ min-width:16px; height:16px; padding:var(--space-1); }
+.dk-counter--brand{ background:var(--control-soft); color:var(--control-on); }
+.dk-counter--plain{ background:transparent; color:inherit; }
+.dk-counter--crit{ background:color-mix(in srgb, var(--crit) 18%, transparent); color:var(--crit-ink); }
+/* Keep the count readable inside an accent button. */
+.dk-btn--primary .dk-counter{ background:var(--brand-ink); color:var(--brand); }
+.dk-fchip--secondary{ background:var(--surface-2); color:var(--ink-2); }
+.dk-fchip__x:disabled{ color:var(--ink-3); cursor:default; }
+.dk-fchip__x .dk-i{ width:14px; height:14px; }
+

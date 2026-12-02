@@ -1,0 +1,49 @@
+/* --- строка с полосой ------------------------------------------------------
+   Имя, значение, полоса и мелкая строка подробностей. Полоса показывает долю
+   от максимума в этом же списке — и это надо назвать в заголовке блока,
+   иначе читатель примет её за долю от целого.                                */
+
+.dk-bars { display: flex; flex-direction: column; gap: var(--gap-group); }
+
+.dk-bar { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+
+.dk-bar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+  min-width: 0;
+}
+
+.dk-bar__name { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dk-bar__v {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--ink));
+}
+
+.dk-bar__track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.dk-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent, var(--brand));
+}
+
+/* Подробности мелким: сколько запросов, сколько токенов, почём. Их читают
+   вторым взглядом, и они не должны спорить с именем. */
+.dk-bar__meta {
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

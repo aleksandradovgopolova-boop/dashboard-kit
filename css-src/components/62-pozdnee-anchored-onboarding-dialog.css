@@ -1,0 +1,9 @@
+/* Anchored onboarding dialog: native focus/inert, no shadow. */
+.dk-onboarding{ position:fixed; inset:auto; margin:0; width:min(320px,calc(100vw - var(--space-8) * 2)); max-height:calc(100dvh - var(--space-8) * 2); padding:var(--space-7); box-sizing:border-box; border:var(--hairline) solid var(--rule); border-radius:var(--radius-lg); background:var(--surface); color:var(--ink); overflow:auto; }
+.dk-onboarding::backdrop{ background:var(--scrim); }
+.dk-onboarding__step{ font:var(--type-caption); color:var(--ink-2); margin:0 0 var(--space-4); }
+.dk-onboarding__title{ font:var(--type-body-bold); margin:0 0 var(--space-4); }
+.dk-onboarding__text{ font:var(--type-body); margin:0 0 var(--space-6); }
+.dk-onboarding__actions{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--space-4); }
+.dk-onboarding__target{ outline:var(--focus-width) solid var(--control-on); outline-offset:var(--space-3); }
+

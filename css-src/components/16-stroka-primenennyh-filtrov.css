@@ -1,0 +1,53 @@
+/* --- строка применённых фильтров -----------------------------------------
+   Что именно сейчас применено — одной строкой, с возможностью снять по одному.
+   Это второй рубеж защиты от «смотрю на часть данных и думаю, что на все».   */
+
+.dk-chipbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Подпись сжимается и переносится, а не держит ширину: «Ничего не выбрано —
+   действия появятся здесь» в шапке виджета на 360 выходила на 277 px при
+   месте в 183 и делала страницу шире экрана (tools/check-mobile.mjs). */
+.dk-chipbar__label { font-size: var(--text-caption); color: var(--ink-3); flex: 0 1 auto; min-width: 0; }
+
+.dk-fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-sm);
+  padding:var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--ink);
+  background: var(--control-soft);
+  border: 0;
+  border-radius: var(--radius-md);
+  max-width: 240px;
+}
+
+.dk-fchip__x {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; padding: 0;
+  color: var(--ink-2); background: none; border: 0;
+  border-radius: var(--radius-full); cursor: pointer; flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-fchip__x:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+.dk-fchip__x:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
+
+/* Сколько осталось после фильтрации. Человек обязан видеть последствие своего
+   действия сразу, а не пересчитывать строки глазами. */
+.dk-result {
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dk-result b { color: var(--ink); font-weight: var(--weight-ui-strong); }
+

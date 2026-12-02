@@ -1,0 +1,21 @@
+/* --- KPI-плитка ----------------------------------------------------------- */
+
+.dk-chip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-lg);   /* блок внутри виджета, не кнопка */
+  padding: var(--space-5);
+}
+
+.dk-chip__n {
+  font: var(--type-metric);
+  letter-spacing: var(--type-metric-track);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--ink));
+}
+
+.dk-chip__l { font-size: var(--text-caption); color: var(--ink-2); }
+

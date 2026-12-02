@@ -1,0 +1,108 @@
+/* --- лента карточек ------------------------------------------------------
+   «Резко выросли за день», «В фокусе дня»: несколько объектов, каждый со
+   своей историей, листаются вбок. Сделано по мониторингу-образцу
+   (DECISIONS.md, п. 8).
+
+   Зачем лента, а не список: у каждой карточки есть рассказ — было 30,
+   стало 57, «авария теплосети» — и он не помещается в строку таблицы. Лента
+   показывает одну историю целиком и краешек следующей: это подсказка, что
+   их несколько.
+
+   Карточка — 300 px, но не шире 82% экрана: на телефоне от следующей
+   остаётся видимая полоса. Прилипает левым краем. Оттенок — по смыслу
+   (--accent), как у главной карточки: у каждой карточки свой, потому что
+   это разные объекты с разным риском. Карточки лежат на доске, поэтому у
+   них кромка и тень (--edge-float, --elev-bar).
+
+   Лента выходит к краям экрана, как строка фильтров: иначе карточка
+   обрезалась бы посреди отступа страницы. Снизу запас на тень. */
+.dk-car { min-width: 0; }
+.dk-car__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+  padding: 0 var(--space-2) var(--space-6);
+}
+.dk-car__title { margin: 0; font: var(--type-h3); letter-spacing: var(--type-h3-track); color: var(--ink); }
+.dk-car__pos { font-size: var(--text-body); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dk-car__nav { display: inline-flex; gap: var(--space-2); margin-left: var(--space-4); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-car__nav { display: inline-flex; }
+}
+.dk-car__track {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: calc(var(--space-3) * -1) 0 calc(var(--space-8) * -1);
+  padding: var(--space-3) 0 var(--space-8);
+  list-style: none;
+}
+.dk-car__track::-webkit-scrollbar { display: none; }
+/* К краям экрана лента выходит только на телефоне, где она во всю ширину.
+   В колонке десктопа выход за край колонки уносил карточки к краю экрана
+   мимо полей страницы (дашборд, 29.09) — там лента обрывается по колонке. */
+@media (max-width: 767px) {
+  .dk-car__track {
+    scroll-padding-inline: var(--page-pad);
+    margin-inline: calc(var(--page-pad) * -1);
+    padding-inline: var(--page-pad);
+  }
+}
+.dk-car__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  flex: none;
+  width: 300px;
+  max-width: 82vw;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  padding: var(--space-7);
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--edge-float);
+  border-radius: var(--radius-xl);
+  box-shadow: none;
+}
+button.dk-car__item, a.dk-car__item { cursor: pointer; }
+.dk-car__item:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+.dk-car__tags { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.dk-car__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+.dk-car__who { display: flex; flex-direction: column; gap: var(--space-1); flex: 1 1 100%; min-width: 0; }
+.dk-car__name { font: var(--type-h3); letter-spacing: var(--type-h3-track); overflow-wrap: anywhere;  white-space: normal; }
+.dk-car__sub { font-size: var(--text-caption); color: var(--ink-2); }
+/* «Было → стало»: прежнее мельче и приглушено, нынешнее — крупным числом
+   своего смысла. Стрелка — между ними, не цветом: переход читается и без
+   цвета. */
+.dk-car__change { display: flex; align-items: baseline; gap: var(--space-3); flex: none; font-variant-numeric: proportional-nums; }
+.dk-car__from { font: var(--type-metric); color: var(--from, var(--ink-2)); }
+.dk-car__arrow { color: var(--ink-3); }
+.dk-car__to { font: var(--type-metric-lg); letter-spacing: var(--type-metric-lg-track); color: var(--to, var(--ink)); }
+.dk-car__text {
+  margin: 0;
+  font-size: var(--text-body);
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Точки — где ты в ряду. Украшение при счётчике «1 из 5»: скринридеру
+   скрыты, текущая — шире, а не только темнее. */
+.dk-car__dots { display: flex; justify-content: center; gap: var(--space-2); padding-top: var(--space-6); }
+.dk-car__dots > span {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+.dk-car__dots > span.is-on { width: 18px; background: var(--ink); }
+.dk-car[data-fits="true"] :is(.dk-car__pos, .dk-car__nav, .dk-car__dots) { display: none; }
+

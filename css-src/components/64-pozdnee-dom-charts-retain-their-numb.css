@@ -1,0 +1,43 @@
+/* DOM charts retain their numbers when CSS, color or canvas is unavailable. */
+.dk-comparison { display: grid; gap: var(--space-2); font: var(--type-body); }
+.dk-comparison > .dk-btn { justify-self: start; }
+.dk-comparison__delta { font-weight: var(--weight-ui); }
+.dk-bullet { display: grid; gap: var(--space-3); }
+.dk-bullet__track { position: relative; height: var(--space-7); background: var(--surface-2); }
+.dk-bullet__range { position: absolute; inset-block: 0; }
+.dk-bullet__actual { position: absolute; inset-block: var(--space-2); left: 0; background: var(--seq-1); border-radius: var(--radius-sm); }
+.dk-bullet__target { position: absolute; inset-block: 0; width: var(--focus-width); background: var(--ink); transform: translateX(-50%); }
+.dk-heatmap { min-width: 0; }
+.dk-heatmap__table { table-layout: auto; }
+.dk-heatmap__table th { white-space: normal; overflow-wrap: normal; }
+.dk-heatmap__table tbody th { font: var(--type-body); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.dk-heatmap__table td { font-weight: var(--weight-ui); white-space: nowrap; }
+.dk-heatmap__mark { margin-left: var(--space-2); color: var(--ink-2); }
+.dk-annotations ol { padding-left: var(--space-6); }
+.dk-annotations li { padding-block: var(--space-3); }
+.dk-annotations__track { display: block; position: relative; height: var(--space-3); margin-top: var(--space-2); background: var(--surface-2); }
+.dk-annotations__track i { position: absolute; height: 100%; min-width: var(--focus-width); background: var(--event); }
+@media (max-width: 767px) {
+  .dk-annotations__track { height: var(--space-2); }
+}
+
+.dk-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+.dk-breadcrumbs li { display: flex; align-items: center; gap: var(--space-2); }
+.dk-breadcrumbs li + li::before { content: '/'; color: var(--ink-3); }
+.dk-breadcrumbs a { display: inline-flex; align-items: center; min-height: var(--control-md); color: var(--ink); }
+.dk-tooltip { position: fixed; z-index: var(--z-dropdown); max-width: min(320px, calc(100vw - var(--space-6))); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--surface-3); color: var(--ink); box-shadow: none; font: var(--type-caption); }
+/* Тултип плитки карты: название + строка со статус-точкой и значением. */
+.dk-map__tip { display: grid; gap: var(--space-2); pointer-events: none; padding: var(--space-4); border-radius: var(--radius-md); border: var(--hairline) solid var(--rule); }
+.dk-map__tip-name { font: var(--type-body-bold); color: var(--ink); }
+.dk-map__tip-v { display: flex; align-items: center; gap: var(--space-3); color: var(--ink-2); font: var(--type-caption); }
+.dk-map__tip-dot { width: 10px; height: 10px; border-radius: var(--radius-sm); flex: none; }
+.dk-tooltip[hidden] { display: none; }
+/* Interactive context: one nonmodal layer, native top layer when available. */
+.dk-popover { position:fixed; inset:auto; margin:0; z-index:var(--z-modal); box-sizing:border-box; width:360px; max-width:calc(100vw - var(--space-4) * 2); max-height:calc(100dvh - var(--space-4) * 2); overflow:auto; overscroll-behavior:contain; padding:var(--space-6); border:var(--hairline) solid var(--rule); border-radius:var(--radius-md); background:var(--surface-2); color:var(--ink); box-shadow:none; font:var(--type-body); overflow-wrap:anywhere; }
+.dk-popover[hidden] { display:none; }
+.dk-popover__head { display:flex; align-items:flex-start; gap:var(--space-4); margin-bottom:var(--space-4); }
+.dk-popover__title { flex:1; min-width:0; margin:0; font:var(--type-panel-title); }
+.dk-popover__body { display:grid; gap:var(--space-4); min-width:0; }
+.dk-popover__body > * { min-width:0; max-width:100%; margin:0; }
+.dk-popover:focus-visible { outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset-tight); }
+

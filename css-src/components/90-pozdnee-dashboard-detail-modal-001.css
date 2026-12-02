@@ -1,0 +1,17 @@
+/* DASHBOARD-DETAIL-MODAL-001: chrome stays available while details scroll. */
+.dk-modal--detail .dk-modal__head, .dk-modal--detail .dk-modal__foot { flex:none; }
+.dk-modal--detail .dk-modal__body { flex:1 1 auto; min-height:0; gap:calc(var(--space-3) * 2); }
+.dk-modal--detail .dk-modal__metrics { gap:calc(var(--space-3) * 2); align-items:stretch; }
+.dk-modal--detail .dk-modal__metrics > .dk-tile { padding:calc(var(--space-4) * 2); }
+.dk-modal--detail .dk-tile__row { display:flex; align-items:baseline; gap:var(--space-2); white-space:nowrap; }
+.dk-modal--detail .dk-tile__unit { white-space:nowrap; color:var(--ink-2); }
+.dk-modal--detail .dk-progress { min-width:120px; }
+.dk-modal--detail .dk-progress__track { height:var(--space-3); }
+@supports (grid-template-rows:subgrid) {
+ .dk-modal--detail .dk-modal__metrics > .dk-tile { display:grid; grid-row:span 3; grid-template-rows:subgrid; gap:var(--space-4); }
+}
+@media(max-width:767px) {
+ .dk-modal--detail { --pad-widget:calc(var(--space-4) * 2); width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
+ .dk-modal--detail .dk-modal__form { height:100%; min-height:0; }
+}
+

@@ -1,0 +1,13 @@
+/* Wrapped monitor tiles share intrinsic label/value tracks per visible row. */
+@supports (grid-template-rows:subgrid) {
+  .dk-root .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact) {
+    display:grid; grid-row:span 2; grid-template-rows:subgrid; align-self:stretch;
+    /* Layout containment would block intrinsic row contributions to subgrid. */
+    container-type:normal;
+  }
+  .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact {
+    display:grid; grid-row:span 2; grid-template-rows:subgrid; height:auto;
+  }
+  .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact > .dk-tile__head { min-height:0; }
+}
+

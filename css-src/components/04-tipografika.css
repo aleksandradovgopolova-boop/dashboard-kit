@@ -1,0 +1,65 @@
+/* --- типографика ----------------------------------------------------------
+   Готовые классы под именованные стили. Имена совпадают с названиями стилей
+   в фигме: H1 там — dk-h1 здесь, спорить не о чем.                           */
+
+.dk-display  { font: var(--type-display);   letter-spacing: var(--type-display-track); margin: 0; text-wrap: balance; }
+.dk-h1       { font: var(--type-h1);        letter-spacing: var(--type-h1-track);      margin: 0; text-wrap: balance; }
+.dk-h2       { font: var(--type-h2);        letter-spacing: var(--type-h2-track);      margin: 0; text-wrap: balance; }
+.dk-h3       { font: var(--type-h3);        letter-spacing: var(--type-h3-track);      margin: 0; }
+
+.dk-body-lg  { font: var(--type-body-lg);   letter-spacing: var(--type-body-lg-track); }
+.dk-body     { font: var(--type-body);      letter-spacing: var(--type-body-track); }
+.dk-strong   { font: var(--type-body-bold); letter-spacing: var(--type-body-bold-track); }
+.dk-caption  { font: var(--type-caption);   letter-spacing: var(--type-caption-track); color: var(--ink-2); }
+.dk-code     { font: var(--type-code);      letter-spacing: var(--type-code-track); }
+
+/* Надзаголовок: прописными и вразрядку. Без разрядки прописные слипаются. */
+.dk-overline {
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Числа. Табличные цифры обязательны: разряды должны стоять друг под другом,
+   а колонка не должна дёргаться при обновлении данных. */
+.dk-metric-xl { font: var(--type-metric-xl); letter-spacing: var(--type-metric-xl-track); font-variant-numeric: tabular-nums; }
+.dk-metric-lg { font: var(--type-metric-lg); letter-spacing: var(--type-metric-lg-track); font-variant-numeric: tabular-nums; }
+.dk-metric    { font: var(--type-metric);    letter-spacing: var(--type-metric-track);    font-variant-numeric: tabular-nums; }
+
+/* Табличные цифры для любого текста, где есть числа. */
+/* Числа сохраняют Golos Text: системный моноширинный шрифт создавал
+   второй визуальный стиль и попадал в заголовки числовых колонок.
+   tabular-nums — запрос возможностей гарнитуры, не гарантия равных цифр. */
+.dk-num,
+.dk-td-num, .dk-table .dk-td-num,
+.dk-rank__v, .dk-bar__v,
+.dk-uptime__v, .dk-map__val, .dk-map__key,
+.dk-select__count, .dk-side__n, .dk-tab__n,
+.dk-banner__stat b, .dk-progress__value,
+.dk-cal__n, .dk-cal__tt, .dk-top__at,
+.dk-pager__count b, .dk-pager__p { font-variant-numeric: tabular-nums; }
+
+/* Колонки чисел: таблица, рейтинг, полосы. Не всё из списка выше — счётчик в
+   вкладке или бейдж стоят по одному, там дрожать нечему, а отдельная
+   гарнитура рядом с текстом кнопки выглядела бы чужой. */
+.dk-td-num, .dk-table .dk-td-num,
+.dk-rank__v, .dk-bar__v, .dk-uptime__v, .dk-map__val { font-family: var(--font-num); }
+
+/* Крупное одиночное число — пропорциональными цифрами: у табличной единицы
+   широкие боковые поля, чтобы встать в колонку, и в числе «17» появляется
+   зазор, из-за которого оно читается как два числа. */
+.dk-metric, .dk-metric-lg, .dk-metric-xl, .dk-hero__n { font-variant-numeric: proportional-nums; }
+
+
+/* Вводный абзац. Ширина ограничена: строка длиннее 62 знаков теряет читателя
+   на обратном пути к началу следующей. */
+.dk-sub {
+  font: var(--type-body);
+  color: var(--ink-2);
+  max-width: 62ch;
+  margin-top: var(--space-3);
+}
+
+.dk-link { color: var(--link); text-underline-offset: 2px; }
+

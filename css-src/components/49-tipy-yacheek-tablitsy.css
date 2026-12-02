@@ -1,0 +1,122 @@
+/* --- типы ячеек таблицы ----------------------------------------------------
+   Таблица из одного текста — это список, а не таблица. Рабочая строка несёт
+   пять разных вещей, и у каждой своя форма.
+
+   ДЕЙСТВИЯ НЕ ПРЯЧУТСЯ ПОД НАВЕДЕНИЕ. Это самый распространённый приём в
+   админках и самая дорогая ошибка: на тачскрине наведения нет вовсе, а с
+   клавиатуры спрятанное действие не найти. Кнопки стоят всегда — приглушённо,
+   пока строка не под курсором.                                               */
+
+/* Колонка выбора — 48 px числом, вместе с полями (border-box).
+   Было «width: 1%, по содержимому», но раскладка таблицы фиксированная, и
+   содержимое она не читает: 1% от 860 давал колонку в 19–24 px при флажке в
+   18. Флажок упирался в соседнюю колонку, на таче его зона накрывала кнопку
+   сортировки соседа, а в закреплённой таблице вторая колонка вставала на
+   48 px от края — и в щель между ними было видно уезжающие ячейки.
+   Цена: проценты у остальных колонок теперь делят не всю ширину, а всю без
+   48 px; в сумме 100% они снова сожмут эту колонку — пиши не больше 94. */
+.dk-table .dk-td-pick,
+.dk-table .dk-th-pick {
+  box-sizing: border-box;
+  width: 48px;
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+/* Выбранная строка отмечена серым оттенком, а флажок — галочкой: одного
+   цвета мало, его видят не все. Оттенок не акцентом: в строке таблицы стоят
+   данные, в том числе цветные статусы, и заливка не должна спорить с ними.
+   При наведении оттенок кладётся вторым слоем — строка темнеет ступенью. */
+.dk-table tbody tr[aria-selected="true"] > td { background: var(--control-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-table tbody tr[aria-selected="true"]:hover > td {
+    background: linear-gradient(var(--control-soft), var(--control-soft)), var(--control-soft);
+  }
+}
+
+
+/* Главная ячейка: значок или аватар, название и подпись под ним. Подпись —
+   это «где и когда»; без неё в строку лезет ещё одна колонка, а их и так
+   больше, чем помещается. */
+.dk-td-main { display: flex; align-items: center; gap: var(--gap-tight); min-width: 0; }
+
+.dk-td-main__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 16%, transparent);
+  color: var(--accent, var(--brand));
+}
+
+.dk-td-main__text { display: flex; flex-direction: column; min-width: 0; }
+.dk-td-main__name { color: var(--ink); overflow-wrap: anywhere;  white-space: normal; }
+.dk-td-main__sub { font-size: var(--text-caption); color: var(--ink-3); }
+
+/* Полоса в ячейке. Число рядом обязательно: полоса без числа читается как
+   «примерно половина» и не годится там, где решают по цифре. */
+.dk-td-bar { min-width: 140px; }
+.dk-td-bar .dk-progress__track { height: 6px; }
+
+/* Действия строки. Приглушены, пока строка не под курсором и не в фокусе, —
+   но занимают своё место всегда, поэтому строка не дёргается. */
+.dk-table .dk-td-act,
+.dk-table .dk-th-act { width: 1%; white-space: nowrap; text-align: right; }
+
+.dk-td-act__box { display: inline-flex; gap: var(--space-2); opacity: .55; transition: opacity var(--duration-fast); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-table tbody tr:hover .dk-td-act__box,
+  .dk-td-act__box:focus-within { opacity: 1; }
+}
+
+
+/* Сортируемая шапка. Стрелка показывает направление, а не просто «здесь можно
+   сортировать»: направление — это половина ответа на вопрос, что перед тобой. */
+.dk-th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+@media (max-width: 767px) {
+  .dk-table--cards > thead .dk-th-sort {
+    box-sizing: border-box;
+    min-height: var(--control-sm);
+    padding: var(--control-pad-sm);
+    margin: 0;
+    border-radius: var(--radius-xs);
+  }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  .dk-table--cards > thead .dk-th-sort { min-width: var(--control-lg); min-height: var(--control-lg); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-th-sort:hover { color: var(--ink); }
+}
+
+.dk-th-sort:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); border-radius: var(--radius-xs); }
+
+.dk-th-sort .dk-i { opacity: 0; transition: opacity var(--duration-fast), transform var(--duration-fast); }
+@media (hover: hover) and (pointer: fine) {
+  .dk-th-sort:hover .dk-i { opacity: .5; }
+}
+
+
+[aria-sort="ascending"] .dk-th-sort,
+[aria-sort="descending"] .dk-th-sort { color: var(--ink); }
+
+[aria-sort="ascending"] .dk-th-sort .dk-i,
+[aria-sort="descending"] .dk-th-sort .dk-i { opacity: 1; }
+
+[aria-sort="descending"] .dk-th-sort .dk-i { transform: rotate(180deg); }
+

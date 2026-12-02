@@ -1,0 +1,57 @@
+/* --- ранжированный список -------------------------------------------------
+   Строки разделяются наведением и ритмом, не линейками.                     */
+
+.dk-rank { display: flex; flex-direction: column; min-height: 0; overflow: auto; }
+
+.dk-rank__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.dk-rank__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  width: 100%;
+  transition: background var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-rank__row:hover { background: var(--surface-2); }
+}
+
+
+.dk-rank__i {
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+  min-width: 2ch;
+}
+
+.dk-rank__name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-body);
+  overflow-wrap: anywhere;
+  
+  white-space: normal;
+}
+
+.dk-rank__v {
+  font-size: var(--text-body);
+  font-weight: var(--weight-ui-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--ink));
+  flex: none;
+}
+

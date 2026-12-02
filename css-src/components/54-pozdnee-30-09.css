@@ -1,0 +1,32 @@
+/* 30.09 · спокойный точный рабочий инструмент. Плотность — явный выбор
+   шаблона, а не случайная высота карточек. */
+.dk-car--list .dk-car__track { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+.dk-car--list .dk-car__item { flex: 1 1 40%; width: auto; max-width: none; }
+.dk-car--list :is(.dk-car__pos, .dk-car__nav, .dk-car__dots) { display: none; }
+.dk-region-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-tight); margin-bottom: var(--grid-gap); }
+.dk-region-tools .dk-search { flex: 1 1 50%; min-width: 0; height:var(--control-md); padding: 0; border:0; background:var(--surface-2); border-radius:var(--radius-md); }
+.dk-region-tools .dk-search__input { width:100%; height:100%; font:var(--type-body); }
+.dk-region-tools .dk-search__icon{ width:16px; height:16px; }
+.dk-region-tools > div { min-width: 0; max-width: 100%; }
+.dk-region-tools .dk-select { max-width: 100%; }
+.dk-region-tools .dk-select__trigger { height: auto; min-height: var(--control-md); }
+.dk-region-result { margin: 0 0 var(--space-6); color: var(--ink-2); font: var(--type-body); }
+.dk-details { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-group); }
+.dk-details dt { color: var(--ink-2); }
+.dk-details dd { margin: 0; font-weight: var(--weight-ui-strong); }
+.dk-data-summary { margin-top: var(--space-5); }
+.dk-data-summary summary { box-sizing: border-box; min-height: var(--control-md); cursor: pointer; color: var(--ink-2); padding: var(--space-4); border-radius:var(--radius-md); }
+.dk-data-summary summary:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
+.dk-widget:has(> .dk-tile__head) { height: 100%; box-sizing: border-box; }
+@media (max-width: 767px) {
+  .dk-car--list .dk-car__item { flex-basis: 100%; }
+  .dk-hero { padding: var(--space-6); gap: var(--gap-tight); }
+  .dk-hero__n { font: var(--type-metric-xl); }
+  .dk-hero .dk-trend { margin-bottom: 0; }
+  .dk-region-tools .dk-search { flex-basis: 100%; }
+}
+
+@media (max-width: 767px) {
+  .dk-grid--metrics > .dk-col--half { grid-column: span 2; }
+}
+

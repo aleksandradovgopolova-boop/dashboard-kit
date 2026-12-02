@@ -1,0 +1,31 @@
+/* Компактная лента событий: пять колонок и семантические подложки без обводок. */
+.dk-table--events { --table-min: 520px; table-layout: fixed; font: var(--type-table-compact); }
+.dk-table--events th { font: inherit; text-transform: none; letter-spacing: normal; padding: var(--space-4); }
+.dk-table--events td { padding: var(--space-4); overflow-wrap: normal; }
+.dk-table--events th:nth-child(1) { width: 9%; }
+.dk-table--events th:nth-child(2) { width: 31%; }
+.dk-table--events th:nth-child(3) { width: 23%; }
+.dk-table--events th:nth-child(4) { width: 20%; }
+.dk-table--events th:nth-child(5) { width: 17%; }
+.dk-table--events .dk-td-main { gap: var(--space-3); }
+.dk-table--events .dk-td-main__icon { width: 26px; height: 26px; border-radius: var(--radius-sm); }
+.dk-table--events tbody tr { --accent: var(--ink-2); }
+.dk-table--events tr:has(.dk-status--crit) { --accent: var(--crit-ink); }
+.dk-table--events tr:has(.dk-status--high) { --accent: var(--high-ink); }
+.dk-table--events tr:has(.dk-status--calm) { --accent: var(--calm-ink); }
+.dk-table--events .dk-status { font: inherit; color: var(--accent, var(--ink)); background: color-mix(in srgb, var(--accent, var(--ink)) 9%, var(--surface)); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+/* Статус таблицы читается как метка: цвет + значок + текст. */
+.dk-table .dk-status {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--status-color, var(--ink-3)) 9%, transparent);
+  flex-wrap: nowrap;
+}
+/* Короткий статус переносится по словам, сохраняя значок рядом с текстом. */
+.dk-table .dk-status { min-width: min-content; }
+.dk-table .dk-status > span { min-width: min-content; overflow-wrap: normal; word-break: normal; }
+.dk-table--events td.dk-td-num { color: var(--accent, var(--ink)); white-space: nowrap; }
+.dk-table--events td:first-child, .dk-table--events td:nth-child(3) { color: var(--ink-2); }
+
+@media (min-width: 768px) { .dk-table--events { --table-min: 0; } }
+

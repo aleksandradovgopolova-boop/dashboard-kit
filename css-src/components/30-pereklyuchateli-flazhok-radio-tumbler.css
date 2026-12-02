@@ -1,0 +1,108 @@
+/* --- переключатели: флажок, радио, тумблер --------------------------------
+   Три разных элемента, и путать их нельзя — они обещают разное поведение:
+
+     ФЛАЖОК   независимое «да/нет», можно отметить несколько.
+              Применяется по кнопке: человек отмечает несколько и подтверждает.
+
+     РАДИО    взаимоисключающий выбор из 2–5 вариантов, все видны сразу.
+              Больше пяти — это выпадающий список, а не радио.
+              Снять выбор нельзя: если «ничего» допустимо, нужен такой вариант.
+
+     ТУМБЛЕР  срабатывает СРАЗУ, без подтверждения. Только для режимов:
+              «показывать события», «тёмная тема».
+              Тумблер в форме, которую надо сохранять, — обман: человек
+              переключил и ушёл, а ничего не сохранилось.
+
+   Подпись всегда кликабельна: попасть в квадратик 16 пикселей тяжело,
+   а в строку с текстом — легко.                                              */
+
+.dk-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  min-height: var(--control-md);
+  cursor: pointer;
+  color: var(--ink);
+  font: var(--type-body);
+  user-select: none;
+}
+
+.dk-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.dk-check__box {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  background: var(--surface-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--control-on-ink);
+  transition: background var(--duration-fast);
+}
+
+.dk-check__box .dk-i { width: 14px; height: 14px; opacity: 0; }
+
+.dk-check input:checked + .dk-check__box { background: var(--control-on); }
+.dk-check input:checked + .dk-check__box .dk-i { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .dk-check:hover .dk-check__box { background: color-mix(in srgb, var(--control-on) 30%, var(--surface-3)); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dk-check input:checked:hover + .dk-check__box { background: var(--control-on-hover); }
+}
+
+.dk-check input:focus-visible + .dk-check__box { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+.dk-check input:disabled + .dk-check__box { opacity: .45; }
+.dk-check:has(input:disabled) { cursor: not-allowed; color: var(--ink-3); }
+
+/* Частично отмеченное: «выбрано не всё» в шапке списка. Черта, а не галочка —
+   галочка означала бы «все», и это было бы неправдой. */
+.dk-check__box--mixed { background: var(--control-on); }
+.dk-check__box--mixed .dk-i { opacity: 1; }
+
+/* Радио — круглое. Форма отличается от флажка не ради красоты: она и говорит
+   человеку, что выбрать можно только одно. */
+.dk-check--radio .dk-check__box { border-radius: var(--radius-full); }
+.dk-check--radio .dk-check__box .dk-i { display: none; }
+.dk-check--radio .dk-check__box::after {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--control-on-ink);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+.dk-check--radio input:checked + .dk-check__box::after { opacity: 1; }
+
+/* Тумблер */
+.dk-switch { display: inline-flex; align-items: center; gap: var(--gap-inline); cursor: pointer; min-height: var(--control-md); }
+.dk-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.dk-switch__track {
+  width: 40px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  padding: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  transition: background var(--duration-fast);
+}
+
+.dk-switch__knob {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--ink-2);
+  transition: transform var(--duration-fast), background var(--duration-fast);
+}
+
+.dk-switch input:checked + .dk-switch__track { background: var(--control-on); }
+.dk-switch input:checked + .dk-switch__track .dk-switch__knob { transform: translateX(18px); background: var(--control-on-ink); }
+.dk-switch input:focus-visible + .dk-switch__track { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset); }
+.dk-switch input:disabled + .dk-switch__track { opacity: .45; }
+

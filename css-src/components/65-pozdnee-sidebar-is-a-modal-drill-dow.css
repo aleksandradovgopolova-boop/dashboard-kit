@@ -1,0 +1,58 @@
+/* Sidebar is a modal drill-down on narrow screens, with the same focus model. */
+.dk-modal.dk-sidebar { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(480px, 100%); max-width: 100%; border-radius: 0; }
+@media (pointer: coarse) { .dk-breadcrumbs a { min-height: 44px; } }
+
+.dk-density { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.dk-density select, .dk-saved-views input { font: var(--type-body); color: var(--ink); background: var(--surface-2); border: 0; border-radius: var(--radius-sm); padding: var(--space-3); min-height: var(--control-md); }
+.dk-saved-views { display: grid; gap: var(--space-4); }
+.dk-saved-views label { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.dk-saved-views ul { list-style: none; padding: 0; }
+.dk-saved-views li { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.dk-fullscreen { position: fixed; inset: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; padding: var(--page-pad); background: var(--bg); color: var(--ink); overflow: auto; }
+.dk-root [data-density="compact"] .dk-widget,
+.dk-root[data-density="compact"] .dk-widget { padding: var(--space-4); }
+.dk-root[data-density="compact"] .dk-table td,
+.dk-root[data-density="compact"] .dk-table th { padding-block: var(--space-2); }
+.dk-root[data-density="compact"] .dk-list__row { padding-block: var(--space-2); }
+@media (pointer: coarse) {
+  .dk-density select, .dk-saved-views input { min-height: 44px; font-size: var(--text-title); }
+  .dk-root[data-density="compact"] .dk-list__row { min-height: 44px; }
+}
+
+.dk-tree-select { display: grid; gap: var(--space-3); }
+.dk-tree-select input, .dk-layout-editor select { font: var(--type-body); color: var(--ink); background: var(--surface-2); border: 0; padding: var(--space-3); border-radius: var(--radius-sm); min-height: var(--control-md); }
+.dk-tree { max-height: 480px; overflow: auto; }
+.dk-tree__item { min-height: var(--control-md); display: flex; align-items: center; padding: var(--space-2); cursor: pointer; }
+.dk-tree__item:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: calc(-1 * var(--focus-width)); }
+.dk-tree__item[aria-disabled="true"] { color: var(--ink-3); cursor: default; }
+.dk-layout-editor ul { list-style: none; padding: 0; }
+.dk-layout-editor li { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-block: var(--space-4); }
+.dk-layout-editor label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+@media (pointer: coarse) { .dk-tree__item, .dk-tree-select input, .dk-layout-editor select { min-height: 44px; font-size: var(--text-title); } }
+.dk-export { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.dk-tree__expand { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--control-md); min-height: var(--control-md); }
+@media (pointer: coarse) { .dk-tree__expand { width: 44px; min-height: 44px; } }
+/* Чекбокс узла дерева — нормальная иконка кита в рамке-боксе, а не текстовый
+   глиф (☑/◩/☐). Состояние берётся из data-state; выбранное — нейтральная
+   заливка --control-on (не акцент), как у сегмента. */
+.dk-tree__check { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; margin-right: var(--space-3); border-radius: var(--radius-xs); background: var(--surface-2); color: var(--control-on-ink); }
+.dk-tree__check[data-state="true"], .dk-tree__check[data-state="mixed"] { background: var(--control-on); }
+.dk-tree__check .dk-i { width: 14px; height: 14px; }
+.dk-root [hidden] { display: none !important; }
+.dk-root .dk-trend { white-space: normal; max-width: 100%; min-width: 0; height: auto; flex-wrap: wrap; overflow-wrap: anywhere; }
+.dk-uptime__name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.dk-uptime__v { width: auto; min-width: 44px; }
+.dk-fullscreen { padding-top: max(var(--page-pad), env(safe-area-inset-top, 0px)); padding-bottom: max(var(--page-pad), env(safe-area-inset-bottom, 0px)); padding-left: max(var(--page-pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--page-pad), env(safe-area-inset-right, 0px)); }
+.dk-modal.dk-sidebar { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.dk-tree-select { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.dk-tree-select input { width: 100%; min-width: 0; }
+.dk-tree__item { overflow-wrap: anywhere; }
+.dk-saved-views input { min-width: 0; max-width: 100%; }
+.dk-saved-views { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.dk-saved-views .dk-btn, .dk-layout-editor .dk-btn, .dk-export .dk-btn { white-space: normal; height: auto; min-height: var(--control-md); max-width: 100%; overflow-wrap: anywhere; }
+.dk-cal__agenda { display: grid; gap: var(--space-4); }
+.dk-cal__agenda ul { list-style: none; padding: 0; margin: var(--space-2) 0; }
+.dk-cal__agenda li { margin-bottom: var(--space-2); }
+.dk-cal__agenda .dk-btn { white-space: normal; height: auto; min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.dk-root .dk-status { white-space: normal; min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+

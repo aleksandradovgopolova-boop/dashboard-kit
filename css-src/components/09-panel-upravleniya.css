@@ -1,0 +1,25 @@
+/* --- панель управления ---------------------------------------------------- */
+
+.dk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.dk-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Строка фильтров на доске, а не в панели, стояла вплотную к первому блоку:
+   сверху отступ у неё был, снизу — ноль, и пилюля периода касалась плитки
+   (замер 29.09: 0 px). В панели строка — последний ребёнок, и лишнего поля
+   там не появится. */
+.dk-toolbar:not(:last-child) { margin-bottom: var(--gap-section); }
+

@@ -1,0 +1,8 @@
+/* Подсказка остаётся с заголовком и выравнивается с текстом. */
+.dk-widget__title:has(> .dk-widget__hint) { display: flex; align-items: center; gap: var(--gap-inline); }
+.dk-widget__title:has(> .dk-widget__hint) > span:first-child { min-width: 0; }
+.dk-wrap--monitor .dk-tile__row > .dk-trend {
+  min-height: var(--space-8);
+  box-sizing: border-box;
+}
+

@@ -1,0 +1,96 @@
+/* --- модальное окно -------------------------------------------------------
+   Собрано на нативном <dialog>. Это осознанный выбор, обратный тому, что мы
+   сделали с фильтром: там нативный <select> не умел ничего из нужного и его
+   пришлось писать самим. Здесь наоборот — платформа даёт бесплатно ровно то,
+   что своими руками делается неделю и всё равно с ошибками: ловушку фокуса,
+   Escape, недоступность содержимого под окном для скринридера и возврат
+   фокуса на кнопку, которая окно открыла.
+
+   Кнопки внутри стоят в <form method="dialog">: тогда закрытие тоже работает
+   без нашего кода, а нажатая кнопка приходит в returnValue.
+
+   ---------------------------------------------------------------------------
+   КОГДА МОДАЛКА. Только для решения, которое нельзя отложить: подтвердить
+   необратимое, ответить на вопрос, без ответа на который дальше нельзя.
+   Модалка останавливает работу целиком — это её смысл и её цена. Всё, что
+   можно сделать не останавливая, делается панелью, страницей или всплывающим
+   слоем.
+
+   ЩЕЛЧОК ПО ПОДЛОЖКЕ НЕ ЗАКРЫВАЕТ. Промах мимо окна — обычное дело, а потеря
+   введённого из-за промаха — нет. Закрывают Escape и крестик.                */
+
+.dk-modal {
+  width: min(560px, calc(100vw - var(--space-8) * 2));
+  max-height: calc(100dvh - var(--space-9) * 2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--elev-overlay);
+  font: var(--type-body);
+  overflow: hidden;
+}
+
+.dk-modal--wide { width: min(880px, calc(100vw - var(--space-8) * 2)); }
+
+.dk-modal::backdrop { background: var(--scrim); }
+
+/* Страница под открытым окном не прокручивается: иначе человек уводит фон
+   из-под модалки и теряет то, к чему она относилась. */
+/* Прокрутка под открытым окном. Правило трогает корень документа — то есть
+   вещь, которая киту не принадлежит, — поэтому оно ограничено случаем, когда
+   кит владеет страницей целиком (.dk-page). Встроенному киту блокировать
+   прокрутку чужого приложения нельзя: хозяин может прокручивать не документ,
+   а свой контейнер, и наше overflow: hidden просто ничего не даст, зато
+   сломает то, что хозяин делает сам. */
+html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
+
+.dk-modal__form { display: flex; flex-direction: column; max-height: inherit; }
+
+.dk-modal__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-group);
+  padding: var(--pad-widget);
+}
+
+/* Заголовок модалки — единственное место в интерфейсе, где вопрос уместен:
+   решение принимает человек, и вопрос задан ему. Заголовок виджета вопросом
+   быть не может — виджет ничего не спрашивает. */
+.dk-modal__close { flex: none; margin-inline-start: auto; }
+.dk-modal__body:last-child { padding-bottom: var(--pad-widget); }
+
+.dk-modal__title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font: var(--type-h2);
+  letter-spacing: var(--type-h2-track);
+  color: var(--ink);
+}
+
+.dk-modal__body {
+  padding: var(--pad-widget);
+  overflow-y: auto;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+
+.dk-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--gap-tight);
+  padding: var(--pad-widget);
+}
+
+/* На узком экране кнопки встают в столбик и растягиваются: две кнопки в ряд
+   на 360 пикселях промахиваются пальцем. Основное действие сверху. */
+@media (max-width: 767px) {
+  .dk-modal { width: calc(100vw - var(--space-6) * 2); }
+  .dk-modal__foot { flex-direction: column-reverse; }
+  .dk-modal__foot .dk-btn { width: 100%; justify-content: center; }
+}
+

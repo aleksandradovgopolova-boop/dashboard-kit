@@ -1,0 +1,143 @@
+/* --- календарь ------------------------------------------------------------
+   Два вида на одних данных: месяц и неделя с часами.
+
+   Событие длиннее дня рисуется ОДНОЙ полосой поперёк недели, а не повторяется
+   в каждом дне. Повторённое имя читается как несколько разных работ: «Ремонт
+   теплотрассы» четыре дня подряд выглядит как четыре ремонта. Поэтому день —
+   это фон на всю высоту строки, а события лежат поверх него дорожками.       */
+
+.dk-cal { display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
+
+.dk-cal__head { display: flex; align-items: center; gap: var(--gap-tight); flex-wrap: wrap; }
+
+.dk-cal__month {
+  flex: 1 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  font: var(--type-h3);
+  letter-spacing: var(--type-h3-track);
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+.dk-cal__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.dk-cal__wd {
+  font: var(--type-overline);
+  letter-spacing: var(--type-overline-track);
+  color: var(--ink-3);
+  text-align: center;
+  padding: var(--space-2) 0;
+}
+
+.dk-cal__grid { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Строка недели. Первая строка сетки — числа, дальше по строке на дорожку,
+   последняя забирает остаток высоты. */
+.dk-cal__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 24px) repeat(var(--lanes, 1), minmax(0, 1fr)) minmax(0, 1fr);
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.dk-cal__day {
+  grid-row: 1 / -1;
+  aspect-ratio: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-cal__day:hover { background: var(--surface-3); }
+}
+
+.dk-cal__day:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
+.dk-cal__day[aria-selected="true"] { background: var(--control-soft); }
+
+/* Дни соседних месяцев показываем, но приглушаем: без них неделя рвётся, а с
+   ними видно, что месяц начался не в понедельник. */
+.dk-cal__day[data-other="true"] { background: none; }
+.dk-cal__day[data-other="true"] .dk-cal__n { color: var(--ink-3); }
+
+.dk-cal__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  border-radius: var(--radius-full);
+}
+
+/* Сегодня отмечено заливкой, а не только цветом цифры. */
+.dk-cal__day[data-today="true"] .dk-cal__n,
+.dk-cal__wd--day[data-today="true"] .dk-cal__n {
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: var(--weight-ui-strong);
+}
+
+/* Полоса события. Цвет приходит из --accent и означает вид работы. */
+.dk-cal__e {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0 var(--space-2);
+  padding:var(--space-1);
+  font: inherit;
+  font-size: var(--text-caption);
+  line-height: 18px;
+  text-align: left;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 22%, transparent);
+  border: 0;
+  border-left: 2px solid var(--accent, var(--brand));
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-cal__e:hover { background: color-mix(in srgb, var(--accent, var(--brand)) 34%, transparent); }
+}
+
+.dk-cal__e:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
+
+/* Работа, начавшаяся до этой недели или кончающаяся после неё: срезанный край
+   говорит, что полоса продолжается, а не что работа началась в понедельник. */
+.dk-cal__e[data-headless="true"] {
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: 0;
+}
+
+.dk-cal__e[data-tailless="true"] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-right: 0;
+}
+
+/* Остаток называем числом, а не прячем. */
+.dk-cal__more {
+  margin-top: auto;
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+

@@ -1,0 +1,63 @@
+/* --- фильтр-чип со свотчем и счётчиком ------------------------------------
+   Ряд «Все 89 · Высокий 23 · Средний 27 …» служит и легендой, и фильтром.
+   Выбранное состояние показывается заливкой своего цвета, а не рамкой.
+   Цвет приходит снаружи через --swatch: компонент не знает, что такое «риск». */
+
+.dk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.dk-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-md);
+  padding: var(--control-pad-md);
+  font-size: var(--text-caption);
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-lg:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+
+/* Размеры — те же, что у кнопки: фильтр стоит с кнопками в одном ряду, и
+   разнобой по высоте виден сразу. По умолчанию M. */
+.dk-lg--sm { height: var(--control-sm); padding: var(--control-pad-sm); }
+.dk-lg--sm .dk-lg__sw { width: 6px; height: 6px; }
+.dk-lg--lg { height: var(--control-lg); padding: var(--control-pad-lg); font-size: var(--text-body); }
+.dk-lg--lg .dk-lg__sw { width: 10px; height: 10px; }
+
+.dk-lg[aria-pressed="true"],
+.dk-lg.is-on {
+  color: var(--ink);
+  /* Чип без своего цвета («Все») — это не категория данных, а чистое
+     управление, и выбранным он становится серым, как любое управление.
+     Раньше запасным цветом стоял акцент: «Все» горел синим рядом с
+     категориями, у которых цвет настоящий. Проверка ТИШИНА такое пропускала —
+     она разрешает акцент как цвет данных по умолчанию, а здесь данных нет. */
+  background: color-mix(in srgb, var(--swatch, var(--control-on)) 22%, transparent);
+}
+
+.dk-lg__sw {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--swatch, var(--ink-3));
+  flex: none;
+}
+
+.dk-lg__n {
+  font-weight: var(--weight-ui-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--swatch, var(--ink));
+}
+

@@ -1,0 +1,12 @@
+/* Обзорная сводка: одинаковая высота KPI и главной карточки в ряду. */
+.dk-grid--metrics { grid-auto-rows: 1fr; height: 100%; align-items: stretch; }
+.dk-grid:has(> .dk-col--half > .dk-grid--metrics) { align-items: stretch; }
+.dk-grid:has(> .dk-col--half > .dk-grid--metrics) > .dk-col--half > .dk-hero { height: 100%; box-sizing: border-box; }
+.dk-banner--crit { background: var(--surface); }
+.dk-table td .dk-btn { white-space: normal; text-align: left; height: auto; min-height: var(--control-sm); }
+
+@media (max-width: 767px) {
+  .dk-banner:has(> .dk-btn) .dk-banner__text { flex-basis: calc(100% - var(--space-9)); }
+  .dk-banner > .dk-btn { margin: 0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+}
+
