@@ -488,11 +488,14 @@
     });
     megaRail.querySelectorAll('.sc-nav__home').forEach(function (a) { if (selected || !overview) a.removeAttribute('aria-current'); else a.setAttribute('aria-current','page'); });
     main.classList.toggle('sc-article', !!selected);
-    document.title = (selected ? selected.querySelector('h1').textContent.replace(/#$/, '').trim() : 'Обзор') + ' · dashboard-kit';
+    document.title = (selected ? Array.prototype.filter.call(selected.querySelector('h1').childNodes, function (n) { return !(n.classList && n.classList.contains('sc-doc-emoji')); }).map(function (n) { return n.textContent; }).join('').replace(/#$/, '').trim() : (showcase ? 'Дизайн-система' : 'Обзор')) + ' · dashboard-kit';
     if (selected) { var destination = guidePanels.length ? selected.querySelector('h1') : (target && target !== selected ? target : selected.querySelector('h1')); destination.scrollIntoView({block:'start'}); destination.setAttribute('tabindex','-1'); destination.focus({preventScroll:true}); }
     else window.scrollTo(0, 0);
   }
   if (articleRouter) { window.addEventListener('hashchange', showArticle); showArticle(); }
+  // Снимает предварительное скрытие статей обзора (docs.css): до этой строки
+  // браузер не успевает показать все разделы подряд.
+  document.body.classList.add('sc-routed');
 
   /* Текущий раздел — тот, чей заголовок последним прошёл под шапку. Считается
      по положению, а не по «виден ли раздел»: длинный раздел виден долго, и

@@ -234,7 +234,7 @@ def build() -> dict[str, str]:
         text += '\n## С чем сочетать\n\n' + '\n'.join('- [' + label + '](' + href + ') — ' + desc for href, label, desc in p['related']) + '\n'
         out[f"component-{p['slug']}.md"] = "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
     from docs_guide import render as render_guide
-    out["index.html"] = render_guide(pages, render)
+    out["index.html"] = render_guide([dict(p, emoji=PAGE_EMOJI[p["slug"]]) for p in pages], render)
     index = [{"slug": p["slug"], "title": p["title"], "group": p["group"], "description": p["purpose"]} for p in pages]
     out["js/docs-index.js"] = (
         "/* СОБРАНО tools/build-component-pages.py — указатель страниц компонентов для\n"
