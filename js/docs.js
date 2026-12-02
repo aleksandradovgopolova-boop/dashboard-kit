@@ -493,6 +493,9 @@
     else window.scrollTo(0, 0);
   }
   if (articleRouter) { window.addEventListener('hashchange', showArticle); showArticle(); }
+  // Снимает предварительное скрытие статей обзора (docs.css): до этой строки
+  // браузер не успевает показать все разделы подряд.
+  document.body.classList.add('sc-routed');
 
   /* Текущий раздел — тот, чей заголовок последним прошёл под шапку. Считается
      по положению, а не по «виден ли раздел»: длинный раздел виден долго, и

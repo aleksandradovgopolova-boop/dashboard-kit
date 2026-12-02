@@ -44,9 +44,12 @@
   backdrop-filter: none;
 }
 
-/* Шапки продолжают тот же материал; всплывающие слои плотнее ради текста. */
+/* Шапки продолжают тот же материал; всплывающие слои плотнее ради текста.
+   Размытия у шапок нет, поэтому полупрозрачная поверхность ложится на
+   непрозрачный фон страницы: иначе прокручиваемый текст просвечивает
+   сквозь закреплённую шапку и нижнее меню. */
 .dk-glass :is(.dk-side, .dk-top, .dk-tabbar, .sc-bar, .sc-nav, .gr-topbar) {
-  background: var(--glass-sheen), var(--glass-surface);
+  background: var(--glass-sheen), linear-gradient(var(--glass-surface), var(--glass-surface)), var(--bg);
   border-color: var(--glass-edge-soft);
   box-shadow: var(--glass-control-shadow);
   -webkit-backdrop-filter: none;

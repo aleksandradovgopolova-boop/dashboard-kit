@@ -715,3 +715,9 @@
 .sc-docs.dk-glass .sc-bar .sc-search-trigger{ justify-content:center; }
 
 @media(max-width:859px){ .sc-docs{ --page-pad:var(--space-6); } }
+
+/* Обзор: статьи до первого прохода маршрутизатора (docs.js, defer) скрыты,
+   иначе при загрузке на секунду видны все разделы подряд и голый список
+   примеров. data-style ставит dk-theme.js синхронно, поэтому без JavaScript
+   правило не срабатывает и все разделы остаются доступными. */
+html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-sec{ display:none; }
