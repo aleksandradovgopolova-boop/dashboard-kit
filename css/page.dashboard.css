@@ -142,3 +142,10 @@
 @media (min-width: 1200px) {
   #d-dashboard #d-country-charts .dk-widget__head { min-height: 0; }
 }
+
+/* 02.12.2026: пороги стоят в строке категории («Высокий ≥78»), а не
+   отдельным блоком, повторяющим названия. На узком экране число идёт
+   сразу за подписью — раньше колонка 1fr отрывала его в дальний угол. */
+@media (max-width: 767px) {
+  #d-dashboard #d-risk-keys .dk-key { grid-template-columns: auto auto auto; justify-content: start; }
+}
