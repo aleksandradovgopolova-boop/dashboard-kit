@@ -513,7 +513,7 @@
         var shot = document.createElement('span'); shot.className = 'sc-gallery__shot';
         (m.themes || ['dark', 'light']).forEach(function (theme) {
           var img = document.createElement('img');
-          img.src = 'assets/previews/' + slug + '-' + theme + '.png'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+          img.srcset = 'assets/previews/' + slug + '-' + theme + '.png ' + (m.density || 1) + 'x'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
           img.setAttribute('data-shot-theme', theme);
           shot.appendChild(img);
         });
