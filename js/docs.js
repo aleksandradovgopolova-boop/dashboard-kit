@@ -497,6 +497,29 @@
   // браузер не успевает показать все разделы подряд.
   document.body.classList.add('sc-routed');
 
+  // Снимки примеров в галерее каталога. Их делает публикация на Pages
+  // (tools/capture-previews.mjs); локально и до первой публикации снимков
+  // нет — запрос молча не находит manifest.json, остаются значки.
+  var gallery = overview && document.querySelector('#catalog .sc-gallery');
+  if (gallery && window.fetch) {
+    fetch('assets/previews/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+      if (!m || !Array.isArray(m.slugs)) return;
+      var have = {}; m.slugs.forEach(function (s) { have[s] = true; });
+      document.querySelectorAll('#catalog .sc-gallery__card').forEach(function (card) {
+        var slug = (card.getAttribute('href') || '').replace(/^component-|\.html$/g, '');
+        if (!have[slug]) return;
+        var shot = document.createElement('span'); shot.className = 'sc-gallery__shot';
+        (m.themes || ['dark', 'light']).forEach(function (theme) {
+          var img = document.createElement('img');
+          img.src = 'assets/previews/' + slug + '-' + theme + '.png'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+          img.setAttribute('data-shot-theme', theme);
+          shot.appendChild(img);
+        });
+        card.insertBefore(shot, card.firstChild); card.classList.add('sc-gallery__card--shot');
+      });
+    }).catch(function () {});
+  }
+
   /* Текущий раздел — тот, чей заголовок последним прошёл под шапку. Считается
      по положению, а не по «виден ли раздел»: длинный раздел виден долго, и
      подсветка прыгала бы между ним и соседом. */

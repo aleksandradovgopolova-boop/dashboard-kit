@@ -25,6 +25,11 @@ jobs:
         env:
           DK_EVIDENCE_DIR: artifacts
         run: python3 tools/test.py
+      - name: Снимки примеров для галереи
+        # Тот же скрипт, что при публикации на Pages; снимки уходят в артефакт прогона.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node tools/capture-previews.mjs --out artifacts/previews
       - name: Проверка протокола MCP
         run: |
           python3 -m pip install -r tools/mcp-requirements.txt
