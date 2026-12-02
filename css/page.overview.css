@@ -99,3 +99,8 @@
 .sc-guide .sc-overview-steps li > .sc-step-emoji{ width:auto; height:auto; font:var(--type-h2); }
 .sc-guide .sc-overview-steps strong{ margin:0; }
 .sc-overview-section-head .dk-btn{ flex:none; }
+
+/* 02.12.2026: от 680 до 859 px четыре карточки примеров по ~150 px обрезали
+   названия («Мониторинг…»). Ниже раскладки «на один экран» — два столбца. */
+@media(max-width:859px){ .sc-example-cards{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:359px){ .sc-example-cards{ grid-template-columns:minmax(0,1fr); } }

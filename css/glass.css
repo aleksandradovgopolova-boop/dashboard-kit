@@ -44,9 +44,12 @@
   backdrop-filter: none;
 }
 
-/* Шапки продолжают тот же материал; всплывающие слои плотнее ради текста. */
+/* Шапки продолжают тот же материал; всплывающие слои плотнее ради текста.
+   Размытия у шапок нет, поэтому полупрозрачная поверхность ложится на
+   непрозрачный фон страницы: иначе прокручиваемый текст просвечивает
+   сквозь закреплённую шапку и нижнее меню. */
 .dk-glass :is(.dk-side, .dk-top, .dk-tabbar, .sc-bar, .sc-nav, .gr-topbar) {
-  background: var(--glass-sheen), var(--glass-surface);
+  background: var(--glass-sheen), linear-gradient(var(--glass-surface), var(--glass-surface)), var(--bg);
   border-color: var(--glass-edge-soft);
   box-shadow: var(--glass-control-shadow);
   -webkit-backdrop-filter: none;
@@ -455,3 +458,18 @@
 @media(pointer:coarse){
  .dk-root .dk-glass :is(.dk-field,.dk-search) > svg.dk-i,.dk-glass .dk-menu__search > .dk-i{ margin-inline-start:var(--control-pad-lg); }
 }
+
+/* МАТЕРИАЛ ПО УМОЛЧАНИЮ — ПЛОСКИЙ (решение владельца 02.12.2026).
+   dk-glass остаётся общим слоем Graphite: типографика, таблицы, контролы.
+   Без модификатора панели непрозрачные, подложки-картинки и размытия нет —
+   данные читаются контрастнее, примеры выглядят одним продуктом.
+   Матовое стекло со свечением включается явно: dk-glass dk-glass--frost. */
+.dk-glass:not(.dk-glass--frost) {
+  --glass-surface: var(--surface);
+  --glass-background-image: none;
+  --glass-blur: 0px;
+  --glass-blur-sm: 0px;
+  --glass-sheen: none;
+  background-image: none;
+}
+.dk-glass:not(.dk-glass--frost) .dk-widget::before { -webkit-backdrop-filter: none; backdrop-filter: none; }

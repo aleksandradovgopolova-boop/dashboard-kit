@@ -285,20 +285,23 @@
 #fm-dashboard :is(.dk-fchip, .dk-chips__item) { font-weight:var(--weight-ui); border-color:var(--glass-edge-top); }
 #fm-dashboard :is(.dk-fchip__x, .dk-chips__item > .dk-iconbtn) { background:var(--glass-chip); }
 
-/* Quiet tile map: status is a tint, not a wall of coloured buttons. */
+/* Quiet tile map: status is a tint, not a wall of coloured buttons.
+   02.12.2026: прежние 10/20 % в обеих темах почти сливались с фоном —
+   «по плану» и «отстаёт» не различались. Оттенок остаётся спокойным,
+   но статус читается без легенды; «сильно отстаёт» заметно плотнее. */
 #fm-dashboard .dk-map[data-appearance="glass"] .dk-map__tile {
- background:color-mix(in srgb,var(--fill,var(--nodata)) 10%,var(--surface));
- border-color:var(--glass-edge); box-shadow:none;
+ background:color-mix(in srgb,var(--fill,var(--nodata)) 24%,var(--surface));
+ border-color:color-mix(in srgb,var(--fill,var(--nodata)) 45%,var(--glass-edge)); box-shadow:none;
 }
 #fm-dashboard .dk-map[data-appearance="glass"] .dk-map__tile[data-map-status="2"] {
- background:color-mix(in srgb,var(--fill,var(--nodata)) 20%,var(--surface));
- border-color:color-mix(in srgb,var(--fill,var(--nodata)) 25%,var(--glass-edge));
+ background:color-mix(in srgb,var(--fill,var(--nodata)) 46%,var(--surface));
+ border-color:color-mix(in srgb,var(--fill,var(--nodata)) 75%,var(--glass-edge));
 }
 #fm-dashboard #fm-map .dk-map__abbr { font-weight:var(--weight-ui); }
 @media (hover: hover) and (pointer: fine) {
  #fm-dashboard .dk-map[data-appearance="glass"] .dk-map__tile:hover {
-  transform:none; background:color-mix(in srgb,var(--fill,var(--nodata)) 34%,var(--surface-2));
-  border-color:color-mix(in srgb,var(--fill,var(--nodata)) 65%,var(--ink-2));
+  transform:none; background:color-mix(in srgb,var(--fill,var(--nodata)) 58%,var(--surface-2));
+  border-color:color-mix(in srgb,var(--fill,var(--nodata)) 80%,var(--ink-2));
  }
  #fm-dashboard .dk-map__key:not([aria-pressed="true"]):hover { background:var(--glass-hover); border-color:var(--glass-edge-top); color:var(--ink); }
 }
@@ -306,10 +309,8 @@
  #fm-dashboard .dk-map__key { min-height:44px; }
 }
 
-/* Light uses the existing area palette over a clean surface, not grey metal. */
-.dk-root[data-theme="light"] #fm-dashboard .dk-map[data-appearance="glass"] .dk-map__tile {
- background:color-mix(in srgb,var(--fill,var(--nodata)) 12%,var(--surface));
-}
+/* Light uses the existing area palette over a clean surface, not grey metal:
+   доли оттенка общие с тёмной темой (см. выше), отдельного ослабления нет. */
 #fm-dashboard .dk-map__key i { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent); }
 
 /* Equal mini-widget dimensions, including the volume metric. */
@@ -317,7 +318,6 @@
  #fm-dashboard .fm-overview { grid-template-columns:repeat(6,minmax(208px,1fr)); }
 }
 
-.dk-root[data-theme="light"] #fm-dashboard .dk-map[data-appearance="glass"] .dk-map__tile[data-map-status="2"] { background:color-mix(in srgb,var(--fill,var(--nodata)) 20%,var(--surface)); }
 
 /* Filters belong to the top command area, alongside the theme control. */
 #fm-dashboard .fm-topbar__inner { grid-template-columns:auto minmax(0,1fr) auto; gap:var(--space-5); }

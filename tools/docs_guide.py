@@ -25,9 +25,15 @@ def render(pages, component_render):
  patterns = ''.join('<details class="dk-data-summary" id="pattern-'+e(row['id'])+'"><summary>'+e(row['title'])+'</summary><ul class="sc-list">'+''.join('<li>'+e(x)+'</li>' for x in row['rules'])+'</ul><p>Избегать: '+e(row['example_bad'])+'</p><p>Выбирать: '+e(row['example_good'])+'</p><p>Проверка: '+e(row['review'])+'</p><details class="dk-data-summary"><summary>Критерии ревью реализации</summary><p>'+e(', '.join(row['constitution']))+'</p></details><p>'+ ' · '.join('<a href="component-'+e(slug)+'.html">'+e(next(p['title'] for p in pages if p['slug']==slug))+'</a>' for slug in row['components'])+'</p><p><a href="'+e(row['source'])+'">Материал UPROCK</a></p></details>' for row in policy['patterns'])
  guidance = ''.join('<details class="dk-data-summary"><summary>'+e(row['name'])+'</summary><p>'+e(row['apply'])+'</p><p>'+e(row['boundary'])+'</p><p><a href="'+e(row['source'])+'">Публичное описание TypeUI</a></p></details>' for row in policy.get('design_guidance', []))
  catalog = ''
+ # Галерея карточек (02.12.2026) вместо таблицы: значок, название, назначение;
+ # бейдж только у нестабильных и необязательных частей — стабильность по умолчанию.
+ def status_badge(status):
+  if status == 'стабильный': return ''
+  label = 'эксперимент' if status.startswith('эксперимент') else 'необязательный' if 'необязател' in status else status
+  return '<span class="dk-badge sc-gallery__status">'+e(label)+'</span>'
  for group in ['Композиция', 'Управление', 'Фильтры', 'Данные', 'Визуализация', 'Обратная связь', 'Утилиты']:
-  rows = ''.join('<tr><td><a href="component-'+e(p['slug'])+'.html">'+e(p['title'])+'</a></td><td>'+p['purpose']+'</td><td>'+e(p['status'])+'</td></tr>' for p in pages if p['group']==group)
-  catalog += '<h3>'+e(group)+'</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th scope="col">Компонент</th><th scope="col">Назначение</th><th scope="col">Статус</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  cards = ''.join('<li><a class="sc-gallery__card" href="component-'+e(p['slug'])+'.html"><span class="sc-gallery__emoji" aria-hidden="true">'+p.get('emoji','')+'</span><span class="sc-gallery__title">'+e(p['title'])+status_badge(p['status'])+'</span><span class="sc-gallery__purpose">'+p['purpose']+'</span></a></li>' for p in pages if p['group']==group)
+  catalog += '<h3>'+e(group)+'</h3><ul class="sc-gallery" role="list">'+cards+'</ul>'
  foundation = ''
  for p in MP.PARTS:
   use = ''.join('<li>'+e(x)+'</li>' for x in p.get('use_when',[]))
