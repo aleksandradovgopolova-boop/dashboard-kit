@@ -2,7 +2,7 @@
 
 Это статическая библиотека HTML/CSS/JavaScript для сборки дашбордов. Сборки продукта нет; не добавлять фреймворк или зависимости ради подключения AI Ops.
 
-- Источники решений: README.md, DECISIONS.md, DESIGN-UX-ACCESSIBILITY.md, REVIEW.md и HANDOFF.md. Шаблоны AI Ops не заменяют эти документы.
+- Источники решений: README.md, DECISIONS.md (короткий вход; полный журнал — docs/archive/), docs/current-state.md, DESIGN-UX-ACCESSIBILITY.md, REVIEW.md и HANDOFF.md. Шаблоны AI Ops не заменяют эти документы.
 - Перед изменением компонентов читать skill/dashboard-build/SKILL.md и нужные references. Существующий .claude/skills/dashboard-build сохранён.
 - `css/components.css` собирается из `css-src/components/*.css` (`python3 tools/build-css.py`); правьте части, не собранный файл.
 - Токены: primitives → semantic → components. Сохранять порядок скриптов из README: dk-theme первым, dk-util до остальных компонентов.
