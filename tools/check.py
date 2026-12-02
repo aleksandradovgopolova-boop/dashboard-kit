@@ -1059,6 +1059,18 @@ def check_surfaces(primitives: str, semantic: str) -> None:
         notes.append("СТУПЕНИ · соседние поверхности различимы в обеих темах")
 
 
+# Поимённые исключения порога различимости при дальтонизме. Только пары
+# «заливка ↔ текст» разных смыслов: они не стоят пятном к пятну, текст
+# дополнительно несёт число и подпись. Норма зрения не смягчается.
+# 02.12.2026, решение владельца: светлая заливка «высокого» — ясный янтарь
+# #B86E00 вместо цвета текста #805200, который читался коричневым. Любой
+# жёлтый, видимый на surface-2 (3:1), при дейтеранопии ближе 15 к красному
+# тексту; запас до нового порога — 0.4.
+MEANING_CVD_EXCEPTIONS = {
+    ("светлая", frozenset(("--crit-ink", "--high"))): 13.0,
+}
+
+
 def check_meaning(primitives: str, semantic: str) -> None:
     """Акцент не должен совпадать со смыслом, а смыслы — друг с другом.
 
@@ -1101,6 +1113,7 @@ def check_meaning(primitives: str, semantic: str) -> None:
             checks = [("в норме", delta_e(ca, cb), DELTA_E_MIN)]
             for kind in CVD:
                 need = DELTA_E_MIN_TRIT if kind == "тританопия" else DELTA_E_MIN
+                need = min(need, MEANING_CVD_EXCEPTIONS.get((theme, frozenset((na, nb))), need))
                 checks.append((kind, delta_e(simulate(ca, kind), simulate(cb, kind)), need))
             # Худшая пара — та, у которой меньше запас к своему порогу.
             kind, got, need = min(checks, key=lambda c: c[1] / c[2])
