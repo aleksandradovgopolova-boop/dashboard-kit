@@ -458,3 +458,18 @@
 @media(pointer:coarse){
  .dk-root .dk-glass :is(.dk-field,.dk-search) > svg.dk-i,.dk-glass .dk-menu__search > .dk-i{ margin-inline-start:var(--control-pad-lg); }
 }
+
+/* МАТЕРИАЛ ПО УМОЛЧАНИЮ — ПЛОСКИЙ (решение владельца 02.12.2026).
+   dk-glass остаётся общим слоем Graphite: типографика, таблицы, контролы.
+   Без модификатора панели непрозрачные, подложки-картинки и размытия нет —
+   данные читаются контрастнее, примеры выглядят одним продуктом.
+   Матовое стекло со свечением включается явно: dk-glass dk-glass--frost. */
+.dk-glass:not(.dk-glass--frost) {
+  --glass-surface: var(--surface);
+  --glass-background-image: none;
+  --glass-blur: 0px;
+  --glass-blur-sm: 0px;
+  --glass-sheen: none;
+  background-image: none;
+}
+.dk-glass:not(.dk-glass--frost) .dk-widget::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
