@@ -744,3 +744,7 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
 .sc-gallery__status{ font-weight:var(--weight-ui); }
 .sc-gallery__card:focus-visible{ outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset); }
 @media (hover: hover) and (pointer: fine){ .sc-gallery__card:hover{ background:var(--surface-2); border-color:var(--edge-float, var(--rule)); } }
+
+/* Витрина: ссылки разделов были серым текстом без признаков ссылки. */
+.sc-audience a, .sc-audience a:visited{ color:var(--link); gap:var(--space-3); }
+.sc-audience a::after{ content:"→"; flex:none; color:var(--ink-3); }
