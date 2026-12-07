@@ -1,7 +1,12 @@
 """Разрешение явно объявленных skills перед вызовом исполнителя (#1251)."""
+from __future__ import annotations
+
 import hashlib
 import json
+import os
+from collections.abc import Callable, Mapping
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -10,7 +15,8 @@ class SkillUnavailable(ValueError):
     """Объявленный контекст не разрешён: стадию нельзя исполнять без него."""
 
 
-def resolve_skills(stage, package_root, resolver=None):
+def resolve_skills(stage: Mapping[str, Any], package_root: str | os.PathLike[str],
+                   resolver: Callable[[str], str | None] | None = None) -> dict[str, str]:
     """Только uses_skills стадии; внешний skill требует явного runtime resolver."""
     ids = stage.get('uses_skills', [])
     if not isinstance(ids, list) or any(not isinstance(s, str) or not s for s in ids):
@@ -43,10 +49,10 @@ def resolve_skills(stage, package_root, resolver=None):
         raise SkillUnavailable(f'не удалось разрешить skills: {exc}') from exc
 
 
-def runtime_skill_resolver(child_root):
+def runtime_skill_resolver(child_root: str | os.PathLike[str]) -> Callable[[str], str | None]:
     """Skill-файлы, установленные для native runtime этой дочки; без фиктивных builtin bodies."""
     root = Path(child_root).resolve()
-    def resolve(sid):
+    def resolve(sid: str) -> str | None:
         if not isinstance(sid, str) or '/' in sid or '\\' in sid or '..' in sid:
             raise SkillUnavailable('недопустимый skill id')
         for directory in ('.claude/skills', '.agents/skills', '.codex/skills'):
@@ -64,18 +70,19 @@ RUNTIMES = ('claude-code', 'codex')
 MAX_CONTEXT_BYTES = 32768
 
 
-def digest(value):
+def digest(value: object) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
                                      allow_nan=False, separators=(',', ':')).encode()).hexdigest()
 
 
-def text(value, field):
+def text(value: object, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f'{field}: требуется непустая строка')
     return value
 
 
-def context_response(runtime, stage, root, max_context_bytes=MAX_CONTEXT_BYTES):
+def context_response(runtime: str, stage: object, root: str | os.PathLike[str],
+                     max_context_bytes: int = MAX_CONTEXT_BYTES) -> tuple[dict[str, Any], dict[str, Any]]:
     """Сериализация по документам; это не ACK runtime или подтверждение соблюдения skills."""
     if runtime not in RUNTIMES or not isinstance(stage, dict):
         raise ValueError('неизвестный runtime или stage')
@@ -85,7 +92,7 @@ def context_response(runtime, stage, root, max_context_bytes=MAX_CONTEXT_BYTES):
     if mode not in ('writer', 'read-only') or (mode == 'read-only' and stage.get('writer')):
         raise ValueError('review_mode или writer противоречит роли')
     bodies = resolve_skills(stage, root)
-    binding = {'stage': sid, 'owner': owner, 'review_mode': mode,
+    binding: dict[str, Any] = {'stage': sid, 'owner': owner, 'review_mode': mode,
                'skills': {key: hashlib.sha256(body.encode()).hexdigest()
                           for key, body in bodies.items()}}
     context = json.dumps(binding, ensure_ascii=False, sort_keys=True) + '\n'
@@ -95,7 +102,7 @@ def context_response(runtime, stage, root, max_context_bytes=MAX_CONTEXT_BYTES):
     size = len(context.encode())
     if size > max_context_bytes:
         raise ValueError('обязательный контекст превышает бюджет probe; сокращение запрещено')
-    output = {'hookSpecificOutput': {'hookEventName': 'SessionStart',
+    output: dict[str, Any] = {'hookSpecificOutput': {'hookEventName': 'SessionStart',
                                      'additionalContext': context}}
     receipt = {'kind': 'FACT', 'claim': 'context_serialized', 'runtime': runtime,
                'binding': binding, 'context_sha256': hashlib.sha256(context.encode()).hexdigest(),
@@ -104,12 +111,16 @@ def context_response(runtime, stage, root, max_context_bytes=MAX_CONTEXT_BYTES):
     return output, receipt
 
 
-def audit_events(runtime, events):
+def audit_events(runtime: str, events: object) -> dict[str, Any]:
     """Порядок локального replay, не глобальные часы; raw payloads не сохраняются."""
     if runtime not in RUNTIMES or not isinstance(events, list) or not events:
         raise ValueError('runtime/events невалидны')
-    records, gaps, pending, completed, seen = [], [], {}, set(), set()
-    session = None
+    records: list[dict[str, Any]] = []
+    gaps: list[dict[str, Any]] = []
+    pending: dict[tuple[Any, Any], str] = {}
+    completed: set[tuple[Any, Any]] = set()
+    seen: set[str] = set()
+    session: str | None = None
     started = False
     for sequence, payload in enumerate(events, 1):
         if not isinstance(payload, dict):

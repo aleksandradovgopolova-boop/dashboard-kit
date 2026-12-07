@@ -15,7 +15,12 @@ from __future__ import annotations
 
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import subprocess
 
 PKG = next((_p for _p in Path(__file__).resolve().parents if (_p / "VERSION").is_file()),
             Path(__file__).resolve().parents[1])
@@ -28,6 +33,7 @@ from ai_ops_kit.providers.response_contract import (
     JSON_ONLY,
     UNSUPPORTED,
     ProviderRefusal,
+    ResponseContract,
     shape_support,
 )
 from ai_ops_kit.providers.provider_errors import (
@@ -38,6 +44,11 @@ from ai_ops_kit.providers.provider_errors import (
     _session_limit,
 )
 from ai_ops_kit.providers.provider_writer_lock import _writer_serialization_lock
+
+# Провайдер: промпт роли -> текст ответа. Фабрика вешает на него метку формы `.shape`.
+Provider = Callable[[str], str]
+
+Runner = Callable[[list[str]], "subprocess.CompletedProcess[str]"]
 
 
 
@@ -74,7 +85,7 @@ DEFAULT_MODELS = {"anthropic": "claude-sonnet-5", "openai": "gpt-4o"}
 _MAX_TOKENS = 8192
 
 
-def _anthropic_call(prompt, model, contract=None):
+def _anthropic_call(prompt: str, model: str, contract: ResponseContract | None = None) -> str:
     """Messages API. С контрактом форма ответа обеспечивается механизмом провайдера
     (`output_config.format`), а не разбором прозы; неполученный ответ даёт ОТКАЗ с причиной."""
     import os
@@ -86,7 +97,7 @@ def _anthropic_call(prompt, model, contract=None):
     body = {"model": model, "max_tokens": _MAX_TOKENS,
             "messages": [{"role": "user", "content": prompt}]}
     if contract is not None:
-        
+
         body["output_config"] = {"format": {"type": "json_schema",
                                             "schema": contract.wire_schema}}
     _t0 = time.monotonic()
@@ -99,10 +110,10 @@ def _anthropic_call(prompt, model, contract=None):
     text = "\n".join(parts).strip()
     stop = data.get("stop_reason")
     if contract is not None:
-        
-        
-        
-        
+
+
+
+
         if stop == "max_tokens":
             raise ProviderRefusal("truncated", f"потолок {_MAX_TOKENS} токенов", "anthropic", model)
         if stop == "refusal":
@@ -113,7 +124,8 @@ def _anthropic_call(prompt, model, contract=None):
     return text or "(пустой ответ модели)"
 
 
-def _response_format_for(vendor, contract):
+def _response_format_for(vendor: str, contract: ResponseContract | None
+                         ) -> tuple[dict[str, Any] | None, str]:
     """`response_format` под объявленный режим вендора — или None, если механизма нет.
 
     Три состояния, и третье не сворачивается во второе: `enforced` шлёт схему, `json_only` просит
@@ -130,8 +142,9 @@ def _response_format_for(vendor, contract):
     return None, UNSUPPORTED
 
 
-def _openai_call(prompt, model, base_url="https://api.openai.com/v1/chat/completions",
-                 key_env="OPENAI_API_KEY", contract=None, vendor="openai"):
+def _openai_call(prompt: str, model: str, base_url: str = "https://api.openai.com/v1/chat/completions",
+                 key_env: str = "OPENAI_API_KEY", contract: ResponseContract | None = None,
+                 vendor: str = "openai") -> str:
     """OpenAI Chat Completions и любой OpenAI-совместимый endpoint (DeepSeek, local, …)
     через base_url + ключ из указанной env. Секрет — только из env, не в репо/логах.
 
@@ -145,15 +158,15 @@ def _openai_call(prompt, model, base_url="https://api.openai.com/v1/chat/complet
                          "Задайте ключ в окружении или используйте --provider mock (офлайн).")
     import time
     rf, _mode = _response_format_for(vendor, contract)
-    
-    
-    
+
+
+
     for attempt in range(3):
         _t0 = time.monotonic()
         # v3.0-rc7: reasoning-модели медленные (kimi-k3) — 120с не хватало -> 300с default.
         # v3.6.8: таймаут настраиваем через env OPENAI_COMPATIBLE_TIMEOUT (флагман kimi-k3 бывает >300с).
         _to = int(os.environ.get("OPENAI_COMPATIBLE_TIMEOUT", "300"))
-        _body = {"model": model, "max_tokens": _MAX_TOKENS,
+        _body: dict[str, Any] = {"model": model, "max_tokens": _MAX_TOKENS,
                  "messages": [{"role": "user", "content": prompt}]}
         if rf is not None:
             _body["response_format"] = rf
@@ -161,12 +174,14 @@ def _openai_call(prompt, model, base_url="https://api.openai.com/v1/chat/complet
             base_url, {"authorization": f"Bearer {key}"}, _body, timeout=_to)
         _choice = (data.get("choices", [{}])[0] or {})
         msg = _choice.get("message", {}) or {}
-        content = ((msg.get("content") or msg.get("reasoning_content") or "")).strip()
+        content: str = ((msg.get("content") or msg.get("reasoning_content") or "")).strip()
+
+
+        _u = data.get("usage") or {}   # v3.1 trace v0.2: OpenAI-совместимый usage
+        _record_call(model, _u.get("prompt_tokens"), _u.get("completion_tokens"), time.monotonic() - _t0)
         if content:
-            _u = data.get("usage") or {}   # v3.1 trace v0.2: OpenAI-совместимый usage
-            _record_call(model, _u.get("prompt_tokens"), _u.get("completion_tokens"), time.monotonic() - _t0)
-            
-            
+
+
             if contract is not None and _choice.get("finish_reason") == "length":
                 raise ProviderRefusal("truncated", f"потолок {_MAX_TOKENS} токенов", vendor, model)
             return content
@@ -208,20 +223,22 @@ DECLARED_NOT_IMPLEMENTED = {
 }
 
 
-def _tagged(fn, name, model, contract):
+def _tagged(fn: Provider, name: str, model: str | None, contract: ResponseContract | None) -> Provider:
     """Повесить на callable честную метку формы: чем именно обеспечен ответ.
 
     Метка едет ВМЕСТЕ с провайдером, а не выводится вызывающим по имени: как только «кто закрыл»
     считают в двух местах, эти два места расходятся (ровно этот класс кит ловит у гейтов)."""
     sup = shape_support(name)
-    fn.shape = {"provider": name, "model": model,
-                "contract": getattr(contract, "name", None),
-                "mode": sup["mode"] if contract is not None else "not_requested",
-                "mechanism": sup["mechanism"], "note": sup["note"]}
+
+    setattr(fn, "shape", {"provider": name, "model": model,  # noqa: B010
+                          "contract": getattr(contract, "name", None),
+                          "mode": sup["mode"] if contract is not None else "not_requested",
+                          "mechanism": sup["mechanism"], "note": sup["note"]})
     return fn
 
 
-def make_provider(name: str, model: str = None, contract=None):
+def make_provider(name: str | None, model: str | None = None,
+                  contract: ResponseContract | None = None) -> Provider:
     """Вернуть callable(role_prompt)->text для провайдера.
     'mock' (по умолчанию, офлайн, детерминированный) | 'anthropic' | 'openai' |
     'openai-compatible' | 'claude-cli' | вендоры из OPENAI_COMPATIBLE_VENDORS (qwen/deepseek/kimi).
@@ -236,6 +253,9 @@ def make_provider(name: str, model: str = None, contract=None):
     """
     if name in (None, "mock"):
         return _tagged(mock_provider, "mock", model, contract)
+    if name == "codex-app-server":
+        from ai_ops_kit.providers import codex_native
+        return _tagged(lambda prompt: codex_native.call(prompt, model), name, model, contract)
     if name == "anthropic":
         m = model or DEFAULT_MODELS["anthropic"]
         return _tagged(lambda prompt: _anthropic_call(prompt, m, contract), name, m, contract)
@@ -244,25 +264,25 @@ def make_provider(name: str, model: str = None, contract=None):
         return _tagged(lambda prompt: _openai_call(prompt, m, contract=contract, vendor="openai"),
                        name, m, contract)
     if name == "openai-compatible":
-        
-        base = os.environ.get("OPENAI_COMPATIBLE_BASE_URL")
-        if not base:
+
+        compat_base = os.environ.get("OPENAI_COMPATIBLE_BASE_URL")
+        if not compat_base:
             raise SystemExit("OPENAI_COMPATIBLE_BASE_URL не задан — для openai-совместимого "
                              "провайдера (напр. DeepSeek: https://api.deepseek.com/chat/completions) "
                              "укажите base URL в env.")
         if not model:
             raise SystemExit("--model обязателен для openai-compatible (напр. deepseek-chat).")
-        return _tagged(lambda prompt: _openai_call(prompt, model, base_url=base,
+        return _tagged(lambda prompt: _openai_call(prompt, model, base_url=compat_base,
                                                    key_env="OPENAI_COMPATIBLE_API_KEY",
                                                    contract=contract, vendor=name),
                        name, model, contract)
     if name in ("claude-cli", "claude-code-local"):
-        
-        
+
+
         return _tagged(make_claude_cli_provider(model), name, model, contract)
     if name in OPENAI_COMPATIBLE_VENDORS:
-        
-        
+
+
         v = OPENAI_COMPATIBLE_VENDORS[name]
         base = os.environ.get(v["base_url_env"]) or v["base_url"]
         m = model or v["default_model"]
@@ -278,7 +298,7 @@ def make_provider(name: str, model: str = None, contract=None):
                      f"{', '.join(sorted(OPENAI_COMPATIBLE_VENDORS))})")
 
 
-def for_contract(provider_fn, contract):
+def for_contract(provider_fn: Provider, contract: ResponseContract) -> tuple[Provider, dict[str, Any]]:
     """Тот же провайдер, но обязанный отдать ответ ОБЪЯВЛЕННОЙ формы — если он это умеет.
 
     Пересобираем через `make_provider` по метке `.shape`, которую повесил `_tagged`: имя и модель
@@ -289,12 +309,14 @@ def for_contract(provider_fn, contract):
     Механизма нет (`claude-cli`, `mock`, неизвестный вендор) — тоже возвращаем как есть. Это не
     деградация молчком: режим уезжает в отчёт словом, и `claude-cli` остаётся первоклассным путём,
     работающим без ключа."""
-    shape = getattr(provider_fn, "shape", None)
+    shape: object = getattr(provider_fn, "shape", None)
     if not isinstance(shape, dict):
         return provider_fn, {"mode": "unknown", "mechanism": None,
                              "note": "провайдер собран в обход make_provider — что он умеет "
                                      "с формой, отсюда не видно"}
-    name, model = shape.get("provider"), shape.get("model")
+    label: dict[str, Any] = shape
+    name: Any = label.get("provider")
+    model: Any = label.get("model")
     sup = shape_support(name)
     if sup["mode"] not in (ENFORCED, JSON_ONLY):
         return provider_fn, {**sup, "provider": name, "model": model}
@@ -302,13 +324,13 @@ def for_contract(provider_fn, contract):
     return bound, {**sup, "provider": name, "model": model, "contract": contract.name}
 
 
-def _human_error(text):
+def _human_error(text: str | None) -> str:
     # F-011a: читаемая причина из JSON claude (content[].text / error) — НЕ резать диагностику до 200 символов
     import json as _json
     try:
-        d = _json.loads(text)
-    
-    
+        d = _json.loads(text or "")   # None и "" одинаково не JSON -> текст как есть
+
+
     except (ValueError, TypeError):
         return (text or "").strip()[:2000]
     parts = []
@@ -321,41 +343,55 @@ def _human_error(text):
     return (" | ".join(parts) or (text or "").strip())[:2000]
 
 
-def _transient(text):
+def _transient(text: str | None) -> bool:
     t = (text or "").lower()
-    
-    
-    
+
+
+
     return any(s in t for s in ("overloaded", "529", "429", "rate limit", "rate_limit",
                                 "500", "502", "503", "504", "internal server error",
                                 "temporarily", "transient", "server_error",
                                 "timeout", "timed out", "connection"))
 
 
-def _backoff(n):
+# #1476: профиль запуска «только чтение». Сам по себе НЕ разрешает live-путь: разрешает только
+# квалификация этого профиля на конкретном бинаре (ai_ops_kit/devtools/claude_readonly_qualification).
+#   --restricted          — без инструментов, исполняющих код, и без user/project/local settings;
+#   --safe-mode           — без плагинов, хуков, MCP, CLAUDE.md, skills и прочих настроек;
+#   --strict-mcp-config   — MCP только из --mcp-config, а его нет: ни одного сервера;
+#   --tools               — доступный встроенный набор; --allowedTools — их автоодобрение;
+#   --permission-mode dontAsk + --permission-prompts none — всё, что спросило бы разрешение, отклонено;
+#   --disable-slash-commands — без skills и команд.
+CLAUDE_READONLY_PROFILE = (
+    "--restricted", "--safe-mode", "--strict-mcp-config",
+    "--tools", "Read,Grep,Glob", "--allowedTools", "Read", "Grep", "Glob",
+    "--permission-mode", "dontAsk", "--permission-prompts", "none",
+    "--disable-slash-commands",
+)
+
+
+def _backoff(n: int) -> None:
     import time
     import random
     time.sleep(min(30.0, 2.0 ** n) + random.uniform(0, 1))   # экспонента + jitter, потолок 30с
 
 
-def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=5):
+def _claude_cli_call(prompt: str, model: str | None = None, runner: Runner | None = None,
+                     timeout: float = 600, max_attempts: int = 5) -> str:
     """v3.9.0 First-class Claude Code Adapter — локальный `claude -p` как ТЕКСТ-провайдер (сильный writer),
     БЕЗ API-ключа (использует локальную аутентифицированную сессию claude CLI).
 
-    БЕЗОПАСНОСТЬ (executing-adapter контракт): `--allowedTools Read Grep Glob` — ТОЛЬКО read-only инструменты.
-    Claude ЧИТАЕТ репо (информированное предложение), но НЕ может писать/исполнять (нет Write/Edit/Bash/git) ->
-    НЕ трогает FS/git/сеть, НЕ пушит, НЕ создаёт PR, НЕ меняет checkout, НЕ владеет исполнением/lifecycle.
-    Модель ПРЕДЛАГАЕТ действия ТЕКСТОМ (JSON tool-loop); применяет их КИТ через свой sandbox/broker
-    (scope-enforced, exact-SHA, gates, delivery) — это policy enforcement, не security isolation:
-    брокер управляет операцией и областью записи, но сеть и ресурсы им не ограничены. AI Ops = control plane, Claude Code = сильный ЗАМЕНЯЕМЫЙ
-    исполнитель. (Полный tool-less `--tools ""` авторит вслепую -> невалидная спека; read-only даёт контекст
-    без права действия — доказано fs-rc3.)
+    БЕЗОПАСНОСТЬ (#1476): live subprocess пока BLOCKED до квалификации effective runtime.
+    `--allowedTools` задаёт autoapproval, `--tools` — builtin set; ни один из них не является
+    OS sandbox и не доказывает отсутствие MCP/plugins/hooks из наследуемой конфигурации.
+    Граница адаптера — policy enforcement, не security isolation; OS-изоляция не квалифицирована.
+    Наличие бинаря или совпадение версии не снимает отказ. См. docs/claude-readonly-contract.md.
 
     v3.10.0 Usage Truth: `--output-format json` -> claude usage (input/output_tokens) + total_cost_usd
     ИЗМЕРЯЮТСЯ и пишутся в _record_call (provider=claude-cli). Claude CLI usage больше НЕ исчезает.
 
-    runner инъектируется (офлайн-selftest без вызова CLI); заменяет subprocess.run, а не весь вызов —
-    production-path (time.monotonic, json parse, _record_call, retries) проходит полностью. Ключ не требуется.
+    runner — доверенная офлайн-инъекция для тестов; её callable НЕ изолирован этим адаптером.
+    Разбор ответа, usage и retries проверяются через неё, но это НЕ квалификация subprocess.
 
     Устойчивость к транзиентам (находка F-011, Real-Product Qualification): транзиентные сбои API
     (5xx/429/**529 Overloaded**, сетевые, subprocess-timeout) ретраятся с экспоненциальным backoff+jitter,
@@ -371,24 +407,33 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
     есть — поэтому `--review`/`--author`/`--reevaluate-only` были недоступны с провайдером claude-cli,
     а обычный прогон работал. Разделитель снимает класс целиком: после `--` любой текст — позиционный
     аргумент, чем бы он ни начинался."""
-    
-    
-    
-    
+
+
+
+
     from ai_ops_kit.providers.orchestrator_providers import claude_binary, claude_missing_message
-    
-    
-    
-    
-    
-    
+
+
+
+
+
+
     binary = "claude"
     if runner is None:
-        binary = claude_binary()
-        if not binary:
+        if not claude_binary():
             raise RuntimeError(claude_missing_message())
-    cmd = [binary, "-p", "--output-format", "json",
-           "--allowedTools", "Read", "Grep", "Glob"]
+
+
+
+        raise ProviderRefusal(
+            "readonly_runtime_unqualified",
+            "Read-only ограничения Claude runtime не подтверждены: builtin tools, MCP, "
+            "plugins и наследуемые settings/hooks. Отказ до запуска subprocess; "
+            "нужна отдельная квалификация runtime (docs/claude-readonly-contract.md). "
+            "Для офлайн-проверки используйте --provider mock; для живой работы явно выберите "
+            "настроенный API-провайдер (--provider anthropic|openai|qwen).",
+            "claude-cli", model or "")
+    cmd = [binary, "-p", "--output-format", "json", *CLAUDE_READONLY_PROFILE]
     if model:
         cmd += ["--model", model]
     cmd += ["--", prompt]
@@ -396,16 +441,16 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
     import json as _json
     import time
     import random
-    
-    _run = runner if runner is not None else (lambda c: subprocess.run(c, capture_output=True, text=True, timeout=timeout))
+
+    _run: Runner = runner if runner is not None else (lambda c: subprocess.run(c, capture_output=True, text=True, timeout=timeout))
 
     last = ""
     for _attempt in range(max_attempts):
         _t0 = time.monotonic()
         try:
-            
-            
-            
+
+
+
             if runner is None:
                 with _writer_serialization_lock(notify=lambda m: sys.stderr.write(m + "\n")):
                     r = _run(cmd)
@@ -416,9 +461,9 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
             if _attempt + 1 >= max_attempts:
                 break
             _backoff(_attempt); continue
-        
-        
-        
+
+
+
         except FileNotFoundError:
             raise RuntimeError(claude_missing_message(
                 extra=f"путь был проверен и исчез до запуска: {cmd[0]}")) from None
@@ -440,7 +485,7 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
                 # детерминированный: повтор его не лечит. Наружу — последствие и оба выхода фразой.
                 if _env_unavailable_envelope(d):
                     raise ProviderEnvUnavailableError("claude-cli", last)
-                
+
                 if _session_limit(last):
                     raise ProviderLimitError("claude-cli", last, _reset_hint(last))
                 if _transient(last) and _attempt + 1 < max_attempts:
@@ -450,11 +495,11 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
             _record_call(d.get("model") or model or "claude-code-local",
                          u.get("input_tokens"), u.get("output_tokens"), time.monotonic() - _t0,
                          provider="claude-cli", cost=d.get("total_cost_usd"))
-            
-            
-            
-            
-            result = d.get("result") or ""
+
+
+
+
+            result: str = d.get("result") or ""
             if not result.strip():
                 raise ProviderRefusal("empty_answer", "claude -p вернул пустой result (rc=0)",
                                       "claude-cli", d.get("model") or model or "claude-code-local")
@@ -468,26 +513,26 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
             _env_d = None
         if _env_unavailable_envelope(_env_d):
             raise ProviderEnvUnavailableError("claude-cli", last)
-        
-        
-        
+
+
+
         if _session_limit(last):
             raise ProviderLimitError("claude-cli", last, _reset_hint(last))
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         if not _transient(last):
             raise RuntimeError(
                 "claude -p отказал структурно (код %s), повтор не назначен — он не сделал бы "
@@ -498,13 +543,15 @@ def _claude_cli_call(prompt, model=None, runner=None, timeout=600, max_attempts=
     raise RuntimeError("claude -p не удался после %d попыток: %s" % (max_attempts, last))
 
 
-def make_claude_cli_provider(model=None, runner=None):
-    """callable(prompt)->text через локальный `claude -p` (tool-less). См. _claude_cli_call: executing-adapter
-    контракт — Claude предлагает, кит исполняет и блокирует по гейтам."""
+def make_claude_cli_provider(model: str | None = None, runner: Runner | None = None) -> Provider:
+    """Текст-провайдер; live Claude BLOCKED до read-only квалификации (#1476).
+
+    runner — доверенная офлайн-инъекция; она не доказывает изоляцию реального CLI.
+    """
     return lambda prompt: _claude_cli_call(prompt, model=model, runner=runner)
 
 
-def make_openai_provider(model, base_url, key_env):
+def make_openai_provider(model: str, base_url: str, key_env: str) -> Provider:
     """openai-compatible провайдер с ЯВНЫМ endpoint+key_env — per-role/vendor маршрутизация (v3.7.12,
     Router->ai_ops_run). Ключ читает _openai_call из env по имени key_env; значение не передаётся и не
     логируется. Так writer/reviewer резолвятся в РАЗНЫЕ модели/вендоры в одном прогоне."""

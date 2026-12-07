@@ -198,8 +198,8 @@ class _Commands:
         if not self.raw:
             return
         if self.redirect_target:
-            
-            
+
+
             if self.dup_target and not _DUP_TARGET.fullmatch("".join(self.raw)):
                 raise NeedsShell("цель `<&`/`>&` — не номер потока и не `-`")
             self.redirect_target = self.dup_target = False
@@ -303,11 +303,11 @@ def simple_commands(command: str) -> list[list[Word]]:
                 acc.end_word()
             if acc.redirect_target:
                 raise NeedsShell("перенаправление без цели")
-            
-            
-            
-            
-            
+
+
+
+
+
             nxt = s[i + 1:i + 2]
             if c == "<" and nxt == "<":
                 raise NeedsShell("here-document")
@@ -332,8 +332,10 @@ def run(argv: Sequence[str], *, cwd: str | os.PathLike[str] | None = None,
 
     `subprocess.TimeoutExpired` пробрасывается: у каждого вызывающего своя реакция на таймаут."""
     try:
+
+
         return subprocess.run(list(argv), cwd=cwd, env=env, timeout=timeout,
-                              capture_output=True, text=text)
+                              capture_output=True, text=text, errors="replace" if text else None)
     except FileNotFoundError:
         if cwd is not None and not os.path.isdir(cwd):
             raise                          # нет каталога, а не бинаря — это не «команда не найдена»

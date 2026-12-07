@@ -55,7 +55,7 @@ HUMAN_ACTIONS = {
     "check":    {"intents": ("status", "inbox", "next"),  "mode": "all",     "needs_task": False,
                  "label": "где мы и можно ли двигаться: статус, что ждёт решения, что дальше"},
     "work":     {"intents": ("run", "do"),                "mode": "primary", "needs_task": True,
-                 "label": 'делай:  ai-ops work "что нужно"  (сначала показывает план; --execute — выполнить)'},
+                 "label": 'делай:  ai-ops work "что нужно"  (показывает план; выполняет агент — Claude Code или Codex)'},
     "review":   {"intents": ("review",),                  "mode": "primary", "needs_task": False,
                  "label": "проверь, можно ли выпускать и почему — включая безопасность "
                           "(review all — полный обзор продукта сейчас)"},
@@ -65,6 +65,14 @@ HUMAN_ACTIONS = {
     "feedback": {"intents": ("feedback",),                "mode": "primary", "needs_task": True,
                  "label": "сообщить КИТУ о проблеме кита (это про сам кит, не про твой продукт)"},
 }
+
+
+def _add_execution_arguments(parser):
+    """Параметры штатного запуска, общие для фасадных действий."""
+    parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--runtime", default="claude-code",
+                        help="фактический runtime проектной сессии (передаётся штатному движку)")
+    parser.add_argument("--session", help="идентификатор проектной сессии runtime")
 
 
 
@@ -165,9 +173,9 @@ def _dispatch_human_action(argv, run_main):
     if verb not in HUMAN_ACTIONS:
         return None
     rest = argv[1:]
-    
+
     if verb == "review" and _first_nondir(rest) == "all":
-        
+
         return _review_all([t for t in rest if t.strip().lower() != "all"])
     plan = facade_plan(argv)
     if plan is None:

@@ -51,7 +51,7 @@ from ai_ops_kit.lifecycle.work_claims import (          # noqa: F401 — ре-э
     _claim_slug, publish_claim, unpublish_claim, load_published_claims,
     _git_common_dir, copies_claims_dir, working_copies, copies_reach_note,
     _copies_line, claim_to_copies, withdraw_claim_from_copies, load_copy_claims,
-    team_view, shared_registry_path, ActiveWorkCorrupt, load, _locked, _canonical_path, _require_attempt, claimed_attempt, _budget_origin, _budget_binding,
+    _claim_entry, _controller_projections_match, _legacy_operator_finish, team_view, shared_registry_path, ActiveWorkCorrupt, load, _locked, _canonical_path, _require_attempt, claimed_attempt, _budget_origin, _budget_binding,
 )
 from ai_ops_kit.lifecycle.work_reconcile import (        # noqa: F401 — ре-экспорт для совместимости
     _machine, _now_iso, _CLAIM_STALE_HOURS, _claim_age_hours, _pid_is_dead,
@@ -202,21 +202,21 @@ def classify(active, entry):
     contracts = set(entry.get("shared_contracts") or [])
     my_branch = entry.get("branch")
     my_holder = (entry.get("machine"), entry.get("owner_session"))
-    
-    
-    
+
+
+
     probe_has_identity = bool(entry.get("machine") or entry.get("owner_session"))
     out = []
     if probe_has_identity:
-        
+
         for w in active:
             if w.get("status") in _CLOSED_STATUSES:
                 continue
             if w.get("id") == wid and (w.get("machine"), w.get("owner_session")) != my_holder:
                 out.append({"kind": "same-work", "id": w.get("id"), "branch": w.get("branch"),
                             "owner_session": w.get("owner_session"), "machine": w.get("machine"),
-                            
-                            
+
+
                             "since": w.get("started_at"), "worktree": w.get("worktree"),
                             "detail": wid})
     others = _active_others(active, wid)
@@ -249,9 +249,9 @@ def find_cycle(active, entry):
     graph = {w.get("id"): list(w.get("depends_on") or []) for w in active}
     graph[entry.get("id")] = list(entry.get("depends_on") or [])
     start = entry.get("id")
-    
-    
-    
+
+
+
     def dfs(node, path):
         for nxt in graph.get(node, []):
             if nxt == start and len(path) >= 1:
@@ -318,7 +318,7 @@ def _automatic_claim_refusal(path, root, admission, session, takeover, wid, bran
 def _refuse_busy(blocking, published, child_root):
     for c in blocking:
         what = ("ту же работу" if c["kind"] == "same-work" else f"ту же область/ветку {c.get('detail')}")
-        
+
         since = c.get("since") or "время начала не записано"
         where = f", рабочая копия {c['worktree']}" if c.get("worktree") else ""
         print(f"ОТКАЗ: не начинаю — {what} уже держит другой: сессия "
@@ -336,7 +336,8 @@ def _refuse_busy(blocking, published, child_root):
 
 def register(path, wid, branch, areas, session, workitem=None, status="in-progress",
              depends=None, contracts=None, at=None, published=False, child_root=None,
-             takeover=False, takeover_reason=None, owner_role=None, audience="technical", admission=None):
+             takeover=False, takeover_reason=None, owner_role=None, audience="technical", admission=None,
+             controller_attempt=None):
     path = _canonical_path(path, child_root)
     if branch in (None, "", "main", "master"):
         print("ОШИБКА: работа не должна вестись в main/master — задайте ветку/worktree.")
@@ -364,21 +365,11 @@ def register(path, wid, branch, areas, session, workitem=None, status="in-progre
             if reason:
                 logging.warning("ОТКАЗ: %s", reason)
                 return 1
-        # Заявка = кто (сессия) + где (машина) + когда (время) + что (ветка/зоны). Машина и время
-        # добавлены 18.08.2026: без «где» и «когда» инцидент параллельных сессий не разобрать
-        # (заявка #150: атрибуция была невозможна). Поля аддитивны — прежние записи без них валидны.
-        # `owner_pid` — pid ЭТОГО процесса прогона, держащего заявку. По нему `holder_is_gone`
-        # доказывает смерть session-заявки сразу (процесс мёртв), не дожидаясь возрастного порога.
-        # Наружу поле НЕ уезжает (нет в PUBLISHED_FIELDS/COPY_CLAIM_FIELDS): pid значим только на
-        # своей машине, где liveness и проверяется.
-        entry = {"id": wid, "branch": branch, "status": status,
-                 "affected_areas": list(areas), "owner_session": session,
-                 "machine": _machine(), "started_at": at or _now_iso(),
-                 "owner_pid": os.getpid()}
+        entry = _claim_entry(wid, branch, areas, session, status, _machine(), at or _now_iso(), controller_attempt)
         if admission is not None:
             entry.update(auto_admission=admission, budget_origin=_budget_origin(data["active"], wid), budget_binding=_budget_binding(data["active"], wid))
-        
-        
+
+
         if child_root is not None:
             entry["worktree"] = str(Path(child_root).resolve())
         # #639: роль-владелец на записи Work (закрывает дрейф модель↔код — domain_model заявляет,
@@ -391,14 +382,14 @@ def register(path, wid, branch, areas, session, workitem=None, status="in-progre
             entry["depends_on"] = list(depends)
         if contracts:
             entry["shared_contracts"] = list(contracts)
-        
+
         cycle = find_cycle(data["active"], entry)
         if cycle:
             print(f"ОШИБКА: циклическая зависимость задач: {' -> '.join(cycle)}. "
                   f"Разорвите цикл (одна задача не может транзитивно зависеть от себя).")
             return 1
-        
-        
+
+
         against = team_view(child_root, data["active"] + old, published)
         # #137: сверяем карту с базой ДО прогноза — иначе влитая работа предупреждает о себе, и
         # человек либо переделывает готовое, либо перестаёт верить реестру (и тогда он не нужен).
@@ -406,18 +397,18 @@ def register(path, wid, branch, areas, session, workitem=None, status="in-progre
             protected = [w for w in against if w.get("auto_admission")]
             against = reconcile_with_base([w for w in against if not w.get("auto_admission")], child_root) + protected
         confs = classify(against, entry) + classify([w for w in against if w.get("auto_admission")], dict(entry, owner_session=None))
-        
-        
-        
-        
-        
-        
-        
+
+
+
+
+
+
+
         blocking = [c for c in confs if c.get("kind") in ("same-work", "branch")]
         automatic_ids = {w.get("id") for w in protected} if child_root else set()
         blocking += [c for c in confs if c.get("id") in automatic_ids and c not in blocking]
-        
-        
+
+
         _by_id = {w.get("id"): w for w in data["active"]}
         released = []
         for c in list(blocking):
@@ -440,11 +431,11 @@ def register(path, wid, branch, areas, session, workitem=None, status="in-progre
         data["active"] = [w for w in data["active"] if w.get("id") != wid] + [entry]
         save(path, data)
         _project_claim(legacy, entry)
-        
+
         if published:
             publish_claim(child_root, entry)
-        
-        
+
+
         claim_to_copies(child_root, entry)
     # #708: на product-аудитории человеку не нужны wi-…/сессия/машина/ветка — это внутренние
     # идентификаторы координации. Суть одна: работа началась в отдельной копии, main не тронут.
@@ -460,15 +451,15 @@ def register(path, wid, branch, areas, session, workitem=None, status="in-progre
     for line in _forecast_lines(confs):
         print(line)
     if audience != "product":
-        
-        
+
+
         print("  " + reach_note(published))
         _cl = _copies_line(child_root)
         if _cl:
             print("  " + _cl)
     if published:
-        
-        
+
+
         print("  опубликовано в .ai/claims/: " + ", ".join(PUBLISHED_FIELDS)
               + " — содержимое файлов не уходит.")
     return 0
@@ -537,30 +528,42 @@ def check_cmd(path, areas, depends=None, contracts=None, exclude_id=None, as_jso
 
 
 def finish_cmd(path, wid, status="done", reason=None, child_root=None, published=False,
-               audience="technical", expected_admission=None):
+               audience="technical", expected_admission=None, expected_controller=None):
     """Снять работу с учёта. status — из STATUS; 'done' ТОЛЬКО когда работа действительно закончена.
 
     v3.28.x (F-012, находка живой квалификации на niti): прогон помечал работу `done` независимо
     от исхода — при NOT_READY, при исключении провайдера и даже при Ctrl-C. `ai-ops status` после
     этого показывал пустоту, хотя работа не сделана: реестр активной работы врал ровно там, где
     он единственный источник правды о незавершённом."""
+    operator_relative = expected_admission is None and expected_controller is None and not Path(path).is_absolute()
     path = _canonical_path(path, child_root)
     if status not in STATUS:
         print(f"ОШИБКА: status '{status}' не в {sorted(STATUS)}")
         return 1
-    # v3.0.12: read-modify-write под блокировкой (симметрично register — без гонки на общем реестре)
     with _claim_lock(path, child_root) as legacy:
         data = load(path)
+        if operator_relative and not _legacy_operator_finish(data, legacy, child_root, wid, _machine(), STATUS):
+            logging.warning("ОТКАЗ: локальная и общая заявки расходятся.")
+            return 1
         if expected_admission is not None:
             try:
                 _require_attempt(data, wid, expected_admission, child_root)
             except ActiveWorkCorrupt as exc:
                 logging.warning("ОТКАЗ: %s", exc)
                 return 1
+        if expected_controller is not None:
+            entries = [w for w in data["active"] if w.get("id") == wid]
+            if len(entries) != 1 or not _controller_projections_match(entries[0], legacy, child_root, _machine(), expected_controller):
+                logging.warning("ОТКАЗ: владелец или попытка регистрации изменились; заявка сохранена.")
+                return 1
         found = False
         for w in data["active"]:
             if w.get("id") == wid:
                 w["status"] = status
+                if expected_controller is not None and status == "done":
+                    w["closed_by_controller"] = True
+                else:
+                    w.pop("closed_by_controller", None)
                 if reason:
                     # #137: причина ДАТИРУЕТСЯ. Без даты «код не написан — правок 0» читается как
                     # утверждение о настоящем, хотя относится к одному давнему прогону.
@@ -575,9 +578,6 @@ def finish_cmd(path, wid, status="done", reason=None, child_root=None, published
         if entry is not None:
             _project_claim(legacy, entry)
             _m = entry.get("machine") or _machine()
-            # #695: носитель копий координирует ТОЛЬКО идущий прогон — снимаем на ВЫХОДЕ любым исходом
-            # (done/blocked/прерван). Заявка там без `owner_pid` → `holder_is_gone` судила её лишь по
-            # возрасту (12ч) и блокировала следующую команду (замер 01.09); локальный реестр сохраняется.
             withdraw_claim_from_copies(child_root, _m, wid)
             if status == "done":                      # опубликованную (наружу) — только на завершении
                 unpublish_claim(child_root, _m, wid)
@@ -638,8 +638,8 @@ def main(argv):
     r.add_argument("--contracts", help="пути общих контрактов через запятую")
     r.add_argument("--at")
     r.add_argument("--repo", help="корень репозитория для чтения team_coordination (по умолчанию cwd)")
-    
-    
+
+
     r.add_argument("--owner-role", help="начальная роль-владелец из словаря модели (#639)")
     r.add_argument("--takeover", action="store_true",
                    help="перенять заявку, которую держит другая сессия (осознанно)")
