@@ -39,6 +39,15 @@ from pathlib import Path
 
 import yaml
 
+try:                                     # #1633: один список форматов секретов на весь кит
+    from ai_ops_kit.shared import secret_formats
+except ImportError:                      # запуск КАК СКРИПТ: пакета в sys.path нет — грузим по пути
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        "ai_ops_secret_formats", Path(__file__).resolve().parents[1] / "shared" / "secret_formats.py")
+    secret_formats = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(secret_formats)
+
 
 
 
@@ -58,13 +67,13 @@ _FORBIDDEN_NAMES = ("id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", ".npmrc", ".ne
 _FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".keystore", ".jks", ".ppk")
 _ENV_ALLOWED = (".env.example", ".env.sample", ".env.template", ".env.dist")
 
-
-_SECRET_PATTERNS = (
-    re.compile(r"\bsk-[A-Za-z0-9_\-]{16,}"),                    # OpenAI-совместимые ключи
-    re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}"),  # GitHub-токены
-    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),                        # AWS access key id
-    re.compile(r"\bxox[baprs]-[A-Za-z0-9\-]{10,}"),             # Slack
-    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),          # приватный ключ целиком
+# Литеральные секреты в ТЕКСТЕ сообщения (в конфигах допустимы только ссылки env:/secret:).
+# #1633: ОДИН список с детектором и скрабами (`shared.secret_formats`). Своя копия здесь разошлась:
+# не знала `github_pat_`, ключей моделей, npm, JWT. Своё остаётся только шире канона — короткие
+# `sk-`/`gh?_` из сообщений (в истории ложное срабатывание дешевле утечки).
+_SECRET_PATTERNS = tuple(rx for _fid, rx in secret_formats.SECRET_FORMATS) + (
+    re.compile(r"\bsk-[A-Za-z0-9_\-]{16,}"),                    # OpenAI-совместимые, короткие
+    re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}"),  # GitHub-токены, укороченные
 )
 
 # Сообщения-заглушки: не несут ни причины, ни evidence.
@@ -157,7 +166,7 @@ def check_commit(files, message="", workitem=None, task_type="ENGINEERING",
     msg = (message or "").strip()
     hard, soft = [], []
 
-    
+
     if not files:
         hard.append({"rule": "empty_commit", "detail": "нет файлов — коммит не создаётся"})
 
@@ -201,14 +210,14 @@ def check_commit(files, message="", workitem=None, task_type="ENGINEERING",
         hard.append({"rule": "placeholder_message",
                      "detail": f"сообщение '{msg or '—'}' не объясняет ни что, ни зачем"})
 
-    
+
     if len(files) > pol["max_files"]:
         soft.append({"rule": "large_commit",
                      "detail": f"{len(files)} файлов > порога {pol['max_files']} — ревью такого "
                                f"коммита вырождается в формальность"})
 
-    
-    
+
+
     top = {seg[0] for f in files if len(seg := _norm(f).split("/")) > 1}
     root_files = any(len(_norm(f).split("/")) == 1 for f in files)
     if len(top) > pol["max_top_level_dirs"]:

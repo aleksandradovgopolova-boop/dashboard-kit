@@ -3,17 +3,16 @@
   "package": "ai-first-system",
   "source": "https://github.com/aleksandradovgopolova-boop/ai-ops-kit.git",
   "source_identity": {
-    "path": "/private/tmp/slice2b-dashboard/kit",
-    "sha": "78a65b6d14f4",
+    "sha": "c45d67e65655",
     "branch": "HEAD",
-    "tag": "v4.11.4",
+    "tag": "v4.18.1",
     "is_release": true,
     "origin": "https://github.com/aleksandradovgopolova-boop/ai-ops-kit.git"
   },
-  "installed_version": "4.11.4",
+  "installed_version": "4.18.1",
   "installed_at": null,
   "managed_root": ".ai/managed",
   "presets": [],
   "checksums_file": ".checksums.json",
-  "note": "Updated 4.3.2 -> 4.11.4 by ai-ops CLI."
+  "note": "Updated 4.11.4 -> 4.18.1 by ai-ops CLI."
 }

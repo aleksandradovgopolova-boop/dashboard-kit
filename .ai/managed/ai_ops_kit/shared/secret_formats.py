@@ -61,16 +61,28 @@ SECRET_FORMATS: list[tuple[str, re.Pattern[str]]] = [
      re.compile(r"\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis(?:s)?|amqps?|mssql)"
                 r"://[^\s:/@'\"<>]+:([^\s:/@'\"<>]{3,})@")),
     ("npm_token", re.compile(r"\bnpm_[A-Za-z0-9]{36}\b")),
-    
-    
-    
+
+
+
     ("jwt_token",
      re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}(?![A-Za-z0-9_-])")),
-    
-    
-    
+
+
+
     ("anthropic_api_key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{32,}")),
     ("openai_api_key", re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}\b")),
+    # ── #1633 (ревью 4.15.0, R7): самые распространённые сегодня форматы, которых список не знал.
+    # GitHub: fine-grained PAT (`github_pat_` + ~82 символа) и токены OAuth/пользователя/сервера/
+    # обновления (`gho_`/`ghu_`/`ghs_`/`ghr_`). Классический `ghp_` — выше.
+    ("github_fine_grained_pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{50,}")),
+    ("github_app_token", re.compile(r"\bgh[ousr]_[A-Za-z0-9]{36,}\b")),
+
+
+    ("openai_scoped_api_key", re.compile(r"\bsk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{40,}")),
+    ("openrouter_api_key", re.compile(r"\bsk-or-v1-[a-f0-9]{64}\b")),
+    ("groq_api_key", re.compile(r"\bgsk_[A-Za-z0-9]{48,}\b")),
+    ("xai_api_key", re.compile(r"\bxai-[A-Za-z0-9]{70,}\b")),
+    ("huggingface_token", re.compile(r"\bhf_[A-Za-z0-9]{30,}\b")),
 ]
 
 

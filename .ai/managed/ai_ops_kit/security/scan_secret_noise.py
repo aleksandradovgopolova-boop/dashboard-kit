@@ -104,33 +104,37 @@ def _разбирается_на_слова_заглушки(значение: s
     return ядро_встретилось
 
 _PLACEHOLDER = re.compile(
-    
-    
-    
-    r"(?i)(\$\{?[a-z_]+\}?|<[a-z_ -]+>|env\["
-    
-    
-    
+
+
+
+    r"(?i)\$\{?[a-z_]+\}?|<[a-z_ -]+>|env\["
+
+
+
     r"|x{6,}$"
-    
-    
-    
-    
-    
-    
-    
-    r"|(?-i:EXAMPLE[A-Z]*$)"
     r"|^pass(?:word)?$|^pwd$|^secret$|^token$"          # ровно слово, а не «passw0rd-от-базы»
-    r"|^пароль$|^секрет$|^токен$"
-    
-    
-    
-    r"|(?-i:^[А-ЯЁ]{4,}$)"                             # кириллица: «ПАРОЛЬ», «СЕКРЕТ» — только КАПС
-    
-    
-    
-    
-    r"|(?-i:^(?:test|fake|dummy|sample)-[a-z-]+$))")
+    r"|^пароль$|^секрет$|^токен$")
+
+
+
+_PLACEHOLDER_CASED = re.compile(
+
+
+
+
+
+
+
+    r"EXAMPLE[A-Z]*$"
+
+
+
+    r"|^[А-ЯЁ]{4,}$"                             # кириллица: «ПАРОЛЬ», «СЕКРЕТ» — только КАПС
+
+
+
+
+    r"|^(?:test|fake|dummy|sample)-[a-z-]+$")
 
 
 
@@ -168,7 +172,7 @@ def looks_like_placeholder(value: str) -> bool:
     Две проверки, а не одна: узнаваемые ФОРМЫ ловит выражение, а «значение целиком собрано из
     словарных слов» — разбор кодом (см. объяснение у `_разбирается_на_слова_заглушки`: тем же
     выражением это давало катастрофический откат)."""
-    return bool(_PLACEHOLDER.search(value)) or _разбирается_на_слова_заглушки(value)
+    return bool(_PLACEHOLDER.search(value) or _PLACEHOLDER_CASED.search(value)) or _разбирается_на_слова_заглушки(value)
 
 
 def is_loopback_dsn(host_and_rest: str) -> bool:
