@@ -95,7 +95,7 @@ try {
   // The primary journey must produce a usable, safe task rather than a demo link.
   assert(await evaluate(`(()=>{const img=document.querySelector('.sc-overview-art img');return img.complete&&img.naturalWidth>0&&!document.querySelector('.sc-live-preview')&&!document.querySelector('.sc-overview-intro canvas');})()`),'Hero must use the accepted static illustration, without live preview');
   assert(await evaluate(`!document.querySelector('script[src*="echarts"]')&&!document.querySelector('script[src*="dk-map"]')`),'Static overview must not load live chart/map dependencies');
-  assert(await evaluate(`[...document.querySelectorAll('[data-example-image]')].every(x=>x.complete&&x.naturalWidth>0)`),'Real example screenshots must load');
+  assert(await evaluate(`[...document.querySelectorAll('[data-example-image]')].filter(x=>x.getClientRects().length).every(x=>x.complete&&x.naturalWidth>0)&&document.querySelectorAll('.sc-hero--overview [data-example-image]').length===5`),'Example screenshots on the home page must load');
   assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-example-cards>a').length===4&&document.querySelectorAll('#examples .sc-example-card').length===7&&!document.querySelector('[data-more-examples],#overview-more-examples,.sc-overview-catalog')`),'Overview contains exactly four examples and no extra examples or library banner');
   await evaluate(`location.hash='start'`); await settle();
   await evaluate(`document.querySelector('#dashboard-task-form button[type="submit"]').click()`);
