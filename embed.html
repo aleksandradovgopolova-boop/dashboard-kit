@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>dashboard-kit · кит внутри чужой страницы</title>
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261209-vid">
-<script src="js/dk-util.js"></script>
-<script src="js/dk-icons.js" defer></script>
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
 <!-- График внутри чужой страницы: тему и токены он обязан брать с обёртки
      .dk-root, а не с <html> хозяина, у которого свои --ink и --surface
      (проверочная задача скилла, 29.09). -->
 <script src="vendor/echarts.min.js" defer></script>
-<script src="js/dk-chart-theme.js" defer></script>
-<script src="js/dk-charts.js" defer></script>
+<script src="js/dk-chart-theme.js?v=20261209-fix" defer></script>
+<script src="js/dk-charts.js?v=20261209-fix" defer></script>
 <style>
   /* ХОЗЯИН СТРАНИЦЫ. Намеренно враждебный: те же имена переменных, свой шрифт,
      свой фон. Раньше кит переопределял всё это на :root и получал обратно. */

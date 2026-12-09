@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-rc.12",
+  "version": "0.1.0-rc.13",
   "channel": "candidate",
   "dataContractVersion": 1,
   "files": {
@@ -18,7 +18,7 @@
     "assets/graphite-dark.png": "d212df2d6f3f6d41befd4b11ca743d791db767188120508b873966494cde8a5d",
     "assets/graphite-light.png": "cd330a9ef8bb163f2ffd1fb86e78a875c06e0638eaacf8bba082c191ae6d4d72",
     "css/chrome.css": "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
-    "css/components.css": "879621e2f87d3dd2a80312b72e57670c94d60c4dc4d5da27c2f7a60375ba3725",
+    "css/components.css": "8df20668be77f4f15658aa6f8df619c94c7362bf5d76f9d783d35edd24b8d337",
     "css/glass.css": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
     "css/kit2-preview-frame.css": "3230716ea0c33b5eb50fc3eb57d756898caa2ec59f88cb1dc0667fa1522a99ef",
     "css/kit2-preview.css": "aa44c4d6145b5d80239ea86ffd821e6dba322c7d43d37ab4c7366c2c95bdabf1",
@@ -42,7 +42,7 @@
     "docs/reference-server.md": "5a9ff2ec2ed8e84114f6ca48e1a70dc9cffd2339deed0b649cb43d7c207a756d",
     "docs/releases.md": "e7ebb20b240a5626a5b992833390b429d2164fff9769739a1dce6612a3520c49",
     "docs/screen-spec.md": "be2ac8e24556e01de9f01d9786761388dfaeab2bea347a2008b711ac26a35cc2",
-    "family-mortgage.html": "db6be78c44551e1f9131ba119c28771ad93874a6e3024467918fab1847f513a0",
+    "family-mortgage.html": "4427a1782526fc124f37864598e0c951eb4eeb104b46a0d07f78b475c02b4e0d",
     "icons/apple-touch-icon.png": "11d35853bab7b756d693b044964a73dc08468a5192ef5e2f183e1d9100828c31",
     "icons/favicon.svg": "884cd77cd185f618b6ce0c987a51047934c1c26da8ff957be6fc7bd545834535",
     "icons/icon-192.png": "15e12cb6b6722944935e356937382ab363c6bdeb0c29e9153cc4bf2509339815",
@@ -63,7 +63,7 @@
     "js/dk-form.js": "6d89e0cb84c8959774365990d65a2c7028f8e7d59ad8138c740621ef13ad87c5",
     "js/dk-icons.js": "841e8c93255b13fc64732ddcf380da262472a752a95bdc33fb04f3d68fe131e7",
     "js/dk-layout-editor.js": "5b58ee590989eed6c83e9c048fa3e653401c27d5fff970cee5795d7cbe47724d",
-    "js/dk-map.js": "258851562ddeb2b9c2d30f633af2ba079129ba502b0b8580b5e63d6348724fd3",
+    "js/dk-map.js": "b086a024a4f6f19b0c4416f81574954a47c414d2d367ae2445b876f5a676b51f",
     "js/dk-metrics.js": "dc5a7440893181603fdd49be16ce7a98eed54ebefba90d096b5b0d9958378beb",
     "js/dk-modal.js": "99a35aa9b118fc07ce102203cc2dabf026e43a4e48338e815f8c37ad2d29c70a",
     "js/dk-notify.js": "6068de8d0adf76fea344d5ff54fe5999c11fda8091e91a9340a9ebe5962d054f",
@@ -85,7 +85,7 @@
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
     "kit-manifest.json": "16f33ccd97a6e1ced8c89e31b49f5c07345373e22b886f6b33a0396e5321dc4e",
-    "reference-dashboard.html": "36521f1fd0d65a2d5379576a2dd5b06cf6dd2f9fa19c10539b94192ef12161b3",
+    "reference-dashboard.html": "5bf7b7b181470fc50713f826349ae562c347c36ae0a03ea5e18f430c35c070bc",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
     "vendor/air-datepicker.js": "24be9285f8a7b00ec14ca94a954f54383ea6a507067f7d3c3f1c2c2280462185",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:f8c11d3ad31022981c2824984c3bb3285fd64e2c59f06ef764cf95a3b6922c6c"
+  "contentDigest": "sha256:4d667efe5df238dd1fbf214c76e4157bc8b896613361e6f75a5cab0bd8ce9e1b"
 }

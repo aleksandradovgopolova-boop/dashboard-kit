@@ -140,3 +140,8 @@
   .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact:has(> .dk-tile__compare) { grid-row: span 3; }
 }
 .dk-top__titles:has(> .dk-head__meta) > :is(.dk-top__title, .dk-head__title, .dk-head__meta) { flex: 0 1 auto; width: auto; min-width: 0; }
+
+/* Плитка карты уже 24 px (dk-map.js ставит data-tiny-tiles): сокращение не
+   помещается — остаётся цвет, название и значение во всплывашке и в имени
+   плитки. При увеличении плитки растут, и подписи возвращаются. */
+.dk-map[data-tiny-tiles="true"] .dk-map__tiles[data-zoom="1"] .dk-map__tile:not(:has(.dk-map__val)) .dk-map__abbr { display: none; }

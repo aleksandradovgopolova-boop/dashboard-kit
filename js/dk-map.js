@@ -678,13 +678,25 @@
        (см. drawMap). Карта держит последнюю картинку, а когда размер
        вернётся, пересчитается. Ещё не нарисована, потому что ждала размера, —
        рисуется сейчас. */
+    /* Плитка уже 24 px — сокращение в неё не помещается и наезжает на соседей
+       (обход 09.12: «Сводка» при ширине окна ~1080 px, плитка 18 px). Смотрим
+       на саму плитку: её размер зависит и от ширины, и от высоты виджета. */
+    function markTinyTiles() {
+      var tile = host.querySelector('.dk-map__tile');
+      if (!tile) return;
+      var tiles = tile.parentElement, zoom = parseFloat(tiles && tiles.dataset.zoom) || 1;
+      var w = tile.getBoundingClientRect().width / zoom;
+      if (w > 0) host.dataset.tinyTiles = w < 24 ? 'true' : 'false';
+    }
     var sizeWatch = new ResizeObserver(function () {
+      markTinyTiles();
       if (view !== 'map' || !canvasEl || !hasSize(canvasEl)) return;
       if (inst) inst.resize(); else drawMap();
     });
     sizeWatch.observe(host);
 
     render();
+    markTinyTiles();
     var stableView = window.dkStableView(host, bodyEl);
 
     // Погребение отдано сторожу из dk-util.js: подписка на тему висит на корне
