@@ -143,7 +143,7 @@ def render(p: dict) -> str:
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 {scripts}<script src="js/docs-index.js?v=20261209-nav" defer></script>
 <script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
-<script src="js/docs.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav2" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">

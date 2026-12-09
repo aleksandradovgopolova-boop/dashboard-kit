@@ -88,6 +88,7 @@ try {
 
   await visit('index.html',1280);
   assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-overview-steps > li').length===3&&!!document.querySelector('.sc-hero--overview a[href="#start"]')`), 'Overview must expose the accepted task/data/dashboard flow');
+  assert(await evaluate(`(()=>{const b=document.querySelector('.sc-search-trigger'),t=b.querySelector('.sc-search-trigger__text'),c=document.querySelector('.sc-bar__tools .sc-ctl');return b.getBoundingClientRect().width>=200&&t.getBoundingClientRect().right<=b.getBoundingClientRect().right&&b.getBoundingClientRect().right<=c.getBoundingClientRect().left;})()`),'Search trigger keeps its label inside and does not run under the theme switch');
   assert(await evaluate(`!document.querySelector('.sc-topnav button,.sc-mega,.sc-nav__emoji')&&[...document.querySelectorAll('.sc-topnav a')].every(a=>a.getAttribute('href'))`),'Header sections are plain links, without hover panels or emoji');
   await visit('showcase.html#principy-teksta',1280);
   assert(await evaluate(`(()=>{const nav=document.querySelector('.sc-nav');return document.querySelector('.sc-topnav__link[aria-current]').textContent==='Основы'&&nav.querySelectorAll('.sc-nav__subhead').length===3&&!!nav.querySelector('a[aria-current="page"][href="showcase.html#principy-teksta"]')&&!!nav.querySelector('a[href="showcase.html#dostupnost"]');})()`),'Foundations sidebar combines visual language, text and interface quality');
