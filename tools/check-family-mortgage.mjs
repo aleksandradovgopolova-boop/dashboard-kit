@@ -293,11 +293,11 @@ try {
     }
 
     assert(await evaluate(`!document.querySelector('#fm-map .dk-map__unit')`), 'Map legend omits units while tooltips retain them');
-    await click('#fm-map [data-map-bucket="2"]');
-    assert.equal(await evaluate(`document.querySelectorAll('#fm-map .dk-map__tile:not(.dk-map__tile--out)').length`), baseline.counts.crit, 'Legend selects the critical category');
-    assert.equal(await evaluate(`document.activeElement.dataset.mapBucket`), '2', 'Legend retains keyboard focus after rendering');
+    await click('#fm-map [data-map-bucket="4"]');
+    assert.equal(await evaluate(`document.querySelectorAll('#fm-map .dk-map__tile:not(.dk-map__tile--out)').length`), baseline.counts.crit, 'Legend selects the «больше 20» step, the same regions as the critical status');
+    assert.equal(await evaluate(`document.activeElement.dataset.mapBucket`), '4', 'Legend retains keyboard focus after rendering');
     assert.deepEqual(await view(), baseline, 'Local map legend preserves the dashboard data');
-    await click('#fm-map [data-map-bucket="2"]');
+    await click('#fm-map [data-map-bucket="4"]');
     assert.equal(await evaluate(`document.querySelectorAll('#fm-map .dk-map__tile:not(.dk-map__tile--out)').length`), 89, 'Repeated category click restores all map regions');
 
     assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'), `Page overflow: ${width} ${theme}`);

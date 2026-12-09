@@ -75,7 +75,7 @@
   <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29">
     <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span>
     <span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span>
-    <span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+    <span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
   </div>
   <div class="dk-keys">
     <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>

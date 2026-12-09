@@ -347,12 +347,12 @@ dkChart(document.getElementById('sp'), {
           <span class="dk-trend" style="--accent:var(--crit-ink)"><svg class="dk-i dk-i--sm"><use href="#ti-arrow-up-right"/></svg>негатив растёт в 7</span>
         </div>
         <div class="dk-split" role="img" aria-label="Высокий риск 25, средний 35, низкий 29">
-          <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+          <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
         </div>
         <div class="dk-keys">
           <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>
           <span class="dk-key" style="--swatch:var(--high)"><i class="dk-key__dot"></i>Средний <b>35</b><span class="dk-key__d">+1</span></span>
-          <span class="dk-key" style="--swatch:var(--calm)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
+          <span class="dk-key" style="--swatch:var(--risk-area-low)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
         </div>
       </section></div>
       <div class="dk-col--half"><section class="dk-hero">
@@ -383,7 +383,7 @@ dkChart(document.getElementById('sp'), {
         <div class="dk-hero__value"><b class="sc-callout">2</b><span class="dk-hero__n">25</span><span class="dk-hero__of">из 89</span><b class="sc-callout">3</b></div>
         <span class="dk-trend" style="--accent:var(--crit-ink)"><b class="sc-callout">4</b>негатив растёт в 7</span>
       </div>
-      <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29"><span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span></div>
+      <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29"><span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span></div>
       <div class="dk-keys"><b class="sc-callout">5</b><span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span><b class="sc-callout">6</b></div>
     </section>""",
     "anatomy": [("Подпись", "что считаем и в каких единицах. Период укажите здесь, если он отличается от общего интервала экрана или общий интервал не указан."),
@@ -424,7 +424,7 @@ dkChart(document.getElementById('sp'), {
   <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29">
     <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span>
     <span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span>
-    <span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+    <span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
   </div>
   <div class="dk-keys">
     <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>
