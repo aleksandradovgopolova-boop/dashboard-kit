@@ -139,3 +139,4 @@
   .dk-root .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact > .dk-tile__compare),
   .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact:has(> .dk-tile__compare) { grid-row: span 3; }
 }
+.dk-top__titles:has(> .dk-head__meta) > :is(.dk-top__title, .dk-head__title, .dk-head__meta) { flex: 0 1 auto; width: auto; min-width: 0; }

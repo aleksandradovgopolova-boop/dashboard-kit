@@ -18,7 +18,7 @@
     "assets/graphite-dark.png": "d212df2d6f3f6d41befd4b11ca743d791db767188120508b873966494cde8a5d",
     "assets/graphite-light.png": "cd330a9ef8bb163f2ffd1fb86e78a875c06e0638eaacf8bba082c191ae6d4d72",
     "css/chrome.css": "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
-    "css/components.css": "aebbafef800161c5fb70df8a185dfc81dc914d442000145b533ca53467612339",
+    "css/components.css": "879621e2f87d3dd2a80312b72e57670c94d60c4dc4d5da27c2f7a60375ba3725",
     "css/glass.css": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
     "css/kit2-preview-frame.css": "3230716ea0c33b5eb50fc3eb57d756898caa2ec59f88cb1dc0667fa1522a99ef",
     "css/kit2-preview.css": "aa44c4d6145b5d80239ea86ffd821e6dba322c7d43d37ab4c7366c2c95bdabf1",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:4de072eb7a65c66125f786faeaeb4b7478e230917f00fec1ee915285a6e3fdff"
+  "contentDigest": "sha256:de1e569e2352205c61b3c435a326b024d65276f07503907664a885ea2f54c7cb"
 }
