@@ -99,6 +99,7 @@
 
       <div class="dk-top__titles">
         <h1 class="dk-top__title">Аварии</h1>
+        <p class="dk-head__meta"><span><svg class="dk-i" aria-hidden="true"><use href="#ti-calendar"/></svg>Открытые сейчас</span><span><svg class="dk-i" aria-hidden="true"><use href="#ti-clock"/></svg>Обновлено 1 мин назад · учебные данные</span></p>
       </div>
 
       <div class="dk-top__tools">
@@ -343,9 +344,12 @@
         '</td>' +
         '<td data-sort="' + dkEsc(a.открыта.replace(':', '')) + '">' + dkEsc(a.открыта) + '</td>' +
         '<td data-sort="' + (a.мин - a.норматив) + '">' +
-          '<span class="dk-status dk-status--' + с[0] + '">' +
-          '<svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#' + ЗНАК[с[0]] + '"/></svg>' + с[1] + '</span> ' +
+          '<div class="dk-td-status dk-status--' + с[0] + '">' +
+          '<span class="dk-status dk-status--pill dk-status--' + с[0] + '">' +
+          '<svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#' + ЗНАК[с[0]] + '"/></svg>' + с[1] + '</span>' +
           '<span class="dk-td-main__sub">' + часы(a.мин) + ' из ' + часы(a.норматив) + '</span>' +
+          '<span class="dk-norm" aria-hidden="true" style="--value:' + Math.min(100, Math.round(a.мин / a.норматив * 100)) + '%"><i></i></span>' +
+          '</div>' +
         '</td>' +
         '<td data-sort="' + dkEsc(a.бригада) + '">' + dkEsc(a.бригада) + '</td>' +
         '<td class="dk-td-num">' + dkEsc(String(a.людей).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) + '</td>' +

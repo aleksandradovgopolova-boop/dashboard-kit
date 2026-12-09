@@ -48,13 +48,13 @@
 
   --rule: var(--veil-light-07);
 
-  /* Теней нет. Подъём читается только осветлением поверхности: фон → виджет
-     даёт ступень 1.18:1, и её видно без всякой тени.
-     Единственное исключение — --elev-overlay для всплывающих слоёв, см. ниже. */
+  /* 09.12.2026: виджет поднимается мягкой тенью и бликом по верхней кромке
+     (решение владельца по макетам аудита; заменяет «теней нет» 09.10).
+     Ступень поверхности 1.18:1 остаётся главным признаком края. */
   --elev-overlay: none;
-  --elev-widget:  none;
+  --elev-widget:  inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 70%, transparent);
   --elev-float:   none;
-  --elev-hero:    none;
+  --elev-hero:    inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 80%, transparent);
   --elev-bar:     none;
   /* Кромка того, что лежит на фоне страницы. Рамка настоящая, border: она
      единственная в ките и разрешена только пилюле на доске (п. 8). */
@@ -105,9 +105,9 @@
      углублён до ступени 1.16:1, сопоставимой с тёмной темой. Цвет не выдуман:
      это фон кита, смешанный с его же серой лестницей. */
   --elev-overlay: none;
-  --elev-widget:  none;
+  --elev-widget:  0 1px 2px color-mix(in srgb, var(--c-board-dark) 6%, transparent), 0 var(--space-4) var(--space-8) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 16%, transparent);
   --elev-float:   none;
-  --elev-hero:    none;
+  --elev-hero:    0 1px 2px color-mix(in srgb, var(--c-board-dark) 8%, transparent), 0 var(--space-4) var(--space-8) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 20%, transparent);
   --elev-bar:     none;
   --edge-float:   var(--veil-dark-08);
 
@@ -877,7 +877,7 @@
   --glass-rim: color-mix(in srgb, var(--ink) 10%, transparent);
   --glass-sheen: linear-gradient(155deg, color-mix(in srgb, var(--ink) 8%, transparent), transparent 74%);
   --glass-control-sheen: linear-gradient(165deg, color-mix(in srgb, var(--ink) 6%, transparent), transparent 78%);
-  --glass-shadow: inset 0 1px 0 var(--glass-rim);
+  --glass-shadow: inset 0 1px 0 var(--glass-rim), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 70%, transparent);
   --glass-control-shadow: inset 0 1px 0 var(--glass-rim);
   --glass-selected: color-mix(in srgb, var(--ink) 20%, var(--surface));
   --glass-hover: color-mix(in srgb, var(--ink) 10%, var(--glass-control));

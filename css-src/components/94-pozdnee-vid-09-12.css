@@ -1,0 +1,122 @@
+/* Вид дашбордов по макетам аудита — решение владельца 09.12.2026.
+   Заменяет «теней нет» (09.10): виджет и главная карточка поднимаются мягкой
+   тенью и бликом по верхней кромке, вложенное остаётся плоским. Остальное —
+   части, которые раньше собирались стилями страниц: сравнение в КПЭ, рейтинг
+   с прокруткой внутри виджета, значок в шапке виджета, строка контекста
+   экрана, статус-пилюля с полосой норматива и скелеты в форме содержимого. */
+
+/* --- подъём --------------------------------------------------------------- */
+.dk-root .dk-widget,
+.dk-root .dk-hero { box-shadow: var(--elev-widget); }
+.dk-root :is(.dk-widget, .dk-hero) :is(.dk-widget, .dk-panel, .dk-hero) { box-shadow: none; }
+
+/* Акцентная карточка: ответ экрана. Тон берётся из --accent, по умолчанию —
+   холодный тон шкалы; оттенок уходит в поверхность к середине карточки. */
+.dk-root .dk-widget--accent,
+.dk-root .dk-hero--accent {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, var(--surface)) 0%, var(--surface) 62%);
+  box-shadow: var(--elev-hero);
+}
+.dk-glass .dk-widget--accent::before,
+.dk-glass .dk-hero--accent {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, transparent) 0%, transparent 62%), var(--glass-sheen), var(--glass-surface);
+}
+
+/* --- КПЭ: сравнение под числом ------------------------------------------- */
+/* Число без базы сравнения — не ответ (аудит 09.12, находка 5). Под числом
+   — одна строка: план или прошлый период, при плане — полоса выполнения. */
+.dk-tile__compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+.dk-tile__compare > .dk-progress .dk-progress__value { min-width: 0; white-space: nowrap; }
+.dk-tile__compare > .dk-progress .dk-progress__fill { background: linear-gradient(90deg, var(--seq-2), var(--seq-4)); }
+
+/* --- рейтинг во всю высоту виджета ---------------------------------------- */
+/* Высоту ряда задаёт соседний виджет; список не растягивает ряд, а
+   продолжается и прокручивается внутри. */
+.dk-widget__body:has(> .dk-rank--scroll) { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.dk-rank--scroll { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.dk-rank--scroll > .dk-rank__row { flex: none; }
+
+/* --- значок в шапке виджета ----------------------------------------------- */
+.dk-widget__head > .dk-widget-icon--head,
+.dk-widget__heading > .dk-widget-icon--head {
+  width: calc(var(--space-8) + var(--space-4));
+  height: calc(var(--space-8) + var(--space-4));
+  border-radius: var(--radius-md);
+}
+.dk-widget-icon--head .dk-i { width: calc(var(--space-4) * 2); height: calc(var(--space-4) * 2); }
+.dk-widget__heading:has(> .dk-widget-icon--head) { display: flex; align-items: center; gap: var(--space-5); }
+
+/* --- шапка экрана: период и свежесть --------------------------------------- */
+.dk-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+.dk-head__meta > span { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.dk-head__meta .dk-i { width: 14px; height: 14px; color: var(--ink-3); }
+.dk-head__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-lg);
+  height: var(--control-lg);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: linear-gradient(140deg, var(--seq-3), var(--seq-5));
+  box-shadow: var(--elev-widget);
+}
+
+/* --- статус-пилюля и полоса норматива ------------------------------------- */
+.dk-status--pill {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--status-color, var(--ink-2)) 14%, transparent);
+  font-weight: var(--weight-ui-strong);
+}
+.dk-td-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.dk-td-status > .dk-td-main__sub { white-space: nowrap; }
+/* Полоса норматива: заполнена долей использованного времени; после 100 %
+   полная и красится тоном состояния. Число рядом обязательно (п. прогресс). */
+.dk-norm {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.dk-norm > i { display: block; height: 100%; width: var(--value, 0%); border-radius: inherit; background: var(--status-color, var(--ink-3)); }
+
+/* --- скелеты в форме содержимого ------------------------------------------ */
+/* Пустая карточка с прочерками читается как «нет данных». Скелет повторяет
+   форму будущего: столбцы графика, сетку плиток. */
+.dk-skel--bars {
+  min-height: 160px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6%, var(--surface) 6% 9%),
+    linear-gradient(0deg, var(--surface-2) 0 62%, transparent 62%);
+  border-radius: var(--radius-md);
+}
+.dk-skel--tiles {
+  aspect-ratio: 19 / 11;
+  width: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 19 - 4px), var(--surface) calc(100% / 19 - 4px) calc(100% / 19)),
+    repeating-linear-gradient(0deg, transparent 0 calc(100% / 11 - 4px), var(--surface) calc(100% / 11 - 4px) calc(100% / 11)),
+    var(--surface-2);
+  border-radius: var(--radius-md);
+}

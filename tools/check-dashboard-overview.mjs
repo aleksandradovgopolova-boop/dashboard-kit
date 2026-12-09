@@ -141,7 +141,7 @@ try {
 
     assert(result.riskReady && result.riskHigh==='18', `${theme}: shared region counts must load without invented deltas`);
     assert(result.hiddenWork && result.hiddenCauses && result.canvas>0, `${theme}: hidden details and visible chart`);
-    assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))&&s.boxShadow==='none'})`), `${theme}: cards use the current material thin edge without shadows`);
+    assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))})`), `${theme}: cards use the current material thin edge; elevation comes from the shared shadow token (09.12.2026)`);
 
     // Composite glass backgrounds must be measured as rendered pixels; drawing
     // an alpha fill on the preceding text color creates an incorrect contrast.

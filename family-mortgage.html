@@ -76,7 +76,7 @@
     <p class="dk-caption" id="fm-context"></p>
     <section class="dk-grid fm-overview" aria-label="Ключевые показатели программы, горизонтальная прокрутка" tabindex="0">
     <!-- Separate compact widgets stay in one scrollable row at every width. -->
-    <section class="dk-widget dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--crit)" id="fm-hero" aria-busy="true">
+    <section class="dk-widget dk-widget--accent dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--crit)" id="fm-hero" aria-busy="true">
       <div class="dk-tile__head fm-hero-heading"><h2 class="dk-tile__label">Регионов с отставанием от плана</h2><button type="button" class="dk-btn dk-btn--ghost dk-btn--sm fm-coverage" id="fm-coverage" hidden></button></div>
       <div class="dk-tile__row"><span class="dk-metric-lg" id="fm-hero-n">—</span><span class="dk-hero__of" id="fm-hero-total">—</span></div>
       <div class="dk-vh">
@@ -101,7 +101,7 @@
           <span class="dk-tile__label">Выполнение плана</span>
         </div>
         <div class="dk-tile__row"><span class="dk-metric-lg" id="fm-planpct">—</span></div>
-        <div class="dk-progress fm-plan-progress"><span class="dk-progress__track" aria-hidden="true"><span class="dk-progress__fill" id="fm-plan-fill" style="width:0"></span></span><span class="dk-progress__value" id="fm-plan-gap"><span id="fm-plan-gap-v"></span></span></div>
+        <div class="dk-tile__compare"><div class="dk-progress"><span class="dk-progress__track" aria-hidden="true"><span class="dk-progress__fill" id="fm-plan-fill" style="width:0"></span></span><span class="dk-progress__value" id="fm-plan-gap"><span id="fm-plan-gap-v"></span></span></div></div>
       </section>
 
       <div class="dk-widget dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--calm-ink)">
@@ -112,7 +112,7 @@
         <div class="dk-tile__row">
           <span class="dk-metric-lg" id="fm-issued">—</span>
         </div>
-        <p class="dk-caption" id="fm-issued-plan"></p>
+        <p class="dk-tile__compare" id="fm-issued-plan"></p>
       </div>
 
       <div class="dk-widget dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--calm-ink)">
@@ -123,7 +123,7 @@
         <div class="dk-tile__row">
           <span class="dk-metric-lg"><span id="fm-volume">—</span> <span class="dk-tile__unit">млрд ₽</span></span>
         </div>
-        <p class="dk-caption" id="fm-volume-avg"></p>
+        <p class="dk-tile__compare" id="fm-volume-avg"></p>
       </div>
 
       <div class="dk-widget dk-tile dk-tile--compact dk-tile--overview">
@@ -140,7 +140,7 @@
           <span class="dk-tile__label">Одобрение заявок</span>
         </div>
         <div class="dk-tile__row"><span class="dk-metric-lg" id="fm-approval">—</span></div>
-        <p class="dk-caption" id="fm-approval-n"></p>
+        <p class="dk-tile__compare" id="fm-approval-n"></p>
       </div>
     </div>
 
@@ -161,7 +161,7 @@
       <section class="dk-widget dk-widget--overview" id="fm-rank-widget">
         <div class="dk-widget__head"><h2 class="dk-widget__title">Регионы с наибольшим отставанием</h2></div>
         <div class="dk-widget__body">
-          <div class="dk-rank" id="fm-rank">
+          <div class="dk-rank dk-rank--scroll" id="fm-rank" tabindex="0" role="region" aria-label="Регионы по убыванию отставания">
             <div class="dk-rank__head"><span class="dk-overline">Регион</span><span class="dk-overline">Недовыполнение, п.п.</span></div>
           </div>
         </div>
