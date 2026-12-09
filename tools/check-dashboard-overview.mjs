@@ -34,7 +34,7 @@ try {
   // 09.12.2026: типы аварий — полоса состава и строки вместо доната.
   const checkTypesSplit = async (label) => {
     const geometry=await evaluate(`(()=>{
-      const bar=document.getElementById('d-types'), segs=[...bar.querySelectorAll('.dk-split__seg')], rows=[...document.querySelectorAll('.d-types__list li')];
+      const bar=document.getElementById('d-types'), segs=[...bar.querySelectorAll('.dk-split__seg')], rows=[...document.querySelectorAll('#d-types-widget .dk-split-list li')];
       const sum=segs.reduce((n,el)=>n+Number(getComputedStyle(el).getPropertyValue('--share')),0);
       const width=bar.getBoundingClientRect().width, used=segs.reduce((n,el)=>n+el.getBoundingClientRect().width,0);
       return {segs:segs.length,rows:rows.length,sum,label:bar.getAttribute('aria-label'),fill:used/width,

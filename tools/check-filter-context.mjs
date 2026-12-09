@@ -105,7 +105,7 @@ try {
         assert(hint.closest('.dk-widget__title'),'chart information hint stays with its title');
         const bars=echarts.getInstanceByDom(document.getElementById('a-late')).getOption();
         assert(bars.xAxis[0].splitLine.show===false&&bars.xAxis[0].axisLabel.show===false&&bars.xAxis[0].axisTick.show===false&&bars.series.every(series=>series.label.show),'labelled horizontal bars need no grid lines');
-        assert(bars.series[0].data.includes(0)&&bars.xAxis[0].name==='ч','removing grid preserves zero and unit');
+        assert(bars.series[0].data.includes(0)&&!bars.xAxis[0].name&&document.getElementById('a-late').closest('.dk-widget').querySelector('.dk-widget__title').textContent.includes(', ч'),'removing grid preserves zero; unit lives in the title, not in a chart corner');
         const button=document.querySelector('#a-tbody .dk-td-act button'),rows=document.getElementById('a-tbody').innerHTML;
         assert(button.disabled&&button.getAttribute('aria-describedby')==='a-demo-actions','demo close must be disabled with explanation');
         assert(document.getElementById('a-demo-actions').textContent.includes('недоступно в демонстрации')&&button.getAttribute('title').includes('недоступно в демонстрации'),'unavailable-action explanation belongs to the disabled action');

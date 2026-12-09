@@ -150,12 +150,3 @@
   #d-dashboard #d-risk-keys .dk-key { grid-template-columns: auto auto auto; justify-content: start; }
 }
 
-/* 09.12.2026: типы аварий — полоса состава и строки с числом и долей. */
-.d-types { display: flex; flex-direction: column; gap: var(--space-6); }
-.d-types .dk-split { height: 12px; }
-.d-types__list { display: grid; grid-template-columns: minmax(0, 1fr) auto 6ch; align-items: center; gap: var(--space-5) var(--space-5); margin: 0; padding: 0; list-style: none; }
-.d-types__list li { display: contents; }
-.d-types__name { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
-.d-types__list .dk-key__dot { width: 10px; height: 10px; border-radius: var(--radius-xs, 2px); background: var(--swatch); }
-.d-types__list b { font-weight: var(--weight-ui-strong); font-variant-numeric: tabular-nums; text-align: right; }
-.d-types__list .dk-caption { text-align: right; color: var(--ink-2); }

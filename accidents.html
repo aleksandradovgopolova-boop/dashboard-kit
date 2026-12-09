@@ -201,7 +201,13 @@
               <div class="dk-widget__head">
                 <h2 class="dk-widget__title">Аварии по типам</h2>
               </div>
-              <div class="dk-chart" id="a-kinds"></div>
+              <div class="dk-split-block" id="a-kinds"><div class="dk-split" role="img" aria-label="Аварии по типам: вода 9, тепло 7, электричество 5, прочее 2 — всего 23"><span class="dk-split__seg" style="--swatch:var(--series-1);--share:9"></span><span class="dk-split__seg" style="--swatch:var(--series-2);--share:7"></span><span class="dk-split__seg" style="--swatch:var(--series-3);--share:5"></span><span class="dk-split__seg" style="--swatch:var(--series-4);--share:2"></span></div>
+<ul class="dk-split-list">
+<li style="--swatch:var(--series-1)"><span class="dk-split-list__name"><i></i>Вода</span><b>9</b><span class="dk-split-list__share">39%</span></li>
+<li style="--swatch:var(--series-2)"><span class="dk-split-list__name"><i></i>Тепло</span><b>7</b><span class="dk-split-list__share">30%</span></li>
+<li style="--swatch:var(--series-3)"><span class="dk-split-list__name"><i></i>Электричество</span><b>5</b><span class="dk-split-list__share">22%</span></li>
+<li style="--swatch:var(--series-4)"><span class="dk-split-list__name"><i></i>Прочее</span><b>2</b><span class="dk-split-list__share">9%</span></li>
+</ul></div>
             </div>
           </div>
         </div>
@@ -210,7 +216,7 @@
           <div class="dk-col--half">
             <div class="dk-widget">
               <div class="dk-widget__head">
-                <h2 class="dk-widget__title">Просрочка по округам</h2>
+                <h2 class="dk-widget__title">Просрочка по округам, ч</h2>
                 <div class="dk-widget__actions">
                   <button class="dk-iconbtn dk-iconbtn--sm" type="button" title="Выгрузить" aria-label="Выгрузить"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-download"/></svg></button>
                 </div>
@@ -408,21 +414,12 @@
       empty: { title: 'За сутки аварий не было', text: 'Ни одной записи в журнале.', hint: 'Расширьте период.' }
     });
 
-    dkChart(document.getElementById('a-kinds'), {
-      type: 'donut', total: 23,
-      data: [
-        { name: 'Вода',    value: 9 },
-        { name: 'Тепло',   value: 7 },
-        { name: 'Электро', value: 5 },
-        { name: 'Прочее',  value: 2 }
-      ]
-    });
+    // 09.12.2026: типы — полосой состава (разметка выше), а не донатом.
 
     dkChart(document.getElementById('a-late'), {
       type: 'bar-h',
       categories: ['Сибирский', 'Южный', 'Дальневосточный', 'Приволжский', 'Центральный'],
-      series: [{ name: 'Просрочено, ч', data: [6.7, 5.7, 3.8, 1.9, 0.0] }],
-      unit: 'ч'
+      series: [{ name: 'Просрочено, ч', data: [6.7, 5.7, 3.8, 1.9, 0.0] }]
     });
 
 

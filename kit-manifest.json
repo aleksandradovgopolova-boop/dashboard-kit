@@ -2226,6 +2226,8 @@
    "owns": [
     "dk-hero",
     "dk-split",
+    "dk-split-list",
+    "dk-split-block",
     "dk-keys",
     "dk-key"
    ],
@@ -2293,6 +2295,10 @@
     "dk-key__dot",
     "dk-keys",
     "dk-split",
+    "dk-split-block",
+    "dk-split-list",
+    "dk-split-list__name",
+    "dk-split-list__share",
     "dk-split__seg"
    ],
    "include": []
@@ -6670,7 +6676,7 @@
  "hooks": {},
  "counts": {
   "parts": 67,
-  "classes": 522,
+  "classes": 526,
   "functions": 50,
   "chart_types": 12
  }
