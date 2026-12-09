@@ -18,7 +18,7 @@
     "assets/graphite-dark.png": "d212df2d6f3f6d41befd4b11ca743d791db767188120508b873966494cde8a5d",
     "assets/graphite-light.png": "cd330a9ef8bb163f2ffd1fb86e78a875c06e0638eaacf8bba082c191ae6d4d72",
     "css/chrome.css": "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
-    "css/components.css": "3a762cf9d9becebe708fdb84a696f550876b72ea550cc53bd26c09e8419e3f14",
+    "css/components.css": "aebbafef800161c5fb70df8a185dfc81dc914d442000145b533ca53467612339",
     "css/glass.css": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
     "css/kit2-preview-frame.css": "3230716ea0c33b5eb50fc3eb57d756898caa2ec59f88cb1dc0667fa1522a99ef",
     "css/kit2-preview.css": "aa44c4d6145b5d80239ea86ffd821e6dba322c7d43d37ab4c7366c2c95bdabf1",
@@ -26,7 +26,7 @@
     "css/page.family-mortgage.css": "f49db28c182cb4ea0d92b0de6a0918ca5844ca90a90a2e44fca30a27a870524f",
     "css/page.grid.css": "1fc41e82d8098975e512edb416a3a86bc18d5eee245ec10ee2748efb90190eec",
     "css/page.regions.css": "55f4551ac9e07598530ef2cd4067a7b427ca5500064e2c1f060f49f098b48d69",
-    "css/reference-dashboard.css": "6276914a450daee250109e28b2fbb953565a3b91592ad206ccf76811fd87d82c",
+    "css/reference-dashboard.css": "ff1c3dcd9b0074ff9bbd219e6cb76193a08b14c85c65fc04a47e84bab5d8512c",
     "css/tokens.primitives.css": "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
     "css/tokens.semantic.css": "1fc61ce3383140dc7353435bee3fa4ba95918095d885a3d76373d681109173c9",
     "data/family-mortgage-observations.json": "69d68a5dcf6fbf755c402cd5e17ae9af463dd2ffa62f7b063908ff1ad5598943",
@@ -85,7 +85,7 @@
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
     "kit-manifest.json": "7a2b90155fedf233bf8df6341e9fbef15e68cb55798d563c61d784f1ab46edab",
-    "reference-dashboard.html": "b59dbbe92e18fab3a8713f8651a01a021395fe2dc3657b004af97b2498a9a66f",
+    "reference-dashboard.html": "36521f1fd0d65a2d5379576a2dd5b06cf6dd2f9fa19c10539b94192ef12161b3",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
     "vendor/air-datepicker.js": "24be9285f8a7b00ec14ca94a954f54383ea6a507067f7d3c3f1c2c2280462185",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:452eb512aba15b5132217a9b7cfa1bba020fbfccc9930c3e1f4d0c5824075b2a"
+  "contentDigest": "sha256:263caed26a6a7ea0401fe29b20f78f7b0b6cb1ec4322b44050facacd3ab2177d"
 }

@@ -20,6 +20,9 @@
 .ref-page .dk-widget__body > p{ color:var(--ink-2); }
 .ref-page :is(h1,h2,h3,p){ overflow-wrap:anywhere; }
 .ref-page .dk-toolbar{ flex-wrap:wrap; }
+/* Действия — одной группой справа: «Обновить» не повисает посередине ряда (обход 09.12). */
+.ref-page .dk-toolbar{ justify-content:flex-start; }
+.ref-page #ref-refresh{ margin-left:auto; }
 .ref-page .dk-toolbar__group{ flex-wrap:wrap; }
 .ref-page :focus-visible{ outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset); }
 .ref-pagination{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-5); margin-top:var(--space-6); }

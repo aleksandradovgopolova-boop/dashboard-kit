@@ -34,11 +34,11 @@ PAGES = [
           <thead><tr>
             <th class="dk-th-pick"><label class="dk-check" aria-label="Выбрать все на странице"><input type="checkbox" data-pick-all><span class="dk-check__box"><svg class="dk-i"><use href="#ti-check"/></svg></span></label></th>
             <th style="width:24%" data-sortable="Регион">Регион</th>
-            <th style="width:18%" data-sortable="Состояние">Состояние</th>
-            <th style="width:12%" class="dk-td-num" data-sortable="Балл">Балл</th>
-            <th style="width:12%" class="dk-td-num" data-sortable="События">События, шт.</th>
-            <th style="width:14%" class="dk-td-num" data-sortable="Жителей">Жителей</th>
-            <th style="width:14%" class="dk-td-num" data-sortable="Изменение">Изменение за 14 д</th>
+            <th style="width:16%" data-sortable="Состояние">Состояние</th>
+            <th style="width:10%" class="dk-td-num" data-sortable="Балл">Балл</th>
+            <th style="width:13%" class="dk-td-num" data-sortable="События">События, шт.</th>
+            <th style="width:13%" class="dk-td-num" data-sortable="Жителей">Жителей</th>
+            <th style="width:18%" class="dk-td-num" data-sortable="Изменение">Изменение за 14 д</th>
           </tr></thead>
           <tbody id="ex-body"></tbody>
           <tfoot><tr><td></td><td>Итого по выбранным округам</td><td></td>
