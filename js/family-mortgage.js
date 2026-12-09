@@ -242,7 +242,7 @@
         else map = dkMap(el('fm-map'),{topo:mapFiles[0],object:'ru89',tiles:mapFiles[1],values:values,scope:scope,
           min:0,max:100,steps:LAG_STEPS,neutralFirst:true,
           classify:lagStep,
-          legendLabels:LAG_LABELS,legendFilter:true,legendCounts:true,legendPosition:'top',appearance:'glass',legendUnit:'',
+          legendLabels:LAG_LABELS,legendFilter:true,legendCounts:true,legendPosition:'top',legendUnit:'',
           controls:el('fm-map-controls'),unit:'п.п. недовыполнения плана',onSelect:openRegion});
         el('fm-map').dataset.ready = 'true'; el('fm-map-widget').setAttribute('aria-busy','false');
         return;
