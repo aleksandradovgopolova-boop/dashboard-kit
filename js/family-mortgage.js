@@ -292,8 +292,7 @@
       el('fm-split').setAttribute('aria-label','Сильно отстают: ' + c.crit + ', отстают: ' + c.high + ', по плану: ' + c.calm + ', нет данных: ' + c.missing);
       el('fm-hero').setAttribute('aria-busy','false');
       text('fm-planpct',pct(k.planPct));
-      var planGap = el('fm-plan-gap'); planGap.hidden = k.lag == null || k.lag <= 0;
-      if (!planGap.hidden) text('fm-plan-gap-v',num(k.lag,1) + ' п. п. до плана');
+      text('fm-plan-gap-v',k.lag == null ? '' : k.lag > 0 ? '−' + num(k.lag,1) + ' п. п.' : 'план выполнен');
       el('fm-plan-fill').style.width = (k.planPct == null ? 0 : Math.max(0,Math.min(100,k.planPct))) + '%';
       text('fm-issued-plan',k.issuedPlan == null ? 'план — нет данных' : 'план ' + num(k.issuedPlan));
       text('fm-volume-avg',k.volume == null || !k.issued ? '' : 'средний кредит ' + num(k.volume / k.issued,1) + ' млн ₽');
