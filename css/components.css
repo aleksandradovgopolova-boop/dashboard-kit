@@ -5455,3 +5455,7 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
     var(--surface-2);
   border-radius: var(--radius-md);
 }
+
+/* Шапка экрана не выше 80 px на широком экране: строка контекста встаёт
+   рядом с заголовком по базовой линии, на узком переносится под него. */
+.dk-top__titles:has(> .dk-head__meta) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-6); row-gap: var(--space-1); }
