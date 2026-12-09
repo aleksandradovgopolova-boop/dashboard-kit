@@ -63,7 +63,7 @@
     "js/dk-form.js": "6d89e0cb84c8959774365990d65a2c7028f8e7d59ad8138c740621ef13ad87c5",
     "js/dk-icons.js": "841e8c93255b13fc64732ddcf380da262472a752a95bdc33fb04f3d68fe131e7",
     "js/dk-layout-editor.js": "5b58ee590989eed6c83e9c048fa3e653401c27d5fff970cee5795d7cbe47724d",
-    "js/dk-map.js": "e1fd671148534d301185f7efde8a59159bc9669957725dfcddd225fdc1218245",
+    "js/dk-map.js": "258851562ddeb2b9c2d30f633af2ba079129ba502b0b8580b5e63d6348724fd3",
     "js/dk-metrics.js": "dc5a7440893181603fdd49be16ce7a98eed54ebefba90d096b5b0d9958378beb",
     "js/dk-modal.js": "99a35aa9b118fc07ce102203cc2dabf026e43a4e48338e815f8c37ad2d29c70a",
     "js/dk-notify.js": "6068de8d0adf76fea344d5ff54fe5999c11fda8091e91a9340a9ebe5962d054f",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:263caed26a6a7ea0401fe29b20f78f7b0b6cb1ec4322b44050facacd3ab2177d"
+  "contentDigest": "sha256:aa7867c7a830db7444c8933ee9d6262a68f6dc56e3ac150131ebda887ac0c610"
 }

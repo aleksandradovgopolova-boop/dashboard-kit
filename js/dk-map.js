@@ -262,7 +262,12 @@
       if (opts.palette === 'risk' && cuts.length === 2 && b >= 0) {
         return ['var(--risk-label-low)', 'var(--risk-label-medium)', 'var(--risk-label-high)'][b];
       }
-      if (b >= 0) { var lum = luminance(bucketColor(b)); if (lum != null && lum > 0.3) return 'var(--c-neutral-950)'; }
+      if (b >= 0) {
+        // Цвет подписи — от яркости заливки, а не от темы: тёмная плитка в
+        // светлой теме иначе получает тёмный текст (обход 09.12).
+        var lum = luminance(bucketColor(b));
+        if (lum != null) return lum > 0.3 ? 'var(--c-neutral-950)' : 'var(--c-text-main-dark)';
+      }
       return 'var(--ink)';
     }
 
