@@ -194,3 +194,10 @@
   .dk-map__tiles[data-zoom="1"] .dk-map__tile:has(.dk-map__val) .dk-map__abbr { display: none; }
 }
 
+
+/* 09.12.2026: в мини-карте (уже 400 px) клетка меньше 20 px — сокращение
+   в ней не читается и превращается в шум. Остаётся цвет; название и значение
+   — во всплывашке и в имени плитки. */
+@container dk-map (max-width: 400px) {
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:not(:has(.dk-map__val)) .dk-map__abbr { display: none; }
+}
