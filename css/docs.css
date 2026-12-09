@@ -641,3 +641,16 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
 .sc-docs.dk-glass .sc-bar{ background:var(--surface); box-shadow:inset 0 calc(-1 * var(--hairline)) 0 var(--rule); }
 .sc-docs.dk-glass .sc-nav{ background:var(--bg); box-shadow:none; }
 .sc-docs.dk-glass .sc-nav.sc-nav--sheet{ background:var(--surface); }
+/* Крупный текст на узком экране (проверка check-runtime: кегли ×2 на 320 px):
+   шапка переносит инструменты на вторую строку, панель блоков, соседи и
+   подвал не держат текст в одну строку. */
+@media (max-width:639px){
+  .sc-bar{ flex-wrap:wrap; row-gap:var(--space-3); }
+  .sc-brand{ min-width:0; }
+  .sc-page-tabs a{ white-space:normal; text-align:center; }
+}
+@media (max-width:479px){
+  .sc-pager-docs{ grid-template-columns:minmax(0,1fr); }
+  .sc-pager-docs a[rel="next"]{ grid-column:auto; }
+  .sc-footer__grid{ grid-template-columns:minmax(0,1fr); }
+}
