@@ -3,12 +3,12 @@
 // 1024 px те же ссылки открываются листом «Разделы». Структура — js/docs-sitemap.js.
 import {launch,findChrome} from './browser-harness.mjs';
 import {createServer} from 'node:http';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {resolve,extname,sep} from 'node:path';
+import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
+import {resolve,join,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url)).replace(/\/$/,'');
-const out=resolve(process.env.DK_EVIDENCE_DIR || resolve(tmpdir(),'dashboard-kit-evidence'))+'/';
+const out=(process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-kit-nav-')))+'/';
 const server=createServer(async(req,res)=>{try{const f=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!f.startsWith(root+sep)){res.writeHead(403);res.end();return;}const b=await readFile(f);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.topojson':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'})[extname(f)]||'application/octet-stream');res.end(b);}catch{res.writeHead(404);res.end();}});
 await mkdir(out,{recursive:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
