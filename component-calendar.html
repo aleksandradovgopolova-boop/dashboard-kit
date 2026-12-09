@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 <script src="js/dk-calendar.js?v=20261028-stable-size" defer></script>
-<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -52,13 +53,13 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">🗓️</span>Календарь работ</h1>
+    <h1>Календарь работ</h1>
     <p class="sc-hero__lead">Располагает работы и события по датам; позволяет рассмотреть месяц, неделю или список.</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: стабильный</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
@@ -118,6 +119,7 @@ cal.view = &#x27;week&#x27;; cal.goTo(&#x27;2026-09-14&#x27;); cal.setEvents(lis
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>events[]</code></td><td>массив</td><td>date, name, kind; from/to для недели.</td></tr><tr><td><code>view, month, week, value, today</code></td><td>строки / даты</td><td>Что показать и что выбрано.</td></tr><tr><td><code>Размер при смене вида</code></td><td>автоматически</td><td>Месяц/неделя сохраняют рамку исходного вида. Содержимое прокручивается внутри; ширина окна остаётся адаптивной.</td></tr><tr><td><code>max, hourHeight</code></td><td>числа</td><td>Событий в дне до «ещё N»; высота часа.</td></tr><tr><td><code>onSelect(day) / onEvent(e)</code></td><td>функции</td><td>Клик по дню и по событию.</td></tr><tr><td><code>view / value / goTo(d) / setEvents(list)</code></td><td>API</td><td>Управление снаружи.</td></tr><tr><td><code>update({events,view}) / destroy()</code></td><td>API</td><td>Совместим со старым setEvents/view/goTo. На narrow/coarse неделя — agenda со временем словами и кнопками 44px, на desktop/fine — часовая сетка.</td></tr></tbody></table></div>
   </section>
 
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-map.html" rel="prev"><small>← Предыдущий</small>Регионы: карта и плитки</a><a href="component-heatmap.html" rel="next"><small>Следующий →</small>Тепловая карта</a></nav>
 </div>
 </div>
 

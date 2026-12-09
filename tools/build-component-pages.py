@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+# Порядок групп в боковой панели и соседях страницы — тот же, что в js/docs-sitemap.js.
+SIDEBAR_GROUPS = ["Композиция", "Управление", "Фильтры", "Данные", "Визуализация", "Обратная связь", "Утилиты"]
 GROUPS = ["Управление", "Фильтры", "Данные", "Визуализация", "Обратная связь", "Утилиты", "Композиция"]
 MODULES = ["p1_controls", "p2_filters", "p3_data", "p4_viz", "p5_feedback", "p6_utilities", "p6_advanced", "p7_composition"]
 
@@ -83,6 +85,10 @@ def render(p: dict) -> str:
     guidance = ''.join('<li><a href="index.html#pattern-'+esc(row['id'])+'">'+esc(row['title'])+'</a></li>' for row in policy['patterns'] if p['slug'] in row['components'])
     guidance = '<details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list">'+guidance+'</ul></details>' if guidance else ''
 
+    # Соседи в порядке боковой панели (группы — как в js/docs-sitemap.js).
+    pager = '<nav class="sc-pager-docs" aria-label="Соседние компоненты">' + "".join(
+        f'<a href="component-{esc(n["slug"])}.html" rel="{rel}"><small>{label}</small>{esc(n["title"])}</a>'
+        for rel, label, n in (("prev", "← Предыдущий", p.get("prev")), ("next", "Следующий →", p.get("next"))) if n) + '</nav>'
     sec = []
     for i, (sid, title, group) in enumerate(BLOCKS):
         body = {
@@ -132,11 +138,12 @@ def render(p: dict) -> str:
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
-{scripts}<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+{scripts}<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -168,15 +175,16 @@ def render(p: dict) -> str:
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">{PAGE_EMOJI[p["slug"]]}</span>{esc(p["title"])}</h1>
+    <h1>{esc(p["title"])}</h1>
     <p class="sc-hero__lead">{p["purpose"]}</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: {esc(p["status"])}</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge {"dk-badge--calm" if p["status"] == "стабильный" else "dk-badge--high"} sc-status">{esc(p["status"].capitalize())}</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
 {"".join(sec)}
+{pager}
 </div>
 </div>
 
@@ -220,6 +228,10 @@ def load_pages() -> list[dict]:
 def build() -> dict[str, str]:
     """Имя файла → содержимое, включая указатель."""
     pages = load_pages()
+    order = [q for g in SIDEBAR_GROUPS for q in pages if q["group"] == g]
+    for i, q in enumerate(order):
+        q["prev"] = order[i - 1] if i else None
+        q["next"] = order[i + 1] if i + 1 < len(order) else None
     out = {f"component-{p['slug']}.html": render(p) for p in pages}
     for p in pages:
         text = '# ' + p['title'] + '\n\n' + p['purpose'] + '\n\n'
@@ -235,7 +247,7 @@ def build() -> dict[str, str]:
         out[f"component-{p['slug']}.md"] = "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
     from docs_guide import render as render_guide
     out["index.html"] = render_guide([dict(p, emoji=PAGE_EMOJI[p["slug"]]) for p in pages], render)
-    index = [{"slug": p["slug"], "title": p["title"], "group": p["group"], "description": p["purpose"]} for p in pages]
+    index = [{"slug": p["slug"], "title": p["title"], "group": p["group"], "status": p["status"], "description": p["purpose"]} for p in pages]
     out["js/docs-index.js"] = (
         "/* СОБРАНО tools/build-component-pages.py — указатель страниц компонентов для\n"
         "   оглавления документации (js/docs.js). Руками не править. */\n"

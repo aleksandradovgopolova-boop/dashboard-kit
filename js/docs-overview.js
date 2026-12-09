@@ -1,11 +1,11 @@
-/* Главная: статичная иллюстрация, примеры и подготовка задания без сервера. */
+/* Главная: снимки примеров в цвет темы и подготовка задания без сервера. */
 (function () {
   'use strict';
   var root = document.querySelector('.sc-hero--overview');
   if (!root) return;
   function syncImages() {
     var theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    root.querySelectorAll('[data-example-image]').forEach(function (image) {
+    document.querySelectorAll('[data-example-image]').forEach(function (image) {
       image.src = 'assets/examples/' + image.dataset.exampleImage + '-' + theme + '.png';
     });
   }

@@ -15,14 +15,15 @@
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 <script src="vendor/echarts.min.js" defer></script>
 <script src="js/dk-chart-theme.js" defer></script>
 <script src="js/dk-map.js?v=20261028-stable-size" defer></script>
-<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -54,13 +55,13 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">🗺️</span>Регионы: карта и плитки</h1>
+    <h1>Регионы: карта и плитки</h1>
     <p class="sc-hero__lead">Показывает распределение показателей по территории и предлагает плитки для сравнения регионов.</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: стабильный</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
@@ -125,6 +126,7 @@ m.setValues(next);                     // шкала пересчитается
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>topo, object / geo</code></td><td>объект</td><td>Контуры регионов.</td></tr><tr><td><code>tiles</code></td><td>объект</td><td>Раскладка плиток.</td></tr><tr><td><code>values</code></td><td>{id: число}</td><td>Значения; отсутствие — «нет данных».</td></tr><tr><td><code>unit, steps, min, max</code></td><td>строка, массив, числа</td><td>Легенда и шкала.</td></tr><tr><td><code>appearance</code></td><td>default | glass</td><td>glass — нейтральные плитки с цветом статуса без точек; координаты и пороги те же.</td></tr><tr><td><code>Размер при смене вида</code></td><td>автоматически</td><td>Рамка сохраняет размер исходного вида; длинный список прокручивается внутри. При изменении ширины окна исходная рамка пересчитывается.</td></tr><tr><td><code>legendPosition</code></td><td>top | bottom</td><td>Положение легенды в порядке чтения; по умолчанию bottom. top — сразу под шапкой виджета, как у графиков.</td></tr><tr><td><code>legendCounts</code></td><td>boolean</td><td>Числа категорий по текущему scope; локальный выбор легенды не меняет знаменатель.</td></tr><tr><td><code>legendFilter</code></td><td>boolean</td><td>Кликабельные категории легенды: выбор приглушает другие регионы только на карте, с учётом scope. Повторный клик или «Все» снимает выбор; он сохраняется между видами и обновлениями.</td></tr><tr><td><code>legendUnit</code></td><td>строка</td><td>Подпись единицы под картой; пустая строка скрывает её, сохраняя unit в подсказках и списке.</td></tr><tr><td><code>palette</code></td><td>'risk'</td><td>С двумя порогами steps — risk-area-low/medium/high по возрастанию риска. Это заливки областей, не цвет текста или небольших значков; пороги и значения обязательны. Подписи плиток используют контрастные risk-label-low/medium/high. Иначе остаётся последовательная шкала.</td></tr><tr><td><code>controls</code></td><td>селектор | элемент | false</td><td>Куда поставить сегмент. По умолчанию — в шапку своего виджета.</td></tr><tr><td><code>onSelect(id, value)</code></td><td>функция</td><td>Клик по региону или плитке.</td></tr><tr><td><code>scope / setScope(ids)</code></td><td>массив id | null</td><td>Регионы в срезе фильтра; остальные приглушены, «вне среза» — в легенде и подписи. Шкала — общая по стране.</td></tr><tr><td><code>view / setValues(v) / destroy()</code></td><td>API</td><td>Вид, данные, уборка.</td></tr><tr><td><code>update({values,scope,view}) / destroy()</code></td><td>API</td><td>Обновление одним проходом; старые setValues/setScope/view сохранены.</td></tr></tbody></table></div>
   </section>
 
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-chart.html" rel="prev"><small>← Предыдущий</small>График</a><a href="component-calendar.html" rel="next"><small>Следующий →</small>Календарь работ</a></nav>
 </div>
 </div>
 

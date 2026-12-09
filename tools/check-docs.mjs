@@ -46,7 +46,7 @@ try {
     url.searchParams.set('theme', theme);
     await send('Page.navigate', {url:url.href});
     for (let i = 0; i < 100; i++) {
-      if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-nav__catalog')`)) break;
+      if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-topnav')`)) break;
       if (i === 99) throw Error('Documentation did not load: ' + file);
       await settle();
     }
@@ -62,17 +62,22 @@ try {
     for (const file of ['index.html', ...pages]) {
       await visit(file, width, theme);
       const state = await evaluate(`(()=>{
-        const active=document.querySelector('.sc-nav__component-group a[aria-current="page"]');
+        const nav=document.querySelector('.sc-nav'), active=nav.querySelector('.sc-nav__items a[aria-current="page"]');
         return {overflow:document.documentElement.scrollWidth>innerWidth+1,
-          first:document.querySelector('.sc-mega__home .sc-nav__text').textContent,
-          nested:!!document.querySelector('.sc-nav details details'),
+          sections:[...document.querySelectorAll('.sc-topnav__link')].map(x=>x.textContent).join('|'),
+          section:(document.querySelector('.sc-topnav__link[aria-current]')||{}).textContent||'',
+          nested:!!nav.querySelector('details details'),
           visible:[...document.querySelectorAll('h1')].filter(x=>x.getClientRects().length).map(x=>x.textContent),
-          open:[...document.querySelectorAll('.sc-nav__component-group:not([hidden])')].length,
-          current:!active||!active.closest('.sc-mega__panel').hidden,closed:document.querySelector('.sc-nav').hidden,
+          side:!!nav.getClientRects().length, current:active?active.getAttribute('href'):'',
+          inert:!!document.querySelector('.sc-shell>.dk-wrap').inert,
           toc:!!document.querySelector('.sc-toc:not([hidden])')&&getComputedStyle(document.querySelector('.sc-toc')).display!=='none',
           focus:[...document.querySelectorAll('.dk-tablewrap')].every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1||x.tabIndex===0)};
       })()`);
-      if (!state.closed || state.overflow || state.nested || state.first !== 'Обзор' || state.visible.length !== 1 || !state.current || !state.focus || (file === 'index.html' ? state.open !== 0 || state.visible[0] !== 'От вашей задачи к дашборду' : state.open !== 1) || (width < 1440 && state.toc)) failures.push({file,width,theme,...state});
+      const home = file === 'index.html', wide = width >= 1024;
+      if (state.overflow || state.nested || state.inert || state.sections !== 'Начать|Примеры|Компоненты|Основы|Правила сборки' || state.visible.length !== 1 || !state.focus
+        || (home ? state.side || state.section || state.visible[0] !== 'Опишите задачу — получите рабочий дашборд'
+                 : state.section !== 'Компоненты' || state.side !== wide || (wide && state.current !== file))
+        || (width < 1440 && state.toc)) failures.push({file,width,theme,...state});
       if ((width===1280 && theme==='dark') || (['index.html','component-table.html'].includes(file) && [320,1280].includes(width))) {
         const shot = await send('Page.captureScreenshot', {format:'png'});
         await writeFile(resolve(evidence, `docs-${file.replace('.html','')}-${theme}-${width}.png`), Buffer.from(shot.data,'base64'));
@@ -83,16 +88,15 @@ try {
 
   await visit('index.html',1280);
   assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-overview-steps > li').length===3&&!!document.querySelector('.sc-hero--overview a[href="#start"]')`), 'Overview must expose the accepted task/data/dashboard flow');
-  assert(await evaluate(`JSON.stringify([...document.querySelectorAll('.sc-mega__rail .sc-nav__text')].map(x=>x.textContent))===JSON.stringify(['Обзор','Начало работы','Дизайн-система','Компоненты','Разработка'])`),'Navigation must expose the five agreed primary sections');
-  await evaluate(`[...document.querySelectorAll('.sc-mega__category')].find(x=>x.textContent.includes('Дизайн-система')).click()`);
-  assert(await evaluate(`(()=>{const group=[...document.querySelectorAll('.sc-mega__panel')].find(x=>x.querySelector('.sc-mega__title').textContent==='Дизайн-система');return !group.hidden&&group.querySelectorAll('details').length===0&&group.querySelectorAll('.sc-mega__group').length===3&&!!group.querySelector('a[href="showcase.html#principy-teksta"]')&&!!group.querySelector('a[href="showcase.html#dostupnost"]');})()`),'Megamenu design system combines visual language, editorial policy and interface quality');
-  await evaluate(`document.querySelector('.sc-nav a[href="showcase.html#principy-teksta"]').click()`); await settle();
+  assert(await evaluate(`!document.querySelector('.sc-topnav button,.sc-mega,.sc-nav__emoji')&&[...document.querySelectorAll('.sc-topnav a')].every(a=>a.getAttribute('href'))`),'Header sections are plain links, without hover panels or emoji');
+  await visit('showcase.html#principy-teksta',1280);
+  assert(await evaluate(`(()=>{const nav=document.querySelector('.sc-nav');return document.querySelector('.sc-topnav__link[aria-current]').textContent==='Основы'&&nav.querySelectorAll('.sc-nav__subhead').length===3&&!!nav.querySelector('a[aria-current="page"][href="showcase.html#principy-teksta"]')&&!!nav.querySelector('a[href="showcase.html#dostupnost"]');})()`),'Foundations sidebar combines visual language, text and interface quality');
   await visit('index.html',1280);
   // The primary journey must produce a usable, safe task rather than a demo link.
   assert(await evaluate(`(()=>{const img=document.querySelector('.sc-overview-art img');return img.complete&&img.naturalWidth>0&&!document.querySelector('.sc-live-preview')&&!document.querySelector('.sc-overview-intro canvas');})()`),'Hero must use the accepted static illustration, without live preview');
   assert(await evaluate(`!document.querySelector('script[src*="echarts"]')&&!document.querySelector('script[src*="dk-map"]')`),'Static overview must not load live chart/map dependencies');
   assert(await evaluate(`[...document.querySelectorAll('[data-example-image]')].every(x=>x.complete&&x.naturalWidth>0)`),'Real example screenshots must load');
-  assert(await evaluate(`document.querySelectorAll('.sc-example-cards>a').length===4&&!document.querySelector('[data-more-examples],#overview-more-examples,.sc-overview-catalog')`),'Overview contains exactly four examples and no extra examples or library banner');
+  assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-example-cards>a').length===4&&document.querySelectorAll('#examples .sc-example-card').length===7&&!document.querySelector('[data-more-examples],#overview-more-examples,.sc-overview-catalog')`),'Overview contains exactly four examples and no extra examples or library banner');
   await evaluate(`location.hash='start'`); await settle();
   await evaluate(`document.querySelector('#dashboard-task-form button[type="submit"]').click()`);
   assert(await evaluate(`document.querySelector('[data-task-result]').hidden && document.querySelector('#task-goal').getAttribute('aria-invalid')==='true'`),'Blank task must be rejected without losing entered values');
@@ -106,20 +110,29 @@ try {
   assert(await evaluate(`document.querySelector('#task-goal').value.includes('Сравнить план и факт')&&document.querySelector('#task-data').value.includes('Данных пока нет')`),'Task draft must survive reload in the current session');
   await evaluate(`sessionStorage.removeItem('dk-overview-task-v1')`);
   await visit('index.html',1280);
-  await evaluate(`const rules=document.querySelector('.sc-nav a[href="index.html#rules"]');[...document.querySelectorAll('.sc-mega__category')].find(x=>x.textContent.includes('Начало работы')).click();rules.click()`); await settle();
-  assert(await evaluate(`document.querySelector('#rules').hidden===false&&document.querySelector('.sc-hero').hidden&&document.querySelector('#catalog').hidden`), 'Rules route must show one article');
+  await evaluate(`document.querySelector('.sc-topnav__link[data-section="rules"]').click()`); await settle();
+  assert(await evaluate(`document.querySelector('#rules').hidden===false&&document.querySelector('.sc-hero').hidden&&document.querySelector('#catalog').hidden&&document.querySelectorAll('#rules .sc-rules-summary a').length===8&&!/уточнени[ея] (управления|владельца)/i.test(document.querySelector('#rules').textContent)`), 'Rules route must show one article with an eight-rule summary and no edit history');
   await evaluate('history.back()'); await settle();
   assert(await evaluate(`!document.querySelector('.sc-hero').hidden&&[...document.querySelectorAll('.sc-sec')].every(x=>x.hidden)`), 'Back must restore overview');
   await evaluate(`location.hash='catalog'`); await settle();
-  assert(await evaluate(`!document.querySelector('#catalog').hidden&&!!document.querySelector('.sc-nav a[aria-current="location"][href="index.html#catalog"]')`), 'Catalog deep link and active navigation');
+  assert(await evaluate(`!document.querySelector('#catalog').hidden&&!!document.querySelector('.sc-nav a[aria-current="page"][href="index.html#catalog"]')`), 'Catalog deep link and active navigation');
+  await evaluate(`document.querySelector('.sc-catalog-filter [data-status="experimental"]').click()`); await settle();
+  assert(await evaluate(`(()=>{const cards=[...document.querySelectorAll('#catalog .sc-gallery>li')].filter(x=>x.getClientRects().length);return cards.length===12&&cards.every(x=>x.dataset.status==='experimental');})()`), 'Catalog status filter shows only experimental components');
+  await evaluate(`document.querySelector('.sc-catalog-filter [data-status="all"]').click()`); await settle();
+  assert(await evaluate(`[...document.querySelectorAll('#catalog .sc-gallery>li')].filter(x=>x.getClientRects().length).length===document.querySelectorAll('#catalog .sc-gallery>li').length`), 'Catalog filter restores every component');
   await visit('index.html',390);
   await evaluate(`document.querySelector('.sc-bar__menu').click()`); await settle();
-  assert(await evaluate(`!document.querySelector('.sc-nav').hidden&&document.querySelector('.sc-shell>.dk-wrap').inert`), 'Mobile menu must isolate background');
+  assert(await evaluate(`!document.querySelector('.sc-nav').hidden&&document.querySelector('.sc-shell>.dk-wrap').inert&&document.querySelectorAll('.sc-nav__sections a').length===5`), 'Mobile sections sheet must isolate background and list five sections');
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   assert(await evaluate(`document.querySelector('.sc-nav').hidden&&!document.querySelector('.sc-shell>.dk-wrap').inert&&!document.body.classList.contains('sc-menu-open')`), 'Escape must release page scrolling and restore focus');
   await evaluate(`document.querySelector('.sc-search-trigger').click();const q=document.querySelector('.sc-search input');q.value='Таблица';q.dispatchEvent(new Event('input'))`); await settle();
   assert(await evaluate(`document.querySelector('.sc-search').open&&!!document.querySelector('.sc-search__results a[href="component-table.html"]')`), 'Component search must work with folded groups');
+  await visit('component-table.html',1280);
+  assert(await evaluate(`document.querySelectorAll('.sc-page-tabs a').length===4&&[...document.querySelectorAll('.sc-page-tabs a')].every(a=>document.getElementById(a.hash.slice(1)))&&!!document.querySelector('.sc-pager-docs a[rel="next"]')&&!!document.querySelector('.sc-hero .sc-status')`), 'Component page has block bar, neighbours and status');
+  await visit('component-table.html',390);
+  await evaluate(`document.querySelector('.sc-bar__menu').click()`); await settle();
+  assert(await evaluate(`!!document.querySelector('.sc-nav--sheet a[aria-current="page"][href="component-table.html"]')&&document.querySelector('.sc-nav').getBoundingClientRect().bottom<=innerHeight+1`), 'Sections sheet shows the current component');
   await visit('component-density-controls.html',1280);
   const comfortableHeight=await evaluate(`document.querySelector('#zhivoy-primer tbody tr').getBoundingClientRect().height`);
   await evaluate(`const density=document.querySelector('#advanced-density select');density.value='compact';density.dispatchEvent(new Event('change',{bubbles:true}))`); await settle();
@@ -150,7 +163,7 @@ try {
     }
   }
   await visit('showcase.html#sdk-extensions',1280);
-  assert(await evaluate(`!document.querySelector('#sdk-extensions').hidden&&!!document.querySelector('.sc-nav a[href="#sdk-extensions"][aria-current="location"]')`), 'Scenarios direct link must open its article and navigation');
+  assert(await evaluate(`!document.querySelector('#sdk-extensions').hidden&&!!document.querySelector('.sc-nav a[href="showcase.html#sdk-extensions"][aria-current="page"]')`), 'Scenarios direct link must open its article and navigation');
   await evaluate(`location.hash='tipografika'`); await settle();
   assert(await evaluate(`document.querySelector('#sdk-extensions').hidden`), 'Scenarios must not repeat below another article');
   await evaluate('history.back()'); await settle();
@@ -183,5 +196,5 @@ try {
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39}); await settle();
   assert(await evaluate('document.querySelector("#varianty-i-razmery .dk-tablewrap").scrollLeft>0'), 'Keyboard must scroll overflow table');
-  console.log(`PASS: overview/routes/menu, ${pages.length} component pages, both themes at 320/768/1280/1536px, native wheel chaining and keyboard table scroll`);
+  console.log(`PASS: overview/routes/sections, sidebar, sheet, catalog filter, ${pages.length} component pages, both themes at 320/768/1280/1536px, native wheel chaining and keyboard table scroll`);
 } finally { if (browser) await browser.close(); server.close(); }

@@ -23,87 +23,31 @@
             .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
+  /* НАВИГАЦИЯ (09.12.2026). Шапка — пять разделов-ссылок без всплывающих
+     панелей; слева — страницы текущего раздела; на узком экране те же
+     ссылки открываются листом «Разделы». Структура берётся из
+     js/docs-sitemap.js, компоненты — из js/docs-index.js: ссылка, которой
+     нет в карте, не попадёт ни в меню, ни в поиск. */
   var nav = document.querySelector('.sc-nav');
   nav.id = 'sc-navigation';
   var shell = nav.parentElement;
   var bar = document.querySelector('.sc-bar');
   var main = shell.querySelector('.dk-wrap');
-  var lastMegaTrigger = null, currentMegaId = '';
-  var hoverMenu = false, menuCloseTimer = null;
-  var desktopHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var narrowNav=window.matchMedia('(max-width:859px)'), forcedCompact=false, forcedWidth=0;
-  var compactNav={get matches(){return narrowNav.matches||forcedCompact;},addEventListener:function(type,fn){narrowNav.addEventListener(type,fn);}}, compactToggle = null;
-  function cancelMenuClose() { clearTimeout(menuCloseTimer); }
-  function scheduleMenuClose() {
-    cancelMenuClose();
-    if (!hoverMenu) return;
-    menuCloseTimer = setTimeout(function () { if (!nav.contains(document.activeElement)) setMenu(false); },180);
-  }
+  var siteMap = window.dkSiteMap || { sections: [], footer: [] };
+  var components = window.dkDocsIndex || [];
+  var here = location.pathname.split('/').pop() || 'index.html';
+  var showcase = here === 'showcase.html';
+  var overview = here === 'index.html';
+  var articleRouter = showcase || overview;
+  var compactNav = window.matchMedia('(max-width:1023px)');
+  var sheetToggle = null, sheetReturn = null, activeSection = null, activeHref = '';
   var shade = document.createElement('div');
   shade.className = 'sc-shade'; shade.hidden = true;
   shell.insertBefore(shade, nav);
-  function revealCurrentComponent() {
-    var active = nav.querySelector('.sc-nav__component-group a[aria-current="page"]');
-    if (active && !nav.hidden && megaContent) {
-      var item = active.getBoundingClientRect(), frame = megaContent.getBoundingClientRect();
-      if (item.top < frame.top || item.bottom > frame.bottom) megaContent.scrollTop += item.top - frame.top - megaContent.clientHeight / 2;
-    }
-  }
-  function revealMegaCategory() {
-    if (!megaRail || nav.hidden) return;
-    var active = megaRail.querySelector('[aria-expanded="true"]');
-    if (!active) return;
-    var item = active.getBoundingClientRect(), frame = megaRail.getBoundingClientRect();
-    if (item.left < frame.left) megaRail.scrollLeft += item.left - frame.left;
-    else if (item.right > frame.right) megaRail.scrollLeft += item.right - frame.right;
-  }
-  function positionMega() {
-    nav.style.top=bar.getBoundingClientRect().bottom+'px';
-    shade.style.top=bar.getBoundingClientRect().bottom+'px';
-    if (compactNav.matches || !lastMegaTrigger) { nav.style.left='';nav.style.right='';nav.style.width='';return; }
-    var w=Math.min(currentMegaId==='sc-mega-panel-3'?960:760,window.innerWidth-16);
-    var r=lastMegaTrigger.getBoundingClientRect();
-    nav.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';
-    nav.style.right='auto';nav.style.width=w+'px';
-  }
-  function setMenu(open, focus) {
-    cancelMenuClose();
-    if (!open) hoverMenu = false;
-    nav.hidden = !open;
-    if(open) positionMega();
-    shell.classList.toggle('sc-shell--closed', !open);
-    if (megaButtons) megaButtons.forEach(function (button) { button.setAttribute('aria-expanded', String(open && button.getAttribute('aria-controls') === currentMegaId)); });
-    shade.hidden = !open; main.inert = open;
-    document.body.classList.toggle('sc-menu-open', open);
-    if (compactToggle) compactToggle.setAttribute('aria-expanded',String(open));
-    if (focus) { var returnTo = compactNav.matches ? compactToggle : lastMegaTrigger; if (returnTo) returnTo.focus({preventScroll:true}); }
-    if (open) requestAnimationFrame(function () {
-      revealMegaCategory(); revealCurrentComponent();
-    });
-  }
-  setMenu(false);
-  shade.addEventListener('click', function () { setMenu(false, true); });
-  window.addEventListener('resize', function () { if (!nav.hidden) requestAnimationFrame(function () { positionMega(); revealMegaCategory(); revealCurrentComponent(); }); });
-  document.addEventListener('keydown', function (e) {
-    if (nav.hidden || (searchDialog && searchDialog.open)) return;
-    if (e.key === 'Escape') { e.preventDefault(); setMenu(false, true); }
-    if (e.key === 'Tab') {
-      var targets = Array.from(bar.querySelectorAll('a,button,input')).concat(Array.from(nav.querySelectorAll('a,input,button'))).filter(function (el) { return !el.disabled && !el.inert && el.getClientRects().length; });
-      var first = targets[0], last = targets[targets.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  nav.addEventListener('pointerenter',cancelMenuClose);
-  nav.addEventListener('pointerleave',scheduleMenuClose);
-  bar.addEventListener('pointerleave',scheduleMenuClose);
-  nav.addEventListener('focusin',function () { hoverMenu = false; cancelMenuClose(); });
+
   var sections = Array.prototype.slice.call(main.querySelectorAll(':scope > section'));
   var group = '';
-  var links = [];
-
-  sections.forEach(function (sec, i) {
+  sections.forEach(function (sec) {
     sec.classList.add('sc-sec');
     var h = sec.querySelector('h2');
     if (!h) return;
@@ -115,46 +59,184 @@
     eb.className = 'sc-eyebrow';
     eb.textContent = group;
     if (sec.dataset.group) sec.insertBefore(eb, h);
-
     var a = document.createElement('a');
     a.className = 'sc-anchor';
     a.href = '#' + sec.id;
     a.textContent = '#';
     a.setAttribute('aria-label', 'Ссылка на раздел «' + title + '»');
     h.appendChild(a);
-
-    var l = document.createElement('a');
-    l.href = '#' + sec.id;
-    l.textContent = title;
-    nav.appendChild(l);
-    links.push({ sec: sec, link: l });
   });
 
-  /* Навигация по задачам: обзор и компоненты рядом, без дублирующего
-     плоского списка. Названия компонентов приходят из общего указателя. */
-  var here = location.pathname.split('/').pop() || 'index.html';
-  var showcase = here === 'showcase.html';
-  var overview = here === 'index.html';
-  var articleRouter = showcase || overview;
   bar.querySelector('.sc-brand').href = 'index.html';
-  var sectionLinks = links.slice();
-  nav.classList.add('dk-scrollview','dk-scrollview--contain');
-  nav.replaceChildren();
   var skip = document.createElement('a'); skip.className = 'sc-skip'; skip.href = '#top'; skip.textContent = 'Перейти к содержимому'; document.body.insertBefore(skip, document.body.firstChild);
   skip.addEventListener('click', function (e) { e.preventDefault(); var destination = main.querySelector('.sc-sec:not([hidden]) h1') || main.querySelector('h1'); destination.setAttribute('tabindex','-1'); destination.focus(); });
-  var navHead = document.createElement('div'); navHead.className = 'sc-nav__head';
-  var navTitle = document.createElement('span'); navTitle.textContent = 'Библиотека'; navHead.appendChild(navTitle);
-  nav.appendChild(navHead);
+
+  /* Плоский список страниц: из него ищется текущая страница, строится поиск
+     и боковая панель. Компоненты встают в раздел «Компоненты» по группам. */
+  var entries = [];
+  function componentGroups(section) {
+    return (section.componentGroups || []).map(function (name) {
+      return { title: name, components: true, pages: components.filter(function (c) { return c.group === name; }).map(function (c) {
+        return [c.title, 'component-' + c.slug + '.html', c.status];
+      }) };
+    });
+  }
+  siteMap.sections.forEach(function (section) {
+    section.allGroups = section.groups.concat(componentGroups(section));
+    section.allGroups.forEach(function (g) {
+      g.pages.forEach(function (page) {
+        entries.push({ text: page[0], href: page[1], status: page[2] || '', section: section,
+          kind: section.id === 'examples' && page[1].indexOf('#') < 0 ? 'Рабочий экран' : (g.components ? 'Компонент' : 'Руководство'),
+          group: section.title + (g.title ? ' · ' + g.title : '') });
+      });
+    });
+  });
+  function split(href) { var i = href.indexOf('#'); return i < 0 ? [href, ''] : [href.slice(0, i), href.slice(i + 1)]; }
+  /* Текущая страница: точное совпадение файла и якоря; иначе — первая
+     страница карты, чей якорь лежит в открытой статье (подраздел статьи). */
+  function locate(selected) {
+    var hash = location.hash.slice(1);
+    var same = entries.filter(function (x) { return split(x.href)[0] === here; });
+    var exact = same.find(function (x) { return split(x.href)[1] === hash; });
+    if (exact && (hash || !articleRouter)) return exact;
+    if (selected) {
+      var inside = same.find(function (x) {
+        var target = split(x.href)[1] && document.getElementById(split(x.href)[1]);
+        return target && (target === selected || selected.contains(target));
+      });
+      if (inside) return inside;
+    }
+    if (showcase) return { href: '', section: siteMap.sections.find(function (s) { return s.id === 'foundations'; }) };
+    return null;
+  }
+
+  /* Шапка: пять разделов. Пункт ведёт на первую страницу раздела. */
+  var topnav = document.createElement('nav'); topnav.className = 'sc-topnav'; topnav.setAttribute('aria-label', 'Разделы кита');
+  var topLinks = siteMap.sections.map(function (section) {
+    var a = document.createElement('a'); a.className = 'sc-topnav__link';
+    a.href = section.allGroups[0].pages[0][1]; a.textContent = section.title; a.dataset.section = section.id;
+    topnav.appendChild(a); return a;
+  });
   var searchButton = document.createElement('button');
   searchButton.type = 'button'; searchButton.className = 'dk-iconbtn sc-search-trigger';
   searchButton.setAttribute('aria-label', 'Поиск по киту'); searchButton.title = 'Поиск · ⌘K / Ctrl+K';
-  searchButton.appendChild(dkIcon.el('search')); var searchText = document.createElement('span'); searchText.className = 'sc-search-trigger__text'; searchText.textContent = 'Поиск в ките…'; searchButton.appendChild(searchText); bar.insertBefore(searchButton, bar.querySelector('.sc-ctl'));
+  searchButton.appendChild(dkIcon.el('search'));
+  var searchText = document.createElement('span'); searchText.className = 'sc-search-trigger__text'; searchText.textContent = 'Поиск по киту'; searchButton.appendChild(searchText);
+  var searchKey = document.createElement('kbd'); searchKey.className = 'sc-search-trigger__key'; searchKey.setAttribute('aria-hidden', 'true');
+  searchKey.textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K'; searchButton.appendChild(searchKey);
+  sheetToggle = document.createElement('button'); sheetToggle.type = 'button'; sheetToggle.className = 'sc-bar__menu';
+  sheetToggle.textContent = 'Разделы'; sheetToggle.setAttribute('aria-controls', nav.id); sheetToggle.setAttribute('aria-expanded', 'false');
+  var barTools = document.createElement('div'); barTools.className = 'sc-bar__tools';
+  var themeControl = bar.querySelector('.sc-ctl');
+  barTools.append(searchButton, sheetToggle, themeControl);
+  /* На узком телефоне знак, поиск, «Разделы» и тема в одну строку не встают:
+     тема переезжает в низ листа разделов. */
+  var tinyNav = window.matchMedia('(max-width:479px)');
+  function placeTheme() { if (tinyNav.matches) nav.appendChild(themeControl); else barTools.appendChild(themeControl); }
+  tinyNav.addEventListener('change', placeTheme);
+  bar.append(topnav, barTools);
+
+  /* Боковая панель раздела. На узком экране тот же элемент — лист: сверху
+     пять разделов, ниже страницы текущего. */
+  nav.setAttribute('aria-label', 'Страницы раздела');
+  function link(parent, text, href, status) {
+    var a = document.createElement('a'); a.href = href;
+    var label = document.createElement('span'); label.className = 'sc-nav__text'; label.textContent = text; a.appendChild(label);
+    if (status && status !== 'стабильный') {
+      var dot = document.createElement('span'); dot.className = 'sc-nav__status'; dot.title = 'Экспериментальный';
+      dot.setAttribute('aria-label', 'экспериментальный'); dot.setAttribute('role', 'img'); a.appendChild(dot);
+    }
+    if (href === activeHref) a.setAttribute('aria-current', 'page');
+    parent.appendChild(a); return a;
+  }
+  function renderNav() {
+    nav.replaceChildren();
+    var sheetSections = document.createElement('div'); sheetSections.className = 'sc-nav__sections';
+    siteMap.sections.forEach(function (section) {
+      var a = link(sheetSections, section.title, section.allGroups[0].pages[0][1]);
+      if (activeSection === section) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    nav.appendChild(sheetSections);
+    if (!activeSection) { placeTheme(); return; }
+    var title = document.createElement('p'); title.className = 'sc-nav__title'; title.textContent = activeSection.title; nav.appendChild(title);
+    activeSection.allGroups.forEach(function (g) {
+      if (g.components) {
+        var box = document.createElement('details'); box.className = 'sc-nav__group';
+        box.open = g.pages.some(function (p) { return p[1] === activeHref; });
+        var summary = document.createElement('summary');
+        var name = document.createElement('span'); name.className = 'sc-nav__text'; name.textContent = g.title;
+        var count = document.createElement('span'); count.className = 'sc-nav__count'; count.textContent = g.pages.length;
+        summary.append(name, count, dkIcon.el('chevron-right')); box.appendChild(summary);
+        var list = document.createElement('div'); list.className = 'sc-nav__items'; box.appendChild(list);
+        g.pages.forEach(function (p) { link(list, p[0], p[1], p[2]); });
+        nav.appendChild(box); return;
+      }
+      if (g.title) { var head = document.createElement('p'); head.className = 'sc-nav__subhead'; head.textContent = g.title; nav.appendChild(head); }
+      var items = document.createElement('div'); items.className = 'sc-nav__items'; nav.appendChild(items);
+      g.pages.forEach(function (p) { link(items, p[0], p[1]); });
+    });
+    placeTheme();
+  }
+  function updateNav(selected) {
+    var found = locate(selected);
+    activeSection = found ? found.section : null; activeHref = found ? found.href : '';
+    topLinks.forEach(function (a) { if (activeSection && a.dataset.section === activeSection.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    renderNav();
+    document.body.classList.toggle('sc-has-side', !!activeSection);
+    syncNavMode();
+    var current = nav.querySelector('.sc-nav__items a[aria-current="page"]');
+    if (current && !compactNav.matches) requestAnimationFrame(function () {
+      var r = current.getBoundingClientRect(), f = nav.getBoundingClientRect();
+      if (r.top < f.top || r.bottom > f.bottom) nav.scrollTop += r.top - f.top - nav.clientHeight / 2;
+    });
+  }
+  function setSheet(open, focus) {
+    if (!compactNav.matches) open = false;
+    nav.hidden = compactNav.matches ? !open : !activeSection;
+    nav.classList.toggle('sc-nav--sheet', compactNav.matches);
+    shade.hidden = !open; main.inert = open;
+    document.body.classList.toggle('sc-menu-open', open);
+    sheetToggle.setAttribute('aria-expanded', String(open));
+    if (open) { var first = nav.querySelector('a[aria-current="page"]') || nav.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+    if (!open && focus && sheetReturn) sheetReturn.focus({ preventScroll: true });
+  }
+  function syncNavMode() {
+    sheetToggle.hidden = !compactNav.matches;
+    document.body.classList.toggle('sc-header-compact', compactNav.matches);
+    setSheet(false);
+  }
+  compactNav.addEventListener('change', syncNavMode);
+  sheetToggle.addEventListener('click', function () { sheetReturn = sheetToggle; setSheet(nav.hidden); });
+  shade.addEventListener('click', function () { setSheet(false, true); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a') && compactNav.matches) setSheet(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('sc-menu-open') || (searchDialog && searchDialog.open)) return;
+    if (e.key === 'Escape') { e.preventDefault(); setSheet(false, true); }
+    if (e.key === 'Tab') {
+      var targets = Array.from(nav.querySelectorAll('a,summary')).filter(function (el) { return el.getClientRects().length; });
+      var first = targets[0], last = targets[targets.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* Подвал — те же ссылки на каждой странице документации. */
+  var footer = document.createElement('footer'); footer.className = 'sc-footer';
+  var footerGrid = document.createElement('div'); footerGrid.className = 'sc-footer__grid';
+  (siteMap.footer || []).forEach(function (column) {
+    var box = document.createElement('nav'); box.setAttribute('aria-label', column.title);
+    var h = document.createElement('p'); h.className = 'sc-footer__title'; h.textContent = column.title; box.appendChild(h);
+    column.pages.forEach(function (p) { var a = document.createElement('a'); a.href = p[1]; a.textContent = p[0]; box.appendChild(a); });
+    footerGrid.appendChild(box);
+  });
+  footer.appendChild(footerGrid); shell.after(footer);
+
   var searchDialog = document.createElement('dialog'); searchDialog.className = 'sc-search';
   searchDialog.setAttribute('aria-label', 'Поиск по киту');
   var searchLabel = document.createElement('div'); searchLabel.className = 'sc-search__head';
   searchLabel.appendChild(dkIcon.el('search'));
-  var search = document.createElement('input'); search.type = 'search'; search.placeholder = 'Найти компонент или раздел';
-  search.setAttribute('aria-label', 'Найти компонент или раздел'); search.autocomplete = 'off';
+  var search = document.createElement('input'); search.type = 'search'; search.placeholder = 'Найти компонент, правило или пример';
+  search.setAttribute('aria-label', 'Найти компонент, правило или пример'); search.autocomplete = 'off';
   searchLabel.appendChild(search);
   var searchClose = document.createElement('button'); searchClose.type = 'button'; searchClose.className = 'dk-iconbtn';
   searchClose.setAttribute('aria-label', 'Закрыть поиск'); searchClose.appendChild(dkIcon.el('x')); searchLabel.appendChild(searchClose);
@@ -163,168 +245,8 @@
   var results = document.createElement('nav'); results.className = 'sc-search__results'; results.setAttribute('aria-label', 'Результаты поиска'); searchDialog.appendChild(results);
   var status = document.createElement('p'); status.className = 'sc-search__status'; status.setAttribute('role', 'status'); searchDialog.appendChild(status);
   document.body.appendChild(searchDialog);
-  var catalog = document.createElement('div'); catalog.className = 'sc-nav__catalog'; nav.appendChild(catalog);
-  var entries = [];
-  var menuEmoji = {'Обзор':'🏠','Начало работы':'🧭','Дизайн-система':'🎨','Компоненты':'🧩','Разработка':'💻'};
-  function emojiLabel(parent, text) {
-    if (menuEmoji[text]) { var icon = document.createElement('span'); icon.className = 'sc-nav__emoji'; icon.setAttribute('aria-hidden','true'); icon.textContent = menuEmoji[text]; parent.appendChild(icon); }
-    var label = document.createElement('span'); label.className = 'sc-nav__text'; label.textContent = text; parent.appendChild(label);
-  }
-  function heading(text, iconName) {
-    var summary = document.createElement('summary');
-    emojiLabel(summary, text);
-    summary.appendChild(dkIcon.el('chevron-right')); return summary;
-  }
-  function addLink(parent, text, href, kind, groupName) {
-    var address = new URL(href, location.href);
-    var samePage = address.pathname === location.pathname || (overview && address.pathname.endsWith('/index.html'));
-    var existing = articleRouter && samePage && address.hash ? sectionLinks.find(function (x) { return x.sec.id === address.hash.slice(1); }) : null;
-    var a = existing ? existing.link : document.createElement('a'); a.href = href; a.textContent = text;
-    if (here === href) a.setAttribute('aria-current', 'page'); parent.appendChild(a);
-    if (here === href) openParents(a);
-    entries.push({text:text,href:href,kind:kind,group:groupName}); return a;
-  }
-  function openParents(link) {
-    for (var parent = link.parentElement; parent && parent !== nav; parent = parent.parentElement) {
-      if (parent.tagName === 'DETAILS') parent.open = true;
-      if (parent.classList.contains('sc-mega__panel')) selectMega(parent.id);
-    }
-  }
-  function sectionHref(id) { return (showcase ? '' : 'showcase.html') + '#' + id; }
-  function addGroup(name, items, open, iconName) {
-    var box = document.createElement('details'); box.className = 'sc-nav__category'; box.open = open;
-    box.appendChild(heading(name, iconName));
-    var body = document.createElement('div'); body.className = 'sc-nav__items'; box.appendChild(body);
-    items.forEach(function (item) { addLink(body, item[0], item[1].includes('.html') ? item[1] : sectionHref(item[1]), 'Руководство', name); });
-    catalog.appendChild(box); return body;
-  }
-  var home = addLink(catalog, 'Обзор', 'index.html', 'Руководство', 'Начало работы');
-  home.className = 'sc-nav__home';
-  home.replaceChildren(); emojiLabel(home, 'Обзор');
-  addGroup('Начало работы', [['Собрать дашборд','index.html#start'], ['Как работать с ИИ','index.html#workflow'], ['Сборка по задаче','sborka-po-zadache'], ['Правила сборки','index.html#rules'], ['Рабочие сценарии','sdk-extensions']], false, 'arrow-up-right');
-  function subsection(parent, title) {
-    var label = document.createElement('p'); label.className = 'sc-nav__subhead';
-    label.textContent = title; parent.appendChild(label);
-  }
-  var design = addGroup('Дизайн-система', [], false);
-  [
-    ['Визуальный язык', [['Основы визуального языка','tri-principa'], ['Палитра','smyslovye'], ['Типографика','tipografika'], ['Иконографика','ikonki'], ['Структура и сетка','setka-i-ustroystva'], ['Эффекты','effekty'], ['Анимации','animacii']]],
-    ['Редполитика', [['Принципы текста','principy-teksta'], ['Интерфейсные тексты','yazyk-interfeysa'], ['Глоссарий','glossariy']]],
-    ['Качество интерфейса', [['Удобство использования','usability'], ['Доступность','dostupnost'], ['UI/UX и эвристики','index.html#uiux'], ['Выбор компонентов','index.html#patterns'], ['Визуальные принципы','index.html#design-guidance']]]
-  ].forEach(function (section) {
-    subsection(design, section[0]);
-    section[1].forEach(function (item) { addLink(design, item[0], item[1].includes('.html') ? item[1] : sectionHref(item[1]), 'Руководство', 'Дизайн-система · ' + section[0]); });
-  });
-  var components = addGroup('Компоненты', [], false);
-  components.parentElement.classList.add('sc-nav__component-group');
-  addLink(components, 'Все компоненты', 'index.html#catalog', 'Каталог', 'Компоненты');
-  ['Композиция','Управление','Фильтры','Данные','Визуализация','Обратная связь','Утилиты'].forEach(function (name) {
-    subsection(components, name);
-    (window.dkDocsIndex || []).filter(function (c) { return c.group === name; }).forEach(function (c) {
-      var navNames = {'check':'Флажок, радио, тумблер','chips-input':'Ввод меток','chips-select':'Выбор меток','badge':'Бейдж и статус','list':'Список','banner':'Баннеры и уведомления','empty':'Состояния','legend':'Легенда','uptime':'Доступность служб'};
-      var link = addLink(components, navNames[c.slug] || c.title, 'component-' + c.slug + '.html', 'Компонент', 'Компоненты · ' + name); link.title = c.title;
-    });
-  });
-  addGroup('Разработка', [['Стек и библиотеки','index.html#development'], ['Контракт и тиражирование','index.html#development--scale'], ['Основа и каркас','index.html#foundations'], ['Подключение и проверка','index.html#development--connect']], false);
-  // Examples remain available on the overview and through search.
-  [['Эталон · данные и действия','reference-dashboard.html'], ['Мониторинг показателей','dashboard.html'], ['Регионы','regions.html'], ['Аварии и события','accidents.html'], ['Планирование работ','calendar.html'], ['Семейная ипотека','family-mortgage.html'], ['Польза AI · тестовые данные','ai-value.html']].forEach(function (item) {
-    entries.push({text:item[0],href:item[1],kind:'Рабочий экран',group:'Примеры дашбордов'});
-  });
-  // Reuse the existing links and route references in a header megamenu.
-  nav.classList.add('sc-mega'); nav.setAttribute('aria-label','Библиотека кита');
-  nav.classList.remove('dk-scrollview','dk-scrollview--contain');
-  navHead.remove();
-  var megaRail = document.createElement('div'); megaRail.className = 'sc-mega__rail sc-topnav'; megaRail.setAttribute('aria-label','Основные разделы');
-  var megaContent = document.createElement('div'); megaContent.className = 'sc-mega__content';
-  var megaPanels = [], megaButtons = [], initialMega = '';
-  var topicEmoji = {'Визуальный язык':'🎨','Редполитика':'✍️','Качество интерфейса':'✅','Композиция':'🧱','Управление':'🎛️','Фильтры':'🔎','Данные':'📋','Визуализация':'📊','Обратная связь':'💬','Утилиты':'🛠️'};
-  function selectMega(id) {
-    if (!megaPanels) return;
-    currentMegaId = id;
-    megaPanels.forEach(function (panel) { panel.hidden = panel.id !== id; });
-    megaButtons.forEach(function (button) { button.setAttribute('aria-expanded',String(!nav.hidden && button.getAttribute('aria-controls') === id)); });
-    if (megaContent) megaContent.scrollTop = 0;
-    requestAnimationFrame(revealMegaCategory);
-  }
-  Array.from(catalog.children).forEach(function (item, index) {
-    if (item.tagName === 'A') { item.classList.add('sc-mega__category','sc-mega__home'); megaRail.appendChild(item); return; }
-    var title = item.querySelector('summary .sc-nav__text').textContent;
-    var button = document.createElement('button'); button.type = 'button'; button.className = 'sc-mega__category';
-    button.id = 'sc-mega-trigger-' + index; emojiLabel(button,title);
-    var panel = item.querySelector('.sc-nav__items'); panel.id = 'sc-mega-panel-' + index;
-    panel.classList.add('sc-mega__panel'); panel.setAttribute('role','region'); panel.setAttribute('aria-labelledby',button.id);
-    if (item.classList.contains('sc-nav__component-group')) panel.classList.add('sc-nav__component-group');
-    button.setAttribute('aria-controls', panel.id); button.setAttribute('aria-expanded','false');
-    if (item.open) initialMega = panel.id;
-    var content = Array.from(panel.children), groups = document.createElement('div'), quick = document.createElement('div'), activeGroup = null;
-    groups.className = 'sc-mega__groups'; quick.className = 'sc-mega__quicklinks';
-    var heading = document.createElement('h2'); heading.className = 'sc-mega__title'; heading.textContent = title;
-    content.forEach(function (child) {
-      if (child.classList.contains('sc-nav__subhead')) {
-        activeGroup = document.createElement('section'); activeGroup.className = 'sc-mega__group';
-        var groupTitle = document.createElement('h3'); groupTitle.className = 'sc-mega__group-title';
-        var glyph = topicEmoji[child.textContent];
-        if (glyph) { var icon = document.createElement('span'); icon.className = 'sc-doc-emoji'; icon.setAttribute('aria-hidden','true'); icon.textContent = glyph; groupTitle.appendChild(icon); }
-        groupTitle.appendChild(document.createTextNode(child.textContent)); activeGroup.appendChild(groupTitle); groups.appendChild(activeGroup); child.remove();
-      } else (activeGroup || quick).appendChild(child);
-    });
-    panel.replaceChildren(heading); if (quick.children.length) panel.appendChild(quick); if (groups.children.length) panel.appendChild(groups);
-    megaRail.appendChild(button); megaContent.appendChild(panel); megaPanels.push(panel); megaButtons.push(button);
-    button.addEventListener('click',function () {
-      var close = !nav.hidden && currentMegaId === panel.id;
-      if (hoverMenu) close = false;
-      hoverMenu = false; lastMegaTrigger = button; selectMega(panel.id); setMenu(!close);
-    });
-    button.addEventListener('pointerenter',function (event) {
-      if (event.pointerType !== 'mouse' || !desktopHover.matches || compactNav.matches || nav.contains(document.activeElement)) return;
-      cancelMenuClose(); hoverMenu = true; lastMegaTrigger = button; selectMega(panel.id); setMenu(true);
-    });
-    button.addEventListener('keydown',function (event) {
-      hoverMenu = false; cancelMenuClose();
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault(); var next = (megaButtons.indexOf(button) + (event.key === 'ArrowRight' ? 1 : -1) + megaButtons.length) % megaButtons.length;
-        var wasOpen = !nav.hidden; megaButtons[next].focus();
-        if (wasOpen) { lastMegaTrigger = megaButtons[next]; selectMega(lastMegaTrigger.getAttribute('aria-controls')); setMenu(true); }
-      }
-      if (event.key === 'ArrowDown') {
-        event.preventDefault(); lastMegaTrigger = button; selectMega(panel.id); setMenu(true);
-        var first = panel.querySelector('a'); if (first) first.focus();
-      }
-    });
-    item.remove();
-  });
-  catalog.replaceChildren(megaContent);
-  bar.insertBefore(megaRail,searchButton);
-  megaRail.querySelector('.sc-mega__home').addEventListener('pointerenter',scheduleMenuClose);
-  var barTools = document.createElement('div'); barTools.className = 'sc-bar__tools';
-  bar.appendChild(barTools); barTools.append(searchButton,bar.querySelector('.sc-ctl'));
-  compactToggle = document.createElement('button'); compactToggle.type = 'button'; compactToggle.className = 'sc-bar__menu';
-  compactToggle.textContent = 'Меню'; compactToggle.setAttribute('aria-label','Меню разделов кита'); compactToggle.setAttribute('aria-controls',nav.id); compactToggle.setAttribute('aria-expanded','false');
-  bar.insertBefore(compactToggle,barTools);
-  compactToggle.addEventListener('click',function () { hoverMenu = false; setMenu(nav.hidden); });
-  compactToggle.addEventListener('keydown',function (event) { if (event.key === 'ArrowDown') { event.preventDefault(); setMenu(true); megaRail.querySelector('a').focus(); } });
-  function syncCompactNavigation() {
-    var restore = !nav.hidden || megaRail.contains(document.activeElement) || document.activeElement === compactToggle;
-    setMenu(false); compactToggle.hidden = !compactNav.matches;
-    document.body.classList.toggle('sc-header-compact',compactNav.matches);
-    if (compactNav.matches) nav.insertBefore(megaRail,catalog);
-    else bar.insertBefore(megaRail,compactToggle);
-    if (restore) (compactNav.matches ? compactToggle : megaButtons.find(function (button) { return button.getAttribute('aria-controls') === currentMegaId; })).focus({preventScroll:true});
-  }
-  compactNav.addEventListener('change',syncCompactNavigation);
-  var headerObserver=new ResizeObserver(function(){
-    if(narrowNav.matches)return;
-    if(forcedCompact){if(bar.clientWidth>forcedWidth+120){forcedCompact=false;syncCompactNavigation();}return;}
-    if(!bar.contains(megaRail))return;
-    var r=megaRail.getBoundingClientRect(),l=bar.querySelector('.sc-brand').getBoundingClientRect(),t=barTools.getBoundingClientRect();
-    if(megaRail.scrollWidth>megaRail.clientWidth+1||r.left<l.right+4||r.right>t.left-4){forcedCompact=true;forcedWidth=bar.clientWidth;syncCompactNavigation();}
-  });
-  headerObserver.observe(bar);headerObserver.observe(megaRail);
-  document.fonts.ready.then(function(){headerObserver.observe(bar.querySelector('.sc-brand'));});
-  syncCompactNavigation();
-  if (!initialMega && showcase) { var designPanel = megaPanels.find(function (panel) { return panel.querySelector('.sc-mega__title').textContent === 'Дизайн-система'; }); if (designPanel) initialMega = designPanel.id; }
-  selectMega(initialMega || megaPanels[0].id);
-  if (here.startsWith('component-')) requestAnimationFrame(revealCurrentComponent);
+
+  if (!articleRouter) updateNav(null);
   var local = null;
   var toc = document.createElement('details'); toc.className = 'sc-toc'; toc.open = window.innerWidth >= 640;
   var tocTitle = document.createElement('summary'); tocTitle.textContent = 'На этой странице'; toc.appendChild(tocTitle);
@@ -367,7 +289,7 @@
       function score(item) { var title = item.text.toLocaleLowerCase('ru'); return title === query ? 0 : (title.startsWith(query) ? 1 : (title.includes(query) ? 2 : 3)); }
       matches.sort(function (a, b) { return score(a) - score(b); });
     } else {
-      matches = matches.filter(function (item) { return item.href === sectionHref('sborka-po-zadache') || item.href.startsWith('component-'); }).slice(0, 8);
+      matches = matches.filter(function (item) { return item.href === 'showcase.html#sborka-po-zadache' || item.href.startsWith('component-'); }).slice(0, 8);
     }
     matches.forEach(function (item) {
       var a = document.createElement('a'); a.href = item.href;
@@ -379,7 +301,7 @@
   }
   function openSearch() {
     if (searchDialog.open) return;
-    if (!nav.hidden) setMenu(false);
+    setSheet(false);
     renderSearch(); searchDialog.showModal(); search.focus(); search.select();
   }
   function closeSearch() { searchDialog.close(); searchButton.focus(); }
@@ -454,11 +376,24 @@
       }); componentIndex.appendChild(block);
     });
   }
+  /* Фильтр каталога по статусу: стабильные можно брать в рабочие экраны,
+     экспериментальные — пробовать. Пустая группа прячется целиком. */
+  var catalogFilter = document.querySelector('.sc-catalog-filter');
+  if (catalogFilter) catalogFilter.addEventListener('click', function (e) {
+    var button = e.target.closest('button[data-status]'); if (!button) return;
+    catalogFilter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+    var want = button.dataset.status;
+    document.querySelectorAll('#catalog .sc-gallery').forEach(function (list) {
+      var shown = 0;
+      list.querySelectorAll(':scope > li').forEach(function (li) { li.hidden = want !== 'all' && li.dataset.status !== want; if (!li.hidden) shown++; });
+      list.hidden = !shown; var title = list.previousElementSibling; if (title && title.tagName === 'H3') title.hidden = !shown;
+    });
+  });
   /* Витрина читается как документация: один выбранный раздел, а не
      непрерывная лента всех образцов. Существующие адреса разделов сохранены. */
   function showArticle() {
     if (!articleRouter) return;
-    setMenu(false);
+    setSheet(false);
     var id = location.hash.slice(1);
     if (['redpolitika','pishem-chisto','pishem-prosto','pishem-kompetentno','pishem-dlya-cheloveka'].includes(id)) id = 'principy-teksta';
     var target = document.getElementById(id);
@@ -482,13 +417,9 @@
       var heading = sec.querySelector(':scope > h2');
       if (heading) { var title = document.createElement('h1'); while (heading.firstChild) title.appendChild(heading.firstChild); heading.replaceWith(title); }
     });
-    sectionLinks.forEach(function (x) {
-      if (x.sec === selected) { x.link.setAttribute('aria-current','location'); openParents(x.link); }
-      else x.link.removeAttribute('aria-current');
-    });
-    megaRail.querySelectorAll('.sc-nav__home').forEach(function (a) { if (selected || !overview) a.removeAttribute('aria-current'); else a.setAttribute('aria-current','page'); });
+    updateNav(selected);
     main.classList.toggle('sc-article', !!selected);
-    document.title = (selected ? Array.prototype.filter.call(selected.querySelector('h1').childNodes, function (n) { return !(n.classList && n.classList.contains('sc-doc-emoji')); }).map(function (n) { return n.textContent; }).join('').replace(/#$/, '').trim() : (showcase ? 'Дизайн-система' : 'Обзор')) + ' · dashboard-kit';
+    document.title = (selected ? Array.prototype.filter.call(selected.querySelector('h1').childNodes, function (n) { return !(n.classList && n.classList.contains('sc-doc-emoji')); }).map(function (n) { return n.textContent; }).join('').replace(/#$/, '').trim() : (showcase ? 'Основы' : 'Обзор')) + ' · dashboard-kit';
     if (selected) { var destination = guidePanels.length ? selected.querySelector('h1') : (target && target !== selected ? target : selected.querySelector('h1')); destination.scrollIntoView({block:'start'}); destination.setAttribute('tabindex','-1'); destination.focus({preventScroll:true}); }
     else window.scrollTo(0, 0);
   }
@@ -530,16 +461,11 @@
     var active = tocEntries[0];
     tocEntries.forEach(function (a) { var h = document.getElementById(a.hash.slice(1)); if (h && h.getBoundingClientRect().top <= 112) active = a; });
     tocEntries.forEach(function (a) { if (a === active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
-    if (articleRouter) return;
-    var line = 56 + 40;
-    var cur = links[0];
-    links.forEach(function (x) { if (x.sec.getBoundingClientRect().top <= line) cur = x; });
-    links.forEach(function (x) {
-      if (x === cur) x.link.setAttribute('aria-current', 'true');
-      else x.link.removeAttribute('aria-current');
-    });
-    // Ссылки на другие страницы компонентов подсветка разделов не трогает.
-
+    // Панель страницы компонента: подсвечен блок, до которого дочитали.
+    var tabs = Array.from(document.querySelectorAll('.sc-page-tabs a'));
+    var tab = tabs[0];
+    tabs.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= 160) tab = a; });
+    tabs.forEach(function (a) { if (a === tab) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
   var ticking = false;
   window.addEventListener('scroll', function () {

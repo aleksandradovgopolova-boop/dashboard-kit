@@ -43,11 +43,13 @@ def main():
             assert data['public'] and re.fullmatch('[a-f0-9]{40}', data['sourceRevision'])
             assert not (target / '.ai').exists() and not (target / '.ai-ops').exists()
             assert not (target / '.ai-ops.yaml').exists() and not (target / '.git').exists()
-            assert 'href="product-console.html"' in (target / 'index.html').read_text()
+            # Вход в пульт — в подвале документации; подвал строится из карты сайта.
+            assert "'product-console.html'" in (target / 'js/docs-sitemap.js').read_text()
+            assert 'js/docs-sitemap.js' in (target / 'index.html').read_text()
         finally:
             assert site.is_symlink() and site.resolve() == target, 'Site target changed during the check'
             site.unlink()
-    print('PASS: actual Pages payload includes the console, snapshot and every resource; local config/logs excluded; homepage entry present')
+    print('PASS: actual Pages payload includes the console, snapshot and every resource; local config/logs excluded; footer entry present')
 
 
 if __name__ == '__main__':
