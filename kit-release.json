@@ -7,14 +7,14 @@
     "LICENSE": "d50a33f4d112b0c74390da57cddd1351c7ac82e77f77a518a5fa24877f068298",
     "assets/dashboard-kit-hero-charts.png": "7c055ab406e6cb6f09f3c9a23786aa8b456dc1409845e10cd0247cb75cf0785f",
     "assets/dashboard-kit-hero.png": "902cfafc48727a10562a3c0954f1cce089f7272f8f8931a81132daf8a9dc83fb",
-    "assets/examples/accidents-dark.png": "30d074d973d6681c6e24d66de5c450ee80759b4ecb8d7f7d62e7d56edca28875",
-    "assets/examples/accidents-light.png": "b3728055130dfabb9c87b8461990bdd07c79db40d5574ce3c621a03e3dd2beae",
-    "assets/examples/calendar-dark.png": "227d8c2d15c59aa40eb4c9b3ce2478663af91c2452a3f1210de11ad59bd034f5",
-    "assets/examples/calendar-light.png": "3d84ee89c517733391f0bdd6b89c8b45a3638f4903bd61d9ae9ab438f867c2cd",
-    "assets/examples/family-mortgage-dark.png": "a1cffceda8725d3783bc4e9f21a25eaca261290b85d64eae574e688821963eaf",
-    "assets/examples/family-mortgage-light.png": "8ba910e42f906cbc0a520569abc34aceb9be42e44ff9a4c92b8faf8ea66b3550",
-    "assets/examples/regions-dark.png": "f1d30b73a2193f6afe27601afe869252f8b6f45669686ecdeb8abeef91507133",
-    "assets/examples/regions-light.png": "c599096bb17150d4316340c6bf4612f97daa881b660792a62cacabe8d8924094",
+    "assets/examples/accidents-dark.png": "c8afe6b45ef957f47020e9be7b909b03db58ad69f35214b626f2ed771d13953c",
+    "assets/examples/accidents-light.png": "f66661c1930fe8a7f4d16adc9b76bc1e69d0cde2289edf20cdc3496e199b80f7",
+    "assets/examples/calendar-dark.png": "dbd5f255f7cfc902e2aa71474760f9488306ae90aff544f53b65b5918e141b8e",
+    "assets/examples/calendar-light.png": "646a2aa75522069f565f7083f3fe3a62bf0949207e06ada1ce3761d42d01f9aa",
+    "assets/examples/family-mortgage-dark.png": "297a5574b357b206132cd8155e41f89023a460910781c5d58e5c2c3d1f991f8c",
+    "assets/examples/family-mortgage-light.png": "7464d56965661c9c20156581cd6f90e8f749ad7185b29ac89adbe621dcb9d506",
+    "assets/examples/regions-dark.png": "5d54579b36e7a1a57037279b651abd5d6d4fa5c758f04aba737fbed16616cbad",
+    "assets/examples/regions-light.png": "3d23416799eecf46e0bd1c344aedf8be802f75c755a312d53483d3dba6876774",
     "assets/graphite-dark.png": "d212df2d6f3f6d41befd4b11ca743d791db767188120508b873966494cde8a5d",
     "assets/graphite-light.png": "cd330a9ef8bb163f2ffd1fb86e78a875c06e0638eaacf8bba082c191ae6d4d72",
     "css/chrome.css": "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
@@ -84,7 +84,7 @@
     "js/family-mortgage.js": "7aab920870958194da30a6d7e7ec67fd2dbb1aef486bea1117806e8ab263b571",
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
-    "kit-manifest.json": "7a2b90155fedf233bf8df6341e9fbef15e68cb55798d563c61d784f1ab46edab",
+    "kit-manifest.json": "16f33ccd97a6e1ced8c89e31b49f5c07345373e22b886f6b33a0396e5321dc4e",
     "reference-dashboard.html": "36521f1fd0d65a2d5379576a2dd5b06cf6dd2f9fa19c10539b94192ef12161b3",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:aa7867c7a830db7444c8933ee9d6262a68f6dc56e3ac150131ebda887ac0c610"
+  "contentDigest": "sha256:4de072eb7a65c66125f786faeaeb4b7478e230917f00fec1ee915285a6e3fdff"
 }
