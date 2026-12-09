@@ -14,10 +14,10 @@
 <link rel="stylesheet" href="vendor/air-datepicker.css">
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
+<link rel="stylesheet" href="css/components.css?v=20261209-vid">
 <link rel="stylesheet" href="css/chrome.css">
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
-<link rel="stylesheet" href="css/page.dashboard.css">
+<link rel="stylesheet" href="css/glass.css?v=20261209-vid">
+<link rel="stylesheet" href="css/page.dashboard.css?v=20261209-vid">
 
 <!-- Помощники (экранирование) — первыми: остальные компоненты падают без них,
      и это правильно. Молча собранная без экранирования разметка хуже ошибки. -->
@@ -31,7 +31,7 @@
 <script src="vendor/echarts.min.js" defer></script>
 <script src="js/dk-chart-theme.js" defer></script>
 <script src="js/dk-charts.js" defer></script>
-<script src="js/dk-map.js?v=20261028-stable-size" defer></script>
+<script src="js/dk-map.js?v=20261209-vid" defer></script>
 <script src="js/dk-workspace.js" defer></script>
 <script src="js/dk-select.js" defer></script>
 <script src="vendor/air-datepicker.js" defer></script>
@@ -112,6 +112,7 @@
 
       <div class="dk-top__titles dk-head__titles">
         <h1 class="dk-top__title dk-head__title">Сводка по стране</h1>
+        <p class="dk-head__meta"><span><svg class="dk-i" aria-hidden="true"><use href="#ti-calendar"/></svg>Сутки · 29.09.2026</span><span><svg class="dk-i" aria-hidden="true"><use href="#ti-clock"/></svg>Обновлено 3 мин назад · учебные данные</span></p>
       </div>
 
       <!-- Цифра без времени — это цифра неизвестной свежести. Вкладка,
@@ -154,7 +155,7 @@
               <div class="dk-tile__row">
                 <span class="dk-metric-lg">23</span>
                 <span class="dk-trend" style="--accent:var(--crit-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-up"></use></svg> +18%</span>
-              </div><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp1"></div></div>
+              </div><p class="dk-tile__compare">вчера — 19</p><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp1"></div></div>
             </div>
 <div class="dk-widget dk-widget--s dk-tile dk-tile--compact dk-tile--overview">
               <div class="dk-tile__head">
@@ -164,14 +165,14 @@
               <div class="dk-tile__row">
                 <span class="dk-metric-lg">1 284</span>
                 <span class="dk-trend" style="--accent:var(--calm-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-down"></use></svg> −6%</span>
-              </div><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp2"></div></div>
+              </div><p class="dk-tile__compare">вчера — 1 366</p><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp2"></div></div>
             </div>
 <div class="dk-widget dk-widget--s dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--high-ink)">
               <div class="dk-tile__head">
                 <span class="dk-tile__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"></use></svg></span>
                 <span class="dk-tile__label">Среднее время реакции</span>
               </div>
-              <div class="dk-tile__row"><span class="dk-metric-lg">42 <span class="dk-tile__unit">мин</span></span></div><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp3"></div></div>
+              <div class="dk-tile__row"><span class="dk-metric-lg">42 <span class="dk-tile__unit">мин</span></span></div><p class="dk-tile__compare">норматив — 60 мин</p><div class="dk-tile__spark"><div class="dk-chart dk-chart--spark" id="d-sp3"></div></div>
             </div>
 <div class="dk-widget dk-widget--s dk-tile dk-tile--compact dk-tile--overview" style="--accent:var(--calm-ink)">
               <div class="dk-tile__head">
@@ -181,10 +182,10 @@
               <div class="dk-tile__row">
                 <span class="dk-metric-lg">17</span>
                 <span class="dk-trend" style="--accent:var(--ink-2)">без изменений</span>
-              </div>
+              </div><p class="dk-tile__compare">из 24 на дежурстве</p>
             </div></div>
 <div class="dk-grid dk-grid--overview-panels" id="d-country-charts">
-<section class="dk-widget dk-widget--overview" id="d-map-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Карта рисков по регионам</h2><div id="d-map-controls" class="dk-widget__actions"></div></div><div class="d-map-body dk-widget__body"><div id="d-map" ></div><div class="d-map-summary"><div class="dk-keys" id="d-risk-keys"><span class="dk-key" style="--swatch:var(--risk-area-high)"><i class="dk-key__dot"></i><span>Высокий <span class="dk-key__d">≥78</span></span><b>18</b></span><span class="dk-key" style="--swatch:var(--risk-area-medium)"><i class="dk-key__dot"></i><span>Средний <span class="dk-key__d">60–77</span></span><b>20</b></span><span class="dk-key" style="--swatch:var(--risk-area-low)"><i class="dk-key__dot"></i><span>Низкий <span class="dk-key__d">&lt;60</span></span><b>51</b></span><span class="dk-key" style="--swatch:var(--nodata)"><i class="dk-key__dot"></i><span>Нет данных</span><b>0</b></span></div><p class="dk-caption">Пороги в баллах</p><a class="dk-btn dk-btn--sm" href="regions.html">Открыть карту <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a></div></div></section>
+<section class="dk-widget dk-widget--overview" id="d-map-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Карта рисков по регионам</h2><div id="d-map-controls" class="dk-widget__actions"></div></div><div class="d-map-body dk-widget__body"><div id="d-map" ><div class="dk-skel dk-skel--tiles" aria-hidden="true"></div></div><div class="d-map-summary"><div class="dk-keys" id="d-risk-keys"><span class="dk-key" style="--swatch:var(--risk-area-high)"><i class="dk-key__dot"></i><span>Высокий <span class="dk-key__d">≥78</span></span><b>18</b></span><span class="dk-key" style="--swatch:var(--risk-area-medium)"><i class="dk-key__dot"></i><span>Средний <span class="dk-key__d">60–77</span></span><b>20</b></span><span class="dk-key" style="--swatch:var(--risk-area-low)"><i class="dk-key__dot"></i><span>Низкий <span class="dk-key__d">&lt;60</span></span><b>51</b></span><span class="dk-key" style="--swatch:var(--nodata)"><i class="dk-key__dot"></i><span>Нет данных</span><b>0</b></span></div><p class="dk-caption">Пороги в баллах</p><a class="dk-btn dk-btn--sm" href="regions.html">Открыть карту <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a></div></div></section>
 <div class="dk-widget dk-widget--overview" id="d-trend-widget">
               <div class="dk-widget__head">
                 <h2 class="dk-widget__title">Аварии: факт и прогноз</h2>
@@ -203,8 +204,14 @@
               </div>
               <div class="dk-widget__body"><div class="dk-chart dk-chart--sm" id="d-bars"></div></div>
             </div>
-<section class="dk-widget dk-widget--overview" id="d-events-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Последние события</h2><div class="dk-widget__actions"><a class="dk-list__more" href="accidents.html">Все аварии <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a></div></div><div class="dk-widget__body"><div class="dk-tablewrap"><table class="dk-table dk-table--events" id="d-events"><thead><tr><th>Время</th><th>Событие</th><th>Регион</th><th>Статус</th><th class="dk-td-num">Пострадавшие</th></tr></thead><tbody><tr><td>14:20</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"></use></svg></span>Прорыв теплотрассы</span></td><td>Новосибирская область</td><td><span class="dk-status dk-status--crit"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"></use></svg>в работе</span></td><td class="dk-td-num">1 240 чел.</td></tr><tr><td>12:05</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-bolt"></use></svg></span>Отключение электроснабжения</span></td><td>Ростовская область</td><td><span class="dk-status dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"></use></svg>выехала бригада</span></td><td class="dk-td-num">380 чел.</td></tr><tr><td>09:48</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"></use></svg></span>Подача восстановлена</span></td><td>Крым</td><td><span class="dk-status dk-status--calm"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"></use></svg>устранена</span></td><td class="dk-td-num">96 чел.</td></tr><tr><td>08:12</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-bolt"></use></svg></span>Замена задвижки</span></td><td>Забайкальский край</td><td><span class="dk-status dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"></use></svg>выехала бригада</span></td><td class="dk-td-num">210 чел.</td></tr></tbody></table></div></div></section>
-<section class="dk-widget dk-widget--overview" id="d-types-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Типы аварий</h2><span class="dk-widget__meta">За сутки</span></div><div class="dk-widget__body"><div class="dk-chart" id="d-types"></div></div></section>
+<section class="dk-widget dk-widget--overview" id="d-events-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Последние события</h2><div class="dk-widget__actions"><a class="dk-list__more" href="accidents.html">Все аварии <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a></div></div><div class="dk-widget__body"><div class="dk-tablewrap"><table class="dk-table dk-table--events" id="d-events"><thead><tr><th>Время</th><th>Событие</th><th>Регион</th><th>Статус</th><th class="dk-td-num">Пострадавшие</th></tr></thead><tbody><tr><td>14:20</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"></use></svg></span>Прорыв теплотрассы</span></td><td>Новосибирская область</td><td><span class="dk-status dk-status--pill dk-status--crit"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"></use></svg>в работе</span></td><td class="dk-td-num">1 240 чел.</td></tr><tr><td>12:05</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-bolt"></use></svg></span>Отключение электроснабжения</span></td><td>Ростовская область</td><td><span class="dk-status dk-status--pill dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"></use></svg>выехала бригада</span></td><td class="dk-td-num">380 чел.</td></tr><tr><td>09:48</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"></use></svg></span>Подача восстановлена</span></td><td>Крым</td><td><span class="dk-status dk-status--pill dk-status--calm"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"></use></svg>устранена</span></td><td class="dk-td-num">96 чел.</td></tr><tr><td>08:12</td><td><span class="dk-td-main"><span class="dk-td-main__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-bolt"></use></svg></span>Замена задвижки</span></td><td>Забайкальский край</td><td><span class="dk-status dk-status--pill dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"></use></svg>выехала бригада</span></td><td class="dk-td-num">210 чел.</td></tr></tbody></table></div></div></section>
+<section class="dk-widget dk-widget--overview" id="d-types-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Типы аварий</h2><span class="dk-widget__meta">За сутки</span></div><div class="dk-widget__body dk-split-block"><div class="dk-split" role="img" id="d-types" aria-label="Типы аварий за сутки: вода 9, тепло 7, электричество 5, прочее 2 — всего 23"><span class="dk-split__seg" style="--swatch:var(--series-1);--share:9"></span><span class="dk-split__seg" style="--swatch:var(--series-2);--share:7"></span><span class="dk-split__seg" style="--swatch:var(--series-3);--share:5"></span><span class="dk-split__seg" style="--swatch:var(--series-4);--share:2"></span></div>
+<ul class="dk-split-list">
+<li style="--swatch:var(--series-1)"><span class="dk-split-list__name"><i></i>Вода</span><b>9</b><span class="dk-split-list__share">39%</span></li>
+<li style="--swatch:var(--series-2)"><span class="dk-split-list__name"><i></i>Тепло</span><b>7</b><span class="dk-split-list__share">30%</span></li>
+<li style="--swatch:var(--series-3)"><span class="dk-split-list__name"><i></i>Электричество</span><b>5</b><span class="dk-split-list__share">22%</span></li>
+<li style="--swatch:var(--series-4)"><span class="dk-split-list__name"><i></i>Прочее</span><b>2</b><span class="dk-split-list__share">9%</span></li>
+</ul></div></section>
 <section class="dk-widget dk-widget--overview" id="d-hours-widget"><div class="dk-widget__head"><h2 class="dk-widget__title">Динамика по статусам</h2><span class="dk-widget__meta">30 дней · демо</span></div><div class="dk-widget__body"><div class="dk-chart" id="d-hours"></div></div></section>
 </div>
 <div class="dk-banner dk-banner--event d-insight"><span class="dk-widget-icon"><svg class="dk-i" aria-hidden="true"><use href="#ti-info-circle"/></svg></span><div class="dk-banner__text"><div class="dk-banner__title">Ключевой вывод</div><div class="dk-banner__sub" id="d-insight-text">Высокий риск — у 18 из 89 регионов. Наибольший средний балл среди округов — в Уральском: 63.</div></div><button class="dk-btn dk-btn--primary dk-btn--sm" id="d-open-analysis" type="button">Подробнее в аналитике <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></button></div>
@@ -242,7 +249,7 @@
                         </div>
                       </td>
                       <td data-sort="1420">14:20</td>
-                      <td data-sort="1"><span class="dk-status dk-status--crit"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"/></svg>в работе</span></td>
+                      <td data-sort="1"><span class="dk-status dk-status--pill dk-status--crit"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"/></svg>в работе</span></td>
                       <td class="dk-td-num" data-sort="1240">1 240</td>
                       <td class="dk-td-act"><span class="dk-td-act__box">
                         <button class="dk-iconbtn dk-iconbtn--sm" disabled title="Недоступно в демонстрации" aria-label="Открыть заявку № 4821"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-external-link"/></svg></button>
@@ -260,7 +267,7 @@
                         </div>
                       </td>
                       <td data-sort="1205">12:05</td>
-                      <td data-sort="2"><span class="dk-status dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"/></svg>выехала бригада</span></td>
+                      <td data-sort="2"><span class="dk-status dk-status--pill dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"/></svg>выехала бригада</span></td>
                       <td class="dk-td-num" data-sort="380">380</td>
                       <td class="dk-td-act"><span class="dk-td-act__box">
                         <button class="dk-iconbtn dk-iconbtn--sm" disabled title="Недоступно в демонстрации" aria-label="Открыть заявку № 4817"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-external-link"/></svg></button>
@@ -278,7 +285,7 @@
                         </div>
                       </td>
                       <td data-sort="948">09:48</td>
-                      <td data-sort="3"><span class="dk-status dk-status--calm"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"/></svg>устранена</span></td>
+                      <td data-sort="3"><span class="dk-status dk-status--pill dk-status--calm"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-circle-check"/></svg>устранена</span></td>
                       <td class="dk-td-num" data-sort="96">96</td>
                       <td class="dk-td-act"><span class="dk-td-act__box">
                         <button class="dk-iconbtn dk-iconbtn--sm" disabled title="Недоступно в демонстрации" aria-label="Открыть заявку № 4810"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-external-link"/></svg></button>
@@ -296,7 +303,7 @@
                         </div>
                       </td>
                       <td data-sort="812">08:12</td>
-                      <td data-sort="2"><span class="dk-status dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"/></svg>выехала бригада</span></td>
+                      <td data-sort="2"><span class="dk-status dk-status--pill dk-status--high"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-clock"/></svg>выехала бригада</span></td>
                       <td class="dk-td-num" data-sort="210">210</td>
                       <td class="dk-td-act"><span class="dk-td-act__box">
                         <button class="dk-iconbtn dk-iconbtn--sm" disabled title="Недоступно в демонстрации" aria-label="Открыть заявку № 4806"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-external-link"/></svg></button>
@@ -346,7 +353,13 @@
               <div class="dk-widget__head">
                 <h2 class="dk-widget__title">Состав обращений</h2>
               </div>
-              <div class="dk-chart dk-chart--sm" id="d-donut"></div>
+              <div class="dk-widget__body dk-split-block" id="d-causes"><div class="dk-split" role="img" aria-label="Состав обращений: отопление 520, вода 344, электро 228, прочее 192 — всего 1 284"><span class="dk-split__seg" style="--swatch:var(--series-1);--share:520"></span><span class="dk-split__seg" style="--swatch:var(--series-2);--share:344"></span><span class="dk-split__seg" style="--swatch:var(--series-3);--share:228"></span><span class="dk-split__seg" style="--swatch:var(--series-4);--share:192"></span></div>
+<ul class="dk-split-list">
+<li style="--swatch:var(--series-1)"><span class="dk-split-list__name"><i></i>Отопление</span><b>520</b><span class="dk-split-list__share">40%</span></li>
+<li style="--swatch:var(--series-2)"><span class="dk-split-list__name"><i></i>Вода</span><b>344</b><span class="dk-split-list__share">27%</span></li>
+<li style="--swatch:var(--series-3)"><span class="dk-split-list__name"><i></i>Электро</span><b>228</b><span class="dk-split-list__share">18%</span></li>
+<li style="--swatch:var(--series-4)"><span class="dk-split-list__name"><i></i>Прочее</span><b>192</b><span class="dk-split-list__share">15%</span></li>
+</ul></div>
             </div>
           </div><div class="dk-col--full">
             <div class="dk-widget">
@@ -468,17 +481,8 @@
       type: 'bar-h', palette: 'risk', steps: [60, 78], categories: [], series: [{ name: 'Средний балл риска', data: [] }]
     });
 
-    dkChart(document.getElementById('d-donut'), {
-      type: 'donut', total: 1284,
-      data: [
-        { name: 'Отопление', value: 520 },
-        { name: 'Вода', value: 344 },
-        { name: 'Электро', value: 228 },
-        { name: 'Прочее', value: 192 }
-      ]
-    });
 
-    dkChart(document.getElementById('d-types'), { type: 'donut', legendPosition: 'right', total: 23, data: [{name:'Вода',value:9},{name:'Тепло',value:7},{name:'Электро',value:5},{name:'Прочее',value:2}] });
+    // 09.12.2026: типы аварий — полосой состава и строками, а не вторым донатом: доли читаются длиной.
     // Иллюстративные суточные срезы статусов, не история текущих KPI.
     dkChart(document.getElementById('d-hours'), {
       type: 'bar-stacked', palette: 'status-area',

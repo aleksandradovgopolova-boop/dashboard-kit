@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="vendor/air-datepicker.css">
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
+<link rel="stylesheet" href="css/components.css?v=20261209-vid">
 <link rel="stylesheet" href="css/chrome.css">
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<link rel="stylesheet" href="css/glass.css?v=20261209-vid">
 
 <script src="js/dk-util.js"></script>
 <script src="js/dk-icons.js" defer></script>
@@ -99,6 +99,7 @@
 
       <div class="dk-top__titles">
         <h1 class="dk-top__title">Аварии</h1>
+        <p class="dk-head__meta"><span><svg class="dk-i" aria-hidden="true"><use href="#ti-calendar"/></svg>Открытые сейчас</span><span><svg class="dk-i" aria-hidden="true"><use href="#ti-clock"/></svg>Обновлено 1 мин назад · учебные данные</span></p>
       </div>
 
       <div class="dk-top__tools">
@@ -142,6 +143,7 @@
                 <span class="dk-metric-lg">23</span>
                 <span class="dk-trend" style="--accent:var(--crit-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-up"/></svg> +4 за сутки</span>
               </div>
+              <p class="dk-tile__compare">вчера в это время — 19</p>
             </div>
           </div>
           <div class="dk-col--quarter">
@@ -154,6 +156,7 @@
                 <span class="dk-metric-lg">4</span>
                 <span class="dk-trend" style="--accent:var(--high-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-up"/></svg> +1</span>
               </div>
+              <p class="dk-tile__compare">из 23 открытых</p>
             </div>
           </div>
           <div class="dk-col--quarter">
@@ -166,6 +169,7 @@
                 <span class="dk-metric-lg">42 <span class="dk-tile__unit">мин</span></span>
                 <span class="dk-trend" style="--accent:var(--calm-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-down"/></svg> −8 мин</span>
               </div>
+              <p class="dk-tile__compare">норматив — 60 мин</p>
             </div>
           </div>
           <div class="dk-col--quarter">
@@ -178,6 +182,7 @@
                 <span class="dk-metric-lg">19</span>
                 <span class="dk-trend" style="--accent:var(--calm-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-up"/></svg> +3</span>
               </div>
+              <p class="dk-tile__compare">вчера — 16</p>
             </div>
           </div>
         </div>
@@ -186,7 +191,7 @@
           <div class="dk-col--half">
             <div class="dk-widget">
               <div class="dk-widget__head">
-                <h2 class="dk-widget__title"><span>Аварии по часам</span><span class="dk-widget__hint" title="Количество открытых аварий по часам"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-info-circle"/></svg></span></h2>
+                <h2 class="dk-widget__title"><span>Аварии по часам</span><span class="dk-widget__hint" title="Аварии, открытые в каждый час последних суток. Больше всего — в 07:00 и 16:00, по 3"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-info-circle"/></svg></span></h2>
                 <div class="dk-widget__actions">
                   <button class="dk-iconbtn dk-iconbtn--sm" type="button" title="Обновить" aria-label="Обновить"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-refresh"/></svg></button>
                   <button class="dk-iconbtn dk-iconbtn--sm" type="button" title="Выгрузить" aria-label="Выгрузить"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-download"/></svg></button>
@@ -201,7 +206,13 @@
               <div class="dk-widget__head">
                 <h2 class="dk-widget__title">Аварии по типам</h2>
               </div>
-              <div class="dk-chart" id="a-kinds"></div>
+              <div class="dk-split-block" id="a-kinds"><div class="dk-split" role="img" aria-label="Аварии по типам: вода 9, тепло 7, электричество 5, прочее 2 — всего 23"><span class="dk-split__seg" style="--swatch:var(--series-1);--share:9"></span><span class="dk-split__seg" style="--swatch:var(--series-2);--share:7"></span><span class="dk-split__seg" style="--swatch:var(--series-3);--share:5"></span><span class="dk-split__seg" style="--swatch:var(--series-4);--share:2"></span></div>
+<ul class="dk-split-list">
+<li style="--swatch:var(--series-1)"><span class="dk-split-list__name"><i></i>Вода</span><b>9</b><span class="dk-split-list__share">39%</span></li>
+<li style="--swatch:var(--series-2)"><span class="dk-split-list__name"><i></i>Тепло</span><b>7</b><span class="dk-split-list__share">30%</span></li>
+<li style="--swatch:var(--series-3)"><span class="dk-split-list__name"><i></i>Электричество</span><b>5</b><span class="dk-split-list__share">22%</span></li>
+<li style="--swatch:var(--series-4)"><span class="dk-split-list__name"><i></i>Прочее</span><b>2</b><span class="dk-split-list__share">9%</span></li>
+</ul></div>
             </div>
           </div>
         </div>
@@ -210,7 +221,7 @@
           <div class="dk-col--half">
             <div class="dk-widget">
               <div class="dk-widget__head">
-                <h2 class="dk-widget__title">Просрочка по округам</h2>
+                <h2 class="dk-widget__title">Просрочка по округам, ч</h2>
                 <div class="dk-widget__actions">
                   <button class="dk-iconbtn dk-iconbtn--sm" type="button" title="Выгрузить" aria-label="Выгрузить"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-download"/></svg></button>
                 </div>
@@ -337,9 +348,12 @@
         '</td>' +
         '<td data-sort="' + dkEsc(a.открыта.replace(':', '')) + '">' + dkEsc(a.открыта) + '</td>' +
         '<td data-sort="' + (a.мин - a.норматив) + '">' +
-          '<span class="dk-status dk-status--' + с[0] + '">' +
-          '<svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#' + ЗНАК[с[0]] + '"/></svg>' + с[1] + '</span> ' +
+          '<div class="dk-td-status dk-status--' + с[0] + '">' +
+          '<span class="dk-status dk-status--pill dk-status--' + с[0] + '">' +
+          '<svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#' + ЗНАК[с[0]] + '"/></svg>' + с[1] + '</span>' +
           '<span class="dk-td-main__sub">' + часы(a.мин) + ' из ' + часы(a.норматив) + '</span>' +
+          '<span class="dk-norm" aria-hidden="true" style="--value:' + Math.min(100, Math.round(a.мин / a.норматив * 100)) + '%"><i></i></span>' +
+          '</div>' +
         '</td>' +
         '<td data-sort="' + dkEsc(a.бригада) + '">' + dkEsc(a.бригада) + '</td>' +
         '<td class="dk-td-num">' + dkEsc(String(a.людей).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) + '</td>' +
@@ -408,21 +422,12 @@
       empty: { title: 'За сутки аварий не было', text: 'Ни одной записи в журнале.', hint: 'Расширьте период.' }
     });
 
-    dkChart(document.getElementById('a-kinds'), {
-      type: 'donut', total: 23,
-      data: [
-        { name: 'Вода',    value: 9 },
-        { name: 'Тепло',   value: 7 },
-        { name: 'Электро', value: 5 },
-        { name: 'Прочее',  value: 2 }
-      ]
-    });
+    // 09.12.2026: типы — полосой состава (разметка выше), а не донатом.
 
     dkChart(document.getElementById('a-late'), {
       type: 'bar-h',
       categories: ['Сибирский', 'Южный', 'Дальневосточный', 'Приволжский', 'Центральный'],
-      series: [{ name: 'Просрочено, ч', data: [6.7, 5.7, 3.8, 1.9, 0.0] }],
-      unit: 'ч'
+      series: [{ name: 'Просрочено, ч', data: [6.7, 5.7, 3.8, 1.9, 0.0] }]
     });
 
 

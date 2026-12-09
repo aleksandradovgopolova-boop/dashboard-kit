@@ -3,10 +3,10 @@
 .dk-table--events th { font: inherit; text-transform: none; letter-spacing: normal; padding: var(--space-4); }
 .dk-table--events td { padding: var(--space-4); overflow-wrap: normal; }
 .dk-table--events th:nth-child(1) { width: 9%; }
-.dk-table--events th:nth-child(2) { width: 31%; }
-.dk-table--events th:nth-child(3) { width: 23%; }
+.dk-table--events th:nth-child(2) { width: 30%; }
+.dk-table--events th:nth-child(3) { width: 21%; }
 .dk-table--events th:nth-child(4) { width: 20%; }
-.dk-table--events th:nth-child(5) { width: 17%; }
+.dk-table--events th:nth-child(5) { width: 20%; }  /* «Пострадавшие» целиком, без обрезки (обход 09.12) */
 .dk-table--events .dk-td-main { gap: var(--space-3); }
 .dk-table--events .dk-td-main__icon { width: 26px; height: 26px; border-radius: var(--radius-sm); }
 .dk-table--events tbody tr { --accent: var(--ink-2); }

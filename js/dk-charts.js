@@ -356,6 +356,15 @@
               formatter: function (p) {
                 if (p.value == null) return '';
                 if (p.value === 0 && плотныйРяд) return '';
+                // 09.12.2026: в плотном ряду (больше восьми столбцов) подписаны
+                // только максимум и последнее значение. Остальное читается
+                // формой и осью; подпись над каждым столбцом говорила дважды.
+                if (плотныйРяд) {
+                  var row = (series[p.seriesIndex] && series[p.seriesIndex].data || []).map(function (d) { return d != null && typeof d === 'object' ? d.value : d; });
+                  var top = Math.max.apply(null, row.filter(function (v) { return typeof v === 'number'; }));
+                  var last = -1; row.forEach(function (v, k) { if (typeof v === 'number') last = k; });
+                  if (!(p.value === top && row.indexOf(top) === p.dataIndex) && p.dataIndex !== last) return '';
+                }
                 return num(p.value);
               }
             };

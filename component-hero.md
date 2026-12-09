@@ -51,7 +51,9 @@
 
 ## Варианты
 
+- `dk-hero--accent / dk-widget--accent` — Акцентная карточка-ответ: оттенок --accent уходит в поверхность, подъём --elev-hero. Одна на экран: ответ сверху.
 - `dk-hero` — Нейтральная поверхность без декоративного оттенка и глубокой тени. Одно главное число, выбранное по задаче пользователя.
+- `dk-split-block + dk-split-list` — Полоса состава и строки «название · число · доля» под ней. Состав до шести частей вместо доната: доли сравниваются длиной.
 - `dk-split` — Полоса состава. Если число — сумма частей. Долей до шести.
 - `--share` — Доля отрезка — просто число. Абсолютные значения: 25, 35, 29 — складывать заранее не нужно.
 - `dk-keys / dk-key` — Чипы легенды с изменением. Всегда вместе с полосой.
@@ -74,7 +76,7 @@
   <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29">
     <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span>
     <span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span>
-    <span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+    <span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
   </div>
   <div class="dk-keys">
     <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>

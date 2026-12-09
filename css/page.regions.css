@@ -82,3 +82,4 @@
 #r-page .r-summary-panel > :not(.r-focus-rank) { flex-shrink: 0; }
 #r-page .r-focus-rank { flex: 1 1 auto; }
 #r-page .r-summary-panel #r-period { flex: none; }
+#r-page .r-map-filters { margin-bottom: var(--space-4); }

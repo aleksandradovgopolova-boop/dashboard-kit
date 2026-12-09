@@ -1459,6 +1459,18 @@
   background: var(--swatch, var(--nodata));
 }
 
+
+/* 09.12.2026: состав с подписями. Полоса показывает доли длиной, строки под
+   ней — название, число и долю. Заменяет донат, когда частей до шести:
+   длину сравнить проще, чем угол, и легенда не уезжает от числа. */
+.dk-split-list { display: grid; grid-template-columns: minmax(0, 1fr) auto 6ch; align-items: center; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.dk-split-list > li { display: contents; }
+.dk-split-list__name { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.dk-split-list__name > i { flex: none; width: 10px; height: 10px; border-radius: var(--radius-xs, 2px); background: var(--swatch, var(--ink-3)); }
+.dk-split-list b { font-weight: var(--weight-ui-strong); font-variant-numeric: tabular-nums; text-align: right; }
+.dk-split-list__share { font: var(--type-caption); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.dk-split-block { display: flex; flex-direction: column; gap: var(--space-6); }
+.dk-split-block > .dk-split { height: 12px; }
 /* --- чипы легенды с изменением --------------------------------------------
    «Высокий 25 +1»: точка цвета, название, число, изменение. Не кнопка — это
    подпись, поэтому высота числом и под пальцем не растёт (--control-sm на
@@ -3932,9 +3944,18 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
   /* Кегль растёт с увеличением: 8 при первой ступени, 10 — при полуторной,
      12 — при двойной, 16 — при тройной. Шаги чётные, как вся шкала. */
   .dk-map__tile { font-size: calc(4px + 4px * var(--zoom, 1)); }
-  .dk-map__tiles[data-zoom="1"] .dk-map__abbr { display: none; }
+  /* Прятать сокращение можно, только если в плитке есть число
+     (tileValues:true). Иначе плитка осталась бы пустой. */
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:has(.dk-map__val) .dk-map__abbr { display: none; }
 }
 
+
+/* 09.12.2026: в мини-карте (уже 400 px) клетка меньше 20 px — сокращение
+   в ней не читается и превращается в шум. Остаётся цвет; название и значение
+   — во всплывашке и в имени плитки. */
+@container dk-map (max-width: 400px) {
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:not(:has(.dk-map__val)) .dk-map__abbr { display: none; }
+}
 /* --- форма ----------------------------------------------------------------
    Дашборд не только показывает, но и принимает: заявку, работу, комментарий.
    Форма в дашборде почти всегда короткая, и правила у неё жёстче обычных —
@@ -5064,10 +5085,10 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-table--events th { font: inherit; text-transform: none; letter-spacing: normal; padding: var(--space-4); }
 .dk-table--events td { padding: var(--space-4); overflow-wrap: normal; }
 .dk-table--events th:nth-child(1) { width: 9%; }
-.dk-table--events th:nth-child(2) { width: 31%; }
-.dk-table--events th:nth-child(3) { width: 23%; }
+.dk-table--events th:nth-child(2) { width: 30%; }
+.dk-table--events th:nth-child(3) { width: 21%; }
 .dk-table--events th:nth-child(4) { width: 20%; }
-.dk-table--events th:nth-child(5) { width: 17%; }
+.dk-table--events th:nth-child(5) { width: 20%; }  /* «Пострадавшие» целиком, без обрезки (обход 09.12) */
 .dk-table--events .dk-td-main { gap: var(--space-3); }
 .dk-table--events .dk-td-main__icon { width: 26px; height: 26px; border-radius: var(--radius-sm); }
 .dk-table--events tbody tr { --accent: var(--ink-2); }
@@ -5232,6 +5253,17 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-map.dk-widget--stable-view .dk-map__list { max-height:none; overflow:visible; }
 .dk-map.dk-widget--stable-view .dk-map__pan { height:100%; max-height:none; }
 
+
+/* 09.12.2026: плиточная карта вписывается в виджет целиком и стоит по его
+   центру. Ширина сетки — меньшая из «вся ширина» и «высота × cols/rows»,
+   поэтому клетки остаются квадратными при любой высоте рамки, а свободное
+   место делится поровну по краям. margin:auto, а не центрирование флекса:
+   при увеличении левый край сетки остаётся доступен для прокрутки. */
+.dk-map.dk-widget--stable-view .dk-map__pan { container-type:size; display:flex; }
+.dk-map.dk-widget--stable-view .dk-map__pan > .dk-map__tiles {
+  --fit-w:min(100cqw, calc((100cqh - (var(--rows, 11) - 1) * var(--space-1)) * var(--cols, 19) / var(--rows, 11) + (var(--cols, 19) - 1) * var(--space-1)));
+  flex:none; width:calc(var(--fit-w) * var(--zoom, 1)); margin:auto;
+}
 /* Brief region detail: context, four key metrics, one table, real actions. */
 .dk-modal--detail { --pad-widget:var(--space-8); width:min(800px,calc(100vw - var(--space-6) * 2)); max-height:90dvh; }
 .dk-modal--detail.dk-modal--wide { width:min(960px,calc(100vw - var(--space-6) * 2)); }
@@ -5296,3 +5328,145 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-screen__table { max-height:480px; }
 
 .dk-screen__detail .dk-modal__metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); }
+/* Вид дашбордов по макетам аудита — решение владельца 09.12.2026.
+   Заменяет «теней нет» (09.10): виджет и главная карточка поднимаются мягкой
+   тенью и бликом по верхней кромке, вложенное остаётся плоским. Остальное —
+   части, которые раньше собирались стилями страниц: сравнение в КПЭ, рейтинг
+   с прокруткой внутри виджета, значок в шапке виджета, строка контекста
+   экрана, статус-пилюля с полосой норматива и скелеты в форме содержимого. */
+
+/* --- подъём --------------------------------------------------------------- */
+.dk-root .dk-widget,
+.dk-root .dk-hero { box-shadow: var(--elev-widget); }
+.dk-root :is(.dk-widget, .dk-hero) :is(.dk-widget, .dk-panel, .dk-hero) { box-shadow: none; }
+
+/* Акцентная карточка: ответ экрана. Тон берётся из --accent, по умолчанию —
+   холодный тон шкалы; оттенок уходит в поверхность к середине карточки. */
+.dk-root .dk-widget--accent,
+.dk-root .dk-hero--accent {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, var(--surface)) 0%, var(--surface) 62%);
+  box-shadow: var(--elev-hero);
+}
+/* Стекло подключается позже и рисует поверхность виджета на ::before:
+   селектор сильнее на один класс, чтобы акцент не перекрывался. */
+.dk-glass .dk-widget.dk-widget--accent::before,
+.dk-glass .dk-hero.dk-hero--accent {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, transparent) 0%, transparent 62%), var(--glass-sheen), var(--glass-surface);
+}
+
+/* --- КПЭ: сравнение под числом ------------------------------------------- */
+/* Число без базы сравнения — не ответ (аудит 09.12, находка 5). Под числом
+   — одна строка: план или прошлый период, при плане — полоса выполнения. */
+.dk-tile__compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+.dk-tile__compare > .dk-progress .dk-progress__value { min-width: 0; white-space: nowrap; }
+.dk-tile__compare > .dk-progress .dk-progress__fill { background: linear-gradient(90deg, var(--seq-2), var(--seq-4)); }
+
+/* --- рейтинг во всю высоту виджета ---------------------------------------- */
+/* Высоту ряда задаёт соседний виджет; список не растягивает ряд, а
+   продолжается и прокручивается внутри. */
+.dk-widget__body:has(> .dk-rank--scroll) { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.dk-rank--scroll { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.dk-rank--scroll > .dk-rank__row { flex: none; }
+
+/* --- значок в шапке виджета ----------------------------------------------- */
+.dk-widget__head > .dk-widget-icon--head,
+.dk-widget__heading > .dk-widget-icon--head {
+  width: calc(var(--space-8) + var(--space-4));
+  height: calc(var(--space-8) + var(--space-4));
+  border-radius: var(--radius-md);
+}
+.dk-widget-icon--head .dk-i { width: calc(var(--space-4) * 2); height: calc(var(--space-4) * 2); }
+.dk-widget__heading:has(> .dk-widget-icon--head) { display: flex; align-items: center; gap: var(--space-5); }
+
+/* --- шапка экрана: период и свежесть --------------------------------------- */
+.dk-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-2);
+}
+.dk-head__meta { min-width: 0; }
+/* На узком экране строка переносится по словам: шапка не раздвигает страницу. */
+.dk-head__meta > span { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.dk-head__meta .dk-i { flex: none; margin-top: 1px; }
+.dk-head__meta .dk-i { width: 14px; height: 14px; color: var(--ink-3); }
+.dk-head__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--control-lg);
+  height: var(--control-lg);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: linear-gradient(140deg, var(--seq-3), var(--seq-5));
+  box-shadow: var(--elev-widget);
+}
+
+/* --- статус-пилюля и полоса норматива ------------------------------------- */
+.dk-status--pill {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--status-color, var(--ink-2)) 14%, transparent);
+  font-weight: var(--weight-ui-strong);
+}
+.dk-td-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.dk-td-status > .dk-td-main__sub { white-space: nowrap; }
+/* Полоса норматива: заполнена долей использованного времени; после 100 %
+   полная и красится тоном состояния. Число рядом обязательно (п. прогресс). */
+.dk-norm {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.dk-norm > i { display: block; height: 100%; width: var(--value, 0%); border-radius: inherit; background: var(--status-color, var(--ink-3)); }
+
+/* --- скелеты в форме содержимого ------------------------------------------ */
+/* Пустая карточка с прочерками читается как «нет данных». Скелет повторяет
+   форму будущего: столбцы графика, сетку плиток. */
+.dk-skel--bars {
+  min-height: 160px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6%, var(--surface) 6% 9%),
+    linear-gradient(0deg, var(--surface-2) 0 62%, transparent 62%);
+  border-radius: var(--radius-md);
+}
+.dk-skel--tiles {
+  aspect-ratio: 19 / 11;
+  width: 100%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 19 - 4px), var(--surface) calc(100% / 19 - 4px) calc(100% / 19)),
+    repeating-linear-gradient(0deg, transparent 0 calc(100% / 11 - 4px), var(--surface) calc(100% / 11 - 4px) calc(100% / 11)),
+    var(--surface-2);
+  border-radius: var(--radius-md);
+}
+
+/* Шапка экрана не выше 80 px на широком экране: строка контекста встаёт
+   рядом с заголовком по базовой линии, на узком переносится под него. */
+.dk-top__titles:has(> .dk-head__meta) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-6); row-gap: var(--space-1); }
+
+/* Сравнение в обзорной плитке не залезает под спарклайн в углу. */
+.dk-tile--overview:has(> .dk-tile__spark) > .dk-tile__compare { padding-right: 56px; }
+@media (max-width: 767px) { .dk-tile--overview:has(> .dk-tile__spark) > .dk-tile__compare { padding-right: 0; } }
+/* В мониторинговом ряду плитки делят дорожки подсеткой: строка сравнения
+   — третья дорожка, у всех плиток ряда она на одной линии. */
+@supports (grid-template-rows:subgrid) {
+  .dk-root .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact > .dk-tile__compare),
+  .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact:has(> .dk-tile__compare) { grid-row: span 3; }
+}
+.dk-top__titles:has(> .dk-head__meta) > :is(.dk-top__title, .dk-head__title, .dk-head__meta) { flex: 0 1 auto; width: auto; min-width: 0; }

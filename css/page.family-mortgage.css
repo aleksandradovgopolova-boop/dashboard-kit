@@ -27,10 +27,6 @@
    10 строк распределяются по высоте, без пустоты внизу. */
 #fm-dashboard #fm-rank-widget { display: flex; flex-direction: column; }
 #fm-dashboard #fm-rank-widget .dk-widget__body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-/* Рейтинг заполняет высоту РАВНЫМИ строками (а не огромными промежутками
-   между ними): каждая строка растёт одинаково, подпись по центру. */
-#fm-dashboard #fm-rank { flex: 1; justify-content: flex-start; overflow: visible; }
-#fm-dashboard #fm-rank .dk-rank__row { flex: 1 0 auto; }
 
 /* Пары виджетов используют общую dk-grid--balanced без локальных колонок. */
 
@@ -242,8 +238,8 @@
 #fm-dashboard .fm-overview .dk-hero__of { font:var(--type-caption); color:var(--ink-2); }
 #fm-dashboard .fm-overview:focus-visible { outline:var(--focus-width) solid var(--brand); outline-offset:calc(-1 * var(--focus-width)); border-radius:var(--radius-xl); }
 @supports (grid-template-rows:subgrid) {
- #fm-dashboard .fm-overview { grid-template-rows:auto auto; row-gap:var(--space-4); }
- #fm-dashboard .fm-overview .dk-tile { display:grid; grid-row:span 2; grid-template-rows:subgrid; gap:var(--space-4); }
+ #fm-dashboard .fm-overview { grid-template-rows:auto auto auto; row-gap:var(--space-4); }
+ #fm-dashboard .fm-overview .dk-tile { display:grid; grid-row:span 3; grid-template-rows:subgrid; gap:var(--space-4); }
  #fm-dashboard .fm-overview .dk-tile__row { align-self:start; }
 }
 
@@ -438,3 +434,4 @@
 #fm-dashboard .fm-topbar__tools .dk-seg button[aria-pressed="true"] { background:var(--control-on); color:var(--control-on-ink); }
 #fm-dashboard .fm-topbar__tools .dk-seg button:focus-visible { background:var(--control-focus); color:var(--control-focus-ink); }
 @media(max-width:399px){ #fm-dashboard .fm-topbar .fm-filters { grid-template-columns:minmax(0,1fr); } }
+

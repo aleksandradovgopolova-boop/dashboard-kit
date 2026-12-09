@@ -565,13 +565,16 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
   .sc-topnav__link:hover, .sc-nav a:hover, .sc-nav__group > summary:hover{ color:var(--ink); background:var(--surface-2); }
   .sc-search-trigger:hover{ color:var(--ink-2); }
 }
-@media (max-width:1279px){ .sc-search-trigger{ width:auto; } .sc-search-trigger__text{ display:none; } }
+/* Стекло задаёт .dk-iconbtn квадратную ширину и отступ (три класса) — у поиска
+   свои: иначе надпись «Поиск по киту» обрезается и уходит под переключатель темы. */
+.dk-root .sc-docs .sc-bar__tools .sc-search-trigger.dk-iconbtn{ width:240px; padding:0 var(--space-4) 0 var(--space-5); justify-content:flex-start; }
+@media (max-width:1279px){ .dk-root .sc-docs .sc-bar__tools .sc-search-trigger.dk-iconbtn{ width:auto; } .sc-search-trigger__text{ display:none; } }
 @media (max-width:1023px){
   .sc-docs{ --page-pad:var(--space-6); }
   .sc-has-side .sc-shell{ grid-template-columns:minmax(0,1fr); }
   .sc-topnav{ display:none; }
   .sc-bar{ gap:var(--space-4); }
-  .sc-search-trigger{ width:var(--control-sm); padding:0; justify-content:center; }
+  .dk-root .sc-docs .sc-bar__tools .sc-search-trigger.dk-iconbtn{ width:var(--control-sm); padding:0; justify-content:center; }
   .sc-search-trigger__key{ display:none; }
   .sc-nav.sc-nav--sheet{ position:fixed; inset:auto 0 0 0; top:auto; z-index:60; height:auto; max-height:min(80dvh,720px);
     padding:var(--space-7) var(--page-pad) calc(var(--space-8) + env(safe-area-inset-bottom));

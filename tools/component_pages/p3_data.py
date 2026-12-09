@@ -34,11 +34,11 @@ PAGES = [
           <thead><tr>
             <th class="dk-th-pick"><label class="dk-check" aria-label="Выбрать все на странице"><input type="checkbox" data-pick-all><span class="dk-check__box"><svg class="dk-i"><use href="#ti-check"/></svg></span></label></th>
             <th style="width:24%" data-sortable="Регион">Регион</th>
-            <th style="width:18%" data-sortable="Состояние">Состояние</th>
-            <th style="width:12%" class="dk-td-num" data-sortable="Балл">Балл</th>
-            <th style="width:12%" class="dk-td-num" data-sortable="События">События, шт.</th>
-            <th style="width:14%" class="dk-td-num" data-sortable="Жителей">Жителей</th>
-            <th style="width:14%" class="dk-td-num" data-sortable="Изменение">Изменение за 14 д</th>
+            <th style="width:16%" data-sortable="Состояние">Состояние</th>
+            <th style="width:10%" class="dk-td-num" data-sortable="Балл">Балл</th>
+            <th style="width:13%" class="dk-td-num" data-sortable="События">События, шт.</th>
+            <th style="width:13%" class="dk-td-num" data-sortable="Жителей">Жителей</th>
+            <th style="width:18%" class="dk-td-num" data-sortable="Изменение">Изменение за 14 д</th>
           </tr></thead>
           <tbody id="ex-body"></tbody>
           <tfoot><tr><td></td><td>Итого по выбранным округам</td><td></td>
@@ -208,7 +208,8 @@ t.selected; t.clear();
                 ("Дорожка прогресса", "поверхность третьего уровня; заливка — <code>--accent</code> со значением по умолчанию."),
                 ("Число", "рядом с полосой всегда: полоса показывает «примерно», число — «сколько».")],
     "sizes": "Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.",
-    "variants": [("dk-badge", "Нейтральный бейдж с числом или словом.", "По умолчанию."),
+    "variants": [("dk-status--pill + dk-td-status + dk-norm", "Статус пилюлей, под ним время и полоса норматива.", "В таблице: состояние, цифра и доля норматива читаются разом, без строки текста."),
+                 ("dk-badge", "Нейтральный бейдж с числом или словом.", "По умолчанию."),
                  ("dk-badge--crit / --high / --calm", "Цвет смысла.", "Число сравнивают с порогом."),
                  ("dk-badge--brand", "Акцентный: «новое».", "Единственный бейдж с акцентом; открыто в REVIEW.md."),
                  ("dk-badge--pill", "Метка-категория.", "Слово, не число."),
@@ -232,7 +233,7 @@ t.selected; t.clear();
              "<b>Прогресс</b> — число рядом читается скринридером; сама полоса декоративна.",
              "<b>Аватары</b> — инициалы с <code>aria-label</code> полного имени.",
              "<b>Контраст.</b> Подписи статусов и бейджей на своих заливках проверяются проверкой КОНТРАСТ в обеих темах."],
-    "tokens": ["dk-badge", "dk-status", "dk-progress", "dk-avatar", "dk-avatars", "dk-inline"],
+    "tokens": ["dk-badge", "dk-status", "dk-progress", "dk-avatar", "dk-avatars", "dk-inline", "dk-norm", "dk-td-status"],
     "code_intro": "Только разметка; скрипта нет. Цвет заливки прогресса задаётся входным параметром <code>--accent</code>.",
     "code": """<span class="dk-badge dk-badge--crit">23</span>
 <span class="dk-badge dk-badge--pill">БПЛА</span>
@@ -277,7 +278,8 @@ t.selected; t.clear();
                 ("Тренд", "<code>dk-trend</code>: стрелка и дельта со знаком; цвет — смысл изменения."),
                 ("Спарклайн", "<code>type: 'spark'</code>: форма без осей; шкала не от нуля — единственное место, где это правильно.")],
     "sizes": 'Поля задаёт --pad-widget: сверху, снизу и по бокам одинаково. Компактный KPI не резервирует место под отсутствующий график. Подпись — Regular 14/20, число — Medium; в ряду из пяти компактных KPI число 28/32.',
-    "variants": [("dk-tile--overview", "Значение 40 px на широком экране и 28 px на планшете; полные подписи.", "Пять KPI в dk-grid dk-grid--five; телефон — две колонки и последняя карточка во всю ширину."),
+    "variants": [("dk-tile__compare", "Строка сравнения под числом: план или прошлый период; с планом — dk-progress внутри.", "Обязательна, когда у показателя есть база сравнения: число без базы — не ответ."),
+                 ("dk-tile--overview", "Значение 40 px на широком экране и 28 px на планшете; полные подписи.", "Пять KPI в dk-grid dk-grid--five; телефон — две колонки и последняя карточка во всю ширину."),
                  ("dk-tile--prominent", "Крупное число в обзорной карточке; обычный размер в узком контейнере.", "Вместе с dk-tile--compact, для первого ряда сводки."),
                  ("dk-tile--compact", "Нейтральный значок, полная подпись, число и прямоугольная дельта в одной строке; без спарклайна.", "Компактный ряд основных KPI."),
                  ("dk-tile__spark", "Обёртка миниграфика рядом с числом обзорной плитки; на узком экране отдельная строка.", "Только существующая история: dkChart type: spark, sparkStyle: bar и семантический tone."),
@@ -347,12 +349,12 @@ dkChart(document.getElementById('sp'), {
           <span class="dk-trend" style="--accent:var(--crit-ink)"><svg class="dk-i dk-i--sm"><use href="#ti-arrow-up-right"/></svg>негатив растёт в 7</span>
         </div>
         <div class="dk-split" role="img" aria-label="Высокий риск 25, средний 35, низкий 29">
-          <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+          <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
         </div>
         <div class="dk-keys">
           <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>
           <span class="dk-key" style="--swatch:var(--high)"><i class="dk-key__dot"></i>Средний <b>35</b><span class="dk-key__d">+1</span></span>
-          <span class="dk-key" style="--swatch:var(--calm)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
+          <span class="dk-key" style="--swatch:var(--risk-area-low)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
         </div>
       </section></div>
       <div class="dk-col--half"><section class="dk-hero">
@@ -383,7 +385,7 @@ dkChart(document.getElementById('sp'), {
         <div class="dk-hero__value"><b class="sc-callout">2</b><span class="dk-hero__n">25</span><span class="dk-hero__of">из 89</span><b class="sc-callout">3</b></div>
         <span class="dk-trend" style="--accent:var(--crit-ink)"><b class="sc-callout">4</b>негатив растёт в 7</span>
       </div>
-      <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29"><span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span></div>
+      <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29"><span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span><span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span><span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span></div>
       <div class="dk-keys"><b class="sc-callout">5</b><span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span><b class="sc-callout">6</b></div>
     </section>""",
     "anatomy": [("Подпись", "что считаем и в каких единицах. Период укажите здесь, если он отличается от общего интервала экрана или общий интервал не указан."),
@@ -392,7 +394,9 @@ dkChart(document.getElementById('sp'), {
                 ("Метка смысла", "пилюля <code>dk-trend</code> с цветом смысла: почему на число стоит смотреть."),
                 ("Полоса состава", "<code>dk-split</code>: отрезки в долю (<code>--share</code>), цвет — <code>--swatch</code>."),
                 ("Чипы", "<code>dk-key</code>: точка, название, число, изменение. Подписывают полосу — без них полоса цвет без слов.")],
-    "variants": [("dk-hero", "Нейтральная поверхность без декоративного оттенка и глубокой тени.", "Одно главное число, выбранное по задаче пользователя."),
+    "variants": [("dk-hero--accent / dk-widget--accent", "Акцентная карточка-ответ: оттенок --accent уходит в поверхность, подъём --elev-hero.", "Одна на экран: ответ сверху."),
+                 ("dk-hero", "Нейтральная поверхность без декоративного оттенка и глубокой тени.", "Одно главное число, выбранное по задаче пользователя."),
+                 ("dk-split-block + dk-split-list", "Полоса состава и строки «название · число · доля» под ней.", "Состав до шести частей вместо доната: доли сравниваются длиной."),
                  ("dk-split", "Полоса состава.", "Если число — сумма частей. Долей до шести."),
                  ("--share", "Доля отрезка — просто число.", "Абсолютные значения: 25, 35, 29 — складывать заранее не нужно."),
                  ("dk-keys / dk-key", "Чипы легенды с изменением.", "Всегда вместе с полосой."),
@@ -411,7 +415,7 @@ dkChart(document.getElementById('sp'), {
     "a11y": ["<b>Полоса — картинка</b>: <code>role=\"img\"</code> и <code>aria-label</code> с составом словами; числа — в чипах под ней.",
              "<b>Цвет не единственный признак</b>: у каждой доли есть название и число в чипе.",
              "<b>Контраст.</b> Знаменатель и подписи на нейтральной поверхности — проверка КОНТРАСТ."],
-    "tokens": ["dk-hero", "dk-split", "dk-keys", "dk-key"],
+    "tokens": ["dk-hero", "dk-split", "dk-split-list", "dk-split-block", "dk-keys", "dk-key"],
     "code_intro": "Только разметка: скрипта у карточки нет. Числа — через <code>dkFmt</code>, доли — теми же числами в <code>--share</code>.",
     "code": """<section class="dk-hero">
   <div class="dk-hero__label">Регионов с высоким риском</div>
@@ -423,7 +427,7 @@ dkChart(document.getElementById('sp'), {
   <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29">
     <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span>
     <span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span>
-    <span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+    <span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
   </div>
   <div class="dk-keys">
     <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>
@@ -572,7 +576,8 @@ car.go(2);    // пролистать к третьей
                 ("Название", "переносится и остаётся видимым целиком."),
                 ("Значение", "<code>dk-rank__v</code> табличными цифрами; цвет смысла через <code>--accent</code>.")],
     "sizes": 'Ширина определяется сеткой виджетов. Показывайте короткий список лидеров; полный набор вынесите в таблицу с сортировкой и пагинацией.',
-    "variants": [("dk-summary", "Главное число с трендом.", "Верх правой колонки."),
+    "variants": [("dk-rank--scroll", "Рейтинг занимает всю высоту виджета и прокручивается внутри.", "Рядом с картой или графиком: список не обрывается и не растягивает ряд."),
+                 ("dk-summary", "Главное число с трендом.", "Верх правой колонки."),
                  ("dk-rank", "Ранжированный список кнопок.", "Топ-N."),
                  ("dk-rank__meter", "Необязательная сравнительная полоса; дочерний span получает --value в процентах и --fill из роли заливки. aria-hidden, точное число рядом.", "Общая нулевая шкала для всех строк среза; не выдавать относительную длину за процент выполнения."),
                  ("dk-chip", "Число с подписью.", "Разбивка по категориям под сводкой."),

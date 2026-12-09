@@ -42,7 +42,7 @@ try {
         const headings=[...host.querySelectorAll('.dk-head__title,.dk-widget__title')];
         return {width:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelectorAll('h1').length,
           headings:headings.length>0&&headings.every(el=>el.scrollWidth<=el.clientWidth+1),
-          surfaces:[...host.querySelectorAll('.dk-widget')].every(el=>{const s=getComputedStyle(el);return s.boxShadow==='none'&&parseFloat(s.borderTopWidth)<=1}),
+          surfaces:[...host.querySelectorAll('.dk-widget')].every(el=>{const s=getComputedStyle(el),nested=el.parentElement.closest('.dk-widget,.dk-hero');return (nested?s.boxShadow==='none':true)&&parseFloat(s.borderTopWidth)<=1}),
           links:[...host.querySelectorAll('a')].every(a=>a.getAttribute('href')&&!a.getAttribute('href').startsWith('#'))};})()`);
       assert(result.width<=width&&result.h1===1&&result.headings&&result.surfaces&&result.links, `${slug}/${theme}/${width}: ${JSON.stringify(result)}`);
     }
