@@ -5347,8 +5347,10 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
   background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, var(--surface)) 0%, var(--surface) 62%);
   box-shadow: var(--elev-hero);
 }
-.dk-glass .dk-widget--accent::before,
-.dk-glass .dk-hero--accent {
+/* Стекло подключается позже и рисует поверхность виджета на ::before:
+   селектор сильнее на один класс, чтобы акцент не перекрывался. */
+.dk-glass .dk-widget.dk-widget--accent::before,
+.dk-glass .dk-hero.dk-hero--accent {
   background: linear-gradient(160deg, color-mix(in srgb, var(--accent, var(--seq-3)) 18%, transparent) 0%, transparent 62%), var(--glass-sheen), var(--glass-surface);
 }
 
