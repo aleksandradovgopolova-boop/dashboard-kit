@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 <script src="js/dk-workspace.js" defer></script>
-<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -52,13 +53,13 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">📤</span>Экспорт среза</h1>
+    <h1>Экспорт среза</h1>
     <p class="sc-hero__lead">Сохраняет переданные строки в файл или текущий график в изображение.</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: экспериментальный</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge dk-badge--high sc-status">Экспериментальный</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
@@ -106,6 +107,7 @@ document.getElementById(&#x27;advanced-export&#x27;).addEventListener(&#x27;clic
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dkExport.csv(rows, columns, name?)</code></td><td>Blob</td><td>UTF-8 BOM, CRLF, quotes; formula-like strings prefixed with apostrophe. Передавайте текущий срез, не исходные строки.</td></tr><tr><td><code>dkExport.chart(chart, name?)</code></td><td>Promise<Blob></td><td>PNG через dkChart.exportImage(). SVG только из переданного самодостаточного DOM SVG: dkExport.svg(svg,name?).</td></tr></tbody></table></div>
   </section>
 
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-fullscreen.html" rel="prev"><small>← Предыдущий</small>Полный экран</a><a href="component-density-controls.html" rel="next"><small>Следующий →</small>Плотность данных</a></nav>
 </div>
 </div>
 

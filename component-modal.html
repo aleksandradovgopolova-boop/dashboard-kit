@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 <script src="js/dk-modal.js" defer></script>
-<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -52,13 +53,13 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">🪟</span>Модальное окно</h1>
+    <h1>Модальное окно</h1>
     <p class="sc-hero__lead">Помогает выполнить короткую задачу или подтвердить действие, сохраняя контекст страницы.</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: стабильный</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
@@ -123,6 +124,7 @@ m.el.addEventListener(&#x27;close&#x27;, function () { if (m.returnValue === &#x
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dkModal(el | селектор)</code></td><td>функция</td><td>Обёртка над dialog; null, если окна нет.</td></tr><tr><td><code>open()</code></td><td>метод</td><td>Открыть; предыдущее окно закроется с предупреждением.</td></tr><tr><td><code>close(value)</code></td><td>метод</td><td>Закрыть с результатом.</td></tr><tr><td><code>returnValue</code></td><td>свойство</td><td>value нажатой кнопки; пусто при Escape.</td></tr><tr><td><code>el</code></td><td>свойство</td><td>Сам <code>&lt;dialog&gt;</code> — на него вешают <code>close</code>.</td></tr></tbody></table></div>
   </section>
 
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-banner.html" rel="prev"><small>← Предыдущий</small>Баннер и уведомление</a><a href="component-empty.html" rel="next"><small>Следующий →</small>Состояния: загрузка, пусто, ошибка</a></nav>
 </div>
 </div>
 

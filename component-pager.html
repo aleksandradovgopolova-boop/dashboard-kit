@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
 <link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261030-compact">
+<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 <script src="js/dk-pager.js" defer></script>
-<script src="js/docs-index.js?v=20261026-editorial" defer></script>
-<script src="js/docs.js?v=20261030-compact" defer></script>
+<script src="js/docs-index.js?v=20261209-nav" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
+<script src="js/docs.js?v=20261209-nav" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261030-compact">
 </head>
 <body class="dk-page dk-glass">
@@ -52,13 +53,13 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1><span class="sc-doc-emoji" aria-hidden="true">📑</span>Пагинация</h1>
+    <h1>Пагинация</h1>
     <p class="sc-hero__lead">Показывает текущую часть набора данных и позволяет перейти к следующей странице.</p>
     <div class="sc-meta">
-      <span class="sc-meta__i">Статус: стабильный</span>
-      <a href="#zhivoy-primer">Пример</a><a href="#kogda-ispolzovat">Как выбрать</a><a href="#svyazannoe">С чем сочетать</a><a href="#kod">Код и API</a>
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
   </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
@@ -119,6 +120,7 @@ pg.page; pg.size; pg.setTotal(120);
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>total</code></td><td>число</td><td>Сколько всего записей.</td></tr><tr><td><code>size / sizes</code></td><td>число / массив</td><td>Размер страницы и доступные размеры.</td></tr><tr><td><code>page</code></td><td>число</td><td>Начальная страница.</td></tr><tr><td><code>noun</code></td><td>массив из трёх форм</td><td>«регион, региона, регионов».</td></tr><tr><td><code>onChange(e)</code></td><td>функция</td><td>e.page, e.size при смене.</td></tr><tr><td><code>page / size / setTotal(n)</code></td><td>API</td><td>Читать; пересчитать после фильтра.</td></tr><tr><td><code>update({total,page,size}) / destroy()</code></td><td>API</td><td>Тихое восстановление, page ограничивается количеством страниц. Старые goTo/setTotal сохранены.</td></tr></tbody></table></div>
   </section>
 
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-legend.html" rel="prev"><small>← Предыдущий</small>Фильтры-легенда</a><a href="component-chips-input.html" rel="next"><small>Следующий →</small>Ввод нескольких значений · ChipsInput</a></nav>
 </div>
 </div>
 

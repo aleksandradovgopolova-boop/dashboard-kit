@@ -31,7 +31,7 @@ await ev(`Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).the
 // Reflow equivalent to 200% browser zoom, plus a separate 200% text stress pass.
 for(const width of [683,390]){
 await send('Emulation.setDeviceMetricsOverride',{width,height:768,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'http://localhost:8771/index.html?theme=dark'});
-for(let i=0;i<100;i++){if(await ev("document.readyState==='complete'&&!!document.querySelector('.sc-mega__rail')"))break;await new Promise(r=>setTimeout(r,50));}await ev('document.fonts.ready');
+for(let i=0;i<100;i++){if(await ev("document.readyState==='complete'&&!!document.querySelector('.sc-topnav')"))break;await new Promise(r=>setTimeout(r,50));}await ev('document.fonts.ready');
 if(width===390)await ev(`(()=>{const nodes=[...document.querySelectorAll('h1,h2,h3,p,strong,.sc-nav__text,.sc-brand__t,.sc-overview-actions a')];const sizes=nodes.map(x=>{const s=getComputedStyle(x);return [x,parseFloat(s.fontSize)*2,parseFloat(s.lineHeight)*2];});sizes.forEach(([x,f,l])=>{x.style.fontSize=f+'px';x.style.lineHeight=l+'px';});})()`);
 await ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
 if(width===390){await ev("document.querySelector('.sc-bar__menu').click()");await ev('new Promise(r=>requestAnimationFrame(r))');if(!await ev("document.querySelector('.sc-nav').getBoundingClientRect().top>=document.querySelector('.sc-bar').getBoundingClientRect().bottom-1"))failures.push('enlarged header/menu overlap');await ev("document.querySelector('.sc-bar__menu').click()");}

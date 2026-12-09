@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-rc.10",
+  "version": "0.1.0-rc.11",
   "channel": "candidate",
   "dataContractVersion": 1,
   "files": {
@@ -34,8 +34,8 @@
     "data/regions-tiles.json": "0d00d82e37f415fed67035b0995d9c20c78365e6763c1fad986cb9cf12d52e0b",
     "data/regions.topojson": "a8d17bd7017f9a1bd115c82596a17a1b77e89fc7d45af408420c23fbe7d265b4",
     "docs/2026-10-28/DASHBOARD-DETAIL-MODAL-001.md": "a9bf9b59c02815cf89e49e61731562271e3873d43622471ed03035b15d2a997e",
-    "docs/assembly-rules.md": "d66fe2ba64d9654df61d0e16e9722fd39d05000c45c7293847cfaaed4f505069",
-    "docs/current-state.md": "7ff38aae419f8db2ee714c9cb0990c3f5dd4592b2eacf3ffe45e67d481975fbe",
+    "docs/assembly-rules.md": "1f055f4eb19306f8a98914f895bc79d6d0f2f753dc437ea029e36d5a7757e760",
+    "docs/current-state.md": "ef73da37062676f39478522435709867977b0f0c17ec5bb138688ed33087085f",
     "docs/dashboard-data.md": "e98e767bba8d25c908c36fdc2d5c50fbc3c70f2a53cd1c3c1749b44b9a267146",
     "docs/family-mortgage.md": "04692554c26bb81bc4595eba11096bc1b8798007052e09cf8956001248fe9771",
     "docs/named-metrics.md": "20886783cd3314757776ead1fc6e9194687ff14ae1d43f9e291026135f284834",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:0c895ecf9574528a95f393eccbceec45a639cf0254340f51792771d993b69e81"
+  "contentDigest": "sha256:26f9049bd9d7eaeaf45a0c16c06fc2820e15fe0751d98cba7ec4e8c028c037df"
 }
