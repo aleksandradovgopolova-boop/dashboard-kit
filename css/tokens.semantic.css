@@ -780,8 +780,8 @@
    горят только проблемные регионы, а благополучное большинство уходит в фон —
    при этом сохраняет намёк на зелёное, чтобы не путаться с серым «нет данных»
    (решение владельца 14.10). */
-:root, .dk-root { --risk-area-high: var(--crit); --risk-area-medium: var(--high); --risk-area-low: color-mix(in srgb, var(--calm) 38%, var(--surface)); }
-:root[data-theme="light"], .dk-root[data-theme="light"] { --risk-area-high: var(--c-risk-area-high); --risk-area-medium: var(--c-risk-area-medium); --risk-area-low: color-mix(in srgb, var(--c-risk-area-low) 38%, var(--surface)); }
+:root, .dk-root { --risk-area-high: var(--crit); --risk-area-medium: var(--high); --risk-area-low: color-mix(in srgb, var(--ink-3) 24%, var(--surface)); }
+:root[data-theme="light"], .dk-root[data-theme="light"] { --risk-area-high: var(--c-risk-area-high); --risk-area-medium: var(--c-risk-area-medium); --risk-area-low: color-mix(in srgb, var(--ink-3) 24%, var(--surface)); }
 
 /* Dark / Light: единый материал панелей, контролов и выбранных состояний.
    Разницу глубины задаёт плотность стекла; геометрия и свет общие. */
@@ -845,7 +845,8 @@
 }
 
 /* Подписи плиток риска: контраст на заливке, независимо от тона страницы. */
-:root, .dk-root { --risk-label-low: var(--ink); --risk-label-medium: var(--c-neutral-950); --risk-label-high: var(--c-neutral-950); }
+:root, .dk-root { --map-baseline: var(--risk-area-low); }
+:root, .dk-root { --risk-label-low: var(--ink-2); --risk-label-medium: var(--c-neutral-950); --risk-label-high: var(--c-neutral-950); }
 
 /* Graphite: chosen image exec-20e7a770. Equal specificity with legacy theme
    selectors is required: declared tokens must reach the rendered UI. */

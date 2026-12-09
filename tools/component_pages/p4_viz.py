@@ -127,22 +127,23 @@ c.destroy();                   // сторож похоронит и сам, к�
                 "Динамика одного региона — <a href=\"component-chart.html\">График</a>."],
     "anatomy_html": """<div class="dk-map" data-view="tiles"><div class="dk-map__head"><b class="sc-callout">1</b><div class="dk-seg dk-seg--sm dk-seg--icons" role="group" aria-label="Вид данных"><button type="button" aria-pressed="false" title="Карта" aria-label="Карта"><svg class="dk-i dk-i--sm"><use href="#ti-map"/></svg></button><button type="button" aria-pressed="true" title="Плитки" aria-label="Плитки"><svg class="dk-i dk-i--sm"><use href="#ti-layout-grid"/></svg></button></div></div>
       <div class="dk-map__body"><div class="dk-map__tiles" role="group" aria-label="3 региона" style="--cols:4;--rows:1;max-width:320px">
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:1;--fill:var(--seq-5)" title="Крым · 82"><b class="sc-callout">2</b><b class="dk-map__abbr">КРЫ</b><span class="dk-map__val">82</span></button>
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:2;--fill:var(--seq-3)" title="Омская область · 58"><b class="dk-map__abbr">ОМС</b><span class="dk-map__val"><b class="sc-callout">3</b>58</span></button>
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:3;--fill:var(--nodata)" title="Чукотский АО · нет данных"><b class="dk-map__abbr">ЧУК</b><span class="dk-map__val"><b class="sc-callout">4</b>—</span></button></div></div>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:1;--fill:var(--seq-5)" title="Крым · 82"><b class="sc-callout">2</b><b class="dk-map__abbr">КРЫ</b></button>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:2;--fill:var(--seq-3)" title="Омская область · 58"><b class="dk-map__abbr">ОМС</b><b class="sc-callout">3</b></button>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:3;--fill:var(--nodata)" title="Чукотский АО · нет данных"><b class="dk-map__abbr">ЧУК</b><b class="sc-callout">4</b></button></div></div>
       <div class="dk-map__legend"><b class="sc-callout">5</b><span class="dk-map__key"><i style="background:var(--seq-1)"></i>28–41</span><span class="dk-map__key"><i style="background:var(--seq-3)"></i>55–68</span><span class="dk-map__key"><i style="background:var(--seq-5)"></i>82–95</span><span class="dk-map__key"><i style="background:var(--nodata)"></i>нет данных</span><span class="dk-map__unit">баллов риска</span></div></div>""",
     "anatomy": [("Переключатель", "сегмент «карта / плитки»; в виджете с шапкой сам встаёт в неё справа, иначе — своя строка над картой."),
-                ("Плитка", "кнопка с сокращением и значением; заливка — ступень шкалы через <code>--fill</code>."),
-                ("Значение в плитке", "стоит в самой плитке, не только в подсказке: подсказку не получить ни пальцем, ни с клавиатуры."),
+                ("Плитка", "кнопка с сокращением региона; заливка — ступень шкалы через <code>--fill</code>."),
+                ("Значение", "во всплывашке по наведению и фокусу, в имени плитки для экранного диктора и в виде «Список». <code>tileValues: true</code> возвращает число в плитку."),
                 ("Нет данных", "серый <code>--nodata</code> и прочерк — отдельная категория, а не ноль."),
-                ("Легенда", "внизу, под тем, что объясняет: пороги названы числами, единица справа.")],
+                ("Легенда", "над картой, когда она же фильтр (<code>legendPosition: 'top'</code>), иначе внизу: пороги названы числами, единица справа.")],
     "sizes": 'Карта и плитки занимают ширину виджета. Высота зависит от доступного окна и содержания; при смене вида сохраняется рамка. На телефоне предусмотрены прокрутка плиток и список с полными названиями.',
     "variants": [("view: 'map' | 'tiles'", "Начальный вид.", "По умолчанию карта."),
                  ("topo + object / geo", "Контуры: TopoJSON (свой разбор) или GeoJSON.", "Всегда для карты."),
                  ("tiles", "Раскладка плиток из файла.", "Всегда для плиток."),
                  ("values", "{ id: число }; отсутствующий id — «нет данных».", "Всегда."),
                  ("steps / min / max", "Свои пороги или границы шкалы.", "Когда равные ступени не годятся."),
-                 ("palette: 'risk'", "Три состояния через risk-area-low/medium/high вместо последовательной шкалы.", "Только при двух явных порогах steps, соответствующих смыслу низкого, среднего и высокого риска."),
+                 ("palette: 'risk'", "Три состояния: низкий — нейтральный серый, средний и высокий — risk-area-medium/high. Вместо последовательной шкалы.", "Только при двух явных порогах steps, соответствующих смыслу низкого, среднего и высокого риска."),
+                 ("tileValues: true", "Число в плитке под сокращением. По умолчанию плитка показывает только сокращение, значение — во всплывашке.", "Когда карту читают с печати или скриншота без наведения."),
                  ("controls", "Куда поставить переключатель.", "Не нужен, если карта в виджете с шапкой: встанет туда сама. false — оставить свою строку.")],
     "states": """<div class="dk-widget"><div class="dk-map" data-view="map"><div class="dk-map__body"><div class="dk-empty"><div class="dk-empty__t">Карта не загрузилась</div><div>Контуры регионов не пришли.</div><div class="dk-empty__do">Откройте страницу по http, а не двойным кликом.</div></div></div></div></div>
     <div class="sc-note"><b>Без контуров карта сама переключается на плитки</b>, если они есть; без плиток — честное «плитки не загрузились». Контейнер без размера карту не роняет: она ждёт размера и дорисовывается (проверка НОЛЬ).</div>""",

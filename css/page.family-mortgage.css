@@ -438,3 +438,10 @@
 #fm-dashboard .fm-topbar__tools .dk-seg button[aria-pressed="true"] { background:var(--control-on); color:var(--control-on-ink); }
 #fm-dashboard .fm-topbar__tools .dk-seg button:focus-visible { background:var(--control-focus); color:var(--control-focus-ink); }
 @media(max-width:399px){ #fm-dashboard .fm-topbar .fm-filters { grid-template-columns:minmax(0,1fr); } }
+
+/* 09.12.2026: рейтинг — полный список регионов с отставанием. Он не растягивает
+   ряд: высоту задаёт карта рядом, а список прокручивается внутри виджета. */
+#fm-dashboard #fm-rank-widget .dk-widget__body { min-height: 0; }
+#fm-dashboard #fm-rank { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#fm-dashboard #fm-rank .dk-rank__row { flex: none; }
+#fm-dashboard #fm-plan-fill { background: linear-gradient(90deg, var(--seq-3), var(--seq-5)); }

@@ -228,6 +228,11 @@
       el('fm-next').disabled = query.page >= v.pageCount;
       el('fm-first').hidden = !!v.rows.length;
     }
+    /* 09.12.2026: отставание — последовательная шкала одного холодного тона,
+       «по плану» нейтральным. Светофор остаётся только у статусов. */
+    var LAG_STEPS = [0,10,15,20];
+    var LAG_LABELS = ['По плану','до 10','10–15','15–20','больше 20'];
+    function lagStep(lag) { return lag <= 0 ? 0 : lag < 10 ? 1 : lag < 15 ? 2 : lag < 20 ? 3 : 4; }
     function renderMap() {
       if (stopped || !view || !view.rowCount) return;
       if (mapFiles) {
@@ -235,9 +240,9 @@
         var scope = view.regions.map(function (r) { return r.id; });
         if (map) map.update({values:values,scope:scope});
         else map = dkMap(el('fm-map'),{topo:mapFiles[0],object:'ru89',tiles:mapFiles[1],values:values,scope:scope,
-          min:0,max:100,steps:[0,20],palette:'risk',
-          classify:function (lag) { return lag >= 20 ? 2 : lag > 0 ? 1 : 0; },
-          legendLabels:['По плану','Отстаёт','Сильно отстаёт'],legendFilter:true,legendCounts:true,legendPosition:'top',appearance:'glass',legendUnit:'',
+          min:0,max:100,steps:LAG_STEPS,neutralFirst:true,
+          classify:lagStep,
+          legendLabels:LAG_LABELS,legendFilter:true,legendCounts:true,legendPosition:'top',appearance:'glass',legendUnit:'',
           controls:el('fm-map-controls'),unit:'п.п. недовыполнения плана',onSelect:openRegion});
         el('fm-map').dataset.ready = 'true'; el('fm-map-widget').setAttribute('aria-busy','false');
         return;
@@ -282,11 +287,17 @@
         var coverageButton = el('fm-coverage'); coverageButton.hidden = false;
         coverageTip = labelCoverage(coverageButton,c.missing ? 'Без оценки: ' + num(c.missing) : 'Частичные данные',coverageReason(v.regions));
       }
-      el('fm-hero').style.setProperty('--accent',dkMeaning(c.crit ? 'crit' : c.high ? 'high' : c.missing ? 'nodata' : 'calm','text'));
+      el('fm-hero').style.setProperty('--accent',c.crit || c.high ? 'var(--seq-5)' : dkMeaning(c.missing ? 'nodata' : 'calm','text'));
       [['high',c.crit],['medium',c.high],['low',c.calm]].forEach(function (pair) { el('fm-seg-' + pair[0]).style.setProperty('--share',pair[1]); });
       el('fm-split').setAttribute('aria-label','Сильно отстают: ' + c.crit + ', отстают: ' + c.high + ', по плану: ' + c.calm + ', нет данных: ' + c.missing);
       el('fm-hero').setAttribute('aria-busy','false');
-      text('fm-planpct',pct(k.planPct)); text('fm-issued',num(k.issued)); text('fm-volume',billion(k.volume)); text('fm-rate',pct(k.rate)); text('fm-approval',pct(k.approval));
+      text('fm-planpct',pct(k.planPct));
+      var planGap = el('fm-plan-gap'); planGap.hidden = k.lag == null || k.lag <= 0;
+      if (!planGap.hidden) text('fm-plan-gap-v',num(k.lag,1) + ' п. п. до плана');
+      el('fm-plan-fill').style.width = (k.planPct == null ? 0 : Math.max(0,Math.min(100,k.planPct))) + '%';
+      text('fm-issued-plan',k.issuedPlan == null ? 'план — нет данных' : 'план ' + num(k.issuedPlan));
+      text('fm-volume-avg',k.volume == null || !k.issued ? '' : 'средний кредит ' + num(k.volume / k.issued,1) + ' млн ₽');
+      text('fm-approval-n',k.approved == null || k.applied == null ? '' : 'одобрено ' + num(k.approved) + ' из ' + num(k.applied)); text('fm-issued',num(k.issued)); text('fm-volume',billion(k.volume)); text('fm-rate',pct(k.rate)); text('fm-approval',pct(k.approval));
       var b = k.budget;
       text('fm-bud-spent',billion(b.spent)); text('fm-bud-pct',b.pct == null ? 'Нет данных о выполнении' : pct(b.pct) + ' плана');
       text('fm-bud-s2',billion(b.spent)); text('fm-bud-plan',billion(b.plan)); text('fm-bud-limit',billion(b.limit));
@@ -301,11 +312,11 @@
       var rank = el('fm-rank'); rank.replaceChildren();
       var head = node('div',null,'dk-rank__head'); head.append(node('span','Регион','dk-overline'),node('span','Недовыполнение, п.п.','dk-overline')); rank.append(head);
       var rankScale = Math.max(25,Math.ceil((ranked[0] ? ranked[0].lag : 0)/5)*5);
-      ranked.slice(0,10).forEach(function (r,i) {
+      ranked.forEach(function (r,i) {
         var row = node('button',null,'dk-rank__row'); row.type = 'button'; row.dataset.region = r.id;
-        var val = node('span',num(r.lag,1),'dk-rank__v'); val.style.setProperty('--accent',dkMeaning(r.status,'text'));
+        var val = node('span',num(r.lag,1),'dk-rank__v'); val.style.setProperty('--accent',r.lag >= 20 ? 'var(--seq-5)' : 'var(--ink)');
         var meter = node('span',null,'dk-rank__meter'); meter.setAttribute('aria-hidden','true');
-        var bar = node('span'); bar.style.setProperty('--value',Math.max(0,Math.min(100,r.lag / rankScale * 100)) + '%'); bar.style.setProperty('--fill',dkMeaning(r.status,'fill')); meter.append(bar);
+        var bar = node('span'); bar.style.setProperty('--value',Math.max(0,Math.min(100,r.lag / rankScale * 100)) + '%'); bar.style.setProperty('--fill','var(--seq-' + (lagStep(r.lag) + 1) + ')'); meter.append(bar);
         row.append(node('span',String(i + 1).padStart(2,'0'),'dk-rank__i'),node('span',r.name,'dk-rank__name'),meter,val); rank.append(row);
       });
       if (!ranked.length) rank.append(node('p',c.missing === c.total ? 'Нет данных об отставании' : c.missing ? 'Нет отставания · по доступным оценкам' : 'Отставания нет','dk-caption'));

@@ -189,6 +189,8 @@
   /* Кегль растёт с увеличением: 8 при первой ступени, 10 — при полуторной,
      12 — при двойной, 16 — при тройной. Шаги чётные, как вся шкала. */
   .dk-map__tile { font-size: calc(4px + 4px * var(--zoom, 1)); }
-  .dk-map__tiles[data-zoom="1"] .dk-map__abbr { display: none; }
+  /* Прятать сокращение можно, только если в плитке есть число
+     (tileValues:true). Иначе плитка осталась бы пустой. */
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:has(.dk-map__val) .dk-map__abbr { display: none; }
 }
 

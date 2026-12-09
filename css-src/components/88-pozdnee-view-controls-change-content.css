@@ -6,3 +6,14 @@
 .dk-map.dk-widget--stable-view .dk-map__list { max-height:none; overflow:visible; }
 .dk-map.dk-widget--stable-view .dk-map__pan { height:100%; max-height:none; }
 
+
+/* 09.12.2026: плиточная карта вписывается в виджет целиком и стоит по его
+   центру. Ширина сетки — меньшая из «вся ширина» и «высота × cols/rows»,
+   поэтому клетки остаются квадратными при любой высоте рамки, а свободное
+   место делится поровну по краям. margin:auto, а не центрирование флекса:
+   при увеличении левый край сетки остаётся доступен для прокрутки. */
+.dk-map.dk-widget--stable-view .dk-map__pan { container-type:size; display:flex; }
+.dk-map.dk-widget--stable-view .dk-map__pan > .dk-map__tiles {
+  --fit-w:min(100cqw, calc((100cqh - (var(--rows, 11) - 1) * var(--space-1)) * var(--cols, 19) / var(--rows, 11) + (var(--cols, 19) - 1) * var(--space-1)));
+  flex:none; width:calc(var(--fit-w) * var(--zoom, 1)); margin:auto;
+}

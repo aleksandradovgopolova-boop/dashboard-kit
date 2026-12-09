@@ -3932,7 +3932,9 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
   /* Кегль растёт с увеличением: 8 при первой ступени, 10 — при полуторной,
      12 — при двойной, 16 — при тройной. Шаги чётные, как вся шкала. */
   .dk-map__tile { font-size: calc(4px + 4px * var(--zoom, 1)); }
-  .dk-map__tiles[data-zoom="1"] .dk-map__abbr { display: none; }
+  /* Прятать сокращение можно, только если в плитке есть число
+     (tileValues:true). Иначе плитка осталась бы пустой. */
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:has(.dk-map__val) .dk-map__abbr { display: none; }
 }
 
 /* --- форма ----------------------------------------------------------------
@@ -5232,6 +5234,17 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-map.dk-widget--stable-view .dk-map__list { max-height:none; overflow:visible; }
 .dk-map.dk-widget--stable-view .dk-map__pan { height:100%; max-height:none; }
 
+
+/* 09.12.2026: плиточная карта вписывается в виджет целиком и стоит по его
+   центру. Ширина сетки — меньшая из «вся ширина» и «высота × cols/rows»,
+   поэтому клетки остаются квадратными при любой высоте рамки, а свободное
+   место делится поровну по краям. margin:auto, а не центрирование флекса:
+   при увеличении левый край сетки остаётся доступен для прокрутки. */
+.dk-map.dk-widget--stable-view .dk-map__pan { container-type:size; display:flex; }
+.dk-map.dk-widget--stable-view .dk-map__pan > .dk-map__tiles {
+  --fit-w:min(100cqw, calc((100cqh - (var(--rows, 11) - 1) * var(--space-1)) * var(--cols, 19) / var(--rows, 11) + (var(--cols, 19) - 1) * var(--space-1)));
+  flex:none; width:calc(var(--fit-w) * var(--zoom, 1)); margin:auto;
+}
 /* Brief region detail: context, four key metrics, one table, real actions. */
 .dk-modal--detail { --pad-widget:var(--space-8); width:min(800px,calc(100vw - var(--space-6) * 2)); max-height:90dvh; }
 .dk-modal--detail.dk-modal--wide { width:min(960px,calc(100vw - var(--space-6) * 2)); }

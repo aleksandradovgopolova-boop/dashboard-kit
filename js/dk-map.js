@@ -234,10 +234,9 @@
     }
 
     function bucketColor(b) {
-      // Glass mixes the status onto its own surface: do not attenuate low twice.
-      if (opts.palette === 'risk' && cuts.length === 2 && opts.appearance === 'glass' && b === 0) {
-        return window.dkMeaning.color('calm', 'fill', host);
-      }
+      // neutralFirst: первая ступень — «в норме», нейтральным, а не первым
+      // оттенком шкалы (09.12.2026: цвет — только у отклонения).
+      if (opts.neutralFirst && b === 0) return css('--map-baseline');
       return opts.palette === 'risk' && cuts.length === 2
         ? css('--risk-area-' + ['low', 'medium', 'high'][b])
         : css('--seq-' + (b + 1));
@@ -248,12 +247,22 @@
       return b < 0 ? window.dkMeaning.color('nodata', 'fill', host) : bucketColor(b);
     }
 
+    // Подпись на заливке выбирается по яркости самой заливки: светлые
+    // ступени шкалы (#8AB9FF в тёмной теме) с белым текстом не читаются.
+    function luminance(c) {
+      var m = /^#([0-9a-f]{6})$/i.exec(String(c).trim()), rgb;
+      if (m) rgb = [0, 2, 4].map(function (i) { return parseInt(m[1].slice(i, i + 2), 16); });
+      else { m = /rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(String(c)); if (!m) return null; rgb = [+m[1], +m[2], +m[3]]; }
+      var l = rgb.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+      return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+    }
     function tileTextColor(v) {
-      if (opts.appearance === 'glass') return 'var(--ink)';
       var b = bucket(v);
+      if (opts.neutralFirst && b === 0) return 'var(--ink-2)';
       if (opts.palette === 'risk' && cuts.length === 2 && b >= 0) {
         return ['var(--risk-label-low)', 'var(--risk-label-medium)', 'var(--risk-label-high)'][b];
       }
+      if (b >= 0) { var lum = luminance(bucketColor(b)); if (lum != null && lum > 0.3) return 'var(--c-neutral-950)'; }
       return 'var(--ink)';
     }
 
@@ -496,11 +505,13 @@
           ' style="grid-row:' + (row + 1) + ';grid-column:' + (col + 1) +
           ';--fill:' + color(v) + ';color:' + tileTextColor(v) + '"' +
           ' aria-label="' + esc(label(t.id)) + '">' +
-          // Значение стоит В плитке, а не только в подсказке: плитки объявлены
-          // ответом на вопрос «у кого хуже», а подсказку не получить ни
-          // пальцем, ни с клавиатуры.
+          // 09.12.2026: в плитке только сокращение региона, значение — во
+          // всплывашке по наведению и фокусу (решение владельца по макетам).
+          // Ответ «у кого хуже» даёт цвет; число остаётся в имени для
+          // экранного диктора, в подсказке, в списке и в карточке региона.
+          // tileValues:true возвращает число в плитку.
           '<b class="dk-map__abbr">' + esc(t.abbr) + '</b>' +
-          '<span class="dk-map__val">' + esc(shown) + '</span>' +
+          (opts.tileValues ? '<span class="dk-map__val">' + esc(shown) + '</span>' : '') +
           '</button>';
       });
       bodyEl.innerHTML = html + '</div></div>' +
