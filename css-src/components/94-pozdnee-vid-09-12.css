@@ -66,7 +66,10 @@
   font: var(--type-caption);
   color: var(--ink-2);
 }
-.dk-head__meta > span { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.dk-head__meta { min-width: 0; }
+/* На узком экране строка переносится по словам: шапка не раздвигает страницу. */
+.dk-head__meta > span { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.dk-head__meta .dk-i { flex: none; margin-top: 1px; }
 .dk-head__meta .dk-i { width: 14px; height: 14px; color: var(--ink-3); }
 .dk-head__mark {
   display: inline-flex;
