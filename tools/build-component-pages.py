@@ -137,14 +137,14 @@ def render(p: dict) -> str:
 <link rel="stylesheet" href="vendor/air-datepicker.css">
 <link rel="stylesheet" href="css/tokens.primitives.css">
 <link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
+<link rel="stylesheet" href="css/components.css?v=20261209-vid">
 <link rel="stylesheet" href="css/docs.css?v=20261209-nav">
 <script src="js/dk-util.js?v=20261028-stable-responsive"></script>
 <script src="js/dk-icons.js?v=20261006-menu" defer></script>
 {scripts}<script src="js/docs-index.js?v=20261209-nav" defer></script>
 <script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
 <script src="js/docs.js?v=20261209-nav" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<link rel="stylesheet" href="css/glass.css?v=20261209-vid">
 </head>
 <body class="dk-page dk-glass">
 

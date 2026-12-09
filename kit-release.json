@@ -42,7 +42,7 @@
     "docs/reference-server.md": "5a9ff2ec2ed8e84114f6ca48e1a70dc9cffd2339deed0b649cb43d7c207a756d",
     "docs/releases.md": "e7ebb20b240a5626a5b992833390b429d2164fff9769739a1dce6612a3520c49",
     "docs/screen-spec.md": "be2ac8e24556e01de9f01d9786761388dfaeab2bea347a2008b711ac26a35cc2",
-    "family-mortgage.html": "e7842f7b65f406bff45a7c3789f47d69c25d99b35ae050cb02b36c413e4ba965",
+    "family-mortgage.html": "c88ff8072bc91f0a21498b85f773a0ad97e97d1110331a2acfb3895ec412ddf9",
     "icons/apple-touch-icon.png": "11d35853bab7b756d693b044964a73dc08468a5192ef5e2f183e1d9100828c31",
     "icons/favicon.svg": "884cd77cd185f618b6ce0c987a51047934c1c26da8ff957be6fc7bd545834535",
     "icons/icon-192.png": "15e12cb6b6722944935e356937382ab363c6bdeb0c29e9153cc4bf2509339815",
@@ -85,7 +85,7 @@
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
     "kit-manifest.json": "7a2b90155fedf233bf8df6341e9fbef15e68cb55798d563c61d784f1ab46edab",
-    "reference-dashboard.html": "b972bbe89acf785e9f28786bbd48608ebef99a6a61c6be40c378eb658adedd83",
+    "reference-dashboard.html": "b59dbbe92e18fab3a8713f8651a01a021395fe2dc3657b004af97b2498a9a66f",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
     "vendor/air-datepicker.js": "24be9285f8a7b00ec14ca94a954f54383ea6a507067f7d3c3f1c2c2280462185",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:973c3dafbfee08d7d33dcba5ad7547b14188ae322df4826bc71217d41f42db0f"
+  "contentDigest": "sha256:33cbf96b0806f7e04c11e2a440ba182321938abc46ee4115471a2393d7cbad0a"
 }
