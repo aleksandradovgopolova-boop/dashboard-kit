@@ -63,7 +63,7 @@ try {
         tileCount:tiles.length, visibleTitles:charts.map(el=>el.querySelector('h2').textContent),
         hiddenWork:!visible(document.getElementById('d-table')),
         riskReady:document.getElementById('d-risk-summary').dataset.ready==='true', riskHigh:document.querySelector('#d-risk-summary .dk-hero__n').textContent,
-        hiddenCauses:!visible(document.getElementById('d-donut')),
+        hiddenCauses:!visible(document.getElementById('d-causes')),
         padding:charts.map(el=>getComputedStyle(el).paddingLeft),
         canvas:document.querySelector('#d-line canvas')?.width||0};})()`);
     assert(await evaluate(`(()=>{const tabs=document.getElementById('d-views').getBoundingClientRect(),header=document.querySelector('.dk-top').getBoundingClientRect(),status=document.getElementById('d-alert').getBoundingClientRect();return tabs.top>=header.top-1&&tabs.bottom<=header.bottom+1&&header.bottom<=status.top+1;})()`), `${theme}: accessible view tabs in header precede status and data`);
@@ -173,11 +173,11 @@ try {
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End',windowsVirtualKeyCode:35});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End',windowsVirtualKeyCode:35});
     await evaluate(`new Promise(resolve=>setTimeout(resolve,1000))`);
-    assert(await evaluate(`document.activeElement.id==='d-tab-causes' && !document.getElementById('d-view-causes').hidden && document.getElementById('d-donut').getBoundingClientRect().width>0 && document.querySelector('#d-donut canvas')?.width>0`), `${theme}: End reaches causes and restores chart dimensions`);
+    assert(await evaluate(`document.activeElement.id==='d-tab-causes' && !document.getElementById('d-view-causes').hidden && document.getElementById('d-causes').getBoundingClientRect().width>0 && document.querySelectorAll('#d-causes .dk-split__seg').length===4`), `${theme}: End reaches causes and restores chart dimensions`);
     const causesGeometry = await evaluate(`(()=>{
       const track=document.querySelector('#d-car .dk-car__track'), cards=[...track.children];
       const box=el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};
-      return {panel:box(document.getElementById('d-view-causes')),track:box(track),cards:cards.map(box),donut:box(document.getElementById('d-donut').closest('.dk-widget')),uptime:box(document.getElementById('d-uptime').closest('.dk-widget')),page:document.documentElement.scrollHeight};})()`);
+      return {panel:box(document.getElementById('d-view-causes')),track:box(track),cards:cards.map(box),donut:box(document.getElementById('d-causes').closest('.dk-widget')),uptime:box(document.getElementById('d-uptime').closest('.dk-widget')),page:document.documentElement.scrollHeight};})()`);
     if(process.env.DK_ANALYTICS_SHOTS) {
       const shot=await send('Page.captureScreenshot',{format:'png'});
       await writeFile(`/tmp/dk-analytics-${theme}-1366.png`,Buffer.from(shot.data,'base64'));
@@ -190,7 +190,7 @@ try {
       const contentComplete=cards.every(card=>[...card.querySelectorAll('.dk-car__tags,.dk-car__row,.dk-car__text')].every(el=>el.getBoundingClientRect().bottom<=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)+1));
       track.scrollTop=track.scrollHeight;const last=cards.at(-1).getBoundingClientRect();
       const reached=last.top>=viewport.top-1&&last.bottom<=viewport.bottom+1;
-      const following=document.getElementById('d-donut').closest('.dk-widget').getBoundingClientRect();
+      const following=document.getElementById('d-causes').closest('.dk-widget').getBoundingClientRect();
       track.scrollTop=0;
       return cards.length===4&&complete&&contentComplete&&reached&&following.top>=track.getBoundingClientRect().bottom&&getComputedStyle(track).scrollbarWidth!=='none'&&track.tabIndex===0&&!!track.getAttribute('aria-label');
     })()`), `${theme}: complete first and last risk cards, all metrics/reasons, scroll does not overlap the donut`);
@@ -287,7 +287,7 @@ try {
           children[2].getBoundingClientRect().top>=children[1].getBoundingClientRect().bottom-1;
       });
       const track=document.querySelector('#d-car .dk-car__track').getBoundingClientRect();
-      const donut=document.getElementById('d-donut').closest('.dk-widget').getBoundingClientRect();
+      const donut=document.getElementById('d-causes').closest('.dk-widget').getBoundingClientRect();
       return complete&&document.documentElement.scrollWidth<=innerWidth&&donut.top>=track.bottom;
     })()`), `${theme}/${width}: enlarged analytics names, metrics and reasons remain complete without overlap or page overflow`);
   }

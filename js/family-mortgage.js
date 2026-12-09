@@ -213,7 +213,7 @@
         addCell(row,num(r.issued),'dk-td-num'); addCell(row,billion(r.volume),'dk-td-num');
         addCell(row,pct(r.planPct),'dk-td-num'); addCell(row,pct(r.rate),'dk-td-num');
         var cell = addCell(row,null);
-        var status = node('span',null,'dk-status' + (r.status === 'missing' ? '' : ' dk-status--' + r.status));
+        var status = node('span',null,'dk-status dk-status--pill' + (r.status === 'missing' ? '' : ' dk-status--' + r.status));
         var icon = {crit:'alert-circle',high:'clock',calm:'circle-check',missing:'minus'}[r.status];
         status.append(dkIcon.el(icon),node('span',STATUS[r.status]));
         cell.append(status);

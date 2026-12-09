@@ -5459,3 +5459,13 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 /* Шапка экрана не выше 80 px на широком экране: строка контекста встаёт
    рядом с заголовком по базовой линии, на узком переносится под него. */
 .dk-top__titles:has(> .dk-head__meta) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-6); row-gap: var(--space-1); }
+
+/* Сравнение в обзорной плитке не залезает под спарклайн в углу. */
+.dk-tile--overview:has(> .dk-tile__spark) > .dk-tile__compare { padding-right: 56px; }
+@media (max-width: 767px) { .dk-tile--overview:has(> .dk-tile__spark) > .dk-tile__compare { padding-right: 0; } }
+/* В мониторинговом ряду плитки делят дорожки подсеткой: строка сравнения
+   — третья дорожка, у всех плиток ряда она на одной линии. */
+@supports (grid-template-rows:subgrid) {
+  .dk-root .dk-wrap--monitor .dk-col--quarter:has(> .dk-tile--compact > .dk-tile__compare),
+  .dk-root .dk-wrap--monitor .dk-col--quarter > .dk-tile--compact:has(> .dk-tile__compare) { grid-row: span 3; }
+}
