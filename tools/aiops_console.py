@@ -97,7 +97,10 @@ def verify_source_wiring(data: dict, root=ROOT):
     if profile.get('github') and data.get('github_sources') != profile['github']:
         raise ValueError('AI Ops не подключил sources.json: нужен релиз с исправлением #1613; публикация пустого пульта остановлена')
     if profile.get('github') and any(data.get('metrics', {}).get('delivery_evidence', {}).get(key, {}).get('state') not in {'green','yellow','red'} for key in ('tech', 'deploy')):
-        raise ValueError('Объявленные GitHub-источники недоступны; публикация пустого пульта остановлена')
+        evidence = data.get('metrics', {}).get('delivery_evidence', {})
+        details = '; '.join(f"{key}: {evidence.get(key, {}).get('detail', 'подтверждение отсутствует')}"
+                            for key in ('tech', 'deploy') if evidence.get(key, {}).get('state') not in {'green','yellow','red'})
+        raise ValueError('Объявленные GitHub-источники недоступны; публикация пустого пульта остановлена: ' + details)
     if profile.get('version'):
         source = profile['version']
         file = (root / source['path']).resolve()

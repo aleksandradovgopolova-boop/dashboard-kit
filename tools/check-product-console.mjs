@@ -26,14 +26,20 @@ assert(!isPublicGitHubRead(evidenceRequest('https://user:password@api.github.com
 assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'POST')),'Mutations are forbidden');
 assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'GET',{Authorization:'Bearer fixture'})),'Authorization is forbidden');
 // Browser fixture.
+const args=process.argv.slice(2);
+assert(args.length===0||(args.length===2&&args[0]==='--artifact'),'Usage: check-product-console.mjs [--artifact verified-public.html]');
+const providedArtifact=args.length?resolve(args[1]):null;
 const root=new URL('../',import.meta.url).pathname;
 const artifact=await mkdtemp(join(tmpdir(),'dashboard-native-console-'));
 const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-console-evidence-'));
 await mkdir(out,{recursive:true});
 let browser,server;
 try{
- execFileSync('python3',['tools/product-console.py','export',join(artifact,'public')],{cwd:root,stdio:'pipe'});
- const html=await readFile(join(artifact,'public/index.html'),'utf8');
+ if(!providedArtifact)execFileSync('python3',['tools/product-console.py','export',join(artifact,'public')],{cwd:root,stdio:'pipe'});
+ const publicPage=providedArtifact||join(artifact,'public/index.html');
+ // Accept only the exact installed public template with connected source guards.
+ execFileSync('python3',['-c',"import sys;from pathlib import Path;sys.path.insert(0,'tools');from aiops_console import verify_console,verify_source_wiring;data=verify_console(Path(sys.argv[1]),public=True);verify_source_wiring(data)",publicPage],{cwd:root,stdio:'pipe'});
+ const html=await readFile(publicPage,'utf8');
  const data=JSON.parse(html.match(/const SNAPSHOT = (.*?);\s*\/\* SNAPSHOT:END/s)[1]);
  const requests=[];
  server=createServer((req,res)=>{requests.push(req.url);if(req.url.startsWith('/product-console.html')){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});

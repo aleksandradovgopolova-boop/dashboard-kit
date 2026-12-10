@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run the real Pages preparation step and verify the public console payload."""
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
@@ -24,6 +25,12 @@ class Resources(HTMLParser):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--artifact', type=Path, help='Save the verified public HTML for the following browser check')
+    args = parser.parse_args()
+    if args.artifact is not None:
+        assert not args.artifact.exists() and not args.artifact.is_symlink(), 'Refuse to overwrite an artifact'
+        assert args.artifact.parent.is_dir(), 'Artifact parent must already exist'
     workflow = (ROOT / '.github/workflows/pages.yml').read_text()
     config = yaml.safe_load(workflow)
     publish = config['jobs']['publish']
@@ -52,6 +59,9 @@ def main():
             # Вход в пульт — в подвале документации; подвал строится из карты сайта.
             assert "'product-console.html'" in (target / 'js/docs-sitemap.js').read_text()
             assert 'js/docs-sitemap.js' in (target / 'index.html').read_text()
+            if args.artifact is not None:
+                with args.artifact.open('xb') as output:
+                    output.write((target / 'product-console.html').read_bytes())
         finally:
             assert site.is_symlink() and site.resolve() == target, 'Site target changed during the check'
             site.unlink()
