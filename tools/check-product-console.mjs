@@ -7,6 +7,25 @@ import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {findChrome,launch,navigateLoaded} from './browser-harness.mjs';
 
+// The metadata request reads the repository root; descendants share this boundary.
+const githubRepoPath='/repos/aleksandradovgopolova-boop/dashboard-kit';
+function isPublicGitHubRead(request){
+ let url;try{url=new URL(request.url);}catch{return false;}
+ return url.origin==='https://api.github.com'&&!url.username&&!url.password&&
+  (url.pathname===githubRepoPath||url.pathname.startsWith(githubRepoPath+'/'))&&
+  request.method==='GET'&&!Object.keys(request.headers||{}).some(k=>k.toLowerCase()==='authorization');
+}
+const evidenceRequest=(url,method='GET',headers={})=>({url,method,headers});
+assert(isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath)),'Repository metadata GET is allowed');
+assert(isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath+'/actions/runs?head_sha=abc')),'Repository descendant GET is allowed');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath+'-other')),'A repository prefix is not the same repository');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com/repos/another/project')),'Another repository is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com.evil.example'+githubRepoPath)),'Another origin is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('http://api.github.com'+githubRepoPath)),'HTTP is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://user:password@api.github.com'+githubRepoPath)),'URL credentials are forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'POST')),'Mutations are forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'GET',{Authorization:'Bearer fixture'})),'Authorization is forbidden');
+// Browser fixture.
 const root=new URL('../',import.meta.url).pathname;
 const artifact=await mkdtemp(join(tmpdir(),'dashboard-native-console-'));
 const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-console-evidence-'));
@@ -52,7 +71,7 @@ try{
   assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches("[data-modal=metrics]")'),'Escape returns focus');
   const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`native-console-${width}.png`),Buffer.from(shot.data,'base64'));
  }
- assert(external.every(r=>r.url.startsWith('https://api.github.com/repos/aleksandradovgopolova-boop/dashboard-kit/')&&r.method==='GET'&&!Object.keys(r.headers||{}).some(k=>k.toLowerCase()==='authorization')),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');
+ assert(external.every(isPublicGitHubRead),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');
  assert(!requests.some(url=>/data\.json|api\/|snapshot\.(js|json)/.test(url)),'Standalone console does not fetch stale data or local API');
  assert.deepEqual(errors,[],'No uncaught JavaScript exceptions');
  console.log('PASS: exact native public artifact, 5 viewports, project identity, keyboard details/focus trap/Escape, no external assets or local API; public GitHub failure keeps the snapshot');
