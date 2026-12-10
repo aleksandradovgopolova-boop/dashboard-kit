@@ -14,3 +14,5 @@ features:
   - {kind: cli, ref: "tools/aiops_console.py:1|json", confidence: verified, extractor: python-cli-argparse}
   - {kind: cli, ref: "tools/aiops_console.py:1|check", confidence: verified, extractor: python-cli-argparse}
   - {kind: cli, ref: "tools/aiops_console.py:1|serve", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|verify", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|export", confidence: verified, extractor: python-cli-argparse}
