@@ -57,6 +57,8 @@ def verify_console(path: Path, root: Path = ROOT, *, public=False) -> dict:
         body = raw
     data = snapshot_data(body)
     template = (root / '.ai/managed/dashboard/index.html').read_text(encoding='utf-8')
+    # Newer native producers remove only explicitly marked hosted-font links.
+    template = re.sub(r'^<link data-hosted-font [^>]*>\r?\n', '', template, flags=re.MULTILINE)
     payload = '  const SNAPSHOT = ' + json.dumps(data, ensure_ascii=False, indent=2).replace('<', r'\u003c') + ';'
     expected, count = BLOCK.subn(lambda m: m[1] + payload + m[2], template)
     if count != 1:
@@ -84,12 +86,40 @@ def producer(*args, root=ROOT):
     subprocess.run(command, cwd=root, check=True)
 
 
+def verify_source_wiring(data: dict, root=ROOT):
+    """A configured source must be consumed, not silently ignored by an older Kit."""
+    path = root / '.ai/project/product-console/sources.json'
+    if not path.exists():
+        return
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError('Декларация источников выходит за пределы проекта')
+    profile = json.loads(path.read_text(encoding='utf-8'))
+    if profile.get('github') and data.get('github_sources') != profile['github']:
+        raise ValueError('AI Ops не подключил sources.json: нужен релиз с исправлением #1613; публикация пустого пульта остановлена')
+    if profile.get('github') and any(data.get('metrics', {}).get('delivery_evidence', {}).get(key, {}).get('state') not in {'green','yellow','red'} for key in ('tech', 'deploy')):
+        raise ValueError('Объявленные GitHub-источники недоступны; публикация пустого пульта остановлена')
+    if profile.get('version'):
+        source = profile['version']
+        file = (root / source['path']).resolve()
+        if not file.is_relative_to(root.resolve()):
+            raise ValueError('Источник версии выходит за пределы проекта')
+        value = json.loads(file.read_text(encoding='utf-8'))[source['key']]
+        if data.get('version') != value:
+            raise ValueError('Версия пульта не совпадает с объявленным источником')
+    if profile.get('metrics') and not data.get('product_metric_definitions'):
+        raise ValueError('Определения метрик не подключены к пульту')
+    if profile.get('catalog') and not any(item.get('key') == 'capability' and item.get('path') == profile['catalog']['path'] for item in data.get('spine', [])):
+        raise ValueError('Фактический каталог кита не подключён к пульту')
+
+
 def export_console(destination: Path, root=ROOT):
     verify_console(root / 'product-console.html', root)
     producer('--pages-output', destination, root=root)
     page = destination / 'index.html'
     page.write_bytes(without_optional_fonts(page.read_bytes()))
-    return verify_console(page, root, public=True)
+    data = verify_console(page, root, public=True)
+    verify_source_wiring(data, root)
+    return data
 
 
 def main():

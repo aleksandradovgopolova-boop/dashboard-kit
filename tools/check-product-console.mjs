@@ -26,8 +26,8 @@ try{
  const send=(method,params={})=>browser.send(method,params,sessionId);
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  const errors=[],external=[];
- browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&!m.params.request.url.startsWith(base))external.push(m.params.request.url);});
- await send('Page.enable');await send('Page.setLifecycleEventsEnabled',{enabled:true});await send('Runtime.enable');await send('Network.enable');
+ browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&!m.params.request.url.startsWith(base))external.push({url:m.params.request.url,method:m.params.request.method,headers:m.params.request.headers});});
+ await send('Page.enable');await send('Page.setLifecycleEventsEnabled',{enabled:true});await send('Runtime.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://api.github.com/*']});
  const settle=()=>ev('new Promise(r=>setTimeout(r,220))');
  let view=0;
  for(const width of [320,390,768,1280,1536]){
@@ -52,9 +52,9 @@ try{
   assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches("[data-modal=metrics]")'),'Escape returns focus');
   const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`native-console-${width}.png`),Buffer.from(shot.data,'base64'));
  }
- assert.deepEqual(external,[],'Public console requests no fonts, API, scripts or styles from another host');
+ assert(external.every(r=>r.url.startsWith('https://api.github.com/repos/aleksandradovgopolova-boop/dashboard-kit/')&&r.method==='GET'&&!Object.keys(r.headers||{}).some(k=>k.toLowerCase()==='authorization')),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');
  assert(!requests.some(url=>/data\.json|api\/|snapshot\.(js|json)/.test(url)),'Standalone console does not fetch stale data or local API');
  assert.deepEqual(errors,[],'No uncaught JavaScript exceptions');
- console.log('PASS: exact native public artifact, 5 viewports, project identity/unknown version, keyboard details/focus trap/Escape, no external assets or API');
+ console.log('PASS: exact native public artifact, 5 viewports, project identity/unknown version, keyboard details/focus trap/Escape, no external assets or local API; public GitHub failure keeps the snapshot');
  console.log('Evidence: '+out);
 }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await rm(artifact,{recursive:true,force:true});}

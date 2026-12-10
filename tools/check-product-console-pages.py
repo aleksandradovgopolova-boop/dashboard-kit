@@ -2,12 +2,10 @@
 """Run the real Pages preparation step and verify the public console payload."""
 from html.parser import HTMLParser
 from pathlib import Path
-import json
-import re
 import subprocess
 import tempfile
-import textwrap
-from aiops_console import verify_console
+from aiops_console import verify_console, verify_source_wiring
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -27,20 +25,24 @@ class Resources(HTMLParser):
 
 def main():
     workflow = (ROOT / '.github/workflows/pages.yml').read_text()
-    match = re.search(r'- name: Prepare static files\n\s+run: \|\n(.*?)\n      - name: Upload static site', workflow, re.S)
-    assert match, 'Pages preparation step must remain inspectable'
+    config = yaml.safe_load(workflow)
+    publish = config['jobs']['publish']
+    assert publish['permissions'] == {'contents':'read','pages':'write','id-token':'write'}, 'No new permissions'
+    step = next(step for step in publish['steps'] if step.get('name') == 'Prepare static files')
+    assert step.get('env', {}).get('GH_TOKEN') == '${{ github.token }}', 'The existing read token must reach the producer'
     site = ROOT / '_site'
     assert not site.exists() and not site.is_symlink(), 'Refuse to overwrite an existing site'
     with tempfile.TemporaryDirectory(prefix='dashboard-pages-') as directory:
         target = Path(directory).resolve()
         site.symlink_to(target, target_is_directory=True)
         try:
-            subprocess.run(['bash', '-e', '-c', textwrap.dedent(match[1])], cwd=ROOT, check=True)
+            subprocess.run(['bash', '-e', '-c', step['run']], cwd=ROOT, check=True)
             parser = Resources()
             parser.feed((target / 'product-console.html').read_text())
             for resource in parser.paths:
                 assert (target / resource.split('?', 1)[0]).is_file(), f'Missing public resource: {resource}'
             data = verify_console(target / 'product-console.html', public=True)
+            verify_source_wiring(data, ROOT)
             assert data['standalone'] and data['generated_at']
             assert not parser.paths, 'The native public console is self-contained'
             assert 'fonts.google' not in (target / 'product-console.html').read_text()

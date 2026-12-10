@@ -1,0 +1,35 @@
+{
+  "version": {
+    "path": "kit-release.json",
+    "key": "version",
+    "channel_key": "channel"
+  },
+  "github": {
+    "public_api": true,
+    "checks": [
+      "dashboard-check.yml",
+      "ai-ops-validate.yml",
+      "ai-ops-codeql.yml",
+      "ai-ops-secret-scan.yml",
+      "ai-ops-feature-coverage.yml"
+    ],
+    "deployment": {
+      "workflow": "pages.yml",
+      "job": "publish"
+    }
+  },
+  "metrics": {
+    "path": ".ai/project/context/product/MetricCatalog.md",
+    "id_column": "ID",
+    "name_column": "Утверждённая метрика"
+  },
+  "catalog": {
+    "path": "kit-manifest.json",
+    "items_key": "parts",
+    "name_key": "title",
+    "description_key": "purpose",
+    "status_key": "status",
+    "group_key": "group",
+    "title": "Каталог кита"
+  }
+}

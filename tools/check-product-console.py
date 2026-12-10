@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The child must remain the installed AI Ops application, with honest sources."""
 import hashlib
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,7 +16,12 @@ class NativeConsoleChecks(unittest.TestCase):
         self.assertTrue(data['product_tagline']['tagline'].startswith('Библиотека для быстрой сборки'))
         self.assertIsNone(data['metrics']['observations'], 'No invented parent measurements')
         self.assertTrue(data['passport_sections'], 'Project passport is read by the native producer')
-        self.assertIsNone(data['version'], 'No VERSION source: do not substitute the AI Ops version')
+        console.verify_source_wiring(data)
+        expected=json.loads((console.ROOT/'kit-release.json').read_text())
+        self.assertEqual(data['version'],expected['version'])
+        self.assertEqual(data['channel'],expected['channel'])
+        self.assertEqual(len(data['product_metric_definitions']),3)
+        self.assertTrue(all(m['value'] is None for m in data['product_metric_definitions']))
 
     def test_forged_checksum_does_not_authorize_a_custom_renderer(self):
         raw = (console.ROOT / 'product-console.html').read_bytes()
@@ -49,6 +55,42 @@ class NativeConsoleChecks(unittest.TestCase):
             page.write_bytes(page.read_bytes().replace(b'<style>', b'<meta name="custom"><style>', 1))
             with self.assertRaises(ValueError):
                 console.verify_console(page, public=True)
+
+    def test_marked_fonts_follow_native_child_producer_contract(self):
+        import re
+        template=(console.ROOT/'.ai/managed/dashboard/index.html').read_text()
+        template=template.replace('<link rel=', '<link data-hosted-font rel=')
+        body=(console.ROOT/'product-console.html').read_bytes().rpartition(console.MARKER)[0].decode()
+        body=body.replace('<link rel=', '<link data-hosted-font rel=')
+        body=re.sub(r'^<link data-hosted-font [^>]*>\r?\n','',body,flags=re.MULTILINE).encode()
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            source=root/'.ai/managed/dashboard/index.html'
+            source.parent.mkdir(parents=True)
+            source.write_text(template)
+            page=root/'product-console.html'
+            page.write_bytes(body+console.MARKER+hashlib.sha256(body).hexdigest().encode()+b' -->\n')
+            self.assertTrue(console.is_native_console(page,root))
+
+    def test_ignored_source_mapping_cannot_pass_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            profile=root/'.ai/project/product-console/sources.json'
+            profile.parent.mkdir(parents=True)
+            profile.write_text(json.dumps({'github':{'public_api':True,'checks':['check.yml'],'deployment':{'workflow':'pages.yml','job':'publish'}}}))
+            with self.assertRaisesRegex(ValueError,'не подключил'):
+                console.verify_source_wiring({'standalone':True},root)
+
+    def test_source_error_cannot_be_published_as_a_ready_console(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            profile=root/'.ai/project/product-console/sources.json'
+            profile.parent.mkdir(parents=True)
+            gh={'public_api':True,'checks':['check.yml'],'deployment':{'workflow':'pages.yml','job':'publish'}}
+            profile.write_text(json.dumps({'github':gh}))
+            data={'github_sources':gh,'metrics':{'delivery_evidence':{'tech':{'state':'unknown'},'deploy':{'state':'green'}}}}
+            with self.assertRaisesRegex(ValueError,'недоступны'):
+                console.verify_source_wiring(data,root)
 
 
 if __name__ == '__main__':
