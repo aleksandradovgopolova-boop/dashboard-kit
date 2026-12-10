@@ -1,4 +1,4 @@
-// Test the real native public artifact: no API/assets, responsive layout and dialogs.
+// Test the native public artifact: offline GitHub fallback, layout and dialogs.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
@@ -55,6 +55,6 @@ try{
  assert(external.every(r=>r.url.startsWith('https://api.github.com/repos/aleksandradovgopolova-boop/dashboard-kit/')&&r.method==='GET'&&!Object.keys(r.headers||{}).some(k=>k.toLowerCase()==='authorization')),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');
  assert(!requests.some(url=>/data\.json|api\/|snapshot\.(js|json)/.test(url)),'Standalone console does not fetch stale data or local API');
  assert.deepEqual(errors,[],'No uncaught JavaScript exceptions');
- console.log('PASS: exact native public artifact, 5 viewports, project identity/unknown version, keyboard details/focus trap/Escape, no external assets or local API; public GitHub failure keeps the snapshot');
+ console.log('PASS: exact native public artifact, 5 viewports, project identity, keyboard details/focus trap/Escape, no external assets or local API; public GitHub failure keeps the snapshot');
  console.log('Evidence: '+out);
 }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await rm(artifact,{recursive:true,force:true});}
