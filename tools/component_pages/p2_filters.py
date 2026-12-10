@@ -278,7 +278,7 @@ document.querySelector('.dk-search__input').addEventListener('input', function (
       <button class="dk-lg is-on" aria-pressed="true"><i class="dk-lg__sw"></i>Все<b class="dk-lg__n">89</b></button>
       <button class="dk-lg" aria-pressed="false" style="--swatch:var(--crit)"><i class="dk-lg__sw"></i>Высокий<b class="dk-lg__n">23</b></button>
       <button class="dk-lg" aria-pressed="false" style="--swatch:var(--high)"><i class="dk-lg__sw"></i>Средний<b class="dk-lg__n">27</b></button>
-      <button class="dk-lg" aria-pressed="false" style="--swatch:var(--calm)"><i class="dk-lg__sw"></i>Низкий<b class="dk-lg__n">38</b></button>
+      <button class="dk-lg" aria-pressed="false" style="--swatch:var(--risk-area-low)"><i class="dk-lg__sw"></i>Низкий<b class="dk-lg__n">38</b></button>
       <button class="dk-lg" aria-pressed="false" style="--swatch:var(--nodata)"><i class="dk-lg__sw"></i>Мало данных<b class="dk-lg__n">1</b></button>
       <button class="dk-lg" aria-pressed="false" style="--swatch:var(--event)"><i class="dk-lg__sw"></i>Событие<b class="dk-lg__n">15</b></button>
     </div>""",
@@ -296,7 +296,7 @@ document.querySelector('.dk-search__input').addEventListener('input', function (
                 "Один вариант из нескольких — <a href=\"component-segment.html\">Сегмент</a>."],
     "anatomy_html": """<div class="dk-legend">
       <button class="dk-lg is-on" aria-pressed="true" style="--swatch:var(--crit)"><b class="sc-callout">1</b><i class="dk-lg__sw"></i><b class="sc-callout">2</b>Высокий<b class="dk-lg__n"><b class="sc-callout">3</b>23</b></button>
-      <button class="dk-lg" aria-pressed="false" style="--swatch:var(--calm)"><i class="dk-lg__sw"></i>Низкий<b class="dk-lg__n">38</b></button>
+      <button class="dk-lg" aria-pressed="false" style="--swatch:var(--risk-area-low)"><i class="dk-lg__sw"></i>Низкий<b class="dk-lg__n">38</b></button>
     </div>""",
     "anatomy": [("Чип", "кнопка с <code>aria-pressed</code>; включённый залит своим цветом на 22 %, чтобы не спорить с данными."),
                 ("Метка цвета", "<code>dk-lg__sw</code> берёт <code>--swatch</code>; без него — серый."),

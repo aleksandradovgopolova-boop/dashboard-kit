@@ -10,21 +10,21 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/dk-theme.js"></script>
+<script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
-<script src="js/dk-util.js?v=20261028-stable-responsive"></script>
-<script src="js/dk-icons.js?v=20261006-menu" defer></script>
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
 <script src="vendor/echarts.min.js" defer></script>
 <script src="js/dk-chart-theme.js" defer></script>
 <script src="js/dk-map.js?v=20261028-stable-size" defer></script>
-<script src="js/docs-index.js?v=20261209-nav" defer></script>
-<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
-<script src="js/docs.js?v=20261209-nav2" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
 
@@ -75,14 +75,14 @@
     <h2>Из чего состоит</h2>
     <div class="sc-anatomy"><div class="dk-map" data-view="tiles"><div class="dk-map__head"><b class="sc-callout">1</b><div class="dk-seg dk-seg--sm dk-seg--icons" role="group" aria-label="Вид данных"><button type="button" aria-pressed="false" title="Карта" aria-label="Карта"><svg class="dk-i dk-i--sm"><use href="#ti-map"/></svg></button><button type="button" aria-pressed="true" title="Плитки" aria-label="Плитки"><svg class="dk-i dk-i--sm"><use href="#ti-layout-grid"/></svg></button></div></div>
       <div class="dk-map__body"><div class="dk-map__tiles" role="group" aria-label="3 региона" style="--cols:4;--rows:1;max-width:320px">
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:1;--fill:var(--seq-5)" title="Крым · 82"><b class="sc-callout">2</b><b class="dk-map__abbr">КРЫ</b><span class="dk-map__val">82</span></button>
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:2;--fill:var(--seq-3)" title="Омская область · 58"><b class="dk-map__abbr">ОМС</b><span class="dk-map__val"><b class="sc-callout">3</b>58</span></button>
-        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:3;--fill:var(--nodata)" title="Чукотский АО · нет данных"><b class="dk-map__abbr">ЧУК</b><span class="dk-map__val"><b class="sc-callout">4</b>—</span></button></div></div>
-      <div class="dk-map__legend"><b class="sc-callout">5</b><span class="dk-map__key"><i style="background:var(--seq-1)"></i>28–41</span><span class="dk-map__key"><i style="background:var(--seq-3)"></i>55–68</span><span class="dk-map__key"><i style="background:var(--seq-5)"></i>82–95</span><span class="dk-map__key"><i style="background:var(--nodata)"></i>нет данных</span><span class="dk-map__unit">баллов риска</span></div></div></div><ol class="sc-anatomy__list"><li><b>Переключатель</b> — сегмент «карта / плитки»; в виджете с шапкой сам встаёт в неё справа, иначе — своя строка над картой.</li><li><b>Плитка</b> — кнопка с сокращением и значением; заливка — ступень шкалы через <code>--fill</code>.</li><li><b>Значение в плитке</b> — стоит в самой плитке, не только в подсказке: подсказку не получить ни пальцем, ни с клавиатуры.</li><li><b>Нет данных</b> — серый <code>--nodata</code> и прочерк — отдельная категория, а не ноль.</li><li><b>Легенда</b> — внизу, под тем, что объясняет: пороги названы числами, единица справа.</li></ol>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:1;--fill:var(--seq-5)" title="Крым · 82"><b class="sc-callout">2</b><b class="dk-map__abbr">КРЫ</b></button>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:2;--fill:var(--seq-3)" title="Омская область · 58"><b class="dk-map__abbr">ОМС</b><b class="sc-callout">3</b></button>
+        <button type="button" class="dk-map__tile" style="grid-row:1;grid-column:3;--fill:var(--nodata)" title="Чукотский АО · нет данных"><b class="dk-map__abbr">ЧУК</b><b class="sc-callout">4</b></button></div></div>
+      <div class="dk-map__legend"><b class="sc-callout">5</b><span class="dk-map__key"><i style="background:var(--seq-1)"></i>28–41</span><span class="dk-map__key"><i style="background:var(--seq-3)"></i>55–68</span><span class="dk-map__key"><i style="background:var(--seq-5)"></i>82–95</span><span class="dk-map__key"><i style="background:var(--nodata)"></i>нет данных</span><span class="dk-map__unit">баллов риска</span></div></div></div><ol class="sc-anatomy__list"><li><b>Переключатель</b> — сегмент «карта / плитки»; в виджете с шапкой сам встаёт в неё справа, иначе — своя строка над картой.</li><li><b>Плитка</b> — кнопка с сокращением региона; заливка — ступень шкалы через <code>--fill</code>.</li><li><b>Значение</b> — во всплывашке по наведению и фокусу, в имени плитки для экранного диктора и в виде «Список». <code>tileValues: true</code> возвращает число в плитку.</li><li><b>Нет данных</b> — серый <code>--nodata</code> и прочерк — отдельная категория, а не ноль.</li><li><b>Легенда</b> — над картой, когда она же фильтр (<code>legendPosition: 'top'</code>), иначе внизу: пороги названы числами, единица справа.</li></ol>
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Карта и плитки занимают ширину виджета. Высота зависит от доступного окна и содержания; при смене вида сохраняется рамка. На телефоне предусмотрены прокрутка плиток и список с полными названиями.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>view: &#x27;map&#x27; | &#x27;tiles&#x27;</code></td><td>Начальный вид.</td><td>По умолчанию карта.</td></tr><tr><td><code>topo + object / geo</code></td><td>Контуры: TopoJSON (свой разбор) или GeoJSON.</td><td>Всегда для карты.</td></tr><tr><td><code>tiles</code></td><td>Раскладка плиток из файла.</td><td>Всегда для плиток.</td></tr><tr><td><code>values</code></td><td>{ id: число }; отсутствующий id — «нет данных».</td><td>Всегда.</td></tr><tr><td><code>steps / min / max</code></td><td>Свои пороги или границы шкалы.</td><td>Когда равные ступени не годятся.</td></tr><tr><td><code>palette: &#x27;risk&#x27;</code></td><td>Три состояния через risk-area-low/medium/high вместо последовательной шкалы.</td><td>Только при двух явных порогах steps, соответствующих смыслу низкого, среднего и высокого риска.</td></tr><tr><td><code>controls</code></td><td>Куда поставить переключатель.</td><td>Не нужен, если карта в виджете с шапкой: встанет туда сама. false — оставить свою строку.</td></tr></tbody></table></div>
+    <p>Карта и плитки занимают ширину виджета. Высота зависит от доступного окна и содержания; при смене вида сохраняется рамка. На телефоне предусмотрены прокрутка плиток и список с полными названиями.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>view: &#x27;map&#x27; | &#x27;tiles&#x27;</code></td><td>Начальный вид.</td><td>По умолчанию карта.</td></tr><tr><td><code>topo + object / geo</code></td><td>Контуры: TopoJSON (свой разбор) или GeoJSON.</td><td>Всегда для карты.</td></tr><tr><td><code>tiles</code></td><td>Раскладка плиток из файла.</td><td>Всегда для плиток.</td></tr><tr><td><code>values</code></td><td>{ id: число }; отсутствующий id — «нет данных».</td><td>Всегда.</td></tr><tr><td><code>steps / min / max</code></td><td>Свои пороги или границы шкалы.</td><td>Когда равные ступени не годятся.</td></tr><tr><td><code>palette: &#x27;risk&#x27;</code></td><td>Три состояния: низкий — нейтральный серый, средний и высокий — risk-area-medium/high. Вместо последовательной шкалы.</td><td>Только при двух явных порогах steps, соответствующих смыслу низкого, среднего и высокого риска.</td></tr><tr><td><code>tileValues: true</code></td><td>Число в плитке под сокращением. По умолчанию плитка показывает только сокращение, значение — во всплывашке.</td><td>Когда карту читают с печати или скриншота без наведения.</td></tr><tr><td><code>controls</code></td><td>Куда поставить переключатель.</td><td>Не нужен, если карта в виджете с шапкой: встанет туда сама. false — оставить свою строку.</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>

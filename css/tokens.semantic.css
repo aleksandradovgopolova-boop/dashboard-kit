@@ -48,13 +48,13 @@
 
   --rule: var(--veil-light-07);
 
-  /* Теней нет. Подъём читается только осветлением поверхности: фон → виджет
-     даёт ступень 1.18:1, и её видно без всякой тени.
-     Единственное исключение — --elev-overlay для всплывающих слоёв, см. ниже. */
+  /* 09.12.2026: виджет поднимается мягкой тенью и бликом по верхней кромке
+     (решение владельца по макетам аудита; заменяет «теней нет» 09.10).
+     Ступень поверхности 1.18:1 остаётся главным признаком края. */
   --elev-overlay: none;
-  --elev-widget:  none;
+  --elev-widget:  inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 70%, transparent);
   --elev-float:   none;
-  --elev-hero:    none;
+  --elev-hero:    inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 80%, transparent);
   --elev-bar:     none;
   /* Кромка того, что лежит на фоне страницы. Рамка настоящая, border: она
      единственная в ките и разрешена только пилюле на доске (п. 8). */
@@ -105,9 +105,9 @@
      углублён до ступени 1.16:1, сопоставимой с тёмной темой. Цвет не выдуман:
      это фон кита, смешанный с его же серой лестницей. */
   --elev-overlay: none;
-  --elev-widget:  none;
+  --elev-widget:  0 1px 2px color-mix(in srgb, var(--c-board-dark) 6%, transparent), 0 var(--space-4) var(--space-8) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 16%, transparent);
   --elev-float:   none;
-  --elev-hero:    none;
+  --elev-hero:    0 1px 2px color-mix(in srgb, var(--c-board-dark) 8%, transparent), 0 var(--space-4) var(--space-8) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 20%, transparent);
   --elev-bar:     none;
   --edge-float:   var(--veil-dark-08);
 
@@ -780,8 +780,8 @@
    горят только проблемные регионы, а благополучное большинство уходит в фон —
    при этом сохраняет намёк на зелёное, чтобы не путаться с серым «нет данных»
    (решение владельца 14.10). */
-:root, .dk-root { --risk-area-high: var(--crit); --risk-area-medium: var(--high); --risk-area-low: color-mix(in srgb, var(--calm) 38%, var(--surface)); }
-:root[data-theme="light"], .dk-root[data-theme="light"] { --risk-area-high: var(--c-risk-area-high); --risk-area-medium: var(--c-risk-area-medium); --risk-area-low: color-mix(in srgb, var(--c-risk-area-low) 38%, var(--surface)); }
+:root, .dk-root { --risk-area-high: var(--crit); --risk-area-medium: var(--high); --risk-area-low: color-mix(in srgb, var(--ink-3) 24%, var(--surface)); }
+:root[data-theme="light"], .dk-root[data-theme="light"] { --risk-area-high: var(--c-risk-area-high); --risk-area-medium: var(--c-risk-area-medium); --risk-area-low: color-mix(in srgb, var(--ink-3) 24%, var(--surface)); }
 
 /* Dark / Light: единый материал панелей, контролов и выбранных состояний.
    Разницу глубины задаёт плотность стекла; геометрия и свет общие. */
@@ -845,7 +845,8 @@
 }
 
 /* Подписи плиток риска: контраст на заливке, независимо от тона страницы. */
-:root, .dk-root { --risk-label-low: var(--ink); --risk-label-medium: var(--c-neutral-950); --risk-label-high: var(--c-neutral-950); }
+:root, .dk-root { --map-baseline: var(--risk-area-low); }
+:root, .dk-root { --risk-label-low: var(--ink-2); --risk-label-medium: var(--c-neutral-950); --risk-label-high: var(--c-neutral-950); }
 
 /* Graphite: chosen image exec-20e7a770. Equal specificity with legacy theme
    selectors is required: declared tokens must reach the rendered UI. */
@@ -876,7 +877,7 @@
   --glass-rim: color-mix(in srgb, var(--ink) 10%, transparent);
   --glass-sheen: linear-gradient(155deg, color-mix(in srgb, var(--ink) 8%, transparent), transparent 74%);
   --glass-control-sheen: linear-gradient(165deg, color-mix(in srgb, var(--ink) 6%, transparent), transparent 78%);
-  --glass-shadow: inset 0 1px 0 var(--glass-rim);
+  --glass-shadow: inset 0 1px 0 var(--glass-rim), 0 var(--space-6) var(--space-9) calc(-1 * var(--space-4)) color-mix(in srgb, var(--c-board-dark) 70%, transparent);
   --glass-control-shadow: inset 0 1px 0 var(--glass-rim);
   --glass-selected: color-mix(in srgb, var(--ink) 20%, var(--surface));
   --glass-hover: color-mix(in srgb, var(--ink) 10%, var(--glass-control));

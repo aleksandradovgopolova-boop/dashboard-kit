@@ -8,26 +8,26 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/dk-theme.js"></script>
+<script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/chrome.css">
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
-<script src="js/dk-util.js?v=20261028-stable-responsive"></script>
-<script src="js/dk-icons.js" defer></script>
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/chrome.css?v=20261209-fix">
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
 <script src="vendor/echarts.min.js" defer></script>
-<script src="js/dk-chart-theme.js" defer></script>
-<script src="js/dk-charts.js" defer></script>
-<script src="js/dk-select.js" defer></script>
+<script src="js/dk-chart-theme.js?v=20261209-fix" defer></script>
+<script src="js/dk-charts.js?v=20261209-fix" defer></script>
+<script src="js/dk-select.js?v=20261209-fix" defer></script>
 <script src="vendor/air-datepicker.js" defer></script>
-<script src="js/dk-period.js" defer></script>
-<script src="js/dk-chrome.js" defer></script>
-<script src="js/dk-table.js" defer></script>
-<script src="js/dk-map.js?v=20261028-stable-size" defer></script>
-<script src="js/dk-notify.js" defer></script>
-<script src="js/dk-car.js" defer></script>
+<script src="js/dk-period.js?v=20261209-fix" defer></script>
+<script src="js/dk-chrome.js?v=20261209-fix" defer></script>
+<script src="js/dk-table.js?v=20261209-fix" defer></script>
+<script src="js/dk-map.js?v=20261209-fix" defer></script>
+<script src="js/dk-notify.js?v=20261209-fix" defer></script>
+<script src="js/dk-car.js?v=20261209-fix" defer></script>
 <!-- данные рядом с китом: data/regions.topojson, data/regions-tiles.json; страница открывается по http -->
 <!-- корень: class="dk-root" data-theme="dark|light" data-accent="blue|violet|indigo" на одном элементе — <html> своей страницы или обёртка внутри чужой; dk-page на body — только если кит владеет всей страницей -->
 </head>
@@ -53,12 +53,12 @@
         <div class="dk-split" role="img" aria-label="Высокий 25, средний 35, низкий 29">
           <span class="dk-split__seg" style="--share:25;--swatch:var(--crit)"></span>
           <span class="dk-split__seg" style="--share:35;--swatch:var(--high)"></span>
-          <span class="dk-split__seg" style="--share:29;--swatch:var(--calm)"></span>
+          <span class="dk-split__seg" style="--share:29;--swatch:var(--risk-area-low)"></span>
         </div>
         <div class="dk-keys">
           <span class="dk-key" style="--swatch:var(--crit)"><i class="dk-key__dot"></i>Высокий <b>25</b><span class="dk-key__d">+1</span></span>
           <span class="dk-key" style="--swatch:var(--high)"><i class="dk-key__dot"></i>Средний <b>35</b><span class="dk-key__d">+1</span></span>
-          <span class="dk-key" style="--swatch:var(--calm)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
+          <span class="dk-key" style="--swatch:var(--risk-area-low)"><i class="dk-key__dot"></i>Низкий <b>29</b><span class="dk-key__d">−2</span></span>
         </div>
       </section>
     </div>
@@ -93,6 +93,7 @@
       <div class="dk-widget dk-widget--s dk-tile" style="--accent:var(--crit-ink)">
         <div class="dk-tile__head"><span class="dk-tile__icon"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-alert-triangle"/></svg></span><span class="dk-tile__label">Аварии за сутки</span></div>
         <div class="dk-tile__row"><span class="dk-metric-lg">23</span><span class="dk-trend" style="--accent:var(--crit-ink)"><svg aria-hidden="true" class="dk-i dk-i--sm"><use href="#ti-arrow-up"/></svg> +18%</span></div>
+        <p class="dk-tile__compare">вчера — 19</p>
         <div class="dk-chart dk-chart--spark" id="sp"></div>
       </div>
     </div>

@@ -37,6 +37,9 @@ stacks:
   - tools/check-controls.mjs
   - tools/check-screen-policy.py
   - tools/check-kit-update.py
+  - tools/aiops_console.py
+  - tools/browser-harness.mjs
+  - tools/check-navigation.mjs
   - tools/product-console.py
   - tools/check-product-console.py
   - tools/check-product-console.mjs

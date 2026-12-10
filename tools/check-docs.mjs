@@ -1,5 +1,5 @@
 // Регрессия документации: маршруты, меню и нативная прокрутка таблиц.
-import {launch, findChrome} from './browser-harness.mjs';
+import {launch, findChrome, navigateLoaded} from './browser-harness.mjs';
 import {createServer} from 'node:http';
 import {readFile, readdir, mkdir, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -40,11 +40,11 @@ try {
   const visit = async (file, width, theme = 'light') => {
     currentView=file+' '+width+' '+theme;
     // Dispose the previous chart-heavy page before changing emulated dimensions.
-    await send('Page.navigate',{url:'about:blank'});
+    await navigateLoaded(browser, sessionId, 'about:blank');
     await send('Emulation.setDeviceMetricsOverride', {width,height:900,deviceScaleFactor:1,mobile:false});
     const url = new URL(file, `http://127.0.0.1:${server.address().port}/`);
     url.searchParams.set('theme', theme);
-    await send('Page.navigate', {url:url.href});
+    await navigateLoaded(browser, sessionId, url.href);
     for (let i = 0; i < 100; i++) {
       if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-topnav')`)) break;
       if (i === 99) throw Error('Documentation did not load: ' + file);
@@ -53,6 +53,7 @@ try {
     await evaluate('document.fonts.ready'); await settle();
   };
   await send('Page.enable');
+  await send('Page.setLifecycleEventsEnabled', {enabled:true});
   const failures = [];
   const evidence = resolve(process.env.DK_EVIDENCE_DIR || resolve(tmpdir(), 'dashboard-kit-evidence'));
   await mkdir(evidence, {recursive:true});

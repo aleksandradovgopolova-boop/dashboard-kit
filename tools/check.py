@@ -54,6 +54,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from aiops_console import is_native_console
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIMITIVES = ROOT / "css" / "tokens.primitives.css"
@@ -75,7 +76,9 @@ def component_files() -> list[Path]:
 # не были объявлены нигде, заголовки разделов из-за этого схлопывались в
 # кегль текста, и никто этого не видел месяцами. Теперь видно.
 def page_files() -> list[Path]:
-    return sorted(ROOT.glob("*.html"))
+    # The attested AI Ops application has its own template/behavior contract.
+    # All Dashboard Kit pages continue through the unchanged design-system rules.
+    return sorted(p for p in ROOT.glob("*.html") if not is_native_console(p, ROOT))
 
 # Входные параметры компонентов. Их задаёт разметка снаружи — например
 # style="--swatch: var(--crit)" на чипе фильтра. Объявления в CSS у них нет и

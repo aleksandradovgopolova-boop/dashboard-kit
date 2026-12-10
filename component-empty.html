@@ -10,18 +10,18 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/dk-theme.js"></script>
+<script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
-<script src="js/dk-util.js?v=20261028-stable-responsive"></script>
-<script src="js/dk-icons.js?v=20261006-menu" defer></script>
-<script src="js/docs-index.js?v=20261209-nav" defer></script>
-<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
-<script src="js/docs.js?v=20261209-nav2" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
 
@@ -80,7 +80,7 @@
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Два размера: внутри виджета (<code>h4</code>, кнопка sm) и на всю страницу (<code>h3</code>, основная кнопка, код). Скелетон — полосы высотой строки текста, ширины разные, чтобы не выглядели таблицей.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-skel</code></td><td>Полоса-заглушка; рядом скрытый текст для скринридера.</td><td>Загрузка.</td></tr><tr><td><code>dk-empty / __t / __do</code></td><td>Пустое состояние из трёх строк.</td><td>Пустой ответ.</td></tr><tr><td><code>dk-error</code></td><td>Ошибка виджета или страницы.</td><td>Запрос не выполнился.</td></tr><tr><td><code>dk-error--alarm</code></td><td>Значок цветом тревоги.</td><td>Данные на экране ненадёжны.</td></tr><tr><td><code>dk-error__code</code></td><td>Код для поддержки.</td><td>Страница ошибки; в виджете не нужен.</td></tr><tr><td><code>aria-busy=&quot;true&quot;</code></td><td>На виджете во время загрузки.</td><td>Всегда вместе со скелетоном.</td></tr></tbody></table></div>
+    <p>Два размера: внутри виджета (<code>h4</code>, кнопка sm) и на всю страницу (<code>h3</code>, основная кнопка, код). Скелетон — полосы высотой строки текста, ширины разные, чтобы не выглядели таблицей.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-skel--bars / dk-skel--tiles</code></td><td>Скелет в форме будущего: столбцы графика, сетка плиток карты.</td><td>Пока грузится график или карта — не пустая карточка с прочерками.</td></tr><tr><td><code>dk-skel</code></td><td>Полоса-заглушка; рядом скрытый текст для скринридера.</td><td>Загрузка.</td></tr><tr><td><code>dk-empty / __t / __do</code></td><td>Пустое состояние из трёх строк.</td><td>Пустой ответ.</td></tr><tr><td><code>dk-error</code></td><td>Ошибка виджета или страницы.</td><td>Запрос не выполнился.</td></tr><tr><td><code>dk-error--alarm</code></td><td>Значок цветом тревоги.</td><td>Данные на экране ненадёжны.</td></tr><tr><td><code>dk-error__code</code></td><td>Код для поддержки.</td><td>Страница ошибки; в виджете не нужен.</td></tr><tr><td><code>aria-busy=&quot;true&quot;</code></td><td>На виджете во время загрузки.</td><td>Всегда вместе со скелетоном.</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>

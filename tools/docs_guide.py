@@ -13,9 +13,9 @@ def render(pages, component_render):
  start = start.replace('<body class="dk-page dk-glass">', '<body class="dk-page dk-glass sc-guide">')
  start = start.replace('<title>Кнопка · dashboard-kit</title>', '<title>Обзор · dashboard-kit</title>')
  # Static hero illustration; the task form is the only page-specific component.
- start = start.replace('</head>', '''<link rel="stylesheet" href="css/page.overview.css?v=20261209-nav">
-<script src="js/dk-form.js" defer></script>
-<script src="js/docs-overview.js?v=20261209-nav" defer></script>
+ start = start.replace('</head>', '''<link rel="stylesheet" href="css/page.overview.css?v=20261209-fix">
+<script src="js/dk-form.js?v=20261209-fix" defer></script>
+<script src="js/docs-overview.js?v=20261209-fix" defer></script>
 </head>''')
  start = start.replace('tools/component_pages/p1_controls.py', 'tools/docs_guide.py')
  # Пульт продукта — внутренний инструмент команды: он в подвале (js/docs-sitemap.js), не в шапке.

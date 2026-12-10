@@ -10,18 +10,18 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/dk-theme.js"></script>
+<script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
-<script src="js/dk-util.js?v=20261028-stable-responsive"></script>
-<script src="js/dk-icons.js?v=20261006-menu" defer></script>
-<script src="js/docs-index.js?v=20261209-nav" defer></script>
-<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
-<script src="js/docs.js?v=20261209-nav2" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
 
@@ -85,7 +85,7 @@
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-badge</code></td><td>Нейтральный бейдж с числом или словом.</td><td>По умолчанию.</td></tr><tr><td><code>dk-badge--crit / --high / --calm</code></td><td>Цвет смысла.</td><td>Число сравнивают с порогом.</td></tr><tr><td><code>dk-badge--brand</code></td><td>Акцентный: «новое».</td><td>Единственный бейдж с акцентом; открыто в REVIEW.md.</td></tr><tr><td><code>dk-badge--pill</code></td><td>Метка-категория.</td><td>Слово, не число.</td></tr><tr><td><code>dk-status / --crit / --high / --calm</code></td><td>Статус со значком и подписью.</td><td>Состояние объекта; без модификатора — «нет данных».</td></tr><tr><td><code>dk-progress / --indeterminate</code></td><td>Полоса; неопределённая бежит.</td><td>Известен конец / не известен.</td></tr><tr><td><code>dk-avatar / --sm / --more</code></td><td>Инициалы человека; «+4».</td><td>Кто отвечает, кто следит.</td></tr></tbody></table></div>
+    <p>Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-status--pill + dk-td-status + dk-norm</code></td><td>Статус пилюлей, под ним время и полоса норматива.</td><td>В таблице: состояние, цифра и доля норматива читаются разом, без строки текста.</td></tr><tr><td><code>dk-badge</code></td><td>Нейтральный бейдж с числом или словом.</td><td>По умолчанию.</td></tr><tr><td><code>dk-badge--crit / --high / --calm</code></td><td>Цвет смысла.</td><td>Число сравнивают с порогом.</td></tr><tr><td><code>dk-badge--brand</code></td><td>Акцентный: «новое».</td><td>Единственный бейдж с акцентом; открыто в REVIEW.md.</td></tr><tr><td><code>dk-badge--pill</code></td><td>Метка-категория.</td><td>Слово, не число.</td></tr><tr><td><code>dk-status / --crit / --high / --calm</code></td><td>Статус со значком и подписью.</td><td>Состояние объекта; без модификатора — «нет данных».</td></tr><tr><td><code>dk-progress / --indeterminate</code></td><td>Полоса; неопределённая бежит.</td><td>Известен конец / не известен.</td></tr><tr><td><code>dk-avatar / --sm / --more</code></td><td>Инициалы человека; «+4».</td><td>Кто отвечает, кто следит.</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>
@@ -111,7 +111,7 @@
   </section>
   <section class="sc-sec" id="tokeny" data-group="Разработка">
     <h2>Токены оформления</h2>
-    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-badge,dk-status,dk-progress,dk-avatar,dk-avatars,dk-inline"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
+    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-badge,dk-status,dk-progress,dk-avatar,dk-avatars,dk-inline,dk-norm,dk-td-status"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
   </section>
   <section class="sc-sec" id="kod">
     <h2>Код и API</h2>

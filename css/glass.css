@@ -310,7 +310,7 @@
 .dk-glass .dk-table td { padding:var(--space-5); }
 .dk-glass .dk-table--ruled tbody td { border-bottom-color:color-mix(in srgb,var(--ink) 6%,transparent); }
 .dk-glass .dk-table .dk-td-num { font-weight:var(--weight-ui); }
-.dk-glass .dk-table .dk-status { background:none; padding:0; }
+.dk-glass .dk-table .dk-status:not(.dk-status--pill) { background:none; padding:0; }
 .dk-glass .dk-table .dk-link { color:var(--ink); font-weight:var(--weight-ui); }
 @media (hover: hover) and (pointer: fine) {
  .dk-glass .dk-table:not(.dk-table--sticky-col) tbody tr:not([aria-selected="true"]):hover > td { background:color-mix(in srgb,var(--ink) 4%,transparent); }

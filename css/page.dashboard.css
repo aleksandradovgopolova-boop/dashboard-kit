@@ -2,6 +2,8 @@
 #d-dashboard [role="tabpanel"][hidden], #d-dashboard [hidden] { display: none; }
 #d-dashboard .dk-top { padding-top: var(--space-6); padding-bottom: var(--space-6); }
 #d-dashboard .dk-top__titles { display: flex; flex-direction: column; gap: var(--space-2); }
+/* Строка периода и свежести — рядом с заголовком, шапка не выше 80 px. */
+#d-dashboard .dk-top__titles:has(> .dk-head__meta) { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-6); row-gap: var(--space-1); }
 #d-dashboard .dk-top__title { order: -1; }
 #d-dashboard .dk-top__path { font: var(--type-caption); color: var(--ink-2); }
 #d-dashboard #d-views { margin: 0; flex: none; }
@@ -149,3 +151,4 @@
 @media (max-width: 767px) {
   #d-dashboard #d-risk-keys .dk-key { grid-template-columns: auto auto auto; justify-content: start; }
 }
+

@@ -10,18 +10,18 @@
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/dk-theme.js"></script>
+<script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
-<link rel="stylesheet" href="css/tokens.primitives.css">
-<link rel="stylesheet" href="css/tokens.semantic.css">
-<link rel="stylesheet" href="css/components.css?v=20261030-compact">
-<link rel="stylesheet" href="css/docs.css?v=20261209-nav">
-<script src="js/dk-util.js?v=20261028-stable-responsive"></script>
-<script src="js/dk-icons.js?v=20261006-menu" defer></script>
-<script src="js/docs-index.js?v=20261209-nav" defer></script>
-<script src="js/docs-sitemap.js?v=20261209-nav" defer></script>
-<script src="js/docs.js?v=20261209-nav2" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261030-compact">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
 
@@ -86,7 +86,7 @@
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Заголовок наследует поля виджета. В Graphite он набран обычным регистром, Medium 18/24; подпись показателя использует отдельный токен --type-widget-title. Высота зависит от содержания. Действия выровнены по верхнему краю и переносятся при нехватке места.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-widget__head</code></td><td>Общий ряд.</td><td>Внутри dk-widget.</td></tr><tr><td><code>dk-widget__heading + __meta</code></td><td>Название и дополнительный контекст.</td><td>Когда одной строки названия недостаточно.</td></tr><tr><td><code>dk-widget__actions</code></td><td>Группа локальных контролов.</td><td>Ссылка на детали или кнопки с реальной реализацией.</td></tr></tbody></table></div>
+    <p>Заголовок наследует поля виджета. В Graphite он набран обычным регистром, Medium 18/24; подпись показателя использует отдельный токен --type-widget-title. Высота зависит от содержания. Действия выровнены по верхнему краю и переносятся при нехватке места.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-widget__head</code></td><td>Общий ряд.</td><td>Внутри dk-widget.</td></tr><tr><td><code>dk-widget-icon dk-widget-icon--head</code></td><td>Значок-плашка перед названием в dk-widget__heading.</td><td>Когда значок помогает найти виджет на экране; не вместо названия.</td></tr><tr><td><code>dk-widget__heading + __meta</code></td><td>Название и дополнительный контекст.</td><td>Когда одной строки названия недостаточно.</td></tr><tr><td><code>dk-widget__actions</code></td><td>Группа локальных контролов.</td><td>Ссылка на детали или кнопки с реальной реализацией.</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>
@@ -94,7 +94,7 @@
   </section>
   <section class="sc-sec" id="kontent">
     <h2>Текст и подписи</h2>
-    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Сначала назвать показатель: «Средний риск по округам».</li><li>Экспорт и полный экран сохраняют порядок в разных виджетах.</li><li>Во время загрузки или ошибки сохранять заголовок и выбранный срез.</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Кнопки вплотную к длинному заголовку.</li><li>Обязательная иконка перед каждым названием без смысла.</li><li>Скрытый заголовок ради места для действий.</li></ul></div></div>
+    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Сначала назвать показатель: «Средний риск по округам».</li><li>Экспорт и полный экран сохраняют порядок в разных виджетах.</li><li>Во время загрузки или ошибки сохранять заголовок и выбранный срез.</li><li>Подсказка «ⓘ» (dk-widget__hint) — пояснительный факт о данных: что значит показатель, его пороги или источник. Например: «Балл риска — от 0 до 100; высокий уровень начинается с 78».</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Подсказка о том, как устроен экран или как с ним работали: «линия тренда включена вручную», «проверка правила», «первые семь». Повтор названия тоже не пояснение.</li><li>Кнопки вплотную к длинному заголовку.</li><li>Обязательная иконка перед каждым названием без смысла.</li><li>Скрытый заголовок ради места для действий.</li></ul></div></div>
   </section>
   <section class="sc-sec" id="dostupnost">
     <h2>Доступность</h2>

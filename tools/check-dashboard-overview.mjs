@@ -31,17 +31,17 @@ try {
   };
   await send('Page.enable');
   const assert = (value, message) => { if (!value) throw Error(message); };
-  const checkDonutCenter = async (sideLegend, label) => {
+  // 09.12.2026: типы аварий — полоса состава и строки вместо доната.
+  const checkTypesSplit = async (label) => {
     const geometry=await evaluate(`(()=>{
-      const el=document.getElementById('d-types'), chart=echarts.getInstanceByDom(el);
-      const ring=chart.getModel().getSeriesByIndex(0).getData().getItemLayout(0);
-      const host=el.getBoundingClientRect(), text=el.querySelector('.dk-chart__center').getBoundingClientRect();
-      const legend=chart.getOption().legend[0];
-      return {dx:(text.left+text.right)/2-host.left-ring.cx,dy:(text.top+text.bottom)/2-host.top-ring.cy,
-        total:el.querySelector('.dk-chart__center').textContent,side:legend.orient==='vertical'&&legend.right===0,bottom:legend.bottom===0};
+      const bar=document.getElementById('d-types'), segs=[...bar.querySelectorAll('.dk-split__seg')], rows=[...document.querySelectorAll('#d-types-widget .dk-split-list li')];
+      const sum=segs.reduce((n,el)=>n+Number(getComputedStyle(el).getPropertyValue('--share')),0);
+      const width=bar.getBoundingClientRect().width, used=segs.reduce((n,el)=>n+el.getBoundingClientRect().width,0);
+      return {segs:segs.length,rows:rows.length,sum,label:bar.getAttribute('aria-label'),fill:used/width,
+        overflow:rows.some(row=>row.scrollWidth>row.clientWidth+1)};
     })()`);
-    assert(geometry.total==='23'&&Math.abs(geometry.dx)<=1&&Math.abs(geometry.dy)<=1&&
-      (sideLegend?geometry.side:geometry.bottom), `${label}: donut number matches rendered ring center and intended legend: ${JSON.stringify(geometry)}`);
+    assert(geometry.segs===4&&geometry.rows===4&&geometry.sum===23&&geometry.label.includes('23')&&geometry.fill>0.9&&!geometry.overflow,
+      `${label}: accident types read as one composition bar with four labelled rows: ${JSON.stringify(geometry)}`);
   };
   for (const theme of ['dark', 'light']) {
     await send('Emulation.setDeviceMetricsOverride', { width: 1536, height: 1024, deviceScaleFactor: 1, mobile: false });
@@ -63,7 +63,7 @@ try {
         tileCount:tiles.length, visibleTitles:charts.map(el=>el.querySelector('h2').textContent),
         hiddenWork:!visible(document.getElementById('d-table')),
         riskReady:document.getElementById('d-risk-summary').dataset.ready==='true', riskHigh:document.querySelector('#d-risk-summary .dk-hero__n').textContent,
-        hiddenCauses:!visible(document.getElementById('d-donut')),
+        hiddenCauses:!visible(document.getElementById('d-causes')),
         padding:charts.map(el=>getComputedStyle(el).paddingLeft),
         canvas:document.querySelector('#d-line canvas')?.width||0};})()`);
     assert(await evaluate(`(()=>{const tabs=document.getElementById('d-views').getBoundingClientRect(),header=document.querySelector('.dk-top').getBoundingClientRect(),status=document.getElementById('d-alert').getBoundingClientRect();return tabs.top>=header.top-1&&tabs.bottom<=header.bottom+1&&header.bottom<=status.top+1;})()`), `${theme}: accessible view tabs in header precede status and data`);
@@ -78,7 +78,7 @@ try {
       const option=id=>echarts.getInstanceByDom(document.getElementById(id)).getOption();
       const sum=values=>values.reduce((n,v)=>n+(typeof v==='object'?v.value:v),0);
       return [...document.querySelectorAll('#d-risk-keys b')].map(el=>el.textContent).join('|')==='18|20|51|0' &&
-        option('d-bars').yAxis[0].data.length===8 && sum(option('d-types').series[0].data)===23 &&
+        option('d-bars').yAxis[0].data.length===8 && document.querySelectorAll('#d-types .dk-split__seg').length===4 &&
         option('d-hours').series.length===3 && option('d-hours').series.every(s=>s.data.length===30&&s.stack==='total') && document.getElementById('d-hours-widget').textContent.includes('демо') &&
         document.querySelectorAll('#d-events tbody tr').length===4 && document.querySelector('#d-map canvas')?.width>0;
     })()`), `${theme}: shared map counts, eight districts, 23 accidents by type and explicit status demo and four event rows`);
@@ -101,7 +101,7 @@ try {
       const normalize=color=>{ctx.fillStyle=color;return ctx.fillStyle};
       return ['high','medium','low'].every((tone,i)=>normalize(getComputedStyle(document.querySelectorAll('#d-risk-keys .dk-key__dot')[i]).backgroundColor)===normalize(getComputedStyle(host).getPropertyValue('--risk-area-'+tone).trim()));
     })()`), `${theme}: visible risk legend matches the map area palette`);
-    await checkDonutCenter(true, `${theme}/1536`);
+    await checkTypesSplit(`${theme}/1536`);
     assert(await evaluate(`(()=>{
       const source={
         'd-sp1':[12,14,11,16,15,19,17,21,18,22,20,24,21,23],
@@ -141,7 +141,7 @@ try {
 
     assert(result.riskReady && result.riskHigh==='18', `${theme}: shared region counts must load without invented deltas`);
     assert(result.hiddenWork && result.hiddenCauses && result.canvas>0, `${theme}: hidden details and visible chart`);
-    assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))&&s.boxShadow==='none'})`), `${theme}: cards use the current material thin edge without shadows`);
+    assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))})`), `${theme}: cards use the current material thin edge; elevation comes from the shared shadow token (09.12.2026)`);
 
     // Composite glass backgrounds must be measured as rendered pixels; drawing
     // an alpha fill on the preceding text color creates an incorrect contrast.
@@ -173,11 +173,11 @@ try {
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End',windowsVirtualKeyCode:35});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End',windowsVirtualKeyCode:35});
     await evaluate(`new Promise(resolve=>setTimeout(resolve,1000))`);
-    assert(await evaluate(`document.activeElement.id==='d-tab-causes' && !document.getElementById('d-view-causes').hidden && document.getElementById('d-donut').getBoundingClientRect().width>0 && document.querySelector('#d-donut canvas')?.width>0`), `${theme}: End reaches causes and restores chart dimensions`);
+    assert(await evaluate(`document.activeElement.id==='d-tab-causes' && !document.getElementById('d-view-causes').hidden && document.getElementById('d-causes').getBoundingClientRect().width>0 && document.querySelectorAll('#d-causes .dk-split__seg').length===4`), `${theme}: End reaches causes and restores chart dimensions`);
     const causesGeometry = await evaluate(`(()=>{
       const track=document.querySelector('#d-car .dk-car__track'), cards=[...track.children];
       const box=el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};
-      return {panel:box(document.getElementById('d-view-causes')),track:box(track),cards:cards.map(box),donut:box(document.getElementById('d-donut').closest('.dk-widget')),uptime:box(document.getElementById('d-uptime').closest('.dk-widget')),page:document.documentElement.scrollHeight};})()`);
+      return {panel:box(document.getElementById('d-view-causes')),track:box(track),cards:cards.map(box),donut:box(document.getElementById('d-causes').closest('.dk-widget')),uptime:box(document.getElementById('d-uptime').closest('.dk-widget')),page:document.documentElement.scrollHeight};})()`);
     if(process.env.DK_ANALYTICS_SHOTS) {
       const shot=await send('Page.captureScreenshot',{format:'png'});
       await writeFile(`/tmp/dk-analytics-${theme}-1366.png`,Buffer.from(shot.data,'base64'));
@@ -190,7 +190,7 @@ try {
       const contentComplete=cards.every(card=>[...card.querySelectorAll('.dk-car__tags,.dk-car__row,.dk-car__text')].every(el=>el.getBoundingClientRect().bottom<=card.getBoundingClientRect().bottom-parseFloat(getComputedStyle(card).paddingBottom)+1));
       track.scrollTop=track.scrollHeight;const last=cards.at(-1).getBoundingClientRect();
       const reached=last.top>=viewport.top-1&&last.bottom<=viewport.bottom+1;
-      const following=document.getElementById('d-donut').closest('.dk-widget').getBoundingClientRect();
+      const following=document.getElementById('d-causes').closest('.dk-widget').getBoundingClientRect();
       track.scrollTop=0;
       return cards.length===4&&complete&&contentComplete&&reached&&following.top>=track.getBoundingClientRect().bottom&&getComputedStyle(track).scrollbarWidth!=='none'&&track.tabIndex===0&&!!track.getAttribute('aria-label');
     })()`), `${theme}: complete first and last risk cards, all metrics/reasons, scroll does not overlap the donut`);
@@ -218,7 +218,7 @@ try {
         const separate=rects=>rects.every((r,i)=>rects.slice(i+1).every(other=>r.right<=other.left+1||other.right<=r.left+1||r.bottom<=other.top+1||other.bottom<=r.top+1));
         return controls.every(r=>r.left>=0&&r.right<=innerWidth&&r.top>=header.top-1&&r.bottom<=header.bottom+1)&&separate(controls)&&separate(groups);
       })()`), `${theme}/${width}: header buttons, tabs, demo period and theme group do not overlap`);
-      if(width===320) await checkDonutCenter(false, `${theme}/320`);
+      if(width===320) await checkTypesSplit(`${theme}/320`);
       assert(await evaluate(`getComputedStyle(document.querySelector('.dk-tabbar')).borderTopWidth==='0px'`), `${theme}/${width}: mobile navigation has no decorative frame`);
       assert(await evaluate(`(()=>{
         const cards=[...document.querySelectorAll('#d-view-country .dk-tile')].map(el=>el.getBoundingClientRect());
@@ -287,7 +287,7 @@ try {
           children[2].getBoundingClientRect().top>=children[1].getBoundingClientRect().bottom-1;
       });
       const track=document.querySelector('#d-car .dk-car__track').getBoundingClientRect();
-      const donut=document.getElementById('d-donut').closest('.dk-widget').getBoundingClientRect();
+      const donut=document.getElementById('d-causes').closest('.dk-widget').getBoundingClientRect();
       return complete&&document.documentElement.scrollWidth<=innerWidth&&donut.top>=track.bottom;
     })()`), `${theme}/${width}: enlarged analytics names, metrics and reasons remain complete without overlap or page overflow`);
   }

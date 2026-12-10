@@ -1900,6 +1900,7 @@
     "dk-td-main__text",
     "dk-td-num",
     "dk-td-pick",
+    "dk-td-status",
     "dk-th-act",
     "dk-th-pick",
     "dk-th-sort",
@@ -1942,7 +1943,9 @@
     "dk-progress",
     "dk-avatar",
     "dk-avatars",
-    "dk-inline"
+    "dk-inline",
+    "dk-norm",
+    "dk-td-status"
    ],
    "css": [
     "css/components.css"
@@ -2015,6 +2018,7 @@
     "dk-badge--high",
     "dk-badge--pill",
     "dk-inline",
+    "dk-norm",
     "dk-progress",
     "dk-progress--indeterminate",
     "dk-progress__fill",
@@ -2023,7 +2027,9 @@
     "dk-status",
     "dk-status--calm",
     "dk-status--crit",
-    "dk-status--high"
+    "dk-status--high",
+    "dk-status--pill",
+    "dk-td-status"
    ],
    "include": []
   },
@@ -2169,6 +2175,7 @@
     "dk-tile--compact",
     "dk-tile--overview",
     "dk-tile--prominent",
+    "dk-tile__compare",
     "dk-tile__head",
     "dk-tile__icon",
     "dk-tile__label",
@@ -2177,6 +2184,7 @@
     "dk-tile__unit",
     "dk-trend",
     "dk-widget",
+    "dk-widget--accent",
     "dk-widget--overview",
     "dk-widget--s",
     "dk-widget--stable-view",
@@ -2226,6 +2234,8 @@
    "owns": [
     "dk-hero",
     "dk-split",
+    "dk-split-list",
+    "dk-split-block",
     "dk-keys",
     "dk-key"
    ],
@@ -2260,7 +2270,7 @@
      "what": "Мера «из скольких»; не пропускать, если она есть."
     }
    ],
-   "example": "<section class=\"dk-hero\">\n  <div class=\"dk-hero__label\">Регионов с высоким риском</div>\n  <div class=\"dk-hero__row\">\n    <div class=\"dk-hero__value\"><span class=\"dk-hero__n\">25</span><span class=\"dk-hero__of\">из 89</span></div>\n    <span class=\"dk-trend\" style=\"--accent:var(--crit-ink)\">\n      <svg class=\"dk-i dk-i--sm\"><use href=\"#ti-arrow-up-right\"/></svg>негатив растёт в 7</span>\n  </div>\n  <div class=\"dk-split\" role=\"img\" aria-label=\"Высокий 25, средний 35, низкий 29\">\n    <span class=\"dk-split__seg\" style=\"--share:25;--swatch:var(--crit)\"></span>\n    <span class=\"dk-split__seg\" style=\"--share:35;--swatch:var(--high)\"></span>\n    <span class=\"dk-split__seg\" style=\"--share:29;--swatch:var(--calm)\"></span>\n  </div>\n  <div class=\"dk-keys\">\n    <span class=\"dk-key\" style=\"--swatch:var(--crit)\"><i class=\"dk-key__dot\"></i>Высокий <b>25</b><span class=\"dk-key__d\">+1</span></span>\n  </div>\n</section>",
+   "example": "<section class=\"dk-hero\">\n  <div class=\"dk-hero__label\">Регионов с высоким риском</div>\n  <div class=\"dk-hero__row\">\n    <div class=\"dk-hero__value\"><span class=\"dk-hero__n\">25</span><span class=\"dk-hero__of\">из 89</span></div>\n    <span class=\"dk-trend\" style=\"--accent:var(--crit-ink)\">\n      <svg class=\"dk-i dk-i--sm\"><use href=\"#ti-arrow-up-right\"/></svg>негатив растёт в 7</span>\n  </div>\n  <div class=\"dk-split\" role=\"img\" aria-label=\"Высокий 25, средний 35, низкий 29\">\n    <span class=\"dk-split__seg\" style=\"--share:25;--swatch:var(--crit)\"></span>\n    <span class=\"dk-split__seg\" style=\"--share:35;--swatch:var(--high)\"></span>\n    <span class=\"dk-split__seg\" style=\"--share:29;--swatch:var(--risk-area-low)\"></span>\n  </div>\n  <div class=\"dk-keys\">\n    <span class=\"dk-key\" style=\"--swatch:var(--crit)\"><i class=\"dk-key__dot\"></i>Высокий <b>25</b><span class=\"dk-key__d\">+1</span></span>\n  </div>\n</section>",
    "rules": [
     "Подпись называет показатель; период добавляется только при отличии от общего интервала или отсутствии общего периода.",
     "Число с мерой: «25 из 89», а не голое «25».",
@@ -2283,6 +2293,7 @@
    ],
    "classes": [
     "dk-hero",
+    "dk-hero--accent",
     "dk-hero__label",
     "dk-hero__n",
     "dk-hero__of",
@@ -2293,6 +2304,10 @@
     "dk-key__dot",
     "dk-keys",
     "dk-split",
+    "dk-split-block",
+    "dk-split-list",
+    "dk-split-list__name",
+    "dk-split-list__share",
     "dk-split__seg"
    ],
    "include": []
@@ -2494,6 +2509,7 @@
     "dk-chip__l",
     "dk-chip__n",
     "dk-rank",
+    "dk-rank--scroll",
     "dk-rank__head",
     "dk-rank__i",
     "dk-rank__meter",
@@ -3704,7 +3720,8 @@
     "dk-toast__text",
     "dk-toasts",
     "dk-widget-icon",
-    "dk-widget-icon--crit"
+    "dk-widget-icon--crit",
+    "dk-widget-icon--head"
    ],
    "include": [
     "js/dk-util.js",
@@ -3913,9 +3930,11 @@
     "dk-error__text",
     "dk-error__title",
     "dk-skel",
+    "dk-skel--bars",
     "dk-skel--circle",
     "dk-skel--fill",
     "dk-skel--text",
+    "dk-skel--tiles",
     "dk-skel--title"
    ],
    "include": []
@@ -5648,6 +5667,8 @@
    "classes": [
     "dk-head",
     "dk-head__actions",
+    "dk-head__mark",
+    "dk-head__meta",
     "dk-head__subtitle",
     "dk-head__title",
     "dk-head__titles"
@@ -5707,9 +5728,11 @@
    "rules": [
     "Сначала назвать показатель: «Средний риск по округам».",
     "Экспорт и полный экран сохраняют порядок в разных виджетах.",
-    "Во время загрузки или ошибки сохранять заголовок и выбранный срез."
+    "Во время загрузки или ошибки сохранять заголовок и выбранный срез.",
+    "Подсказка «ⓘ» (dk-widget__hint) — пояснительный факт о данных: что значит показатель, его пороги или источник. Например: «Балл риска — от 0 до 100; высокий уровень начинается с 78»."
    ],
    "avoid": [
+    "Подсказка о том, как устроен экран или как с ним работали: «линия тренда включена вручную», «проверка правила», «первые семь». Повтор названия тоже не пояснение.",
     "Кнопки вплотную к длинному заголовку.",
     "Обязательная иконка перед каждым названием без смысла.",
     "Скрытый заголовок ради места для действий."
@@ -5812,6 +5835,7 @@
    ],
    "classes": [
     "dk-widget",
+    "dk-widget--accent",
     "dk-widget--overview",
     "dk-widget--s",
     "dk-widget--stable-view",
@@ -6172,6 +6196,8 @@
     "dk-grid--stretch",
     "dk-head",
     "dk-head__actions",
+    "dk-head__mark",
+    "dk-head__meta",
     "dk-head__subtitle",
     "dk-head__title",
     "dk-head__titles",
@@ -6192,6 +6218,7 @@
     "dk-stack",
     "dk-well",
     "dk-widget",
+    "dk-widget--accent",
     "dk-widget--overview",
     "dk-widget--s",
     "dk-widget--stable-view",
@@ -6670,7 +6697,7 @@
  "hooks": {},
  "counts": {
   "parts": 67,
-  "classes": 522,
+  "classes": 538,
   "functions": 50,
   "chart_types": 12
  }

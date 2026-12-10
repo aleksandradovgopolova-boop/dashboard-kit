@@ -189,6 +189,15 @@
   /* Кегль растёт с увеличением: 8 при первой ступени, 10 — при полуторной,
      12 — при двойной, 16 — при тройной. Шаги чётные, как вся шкала. */
   .dk-map__tile { font-size: calc(4px + 4px * var(--zoom, 1)); }
-  .dk-map__tiles[data-zoom="1"] .dk-map__abbr { display: none; }
+  /* Прятать сокращение можно, только если в плитке есть число
+     (tileValues:true). Иначе плитка осталась бы пустой. */
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:has(.dk-map__val) .dk-map__abbr { display: none; }
 }
 
+
+/* 09.12.2026: в мини-карте (уже 400 px) клетка меньше 20 px — сокращение
+   в ней не читается и превращается в шум. Остаётся цвет; название и значение
+   — во всплывашке и в имени плитки. */
+@container dk-map (max-width: 400px) {
+  .dk-map__tiles[data-zoom="1"] .dk-map__tile:not(:has(.dk-map__val)) .dk-map__abbr { display: none; }
+}
