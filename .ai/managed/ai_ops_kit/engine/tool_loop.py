@@ -398,7 +398,9 @@ def run_loop(proposer, root, policy, budget=None, max_steps=20, base_context="",
 
 
 
-        _what = action.get("path") or action.get("command") or ""
+
+
+        _what = ev.get("target") or ""
         transcript.append({"step": step, "op": ev.get("op"), "allowed": ev["allowed"],
                            "ok": ev.get("ok"), "reason": ev["reason"],
                            "what": str(_what)[:200] or None})

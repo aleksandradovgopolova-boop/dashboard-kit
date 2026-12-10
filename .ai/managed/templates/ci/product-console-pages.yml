@@ -11,6 +11,7 @@ permissions: {}
 
 jobs:
   build:
+    name: ai-ops-console-build
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.AI_OPS_CONSOLE_PAGES == 'dedicated'
     runs-on: ${{ vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
     timeout-minutes: 10
@@ -32,6 +33,8 @@ jobs:
       - run: python3 -c "import yaml"
         if: ${{ vars.CI_RUNNER_LINUX }}
       - run: python3 -I .ai/managed/dashboard/build_data.py --pages-output "$RUNNER_TEMP/console-site"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: digest
         run: echo "sha256=$(sha256sum "$RUNNER_TEMP/console-site/index.html" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -39,6 +42,7 @@ jobs:
           path: ${{ runner.temp }}/console-site
 
   deploy:
+    name: ai-ops-console-publish
     concurrency:
       group: github-pages
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}

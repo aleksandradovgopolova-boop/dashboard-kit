@@ -3,16 +3,16 @@
   "package": "ai-first-system",
   "source": "https://github.com/aleksandradovgopolova-boop/ai-ops-kit.git",
   "source_identity": {
-    "sha": "c45d67e65655",
+    "sha": "17584041fcbf",
     "branch": "HEAD",
-    "tag": "v4.18.1",
+    "tag": "v4.19.0",
     "is_release": true,
     "origin": "https://github.com/aleksandradovgopolova-boop/ai-ops-kit.git"
   },
-  "installed_version": "4.18.1",
+  "installed_version": "4.19.0",
   "installed_at": null,
   "managed_root": ".ai/managed",
   "presets": [],
   "checksums_file": ".checksums.json",
-  "note": "Updated 4.11.4 -> 4.18.1 by ai-ops CLI."
+  "note": "Updated 4.18.1 -> 4.19.0 by ai-ops CLI."
 }
