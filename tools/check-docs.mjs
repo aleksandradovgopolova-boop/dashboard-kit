@@ -1,5 +1,5 @@
 // Регрессия документации: маршруты, меню и нативная прокрутка таблиц.
-import {launch, findChrome} from './browser-harness.mjs';
+import {launch, findChrome, navigateLoaded} from './browser-harness.mjs';
 import {createServer} from 'node:http';
 import {readFile, readdir, mkdir, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -40,11 +40,11 @@ try {
   const visit = async (file, width, theme = 'light') => {
     currentView=file+' '+width+' '+theme;
     // Dispose the previous chart-heavy page before changing emulated dimensions.
-    await send('Page.navigate',{url:'about:blank'});
+    await navigateLoaded(browser, sessionId, 'about:blank');
     await send('Emulation.setDeviceMetricsOverride', {width,height:900,deviceScaleFactor:1,mobile:false});
     const url = new URL(file, `http://127.0.0.1:${server.address().port}/`);
     url.searchParams.set('theme', theme);
-    await send('Page.navigate', {url:url.href});
+    await navigateLoaded(browser, sessionId, url.href);
     for (let i = 0; i < 100; i++) {
       if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-topnav')`)) break;
       if (i === 99) throw Error('Documentation did not load: ' + file);
@@ -53,6 +53,7 @@ try {
     await evaluate('document.fonts.ready'); await settle();
   };
   await send('Page.enable');
+  await send('Page.setLifecycleEventsEnabled', {enabled:true});
   const failures = [];
   const evidence = resolve(process.env.DK_EVIDENCE_DIR || resolve(tmpdir(), 'dashboard-kit-evidence'));
   await mkdir(evidence, {recursive:true});
@@ -88,6 +89,7 @@ try {
 
   await visit('index.html',1280);
   assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-overview-steps > li').length===3&&!!document.querySelector('.sc-hero--overview a[href="#start"]')`), 'Overview must expose the accepted task/data/dashboard flow');
+  assert(await evaluate(`(()=>{const b=document.querySelector('.sc-search-trigger'),t=b.querySelector('.sc-search-trigger__text'),c=document.querySelector('.sc-bar__tools .sc-ctl');return b.getBoundingClientRect().width>=200&&t.getBoundingClientRect().right<=b.getBoundingClientRect().right&&b.getBoundingClientRect().right<=c.getBoundingClientRect().left;})()`),'Search trigger keeps its label inside and does not run under the theme switch');
   assert(await evaluate(`!document.querySelector('.sc-topnav button,.sc-mega,.sc-nav__emoji')&&[...document.querySelectorAll('.sc-topnav a')].every(a=>a.getAttribute('href'))`),'Header sections are plain links, without hover panels or emoji');
   await visit('showcase.html#principy-teksta',1280);
   assert(await evaluate(`(()=>{const nav=document.querySelector('.sc-nav');return document.querySelector('.sc-topnav__link[aria-current]').textContent==='Основы'&&nav.querySelectorAll('.sc-nav__subhead').length===3&&!!nav.querySelector('a[aria-current="page"][href="showcase.html#principy-teksta"]')&&!!nav.querySelector('a[href="showcase.html#dostupnost"]');})()`),'Foundations sidebar combines visual language, text and interface quality');

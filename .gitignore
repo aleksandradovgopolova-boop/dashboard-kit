@@ -58,3 +58,6 @@ __pycache__/
 
 # Локальные журналы установки и проектных сессий.
 .ai/runtime/sessions/
+
+# Native AI Ops migration backup stays on this computer.
+.product-console-*.bak

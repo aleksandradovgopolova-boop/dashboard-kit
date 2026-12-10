@@ -18,6 +18,37 @@ export function findChrome() {
   return c.find(p => p && existsSync(p)) || null;
 }
 
+// Full-document navigation only. Page/lifecycle events must be enabled first.
+// Match the returned loader, including when its load event precedes the reply.
+export async function navigateLoaded(browser, sessionId, url, timeout = 30000) {
+  const loads = new Set();
+  let expected, resolveLoad, timer;
+  const started = Date.now();
+  const listener = message => {
+    if (message.sessionId !== sessionId || message.method !== 'Page.lifecycleEvent' || message.params.name !== 'load') return;
+    const key = message.params.frameId + ':' + message.params.loaderId;
+    loads.add(key);
+    if (key === expected) resolveLoad?.();
+  };
+  browser.on(listener);
+  try {
+    const result = await browser.send('Page.navigate', {url}, sessionId);
+    if (result.errorText) throw Error('Navigation failed: ' + result.errorText + '; ' + url);
+    if (!result.frameId || !result.loaderId) throw Error('Full navigation has no loader: ' + url);
+    expected = result.frameId + ':' + result.loaderId;
+    if (!loads.has(expected)) {
+      await new Promise((resolve, reject) => {
+        resolveLoad = resolve;
+        timer = setTimeout(() => reject(Error('Document load timed out: ' + url)), Math.max(1, timeout - (Date.now() - started)));
+      });
+    }
+    return result;
+  } finally {
+    clearTimeout(timer);
+    browser.off(listener);
+  }
+}
+
 export async function launch(chrome) {
   const profile = await mkdtemp(join(tmpdir(), 'dk-mobile-'));
   const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,

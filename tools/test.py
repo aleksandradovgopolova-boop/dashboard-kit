@@ -38,6 +38,7 @@ def main():
     for file in sorted((ROOT / 'js').glob('*.js')):
         run([node, '--check', str(file)])
     run([node, 'tools/check-dashboard-data.mjs'])
+    run([node, 'tools/check-navigation.mjs'])
     run([node, 'tools/check-family-mortgage-data.mjs'])
     run([node, 'tools/check-numeric-data.mjs'])
     run([node, 'tools/check-named-metrics.mjs'])

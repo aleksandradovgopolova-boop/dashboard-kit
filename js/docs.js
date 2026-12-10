@@ -118,7 +118,7 @@
     topnav.appendChild(a); return a;
   });
   var searchButton = document.createElement('button');
-  searchButton.type = 'button'; searchButton.className = 'dk-iconbtn sc-search-trigger';
+  searchButton.type = 'button'; searchButton.className = 'sc-search-trigger';
   searchButton.setAttribute('aria-label', 'Поиск по киту'); searchButton.title = 'Поиск · ⌘K / Ctrl+K';
   searchButton.appendChild(dkIcon.el('search'));
   var searchText = document.createElement('span'); searchText.className = 'sc-search-trigger__text'; searchText.textContent = 'Поиск по киту'; searchButton.appendChild(searchText);

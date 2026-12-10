@@ -1,116 +1,54 @@
 #!/usr/bin/env python3
-"""Regression checks for truthful snapshots and the loopback read-only API."""
-import importlib.util
-import json
+"""The child must remain the installed AI Ops application, with honest sources."""
+import hashlib
 from pathlib import Path
 import tempfile
-import threading
 import unittest
-from unittest.mock import patch
-from urllib.error import HTTPError
-from urllib.request import urlopen
-
-spec = importlib.util.spec_from_file_location('product_console', Path(__file__).with_name('product-console.py'))
-console = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(console)
+import aiops_console as console
 
 
-class ConsoleChecks(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
-        for directory in ['product-console', 'planning', 'css', '.ai-ops', '.ai/project/product-console', '.git']:
-            (self.root / directory).mkdir(parents=True)
-        (self.root / '.ai-ops.yaml').write_text(json.dumps({'parent': {'installed_version': '4.11.4', 'update_channel': 'stable'}}))
-        (self.root / 'planning/plan.yaml').write_text(json.dumps({'goals': [], 'work': [{'id': 'existing', 'title': 'Existing plan', 'status': 'todo'}]}))
-        (self.root / 'product-console/upstream.json').write_text('{"version":"4.15.0","channel":"qualification"}')
-        (self.root / '.git/config').write_text('private')
-        (self.root / '.ai-ops/PRODUCT_PASSPORT.md').write_text('Product passport')
-        (self.root / 'product-console.html').write_text('<html lang="ru"><h1>Console</h1></html>')
+class NativeConsoleChecks(unittest.TestCase):
+    def test_current_child_uses_real_project_sources(self):
+        data = console.verify_console(console.ROOT / 'product-console.html')
+        self.assertEqual(data['product_name'], 'dashboard-kit')
+        self.assertTrue(data['standalone'])
+        self.assertTrue(data['product_tagline']['tagline'].startswith('Библиотека для быстрой сборки'))
+        self.assertIsNone(data['metrics']['observations'], 'No invented parent measurements')
+        self.assertTrue(data['passport_sections'], 'Project passport is read by the native producer')
+        self.assertIsNone(data['version'], 'No VERSION source: do not substitute the AI Ops version')
 
-    def tearDown(self):
-        self.temp.cleanup()
+    def test_forged_checksum_does_not_authorize_a_custom_renderer(self):
+        raw = (console.ROOT / 'product-console.html').read_bytes()
+        body = raw.rpartition(console.MARKER)[0].replace(b'<style>', b'<script>alert(1)</script><style>', 1)
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'product-console.html'
+            page.write_bytes(body + console.MARKER + hashlib.sha256(body).hexdigest().encode() + b' -->\n')
+            self.assertFalse(console.is_native_console(page))
+            with self.assertRaisesRegex(ValueError, 'differs'):
+                console.verify_console(page)
 
-    def test_unknown_sources_are_not_zero_or_success(self):
-        data = console.collect(self.root)
-        self.assertIsNone(data['github'])
-        self.assertIsNone(data['local'])
-        self.assertTrue(all(metric['value'] is None for metric in data['metrics']))
-        self.assertEqual(data['checks'], [])
-        self.assertEqual(data['aiops']['installed'], '4.11.4')
-        self.assertEqual(data['aiops']['available']['channel'], 'qualification')
-        self.assertEqual(data['plan']['work'][0]['id'], 'existing')
+    def test_damaged_checksum_is_not_exempted_from_kit_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'product-console.html'
+            page.write_bytes((console.ROOT / 'product-console.html').read_bytes() + b'changed')
+            self.assertFalse(console.is_native_console(page))
 
-    def test_modified_sources_invalidate_a_previous_pass(self):
-        proof = {'checks': [{'suite': 'quick', 'status': 'pass', 'signature': console.signature(self.root)}]}
-        console.write_json(self.root / '.ai/project/product-console/checks.json', proof)
-        self.assertTrue(console.collect(self.root)['checks'][0]['current'])
-        (self.root / 'css/test.css').write_text('body { color: red; }')
-        self.assertFalse(console.collect(self.root)['checks'][0]['current'])
-        self.assertEqual(console.collect(self.root)['checks'][0]['status'], 'pass')
-
-    def test_partial_update_report_is_not_installed_version(self):
-        data = console.collect(self.root)
-        self.assertNotEqual(data['aiops']['installed'], data['aiops']['available']['version'])
-        self.assertEqual(data['aiops']['policyChannel'], 'stable')
-
-    def test_malformed_plan_is_explicitly_unavailable(self):
-        (self.root / 'planning/plan.yaml').write_text('work: [invalid:')
-        data = console.collect(self.root)
-        self.assertIsNone(data['plan'])
-        self.assertTrue(any('plan.yaml' in error for error in data['errors']))
-
-    def test_yaml_without_aiops_dependency_is_unknown(self):
-        (self.root / '.ai-ops.yaml').write_text('parent:\n  installed_version: 4.15.0\n')
-        with patch.dict('sys.modules', {'yaml': None}):
-            data = console.collect(self.root)
-        self.assertIsNone(data['aiops']['installed'])
-        self.assertTrue(any('.ai-ops.yaml' in error for error in data['errors']))
-
-    def test_public_export_is_dated_and_requires_exact_sources(self):
+    def test_font_compatibility_is_exact_and_future_fixed_template_is_unchanged(self):
+        raw = b'prefix\n' + b''.join(console.FONT_TAGS) + b'suffix\n'
+        self.assertEqual(console.without_optional_fonts(raw), b'prefix\nsuffix\n')
+        self.assertEqual(console.without_optional_fonts(b'fixed template'), b'fixed template')
         with self.assertRaises(ValueError):
-            console.snapshot(self.root, public=True, source_revision='main')
-        data = console.snapshot(self.root, public=True, source_revision='a' * 40)
-        self.assertTrue(data['public'])
-        self.assertEqual(data['sourceRevision'], 'a' * 40)
-        self.assertEqual(data['mode'], 'snapshot')
-        self.assertIn('generatedAt', data)
+            console.without_optional_fonts(console.FONT_TAGS[0])
 
-    def test_changed_remote_inputs_invalidate_console_evidence(self):
-        proof = {'checks': [{'suite': 'quick', 'status': 'fail', 'signature': console.signature(self.root)}]}
-        console.write_json(self.root / '.ai/project/product-console/checks.json', proof)
-        (self.root / 'product-console/github.json').write_text('{"issues":[]}')
-        data = console.collect(self.root)
-        self.assertFalse(data['checks'][0]['current'])
-        self.assertEqual(data['checks'][0]['status'], 'fail')
-
-    def test_read_only_api_and_protected_paths(self):
-        class QuietHandler(console.Handler):
-            def log_message(self, *_):
-                pass
-        with patch.object(console, 'ROOT', self.root), patch.object(console, 'EVIDENCE', self.root / '.ai/project/product-console'):
-            server = console.ThreadingHTTPServer(('127.0.0.1', 0), QuietHandler)
-            thread = threading.Thread(target=server.serve_forever, daemon=True)
-            thread.start()
-            base = f'http://127.0.0.1:{server.server_port}'
-            try:
-                with urlopen(base + '/product-console.html', timeout=5) as response:
-                    self.assertIn(b'<html data-pc-live ', response.read())
-                self.assertNotIn('data-pc-live', (self.root / 'product-console.html').read_text())
-                with urlopen(base + '/api/product-console', timeout=5) as response:
-                    data = json.load(response)
-                    self.assertEqual(data['mode'], 'local')
-                    self.assertEqual(data['schemaVersion'], 1)
-                with urlopen(base + '/.ai-ops/PRODUCT_PASSPORT.md', timeout=5) as response:
-                    self.assertEqual(response.read(), b'Product passport')
-                for path in ['/.git/config', '/.ai-ops.yaml', '/.ai/project/product-console/../../../.git/config', '/%2egit/config']:
-                    with self.assertRaises(HTTPError) as error:
-                        urlopen(base + path, timeout=5)
-                    self.assertEqual(error.exception.code, 403)
-            finally:
-                server.shutdown()
-                server.server_close()
-                thread.join(timeout=3)
+    def test_public_artifact_is_exact_native_template_except_optional_fonts(self):
+        raw = (console.ROOT / 'product-console.html').read_bytes().rpartition(console.MARKER)[0]
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'index.html'
+            page.write_bytes(console.without_optional_fonts(raw))
+            console.verify_console(page, public=True)
+            page.write_bytes(page.read_bytes().replace(b'<style>', b'<meta name="custom"><style>', 1))
+            with self.assertRaises(ValueError):
+                console.verify_console(page, public=True)
 
 
 if __name__ == '__main__':

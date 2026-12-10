@@ -1,88 +1,60 @@
-// Real local API, responsive UI, stale results, XSS, refresh recovery and static fallback.
+// Test the real native public artifact: no API/assets, responsive layout and dialogs.
 import assert from 'node:assert/strict';
-import {spawn,execFileSync} from 'node:child_process';
-import {mkdir,mkdtemp,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createServer} from 'node:http';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {findChrome,launch} from './browser-harness.mjs';
+import {findChrome,launch,navigateLoaded} from './browser-harness.mjs';
 
 const root=new URL('../',import.meta.url).pathname;
-const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-product-console-'));
+const artifact=await mkdtemp(join(tmpdir(),'dashboard-native-console-'));
+const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-console-evidence-'));
 await mkdir(out,{recursive:true});
-const expected=JSON.parse(execFileSync('python3',['tools/product-console.py','json'],{cwd:root,encoding:'utf8'}));
-const server=spawn('python3',['tools/product-console.py','serve','--port','0','--preserve-snapshot'],{cwd:root,stdio:['ignore','pipe','pipe']});
-let browser,serverLog='';server.stderr.on('data',d=>{serverLog=(serverLog+d).slice(-6000)});
+let browser,server;
 try{
- const base=await new Promise((ok,no)=>{let log='';const timer=setTimeout(()=>no(Error('Console server timed out')),20000);server.stdout.on('data',chunk=>{log+=chunk;const m=log.match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);ok(m[0]);}});server.on('exit',code=>{clearTimeout(timer);no(Error('Console server exited '+code));});});
+ execFileSync('python3',['tools/product-console.py','export',join(artifact,'public')],{cwd:root,stdio:'pipe'});
+ const html=await readFile(join(artifact,'public/index.html'),'utf8');
+ const data=JSON.parse(html.match(/const SNAPSHOT = (.*?);\s*\/\* SNAPSHOT:END/s)[1]);
+ const requests=[];
+ server=createServer((req,res)=>{requests.push(req.url);if(req.url.startsWith('/product-console.html')){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+ const base=`http://127.0.0.1:${server.address().port}`;
  browser=await launch(findChrome());
  const {targetId}=await browser.send('Target.createTarget',{url:'about:blank'});
  const {sessionId}=await browser.send('Target.attachToTarget',{targetId,flatten:true});
  const send=(method,params={})=>browser.send(method,params,sessionId);
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
- let loadCount=0;
- const errors=[];browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Page.loadEventFired')loadCount++;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);});
- await send('Page.enable');await send('Runtime.enable');await send('Network.enable');const resources=[];browser.on(m=>{if(m.sessionId===sessionId&&m.method==='Network.responseReceived'&&m.params.type==='Script')resources.push({url:m.params.response.url,status:m.params.response.status,mime:m.params.response.mimeType});});
- await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
- const settle=()=>ev('document.fonts.ready.then(()=>new Promise(r=>setTimeout(r,250)))');
- var visitNumber=0;
- async function visit(theme){
-  const url=base+'/product-console.html?theme='+theme+'&view='+(++visitNumber);
-  const beforeLoad=loadCount;
-  await send('Page.navigate',{url});
-  for(let i=0;i<150;i++){
-   if(loadCount>beforeLoad&&await ev('location.href==='+JSON.stringify(url)+"&&document.readyState==='complete'&&document.querySelector('#console-summary .pc-value')&&document.querySelector('#snapshot-time').textContent.startsWith('Локальный статус')")){await settle();return;}
-   await new Promise(r=>setTimeout(r,60));
-  }
-  throw Error('UI did not load: '+JSON.stringify(await ev("({url:location.href,state:document.readyState,time:document.querySelector('#snapshot-time')?.textContent,feedback:document.querySelector('#console-feedback')?.textContent})"))+'; errors='+errors.join(',')+'; scripts='+JSON.stringify(resources)+'; server='+serverLog);
- }
- async function click(selector){await ev('document.querySelector('+JSON.stringify(selector)+').click()');await settle();}
- for(const theme of ['dark','light'])for(const width of [320,390,768,1280]){
+ const errors=[],external=[];
+ browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&!m.params.request.url.startsWith(base))external.push(m.params.request.url);});
+ await send('Page.enable');await send('Page.setLifecycleEventsEnabled',{enabled:true});await send('Runtime.enable');await send('Network.enable');
+ const settle=()=>ev('new Promise(r=>setTimeout(r,220))');
+ let view=0;
+ for(const width of [320,390,768,1280,1536]){
   await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<768});
   await send('Emulation.setTouchEmulationEnabled',{enabled:width<768,maxTouchPoints:5});
-  await visit(theme);
-  assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Page overflow '+theme+width);
-  assert.equal(await ev('document.documentElement.dataset.theme'),theme);
-  assert.equal(await ev("document.querySelectorAll('[data-metric]').length"),3);
-  assert(await ev("[...document.querySelectorAll('[data-metric]')].every(n=>n.textContent==='Не измерено')"),'Missing measurements remain unknown');
-  assert(await ev('document.querySelector("#console-summary").textContent.includes('+JSON.stringify(expected.aiops.installed || 'Неизвестно')+')'),'Installed version is read from the local config, or explicitly unknown without the AI Ops YAML reader');
-  await click('[data-filter="plan"]');
-  assert(await ev("[...document.querySelectorAll('#console-work a')].every(a=>a.getAttribute('href')==='planning/plan.yaml')"),'Plan is not copied into a second task list');
-  await click('[data-filter="deferred"]');
-  assert.equal(await ev("document.querySelectorAll('#console-work .pc-work-row').length"),expected.github.issues.filter(x=>x.deferred).length,'Only deferred tasks, not the entire epic');
-  await click('[data-filter="all"]');
-  const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`console-${theme}-${width}.png`),Buffer.from(shot.data,'base64'));
-  if(width===390||width===1280){
-   const height=await ev('document.documentElement.scrollHeight');
-   const full=await send('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width,height:Math.min(height,9000),scale:1},captureBeyondViewport:true});
-   await writeFile(resolve(out,`console-full-${theme}-${width}.png`),Buffer.from(full.data,'base64'));
-  }
+  await navigateLoaded(browser,sessionId,`${base}/product-console.html?view=${++view}`);await settle();
+  assert.equal(await ev('document.querySelector("#product-name").textContent'),data.product_name);
+  assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Page overflow '+width);
+  assert(await ev('getComputedStyle(document.querySelector("#focus-block")).display==="none"'),'Stale completed goal is not presented as current focus');
+  assert.equal(await ev('document.querySelector("#version").textContent'),data.version||'—','Do not display parent AI Ops version as product version');
+  assert(await ev('document.querySelector("#src-text").textContent.length>0'),'Dated snapshot status');
+  await ev('document.querySelector("[data-modal=metrics]").focus()');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',text:'\r',windowsVirtualKeyCode:13});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await settle();
+  assert(await ev('!document.querySelector("#backdrop").hidden&&document.activeElement.id==="modal-x"'),'Keyboard opens details '+width+' '+JSON.stringify(await ev('({active:document.activeElement.outerHTML,hidden:document.querySelector("#backdrop").hidden,button:document.querySelector("[data-modal=metrics]").outerHTML})')));
+  assert(await ev('document.querySelector("[role=dialog]").getAttribute("aria-labelledby")==="modal-title"&&document.querySelector("#modal-title").textContent.length>0'),'Named dialog');
+  assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Dialog overflow '+width);
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
+  assert(await ev('document.querySelector("#backdrop").contains(document.activeElement)'),'Focus stays in dialog');
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await settle();
+  assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches("[data-modal=metrics]")'),'Escape returns focus');
+  const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`native-console-${width}.png`),Buffer.from(shot.data,'base64'));
  }
- await send('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
- await send('Emulation.setTouchEmulationEnabled',{enabled:false,maxTouchPoints:5});
- await visit('dark');
- await ev("document.querySelector('[data-filter=plan]').focus()");
- assert(await ev("document.activeElement.matches(':focus-visible')&&getComputedStyle(document.activeElement).backgroundColor!==getComputedStyle(document.activeElement).color"),'Visible keyboard focus');
- await click('[data-theme-set="light"]');assert.equal(await ev('document.documentElement.dataset.theme'),'light');
- await ev("window.consoleFetch=window.fetch;window.fetch=()=>Promise.reject(Error('offline'))");
- await click('#console-refresh');
- assert(await ev("document.querySelector('#console-feedback').textContent.includes('недоступен')&&!document.querySelector('#console-refresh').disabled"),'Failed refresh preserves content and permits retry');
- await ev('window.fetch=window.consoleFetch');await click('#console-refresh');
- assert(await ev("document.querySelector('#snapshot-time').textContent.startsWith('Локальный статус')"),'Refresh recovers');
- await ev(`window.fetch=async()=>{const d=await (await window.consoleFetch('api/product-console')).json();d.github.issues=[{number:999,title:'<img src=x onerror="window.consoleXSS=1">',url:'javascript:alert(1)',state:'open'}];return {ok:true,json:async()=>d}}`);
- await click('#console-refresh');
- assert(await ev("!window.consoleXSS&&!document.querySelector('#console-work img')&&!document.querySelector('#console-work a[href^=javascript]')&&document.querySelector('#console-work').textContent.includes('<img')"),'Remote titles and URLs cannot inject HTML or script');
- await ev('window.fetch=window.consoleFetch');await click('#console-refresh');
- await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.fetch=()=>Promise.reject(Error('offline'))"});
- await send('Page.navigate',{url:base+'/product-console.html?theme=dark'});
- await settle();await ev('new Promise(r=>setTimeout(r,250))');
- assert(await ev("document.querySelector('#snapshot-time').textContent.startsWith('Снимок')&&document.querySelectorAll('[data-metric]').length===3&&document.querySelector('#console-refresh').disabled"),'Snapshot remains useful without the local API');
- assert(await ev("document.querySelector('#snapshot-time').textContent.startsWith('Снимок рабочей копии')&&!document.querySelector('a[href^=\".ai/\"]')&&!document.querySelector('a[href^=\".ai-ops/\"]')&&!document.querySelector('a[href^=\"planning/\"]')"),'Public snapshot labels the source and exposes no local-only links');
- await click('[data-filter="plan"]');
- assert(await ev("[...document.querySelectorAll('#console-work a')].every(a=>a.href==='https://github.com/aleksandradovgopolova-boop/dashboard-kit/blob/'+window.DK_PRODUCT_CONSOLE.sourceRevision+'/planning/plan.yaml')"),'Public plan links point to an exact source revision');
- await send('Emulation.setDeviceMetricsOverride',{width:390,height:1000,deviceScaleFactor:1,mobile:true});
- await ev("[...getComputedStyle(document.documentElement)].filter(n=>/^--(?:size-|lh-)/.test(n)).forEach(n=>{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();if(/^[0-9.]+px$/.test(v))document.documentElement.style.setProperty(n,parseFloat(v)*2+'px')})");
- assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'200% text remains in viewport');
- assert.deepEqual(errors,[],'No uncaught JS exceptions');
- console.log('PASS: product console, 8 theme/viewport views, real API, plan/deferred filters, unknown metrics, keyboard/theme, refresh recovery, XSS and snapshot fallback, 200% text');
+ assert.deepEqual(external,[],'Public console requests no fonts, API, scripts or styles from another host');
+ assert(!requests.some(url=>/data\.json|api\/|snapshot\.(js|json)/.test(url)),'Standalone console does not fetch stale data or local API');
+ assert.deepEqual(errors,[],'No uncaught JavaScript exceptions');
+ console.log('PASS: exact native public artifact, 5 viewports, project identity/unknown version, keyboard details/focus trap/Escape, no external assets or API');
  console.log('Evidence: '+out);
-}finally{if(browser)await browser.close();server.kill('SIGTERM');}
+}finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await rm(artifact,{recursive:true,force:true});}

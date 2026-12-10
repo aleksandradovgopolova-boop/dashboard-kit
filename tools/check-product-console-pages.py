@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import textwrap
+from aiops_console import verify_console
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -39,8 +40,11 @@ def main():
             parser.feed((target / 'product-console.html').read_text())
             for resource in parser.paths:
                 assert (target / resource.split('?', 1)[0]).is_file(), f'Missing public resource: {resource}'
-            data = json.loads((target / 'product-console/snapshot.json').read_text())
-            assert data['public'] and re.fullmatch('[a-f0-9]{40}', data['sourceRevision'])
+            data = verify_console(target / 'product-console.html', public=True)
+            assert data['standalone'] and data['generated_at']
+            assert not parser.paths, 'The native public console is self-contained'
+            assert 'fonts.google' not in (target / 'product-console.html').read_text()
+            assert not (target / 'product-console').exists(), 'Retired snapshots must not ship'
             assert not (target / '.ai').exists() and not (target / '.ai-ops').exists()
             assert not (target / '.ai-ops.yaml').exists() and not (target / '.git').exists()
             # Вход в пульт — в подвале документации; подвал строится из карты сайта.
@@ -49,7 +53,7 @@ def main():
         finally:
             assert site.is_symlink() and site.resolve() == target, 'Site target changed during the check'
             site.unlink()
-    print('PASS: actual Pages payload includes the console, snapshot and every resource; local config/logs excluded; footer entry present')
+    print('PASS: actual Pages payload includes the fresh native console and every resource; local config/logs excluded; footer entry present')
 
 
 if __name__ == '__main__':

@@ -4,13 +4,15 @@ features:
 - id: product-console
   name: Пульт продукта
   description:
-    what: Читает источники состояния и показывает локальный пульт, снимок и результаты проверок.
+    what: Штатный пульт AI Ops читает источники проекта; общий генератор обновляет снимок для Pages.
     who: Владелец dashboard-kit.
     verify: python3 tools/check-product-console.py и node tools/check-product-console.mjs
   status: active
   owner: dashboard-kit
   surfaces:
-  - {kind: cli, ref: "tools/product-console.py:1|snapshot", confidence: verified, extractor: python-cli-argparse}
-  - {kind: cli, ref: "tools/product-console.py:1|json", confidence: verified, extractor: python-cli-argparse}
-  - {kind: cli, ref: "tools/product-console.py:1|check", confidence: verified, extractor: python-cli-argparse}
-  - {kind: cli, ref: "tools/product-console.py:1|serve", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|snapshot", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|json", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|check", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|serve", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|verify", confidence: verified, extractor: python-cli-argparse}
+  - {kind: cli, ref: "tools/aiops_console.py:1|export", confidence: verified, extractor: python-cli-argparse}

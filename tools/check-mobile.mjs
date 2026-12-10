@@ -73,6 +73,7 @@ const EXEMPT = [
 const TARGET = 44;
 
 import {findChrome,launch} from './browser-harness.mjs';
+import {spawnSync} from 'node:child_process';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.mjs': 'text/javascript', '.json': 'application/json', '.topojson': 'application/json',
@@ -319,7 +320,12 @@ async function main() {
     if (JSON_OUT) { console.log(JSON.stringify({ skipped: msg })); return 0; }
     console.error(msg); return 2;
   }
-  const pages = only.length ? only : (await readdir(ROOT)).filter(f => f.endsWith('.html')).sort();
+  let pages = only.length ? only : (await readdir(ROOT)).filter(f => f.endsWith('.html')).sort();
+  const native = spawnSync('python3', ['tools/product-console.py', 'verify'], {cwd:ROOT, encoding:'utf8'});
+  if (native.status === 0) {
+    if (only.includes('product-console.html')) throw Error('Native AI Ops console: run node tools/check-product-console.mjs');
+    pages = pages.filter(name => name !== 'product-console.html');
+  }
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   const b = await launch(chrome);

@@ -138,12 +138,12 @@ def render(p: dict) -> str:
 <link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
 <link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
 <link rel="stylesheet" href="css/components.css?v=20261209-fix">
-<link rel="stylesheet" href="css/docs.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
 <script src="js/dk-util.js?v=20261209-fix"></script>
 <script src="js/dk-icons.js?v=20261209-fix" defer></script>
 {scripts}<script src="js/docs-index.js?v=20261209-fix" defer></script>
 <script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
-<script src="js/docs.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
