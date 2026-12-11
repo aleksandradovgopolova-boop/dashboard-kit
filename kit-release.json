@@ -84,7 +84,7 @@
     "js/family-mortgage.js": "7aab920870958194da30a6d7e7ec67fd2dbb1aef486bea1117806e8ab263b571",
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
-    "kit-manifest.json": "16f33ccd97a6e1ced8c89e31b49f5c07345373e22b886f6b33a0396e5321dc4e",
+    "kit-manifest.json": "98b7087890d2084c2ca776741b31331f8deb67f50fac0d268a99c70eafcc3d4c",
     "reference-dashboard.html": "5bf7b7b181470fc50713f826349ae562c347c36ae0a03ea5e18f430c35c070bc",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
@@ -105,5 +105,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:9182438a5c47528251dbfc9c7f8dcb1c00951785b74df078b1a332513136ebbe"
+  "contentDigest": "sha256:54c782addb54d07ef01e02f02f7b72cffa0336d6413e94b3afe18eac23f74f23"
 }
