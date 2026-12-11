@@ -38,6 +38,8 @@ ORDER = [
     ("js/dk-pager.js", "defer"),
     ("js/dk-table.js", "defer"),
     ("js/dk-form.js", "defer"),
+    ("js/dk-slider.js", "defer"),
+    ("js/dk-file.js", "defer"),
     ("js/dk-map.js", "defer"),
     ("js/dk-notify.js", "defer"),
     ("js/dk-uptime.js", "defer"),

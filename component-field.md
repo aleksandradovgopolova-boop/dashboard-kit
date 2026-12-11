@@ -103,3 +103,5 @@ api.clear();      // снять ошибки
 - [Фильтр](component-select.html) — выбор из списка для среза, не для формы
 - [Период](component-period.html) — даты
 - [Модальное окно](component-modal.html) — короткая форма в окне
+- [Числовой диапазон](component-slider.html) — порог или вес в форме
+- [Загрузка файла](component-file.html) — выгрузка данных в форме

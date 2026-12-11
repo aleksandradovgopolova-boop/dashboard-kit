@@ -429,6 +429,155 @@ api.clear();      // снять ошибки
     "related": [("component-check.html", "Флажок, радио, тумблер", "выбор внутри формы"),
                 ("component-select.html", "Фильтр", "выбор из списка для среза, не для формы"),
                 ("component-period.html", "Период", "даты"),
-                ("component-modal.html", "Модальное окно", "короткая форма в окне")],
+                ("component-modal.html", "Модальное окно", "короткая форма в окне"),
+                ("component-slider.html", "Числовой диапазон", "порог или вес в форме"),
+                ("component-file.html", "Загрузка файла", "выгрузка данных в форме")],
+},
+{
+    "slug": "slider", "title": "Числовой диапазон", "group": "Управление", "status": "стабильный",
+    "purpose": 'Выбирает число в заданных границах: порог срабатывания, долю или уровень чувствительности.',
+    "files": ["css/components.css", "js/dk-slider.js"], "scripts": ["dk-slider.js"],
+    "live_intro": 'Двигайте ползунок или меняйте значение стрелками — подпись справа обновляется сразу. На телефоне цель не меньше 44 px по высоте.',
+    "live": """<div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff dk-ff--wide">
+        <label class="dk-label" for="x-risk">Порог высокого риска</label>
+        <div class="dk-slider">
+          <input type="range" id="x-risk" min="50" max="95" step="1" value="78" data-unit=" %">
+          <output class="dk-slider__value" id="x-risk-out" for="x-risk" data-unit=" %">78 %</output>
+        </div>
+        <div class="dk-hint">От 50 до 95 %, шаг 1. Учебный порог для демонстрации.</div>
+      </div>
+      <div class="dk-ff">
+        <label class="dk-label" for="x-weight">Вес показателя</label>
+        <div class="dk-slider">
+          <input type="range" id="x-weight" min="0" max="100" step="5" value="40" data-unit=" %">
+          <output class="dk-slider__value" id="x-weight-out" for="x-weight" data-unit=" %">40 %</output>
+        </div>
+      </div>
+    </div></div>""",
+    "live_script": """  window.addEventListener('DOMContentLoaded', function () {
+    if (window.dkSlider) dkSlider.init(document);
+  });""",
+    "when_yes": ['Нужно подобрать число в известных границах: порог, вес, уровень чувствительности.', 'Значение должно быть видно рядом с ползунком; шаг и минимум/максимум заданы заранее.'],
+    "when_no": ['Точное число с клавиатуры без ползунка — <a href=\"component-field.html\">Поле</a> с <code>type=\"number\"</code>.',
+                'Выбор из фиксированного списка — <a href=\"component-select.html\">Фильтр</a> или <a href=\"component-segment.html\">Сегмент</a>.'],
+    "anatomy_html": """<div class="dk-ff"><label class="dk-label" for="x-anat">Порог</label>
+      <div class="dk-slider"><b class="sc-callout">1</b><input type="range" id="x-anat" min="0" max="100" value="60" aria-label="Порог"><b class="sc-callout">2</b><output class="dk-slider__value" for="x-anat">60</output></div></div>""",
+    "anatomy": [("Ползунок", "Нативный <code>input type=\"range\"</code> с min, max, step; стрелки и Page Up/Down работают с клавиатуры."),
+                ("Подпись значения", "<code>dk-slider__value</code> — <code>&lt;output&gt;</code>, синхронизируется через dk-slider.js.")],
+    "sizes": 'Минимальная высота области нажатия — 44 px. Подпись значения не сжимается: tabular-nums и выравнивание вправо.',
+    "variants": [("dk-slider", "Сетка: ползунок + output.", "Внутри dk-ff с dk-label."),
+                 ("data-unit / data-prefix", "На input или output.", "Единица или префикс в подписи.")],
+    "states": """<div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff"><label class="dk-label">Обычное</label><div class="dk-slider"><input type="range" min="0" max="100" value="35" aria-label="Обычное"><output class="dk-slider__value">35</output></div></div>
+      <div class="dk-ff"><label class="dk-label">Недоступно</label><div class="dk-slider"><input type="range" min="0" max="100" value="70" disabled aria-label="Недоступно"><output class="dk-slider__value">70</output></div></div>
+    </div></div>""",
+    "content_ok": ["Подпись поля говорит, что это за число: «Порог высокого риска».", "Подсказка фиксирует границы и шаг.", "Текущее значение видно без открытия подсказки."],
+    "content_bad": ["Только ползунок без числа — человек не знает точное значение.", "«Значение» вместо смысла порога или веса."],
+    "a11y": ["<b>Связка.</b> <code>&lt;label for&gt;</code> у range; <code>&lt;output for&gt;</code> объявляет изменения.",
+             "<b>Клавиатура.</b> Стрелки, Home/End, Page Up/Down меняют значение в пределах min/max.",
+             "<b>Фокус.</b> Кольцо focus-visible на ползунке, не на скрытом input целиком."],
+    "tokens": ["dk-slider", "dk-slider__value", "dk-ff", "dk-label", "dk-hint"],
+    "code_intro": "Разметка — нативный range и output; dk-slider.js только подставляет отформатированное значение.",
+    "code": """<div class="dk-ff">
+  <label class="dk-label" for="risk">Порог риска</label>
+  <div class="dk-slider">
+    <input type="range" id="risk" name="risk" min="50" max="95" step="1" value="78" data-unit=" %">
+    <output class="dk-slider__value" for="risk" data-unit=" %">78 %</output>
+  </div>
+</div>
+<script>dkSlider.init(document);</script>""",
+    "api": [("dkSlider.init(scope)", "функция", "Найти все .dk-slider в scope и связать output."),
+            ("min, max, step", "атрибуты", "Границы и шаг — у браузера; ошибку формулирует dk-form.js в форме.")],
+    "related": [("component-field.html", "Поле и форма", "число без ползунка"),
+                ("component-check.html", "Флажок и тумблер", "да/нет без градации")],
+},
+{
+    "slug": "file", "title": "Загрузка файла", "group": "Управление", "status": "стабильный",
+    "purpose": 'Принимает файл выгрузки: перетаскивание или выбор с диска, проверка формата и размера, повтор после ошибки.',
+    "files": ["css/components.css", "js/dk-file.js"], "scripts": ["dk-file.js"],
+    "live_intro": 'Перетащите CSV или JSON до 1 МБ или нажмите «Выбрать файл». Неверный формат или размер покажут ошибку; после этого можно выбрать другой файл.',
+    "live": """<div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff dk-ff--wide">
+        <label class="dk-label" id="x-file-label">Файл выгрузки</label>
+        <div class="dk-dropzone" data-dk-file data-accept=".csv,.json,application/json,text/csv" data-max-bytes="1048576" tabindex="0" role="group" aria-labelledby="x-file-label">
+          <input class="dk-dropzone__input" id="x-file" type="file" accept=".csv,.json,application/json,text/csv" aria-labelledby="x-file-label">
+          <div class="dk-dropzone__body">
+            <svg class="dk-i" aria-hidden="true"><use href="#ti-file-text"/></svg>
+            <p class="dk-dropzone__title">Перетащите файл сюда</p>
+            <p class="dk-caption">CSV или JSON, до 1 МБ</p>
+            <button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick">Выбрать файл</button>
+          </div>
+          <div class="dk-dropzone__file">
+            <div class="dk-dropzone__meta"><span class="dk-dropzone__name"></span><span class="dk-dropzone__size"></span></div>
+            <button type="button" class="dk-btn dk-btn--sm dk-dropzone__clear">Другой файл</button>
+          </div>
+        </div>
+        <div class="dk-err" hidden></div>
+        <div class="dk-hint">Демонстрация: файл не отправляется на сервер.</div>
+      </div>
+    </div></div>""",
+    "live_script": """  window.addEventListener('DOMContentLoaded', function () {
+    if (window.dkFile) dkFile.init(document);
+    var zone = document.querySelector('[data-dk-file]');
+    if (!zone) return;
+    zone.addEventListener('dk-file-accept', function (e) {
+      console.log('accepted', e.detail && e.detail.file && e.detail.file.name);
+    });
+  });""",
+    "when_yes": ['Нужно загрузить выгрузку или файл настроек в форме настройки дашборда.', 'Важны формат, лимит размера и понятная ошибка с возможностью повторить.'],
+    "when_no": ['Выбор значения из справочника — <a href=\"component-select.html\">Фильтр</a>.',
+                'Текстовая вставка без файла — <a href=\"component-field.html\">Поле</a> или textarea.'],
+    "anatomy_html": """<div class="dk-ff"><label class="dk-label" id="x-anat-file">Выгрузка</label>
+      <div class="dk-dropzone" tabindex="0" role="group" aria-labelledby="x-anat-file">
+        <b class="sc-callout">1</b><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p><button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick"><b class="sc-callout">2</b>Выбрать</button></div>
+        <div class="dk-err"><b class="sc-callout">3</b>Текст ошибки</div></div></div>""",
+    "anatomy": [("Зона", "<code>dk-dropzone</code> — пунктирная область; <code>tabindex=\"0\"</code> для клавиатуры."),
+                ("Скрытый input", "<code>dk-dropzone__input type=\"file\"</code> — нативный выбор; accept задаёт форматы."),
+                ("Ошибка", "<code>dk-err</code> под зоной; зона получает <code>data-invalid</code>.")],
+    "sizes": 'Кнопка «Выбрать файл» — dk-btn--sm (не меньше 44 px по высоте на телефоне вместе с отступами зоны).',
+    "variants": [("data-accept", "На .dk-dropzone", "Список расширений и MIME через запятую."),
+                 ("data-max-bytes", "На .dk-dropzone", "Лимит размера в байтах."),
+                 ("dk-file-accept / dk-file-reject", "события", "После проверки формата и размера.")],
+    "states": """<div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff"><label class="dk-label">Пусто</label><div class="dk-dropzone" tabindex="0" role="group" aria-label="Пустая зона"><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p><button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick">Выбрать</button></div></div></div>
+      <div class="dk-ff"><label class="dk-label">С файлом</label><div class="dk-dropzone" data-has-file tabindex="0" role="group" aria-label="Файл выбран"><div class="dk-dropzone__file"><span class="dk-dropzone__name">regions-2026-11.csv</span><span class="dk-dropzone__size">124 КБ</span><button type="button" class="dk-btn dk-btn--sm">Другой файл</button></div></div></div>
+      <div class="dk-ff"><label class="dk-label">Ошибка</label><div class="dk-dropzone" data-invalid tabindex="0" role="group" aria-label="Ошибка загрузки"><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p></div></div><div class="dk-err">Поддерживаются только .csv, .json</div></div>
+    </div></div>""",
+    "content_ok": ["Ошибка говорит, что сделать: формат или размер.", "После ошибки зона снова принимает файл.", "Имя и размер выбранного файла видны до отправки формы."],
+    "content_bad": ["«Ошибка загрузки» без причины.", "Только drag-and-drop без кнопки и клавиатуры."],
+    "a11y": ["<b>Клавиатура.</b> Enter/Space на зоне открывает выбор файла; кнопки «Выбрать» и «Другой файл» — обычные кнопки.",
+             "<b>Ошибка.</b> <code>aria-invalid</code> на input и видимый dk-err.",
+             "<b>Группа.</b> <code>role=\"group\"</code> и подпись через <code>aria-labelledby</code>."],
+    "tokens": ["dk-dropzone", "dk-dropzone__body", "dk-dropzone__file", "dk-dropzone__name", "dk-dropzone__size", "dk-err"],
+    "code_intro": "data-accept и data-max-bytes на зоне; dk-file.js проверяет файл до события dk-file-accept.",
+    "code": """<div class="dk-ff">
+  <label class="dk-label" id="upload-label">Выгрузка KPI</label>
+  <div class="dk-dropzone" data-dk-file data-accept=".csv,.json" data-max-bytes="1048576" tabindex="0" role="group" aria-labelledby="upload-label">
+    <input class="dk-dropzone__input" id="upload" name="upload" type="file" accept=".csv,.json">
+    <div class="dk-dropzone__body">
+      <p class="dk-dropzone__title">Перетащите файл сюда</p>
+      <button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick">Выбрать файл</button>
+    </div>
+    <div class="dk-dropzone__file">
+      <span class="dk-dropzone__name"></span>
+      <span class="dk-dropzone__size"></span>
+      <button type="button" class="dk-btn dk-btn--sm dk-dropzone__clear">Другой файл</button>
+    </div>
+  </div>
+  <div class="dk-err" hidden></div>
+</div>
+<script>
+  dkFile.init(document);
+  document.querySelector('.dk-dropzone').addEventListener('dk-file-accept', function (e) {
+    // e.detail.file — проверенный File
+  });
+</script>""",
+    "api": [("dkFile.init(scope)", "функция", "Подключить зоны загрузки."),
+            ("dk-file-accept", "событие", "Файл прошёл проверку."),
+            ("dk-file-reject", "событие", "detail.reason — текст для пользователя."),
+            ("data-accept, data-max-bytes", "атрибуты", "Правила проверки на .dk-dropzone.")],
+    "related": [("component-field.html", "Поле и форма", "форма вокруг загрузки"),
+                ("component-empty.html", "Пустой результат", "если файл пустой после разбора")],
 },
 ]

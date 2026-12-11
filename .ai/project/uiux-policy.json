@@ -445,6 +445,8 @@
       "components": [
         "button",
         "field",
+        "slider",
+        "file",
         "empty",
         "banner"
       ],
@@ -470,6 +472,8 @@
         "check",
         "select",
         "field",
+        "slider",
+        "file",
         "button"
       ],
       "constitution": [

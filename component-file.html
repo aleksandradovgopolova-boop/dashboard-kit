@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html class="dk-root" lang="ru" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Загрузка файла · dashboard-kit</title>
+<!-- СОБРАНО СКРИПТОМ tools/build-component-pages.py, РУКАМИ НЕ ПРАВИТЬ.
+     Содержание — tools/component_pages/p1_controls.py. Проверка СТРАНИЦЫ
+     в tools/check.py сверяет этот файл с тем, что собирает скрипт. -->
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/dk-theme.js?v=20261209-fix"></script>
+<link rel="stylesheet" href="vendor/air-datepicker.css">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/dk-file.js" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
+</head>
+<body class="dk-page dk-glass">
+
+<header class="sc-bar">
+  <a class="sc-brand" href="index.html">
+    <span class="sc-brand__t">dashboard-kit</span>
+  </a>
+  <div class="sc-ctl">
+    <div class="dk-seg dk-seg--icons" role="group" aria-label="Тема"><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
+  </div>
+</header>
+
+<div class="sc-shell sc-shell--closed">
+<nav hidden class="sc-nav" aria-label="Разделы страницы"></nav>
+
+<div class="dk-wrap" id="top">
+
+  <header class="sc-hero sc-hero--component">
+    <div class="sc-article-tools"><p class="sc-hero__o">Компоненты · Управление</p>
+      <details class="sc-share"><summary>Поделиться <svg class="dk-i dk-i--sm" aria-hidden="true"><use href="#ti-chevron-down"/></svg></summary>
+        <div class="sc-share__items">
+          <button type="button" data-doc-action="link">Скопировать ссылку</button>
+          <a href="component-file.md" target="_blank" rel="noopener">Открыть как Markdown ↗</a>
+          <button type="button" data-doc-action="chatgpt">Открыть в ChatGPT ↗</button>
+          <button type="button" data-doc-action="claude">Открыть в Claude ↗</button>
+          <button type="button" data-doc-action="claude-code">Скопировать Claude Code команду</button>
+          <button type="button" data-doc-action="codex">Скопировать Codex команду</button>
+        </div>
+      </details>
+    </div><p class="sc-share-status" role="status"></p>
+    <h1>Загрузка файла</h1>
+    <p class="sc-hero__lead">Принимает файл выгрузки: перетаскивание или выбор с диска, проверка формата и размера, повтор после ошибки.</p>
+    <div class="sc-meta">
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
+    </div>
+  </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
+
+  <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
+    <h2>В работе</h2>
+    <p>Перетащите CSV или JSON до 1 МБ или нажмите «Выбрать файл». Неверный формат или размер покажут ошибку; после этого можно выбрать другой файл.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff dk-ff--wide">
+        <label class="dk-label" id="x-file-label">Файл выгрузки</label>
+        <div class="dk-dropzone" data-dk-file data-accept=".csv,.json,application/json,text/csv" data-max-bytes="1048576" tabindex="0" role="group" aria-labelledby="x-file-label">
+          <input class="dk-dropzone__input" id="x-file" type="file" accept=".csv,.json,application/json,text/csv" aria-labelledby="x-file-label">
+          <div class="dk-dropzone__body">
+            <svg class="dk-i" aria-hidden="true"><use href="#ti-file-text"/></svg>
+            <p class="dk-dropzone__title">Перетащите файл сюда</p>
+            <p class="dk-caption">CSV или JSON, до 1 МБ</p>
+            <button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick">Выбрать файл</button>
+          </div>
+          <div class="dk-dropzone__file">
+            <div class="dk-dropzone__meta"><span class="dk-dropzone__name"></span><span class="dk-dropzone__size"></span></div>
+            <button type="button" class="dk-btn dk-btn--sm dk-dropzone__clear">Другой файл</button>
+          </div>
+        </div>
+        <div class="dk-err" hidden></div>
+        <div class="dk-hint">Демонстрация: файл не отправляется на сервер.</div>
+      </div>
+    </div></div></div><div class="sc-playground__footer"><a href="#kod">Код примера ↗</a></div></div>
+  </section>
+  <section class="sc-sec" id="kogda-ispolzovat">
+    <h2>Когда использовать</h2>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Нужно загрузить выгрузку или файл настроек в форме настройки дашборда.</li><li>Важны формат, лимит размера и понятная ошибка с возможностью повторить.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Выбор значения из справочника — <a href="component-select.html">Фильтр</a>.</li><li>Текстовая вставка без файла — <a href="component-field.html">Поле</a> или textarea.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-copy">Текст интерфейса</a></li><li><a href="index.html#pattern-micro">Микровзаимодействия</a></li></ul></details>
+  </section>
+  <section class="sc-sec" id="anatomiya">
+    <h2>Из чего состоит</h2>
+    <div class="sc-anatomy"><div class="dk-ff"><label class="dk-label" id="x-anat-file">Выгрузка</label>
+      <div class="dk-dropzone" tabindex="0" role="group" aria-labelledby="x-anat-file">
+        <b class="sc-callout">1</b><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p><button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick"><b class="sc-callout">2</b>Выбрать</button></div>
+        <div class="dk-err"><b class="sc-callout">3</b>Текст ошибки</div></div></div></div><ol class="sc-anatomy__list"><li><b>Зона</b> — <code>dk-dropzone</code> — пунктирная область; <code>tabindex="0"</code> для клавиатуры.</li><li><b>Скрытый input</b> — <code>dk-dropzone__input type="file"</code> — нативный выбор; accept задаёт форматы.</li><li><b>Ошибка</b> — <code>dk-err</code> под зоной; зона получает <code>data-invalid</code>.</li></ol>
+  </section>
+  <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
+    <h2>Варианты и размеры</h2>
+    <p>Кнопка «Выбрать файл» — dk-btn--sm (не меньше 44 px по высоте на телефоне вместе с отступами зоны).</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>data-accept</code></td><td>На .dk-dropzone</td><td>Список расширений и MIME через запятую.</td></tr><tr><td><code>data-max-bytes</code></td><td>На .dk-dropzone</td><td>Лимит размера в байтах.</td></tr><tr><td><code>dk-file-accept / dk-file-reject</code></td><td>события</td><td>После проверки формата и размера.</td></tr></tbody></table></div>
+  </section>
+  <section class="sc-sec" id="sostoyaniya">
+    <h2>Состояния</h2>
+    <div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff"><label class="dk-label">Пусто</label><div class="dk-dropzone" tabindex="0" role="group" aria-label="Пустая зона"><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p><button type="button" class="dk-btn dk-btn--sm dk-dropzone__pick">Выбрать</button></div></div></div>
+      <div class="dk-ff"><label class="dk-label">С файлом</label><div class="dk-dropzone" data-has-file tabindex="0" role="group" aria-label="Файл выбран"><div class="dk-dropzone__file"><span class="dk-dropzone__name">regions-2026-11.csv</span><span class="dk-dropzone__size">124 КБ</span><button type="button" class="dk-btn dk-btn--sm">Другой файл</button></div></div></div>
+      <div class="dk-ff"><label class="dk-label">Ошибка</label><div class="dk-dropzone" data-invalid tabindex="0" role="group" aria-label="Ошибка загрузки"><div class="dk-dropzone__body"><p class="dk-dropzone__title">Перетащите файл</p></div></div><div class="dk-err">Поддерживаются только .csv, .json</div></div>
+    </div></div>
+  </section>
+  <section class="sc-sec" id="kontent">
+    <h2>Текст и подписи</h2>
+    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Ошибка говорит, что сделать: формат или размер.</li><li>После ошибки зона снова принимает файл.</li><li>Имя и размер выбранного файла видны до отправки формы.</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>«Ошибка загрузки» без причины.</li><li>Только drag-and-drop без кнопки и клавиатуры.</li></ul></div></div>
+  </section>
+  <section class="sc-sec" id="dostupnost">
+    <h2>Доступность</h2>
+    <ul class="sc-list sc-list--wide"><li><b>Клавиатура.</b> Enter/Space на зоне открывает выбор файла; кнопки «Выбрать» и «Другой файл» — обычные кнопки.</li><li><b>Ошибка.</b> <code>aria-invalid</code> на input и видимый dk-err.</li><li><b>Группа.</b> <code>role="group"</code> и подпись через <code>aria-labelledby</code>.</li></ul>
+  </section>
+  <section class="sc-sec" id="svyazannoe">
+    <h2>С чем сочетать</h2>
+    <ul class="sc-list sc-list--wide"><li><a href="component-field.html">Поле и форма</a> — форма вокруг загрузки</li><li><a href="component-empty.html">Пустой результат</a> — если файл пустой после разбора</li></ul>
+  </section>
+  <section class="sc-sec" id="tokeny" data-group="Разработка">
+    <h2>Токены оформления</h2>
+    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-dropzone,dk-dropzone__body,dk-dropzone__file,dk-dropzone__name,dk-dropzone__size,dk-err"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
+  </section>
+  <section class="sc-sec" id="kod">
+    <h2>Код и API</h2>
+    <p>data-accept и data-max-bytes на зоне; dk-file.js проверяет файл до события dk-file-accept.</p><p class="sc-source">Исходники: <a href="css/components.css"><code>css/components.css</code></a> · <a href="js/dk-file.js"><code>js/dk-file.js</code></a></p><pre class="sc-code"><code>&lt;div class=&quot;dk-ff&quot;&gt;
+  &lt;label class=&quot;dk-label&quot; id=&quot;upload-label&quot;&gt;Выгрузка KPI&lt;/label&gt;
+  &lt;div class=&quot;dk-dropzone&quot; data-dk-file data-accept=&quot;.csv,.json&quot; data-max-bytes=&quot;1048576&quot; tabindex=&quot;0&quot; role=&quot;group&quot; aria-labelledby=&quot;upload-label&quot;&gt;
+    &lt;input class=&quot;dk-dropzone__input&quot; id=&quot;upload&quot; name=&quot;upload&quot; type=&quot;file&quot; accept=&quot;.csv,.json&quot;&gt;
+    &lt;div class=&quot;dk-dropzone__body&quot;&gt;
+      &lt;p class=&quot;dk-dropzone__title&quot;&gt;Перетащите файл сюда&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;dk-btn dk-btn--sm dk-dropzone__pick&quot;&gt;Выбрать файл&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dk-dropzone__file&quot;&gt;
+      &lt;span class=&quot;dk-dropzone__name&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;dk-dropzone__size&quot;&gt;&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;dk-btn dk-btn--sm dk-dropzone__clear&quot;&gt;Другой файл&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dk-err&quot; hidden&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  dkFile.init(document);
+  document.querySelector(&#x27;.dk-dropzone&#x27;).addEventListener(&#x27;dk-file-accept&#x27;, function (e) {
+    // e.detail.file — проверенный File
+  });
+&lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dkFile.init(scope)</code></td><td>функция</td><td>Подключить зоны загрузки.</td></tr><tr><td><code>dk-file-accept</code></td><td>событие</td><td>Файл прошёл проверку.</td></tr><tr><td><code>dk-file-reject</code></td><td>событие</td><td>detail.reason — текст для пользователя.</td></tr><tr><td><code>data-accept, data-max-bytes</code></td><td>атрибуты</td><td>Правила проверки на .dk-dropzone.</td></tr></tbody></table></div>
+  </section>
+
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-slider.html" rel="prev"><small>← Предыдущий</small>Числовой диапазон</a><a href="component-breadcrumbs.html" rel="next"><small>Следующий →</small>Навигационный путь</a></nav>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.dkFile) dkFile.init(document);
+    var zone = document.querySelector('[data-dk-file]');
+    if (!zone) return;
+    zone.addEventListener('dk-file-accept', function (e) {
+      console.log('accepted', e.detail && e.detail.file && e.detail.file.name);
+    });
+  });
+})();
+</script>
+</body>
+</html>

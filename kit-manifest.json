@@ -200,6 +200,22 @@
     ]
    },
    {
+    "file": "js/dk-slider.js",
+    "how": "defer",
+    "defer": true,
+    "requires": [
+     "js/dk-util.js"
+    ]
+   },
+   {
+    "file": "js/dk-file.js",
+    "how": "defer",
+    "defer": true,
+    "requires": [
+     "js/dk-util.js"
+    ]
+   },
+   {
     "file": "js/dk-map.js",
     "how": "defer",
     "defer": true,
@@ -810,9 +826,11 @@
    ],
    "related": [
     "check",
+    "file",
     "modal",
     "period",
-    "select"
+    "select",
+    "slider"
    ],
    "classes": [
     "dk-area",
@@ -836,6 +854,194 @@
    "include": [
     "js/dk-util.js",
     "js/dk-form.js"
+   ]
+  },
+  {
+   "id": "slider",
+   "title": "Числовой диапазон",
+   "kind": "компонент",
+   "group": "Управление",
+   "status": "стабильный",
+   "purpose": "Выбирает число в заданных границах: порог срабатывания, долю или уровень чувствительности.",
+   "use_when": [
+    "Нужно подобрать число в известных границах: порог, вес, уровень чувствительности.",
+    "Значение должно быть видно рядом с ползунком; шаг и минимум/максимум заданы заранее."
+   ],
+   "instead": [
+    {
+     "when": "Точное число с клавиатуры без ползунка — Поле с `type=\"number\"`.",
+     "use": "field"
+    },
+    {
+     "when": "Выбор из фиксированного списка — Фильтр или Сегмент.",
+     "use": "select"
+    }
+   ],
+   "owns": [
+    "dk-slider",
+    "dk-slider__value",
+    "dk-ff",
+    "dk-label",
+    "dk-hint"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [
+    "js/dk-slider.js"
+   ],
+   "data": [],
+   "js": [
+    "dkSlider"
+   ],
+   "docs": [
+    "component-slider.html"
+   ],
+   "api": [
+    {
+     "name": "dkSlider.init(scope)",
+     "type": "функция",
+     "what": "Найти все .dk-slider в scope и связать output."
+    },
+    {
+     "name": "min, max, step",
+     "type": "атрибуты",
+     "what": "Границы и шаг — у браузера; ошибку формулирует dk-form.js в форме."
+    }
+   ],
+   "example": "<div class=\"dk-ff\">\n  <label class=\"dk-label\" for=\"risk\">Порог риска</label>\n  <div class=\"dk-slider\">\n    <input type=\"range\" id=\"risk\" name=\"risk\" min=\"50\" max=\"95\" step=\"1\" value=\"78\" data-unit=\" %\">\n    <output class=\"dk-slider__value\" for=\"risk\" data-unit=\" %\">78 %</output>\n  </div>\n</div>\n<script>dkSlider.init(document);</script>",
+   "rules": [
+    "Подпись поля говорит, что это за число: «Порог высокого риска».",
+    "Подсказка фиксирует границы и шаг.",
+    "Текущее значение видно без открытия подсказки."
+   ],
+   "avoid": [
+    "Только ползунок без числа — человек не знает точное значение.",
+    "«Значение» вместо смысла порога или веса."
+   ],
+   "a11y": [
+    "Связка. `<label for>` у range; `<output for>` объявляет изменения.",
+    "Клавиатура. Стрелки, Home/End, Page Up/Down меняют значение в пределах min/max.",
+    "Фокус. Кольцо focus-visible на ползунке, не на скрытом input целиком."
+   ],
+   "related": [
+    "check",
+    "field"
+   ],
+   "classes": [
+    "dk-ff",
+    "dk-ff--wide",
+    "dk-hint",
+    "dk-label",
+    "dk-label__opt",
+    "dk-label__req",
+    "dk-slider",
+    "dk-slider__value"
+   ],
+   "include": [
+    "js/dk-util.js",
+    "js/dk-slider.js"
+   ]
+  },
+  {
+   "id": "file",
+   "title": "Загрузка файла",
+   "kind": "компонент",
+   "group": "Управление",
+   "status": "стабильный",
+   "purpose": "Принимает файл выгрузки: перетаскивание или выбор с диска, проверка формата и размера, повтор после ошибки.",
+   "use_when": [
+    "Нужно загрузить выгрузку или файл настроек в форме настройки дашборда.",
+    "Важны формат, лимит размера и понятная ошибка с возможностью повторить."
+   ],
+   "instead": [
+    {
+     "when": "Выбор значения из справочника — Фильтр.",
+     "use": "select"
+    },
+    {
+     "when": "Текстовая вставка без файла — Поле или textarea.",
+     "use": "field"
+    }
+   ],
+   "owns": [
+    "dk-dropzone",
+    "dk-dropzone__body",
+    "dk-dropzone__file",
+    "dk-dropzone__name",
+    "dk-dropzone__size",
+    "dk-err"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [
+    "js/dk-file.js"
+   ],
+   "data": [],
+   "js": [
+    "dkFile"
+   ],
+   "docs": [
+    "component-file.html"
+   ],
+   "api": [
+    {
+     "name": "dkFile.init(scope)",
+     "type": "функция",
+     "what": "Подключить зоны загрузки."
+    },
+    {
+     "name": "dk-file-accept",
+     "type": "событие",
+     "what": "Файл прошёл проверку."
+    },
+    {
+     "name": "dk-file-reject",
+     "type": "событие",
+     "what": "detail.reason — текст для пользователя."
+    },
+    {
+     "name": "data-accept, data-max-bytes",
+     "type": "атрибуты",
+     "what": "Правила проверки на .dk-dropzone."
+    }
+   ],
+   "example": "<div class=\"dk-ff\">\n  <label class=\"dk-label\" id=\"upload-label\">Выгрузка KPI</label>\n  <div class=\"dk-dropzone\" data-dk-file data-accept=\".csv,.json\" data-max-bytes=\"1048576\" tabindex=\"0\" role=\"group\" aria-labelledby=\"upload-label\">\n    <input class=\"dk-dropzone__input\" id=\"upload\" name=\"upload\" type=\"file\" accept=\".csv,.json\">\n    <div class=\"dk-dropzone__body\">\n      <p class=\"dk-dropzone__title\">Перетащите файл сюда</p>\n      <button type=\"button\" class=\"dk-btn dk-btn--sm dk-dropzone__pick\">Выбрать файл</button>\n    </div>\n    <div class=\"dk-dropzone__file\">\n      <span class=\"dk-dropzone__name\"></span>\n      <span class=\"dk-dropzone__size\"></span>\n      <button type=\"button\" class=\"dk-btn dk-btn--sm dk-dropzone__clear\">Другой файл</button>\n    </div>\n  </div>\n  <div class=\"dk-err\" hidden></div>\n</div>\n<script>\n  dkFile.init(document);\n  document.querySelector('.dk-dropzone').addEventListener('dk-file-accept', function (e) {\n    // e.detail.file — проверенный File\n  });\n</script>",
+   "rules": [
+    "Ошибка говорит, что сделать: формат или размер.",
+    "После ошибки зона снова принимает файл.",
+    "Имя и размер выбранного файла видны до отправки формы."
+   ],
+   "avoid": [
+    "«Ошибка загрузки» без причины.",
+    "Только drag-and-drop без кнопки и клавиатуры."
+   ],
+   "a11y": [
+    "Клавиатура. Enter/Space на зоне открывает выбор файла; кнопки «Выбрать» и «Другой файл» — обычные кнопки.",
+    "Ошибка. `aria-invalid` на input и видимый dk-err.",
+    "Группа. `role=\"group\"` и подпись через `aria-labelledby`."
+   ],
+   "related": [
+    "empty",
+    "field"
+   ],
+   "classes": [
+    "dk-dropzone",
+    "dk-dropzone__body",
+    "dk-dropzone__clear",
+    "dk-dropzone__file",
+    "dk-dropzone__input",
+    "dk-dropzone__meta",
+    "dk-dropzone__name",
+    "dk-dropzone__pick",
+    "dk-dropzone__size",
+    "dk-dropzone__title",
+    "dk-err"
+   ],
+   "include": [
+    "js/dk-util.js",
+    "js/dk-file.js"
    ]
   },
   {
@@ -6944,9 +7150,9 @@
  },
  "hooks": {},
  "counts": {
-  "parts": 70,
-  "classes": 539,
-  "functions": 50,
+  "parts": 72,
+  "classes": 551,
+  "functions": 52,
   "chart_types": 12
  }
 }
