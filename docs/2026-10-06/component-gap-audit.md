@@ -15,8 +15,8 @@
 | Checkbox, Radio, Switch | Страница check | Есть |
 | Input, Textarea, FormItem, FormStatus | Страница field | Есть |
 | Select, CustomSelect, NativeSelect | dkSelect | Есть управляемый фильтр; отдельное нативное поле выбора не выделено |
-| Slider | Нет | Приоритет: диапазон чисел, минимум/максимум, клавиатура и подпись значения |
-| File, DropZone | Нет | Приоритет: загрузка данных, формат/лимит, ошибка, повтор, клавиатура |
+| Slider | dk-slider, страница «Числовой диапазон» | Нативный range, подпись значения, клавиатура |
+| File, DropZone | dk-dropzone, страница «Загрузка файла» | Клавиатура, drag-and-drop, формат, лимит, ошибка и повтор |
 | Calendar, CalendarRange, DateInput | Период с Air Datepicker | Покрывает фильтр по дате; самостоятельный ввод даты в форме не выделен |
 | Tabs, SegmentedControl, Pagination | tabs, segment, pager | Есть |
 | Accordion | dk-fold | Добавлена самостоятельная страница «Аккордеон»: независимые разделы, open/name, клавиатура |
@@ -34,7 +34,7 @@
 
 ## Следующий порядок реализации
 
-1. Загрузка файла и числовой диапазон: закрывают отсутствующие задачи ввода.
+1. ~~Загрузка файла и числовой диапазон~~ — реализованы (issue #23).
 2. Общий popover/tooltip: размещение, Escape, внешний клик, фокус, обе темы.
 3. Документированные строки с аватаром и счётчиком, отдельные страницы прогресса и загрузки.
 4. Изображения и галерея — по конкретной задаче продукта.
@@ -57,4 +57,4 @@
 
 Добавлены AdaptiveIconRenderer, CustomScrollView, OnboardingTooltip, PopoutWrapper, ScrollArrow, Touch, FocusTrap, Flex, CardScroll и CardGrid в статической архитектуре кита. Пошаговые подсказки не заменяют общий Tooltip/Popover.
 
-Оставшиеся задачи: [ввод файлов и диапазона #23](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/23), [исследование MCP #25](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/25).
+Оставшиеся задачи: [исследование MCP #25](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/25).

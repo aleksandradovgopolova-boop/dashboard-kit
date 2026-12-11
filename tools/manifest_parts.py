@@ -38,6 +38,8 @@ ORDER = [
     ("js/dk-pager.js", "defer"),
     ("js/dk-table.js", "defer"),
     ("js/dk-form.js", "defer"),
+    ("js/dk-slider.js", "defer"),
+    ("js/dk-file.js", "defer"),
     ("js/dk-map.js", "defer"),
     ("js/dk-notify.js", "defer"),
     ("js/dk-uptime.js", "defer"),
@@ -254,7 +256,11 @@ PARTS = [
 # с увеличением плиток (29.09).
 # Проверка КЛАССЫ пропускает их, а всё прочее без правила в CSS считает
 # опечаткой — именно так dk-toast--calm висел пустышкой.
-HOOKS: dict[str, str] = {}
+HOOKS: dict[str, str] = {
+    "dk-dropzone__browse": "зацепка dk-file.js: кнопка открывает скрытый input type=file",
+    "dk-dropzone__clear": "зацепка dk-file.js: снять выбранный файл",
+    "dk-dropzone__retry": "зацепка dk-file.js: повторить выбор после ошибки",
+}
 
 # Графики. types — что умеет dkChart; проверка МАНИФЕСТ сверяет список с
 # dk-charts.js в обе стороны. choose — таблица выбора из README («Какой

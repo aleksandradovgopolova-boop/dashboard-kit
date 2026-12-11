@@ -1,0 +1,177 @@
+/* --- числовой диапазон (slider) --------------------------------------------
+   Нативный input type=range даёт клавиатуру и роль slider даром; кит только
+   оформляет дорожку и обязательно показывает точное значение рядом.          */
+
+.dk-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  min-width: 0;
+  min-height: var(--control-md);
+}
+
+.dk-slider__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: var(--control-sm);
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dk-slider__input:focus { outline: none; }
+
+.dk-slider__input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+}
+
+.dk-slider__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: calc(-1 * var(--space-3));
+  border-radius: var(--radius-full);
+  background: var(--control-on);
+  border: 0;
+  box-shadow: 0 0 0 2px var(--surface-2);
+  transition: background var(--duration-fast);
+}
+
+.dk-slider__input::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  border: 0;
+}
+
+.dk-slider__input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--control-on);
+  border: 0;
+  box-shadow: 0 0 0 2px var(--surface-2);
+}
+
+.dk-slider__input:focus-visible::-webkit-slider-thumb,
+.dk-slider:focus-within .dk-slider__input:focus-visible::-moz-range-thumb {
+  outline: var(--focus-width) solid var(--brand);
+  outline-offset: var(--focus-offset);
+}
+
+.dk-slider__input:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.dk-slider__value {
+  flex: none;
+  min-width: 5ch;
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+.dk-slider__limits {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-tight);
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+  margin-top: var(--space-2);
+}
+
+/* --- зона загрузки файла ---------------------------------------------------
+   Клавиатура: скрытый input + кнопка «Выбрать файл». Перетаскивание —
+   дополнительный способ, не единственный.                                    */
+
+.dk-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px dashed color-mix(in srgb, var(--ink-3) 35%, transparent);
+  transition: background var(--duration-fast), border-color var(--duration-fast);
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dk-dropzone:hover { background: var(--surface-3); }
+}
+
+.dk-dropzone--drag {
+  border-color: var(--control-on);
+  background: var(--control-soft);
+}
+
+.dk-dropzone[data-invalid="true"] {
+  border-color: var(--crit);
+  background: color-mix(in srgb, var(--crit) 10%, var(--surface-2));
+}
+
+.dk-dropzone__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: var(--text-title); /* iOS: иначе увеличит страницу, если поле попадёт в фокус */
+}
+
+.dk-dropzone__idle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.dk-dropzone__picked {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-tight);
+  min-width: 0;
+}
+
+.dk-dropzone__name {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-body);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dk-dropzone__meta {
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+.dk-dropzone__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--crit);
+}
+
+.dk-dropzone__error .dk-i { flex: none; margin-top: 0; }
+
+.dk-dropzone__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
