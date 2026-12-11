@@ -39,6 +39,8 @@ ICONS = [
     "user", "circle-check", "circle-x", "clock",
     # период
     "calendar",
+    # финансы и аналитика (#34)
+    "coin", "percentage", "trending-up", "trending-down", "receipt", "building-bank",
 ]
 
 # Служебный прозрачный прямоугольник в начале каждой иконки Tabler — распорка
