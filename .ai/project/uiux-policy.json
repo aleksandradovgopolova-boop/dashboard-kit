@@ -420,6 +420,8 @@
       "source": "https://www.uprock.ru/education/preloadery-indikatory-zagruzki",
       "components": [
         "empty",
+        "loading",
+        "progress",
         "button"
       ],
       "constitution": [

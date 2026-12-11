@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Состояния: загрузка, пусто, ошибка · dashboard-kit</title>
+<title>Пусто и ошибка · dashboard-kit</title>
 <!-- СОБРАНО СКРИПТОМ tools/build-component-pages.py, РУКАМИ НЕ ПРАВИТЬ.
      Содержание — tools/component_pages/p5_feedback.py. Проверка СТРАНИЦЫ
      в tools/check.py сверяет этот файл с тем, что собирает скрипт. -->
@@ -52,8 +52,8 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1>Состояния: загрузка, пусто, ошибка</h1>
-    <p class="sc-hero__lead">Объясняет загрузку, отсутствие результатов или ошибку и подсказывает следующий шаг.</p>
+    <h1>Пусто и ошибка</h1>
+    <p class="sc-hero__lead">Объясняет отсутствие результатов или сбой и подсказывает следующий шаг.</p>
     <div class="sc-meta">
       <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
@@ -62,8 +62,7 @@
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
-    <p>Загрузка, пустой результат и ошибка требуют разных сообщений. Покажите причину и действие, которое поможет продолжить.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-grid--even">
-      <div class="dk-panel"><div class="dk-overline" style="margin-bottom:var(--space-6)">Загрузка</div><span class="dk-vh">Загружаем показатели</span><div class="dk-skel" style="height:14px;width:60%;margin-bottom:var(--space-5)"></div><div class="dk-skel" style="height:14px;width:85%;margin-bottom:var(--space-5)"></div><div class="dk-skel" style="height:14px;width:45%"></div></div>
+    <p>Пустой результат и ошибка требуют разных сообщений. Покажите причину и действие, которое поможет продолжить.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-grid--even">
       <div class="dk-panel"><div class="dk-empty"><div class="dk-empty__t">Ничего не найдено</div><div>Под выбранные фильтры не попал ни один регион.</div><div class="dk-empty__do">Снимите фильтр по округу или расширьте период.</div></div></div>
       <div class="dk-widget"><div class="dk-widget__head"><h3 class="dk-widget__title">Динамика балла</h3><div class="dk-widget__actions"><button class="dk-iconbtn dk-iconbtn--sm" title="Обновить" aria-label="Обновить"><svg class="dk-i"><use href="#ti-refresh"/></svg></button></div></div><div class="dk-error"><span class="dk-error__icon"><svg class="dk-i"><use href="#ti-plug-connected-x"/></svg></span><h4 class="dk-error__title">Виджет не загрузился</h4><p class="dk-error__text">Остальные показатели на странице актуальны.</p><div class="dk-error__actions"><button class="dk-btn dk-btn--sm">Повторить</button></div></div></div>
     </div>
@@ -71,7 +70,7 @@
   </section>
   <section class="sc-sec" id="kogda-ispolzovat">
     <h2>Когда использовать</h2>
-    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Загрузка: запрос ещё выполняется, под содержимое сохранено место.</li><li>Пустой результат: запрос выполнен, но подходящих записей нет.</li><li>Ошибка: запрос не выполнен. Объясните, какие данные сейчас показаны и можно ли повторить действие.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Служба не отвечает сутки — это <a href="component-banner.html">Баннер</a> страницы, не ошибка виджета.</li><li>Ноль значений — не «пусто»: ноль — это ответ, и его показывает сам компонент (график, таблица).</li><li>Нет доступа — страница ошибки 403 (на <a href="showcase.html#stranicy-oshibok">витрине</a>), а не пустое состояние.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-motion">Анимация</a></li><li><a href="index.html#pattern-loading">Загрузка</a></li><li><a href="index.html#pattern-copy">Текст интерфейса</a></li><li><a href="index.html#pattern-design-review">Проверка реального сценария</a></li><li><a href="index.html#pattern-ux-writing">Текст для действия и восстановления</a></li></ul></details>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Пустой результат: запрос выполнен, но подходящих записей нет.</li><li>Ошибка: запрос не выполнен. Объясните, какие данные сейчас показаны и можно ли повторить действие.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Запрос ещё выполняется — <a href="component-loading.html">Загрузка</a> (скелет и aria-busy).</li><li>Служба не отвечает сутки — это <a href="component-banner.html">Баннер</a> страницы, не ошибка виджета.</li><li>Ноль значений — не «пусто»: ноль — это ответ, и его показывает сам компонент (график, таблица).</li><li>Нет доступа — страница ошибки 403 (на <a href="showcase.html#stranicy-oshibok">витрине</a>), а не пустое состояние.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-motion">Анимация</a></li><li><a href="index.html#pattern-loading">Загрузка</a></li><li><a href="index.html#pattern-copy">Текст интерфейса</a></li><li><a href="index.html#pattern-design-review">Проверка реального сценария</a></li><li><a href="index.html#pattern-ux-writing">Текст для действия и восстановления</a></li></ul></details>
   </section>
   <section class="sc-sec" id="anatomiya">
     <h2>Из чего состоит</h2>
@@ -100,7 +99,7 @@
   </section>
   <section class="sc-sec" id="svyazannoe">
     <h2>С чем сочетать</h2>
-    <ul class="sc-list sc-list--wide"><li><a href="component-banner.html">Баннер</a> — состояние всей страницы</li><li><a href="component-chart.html">График</a> — пустое состояние графика — встроенное</li><li><a href="showcase.html#stranicy-oshibok">Витрина: страницы ошибок</a> — все четыре страницы целиком</li></ul>
+    <ul class="sc-list sc-list--wide"><li><a href="component-loading.html">Загрузка</a> — скелет пока ждём ответ</li><li><a href="component-banner.html">Баннер</a> — состояние всей страницы</li><li><a href="component-chart.html">График</a> — пустое состояние графика — встроенное</li><li><a href="showcase.html#stranicy-oshibok">Витрина: страницы ошибок</a> — все четыре страницы целиком</li></ul>
   </section>
   <section class="sc-sec" id="tokeny" data-group="Разработка">
     <h2>Токены оформления</h2>
@@ -130,7 +129,7 @@
 &lt;/div&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dk-empty__t / __do</code></td><td>элементы</td><td>Заголовок и «что делать»; средняя строка — без класса.</td></tr><tr><td><code>dk-error--alarm</code></td><td>класс</td><td>Данные ненадёжны.</td></tr><tr><td><code>dk-error__code</code></td><td>элемент</td><td>Код и время для поддержки.</td></tr><tr><td><code>aria-busy</code></td><td>атрибут</td><td>На контейнере во время загрузки.</td></tr></tbody></table></div>
   </section>
 
-<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-modal.html" rel="prev"><small>← Предыдущий</small>Модальное окно</a><a href="component-onboarding.html" rel="next"><small>Следующий →</small>Онбординг-подсказка</a></nav>
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-modal.html" rel="prev"><small>← Предыдущий</small>Модальное окно</a><a href="component-loading.html" rel="next"><small>Следующий →</small>Загрузка</a></nav>
 </div>
 </div>
 

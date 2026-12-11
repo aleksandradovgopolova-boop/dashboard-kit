@@ -1913,17 +1913,20 @@
   },
   {
    "id": "badge",
-   "title": "Бейдж, статус, прогресс",
+   "title": "Бейдж и статус",
    "kind": "компонент",
    "group": "Данные",
    "status": "стабильный",
-   "purpose": "Обозначает короткую метку, состояние объекта или долю выполненной работы.",
+   "purpose": "Обозначает короткую метку или состояние объекта в строке и навигации.",
    "use_when": [
     "Бейдж: число или короткая метка рядом с названием — «23» у вкладки, «БПЛА» у региона.",
-    "Статус: состояние объекта в строке таблицы или карточке.",
-    "Прогресс: доля выполненного, когда есть известный конец: устранение, готовность."
+    "Статус: состояние объекта в строке таблицы или карточке."
    ],
    "instead": [
+    {
+     "when": "Доля выполненного с известным концом — Прогресс.",
+     "use": "progress"
+    },
     {
      "when": "Удаляемое выбранное значение — Чип.",
      "use": "chip"
@@ -1940,9 +1943,6 @@
    "owns": [
     "dk-badge",
     "dk-status",
-    "dk-progress",
-    "dk-avatar",
-    "dk-avatars",
     "dk-inline",
     "dk-norm",
     "dk-td-status"
@@ -1966,51 +1966,28 @@
      "name": "dk-status--crit | --high | --calm",
      "type": "класс",
      "what": "Цвет статуса; без модификатора — «нет данных»."
-    },
-    {
-     "name": "--accent",
-     "type": "переменная в style",
-     "what": "Цвет заливки прогресса; по умолчанию акцент (открыто в REVIEW.md)."
-    },
-    {
-     "name": "dk-progress--indeterminate",
-     "type": "класс",
-     "what": "Конец неизвестен."
-    },
-    {
-     "name": "dk-avatar--sm | --more",
-     "type": "класс",
-     "what": "Маленький аватар; «ещё N»."
     }
    ],
-   "example": "<span class=\"dk-badge dk-badge--crit\">23</span>\n<span class=\"dk-badge dk-badge--pill\">БПЛА</span>\n\n<span class=\"dk-status dk-status--high\">\n  <svg class=\"dk-i\"><use href=\"#ti-clock\"/></svg>В работе\n</span>\n\n<div class=\"dk-progress\">\n  <span class=\"dk-progress__track\"><span class=\"dk-progress__fill\" style=\"width:64%;--accent:var(--high)\"></span></span>\n  <span class=\"dk-progress__value\">64%</span>\n</div>",
+   "example": "<span class=\"dk-badge dk-badge--crit\">23</span>\n<span class=\"dk-badge dk-badge--pill\">БПЛА</span>\n\n<span class=\"dk-status dk-status--high\">\n  <svg class=\"dk-i\"><use href=\"#ti-clock\"/></svg>В работе\n</span>",
    "rules": [
     "Статус — одно-два понятных слова: «Отстаёт», «По плану», «Нет данных». Выбирайте самую короткую формулировку, которая сохраняет смысл.",
-    "Метка — существительное-категория: «БПЛА», «Плановое».",
-    "Прогресс с числом рядом и понятным концом: 64% устранения."
+    "Метка — существительное-категория: «БПЛА», «Плановое»."
    ],
    "avoid": [
     "Статус одним цветом или одним значком.",
-    "Бейдж «новое» на всём подряд — акцент перестаёт значить «новое».",
-    "Прогресс без числа и без известного конца — там неопределённая полоса."
+    "Бейдж «новое» на всём подряд — акцент перестаёт значить «новое»."
    ],
    "a11y": [
     "Не только цветом. Статус — значок + подпись; бейдж цвета смысла всегда с числом.",
-    "Прогресс — число рядом читается скринридером; сама полоса декоративна.",
-    "Аватары — инициалы с `aria-label` полного имени.",
     "Контраст. Подписи статусов и бейджей на своих заливках проверяются проверкой КОНТРАСТ в обеих темах."
    ],
    "related": [
     "legend",
+    "progress",
     "table",
     "tabs"
    ],
    "classes": [
-    "dk-avatar",
-    "dk-avatar--lg",
-    "dk-avatar--more",
-    "dk-avatar--sm",
-    "dk-avatars",
     "dk-badge",
     "dk-badge--brand",
     "dk-badge--calm",
@@ -2019,17 +1996,195 @@
     "dk-badge--pill",
     "dk-inline",
     "dk-norm",
-    "dk-progress",
-    "dk-progress--indeterminate",
-    "dk-progress__fill",
-    "dk-progress__track",
-    "dk-progress__value",
     "dk-status",
     "dk-status--calm",
     "dk-status--crit",
     "dk-status--high",
     "dk-status--pill",
     "dk-td-status"
+   ],
+   "include": []
+  },
+  {
+   "id": "progress",
+   "title": "Прогресс",
+   "kind": "компонент",
+   "group": "Данные",
+   "status": "стабильный",
+   "purpose": "Показывает долю выполненной работы, когда известен конец, или ход без известного конца.",
+   "use_when": [
+    "Устранение аварии, готовность отчёта, заполнение лимита — когда есть 0–100% или известная ёмкость.",
+    "Файл или пакет загружается и известен объём — можно показать процент."
+   ],
+   "instead": [
+    {
+     "when": "Запрос ещё идёт и объёма нет — Загрузка (скелет или неопределённая полоса).",
+     "use": "loading"
+    },
+    {
+     "when": "Статус объекта словами — Бейдж и статус.",
+     "use": "badge"
+    },
+    {
+     "when": "Сравнение долей без «выполнения» — полосы списка.",
+     "use": "list"
+    }
+   ],
+   "owns": [
+    "dk-progress"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [],
+   "data": [],
+   "js": [],
+   "docs": [
+    "component-progress.html"
+   ],
+   "api": [
+    {
+     "name": "--accent",
+     "type": "переменная в style",
+     "what": "Цвет заливки; по умолчанию акцент."
+    },
+    {
+     "name": "dk-progress--indeterminate",
+     "type": "класс",
+     "what": "Конец неизвестен; значение «—»."
+    }
+   ],
+   "example": "<div class=\"dk-progress\">\n  <span class=\"dk-progress__track\"><span class=\"dk-progress__fill\" style=\"width:64%;--accent:var(--high)\"></span></span>\n  <span class=\"dk-progress__value\">64%</span>\n</div>\n\n<div class=\"dk-progress dk-progress--indeterminate\">\n  <span class=\"dk-progress__track\"><span class=\"dk-progress__fill\"></span></span>\n  <span class=\"dk-progress__value\">—</span>\n</div>",
+   "rules": [
+    "Число рядом: «64% устранения», «72% лимита».",
+    "Неопределённая полоса только без известного объёма."
+   ],
+   "avoid": [
+    "Полоса без числа при известном конце.",
+    "Процент «ради красоты», когда объём неизвестен."
+   ],
+   "a11y": [
+    "Число рядом читается скринридером; полоса декоративна.",
+    "Контраст заливки на дорожке — проверка КОНТРАСТ."
+   ],
+   "related": [
+    "badge",
+    "loading",
+    "tile"
+   ],
+   "classes": [
+    "dk-progress",
+    "dk-progress--indeterminate",
+    "dk-progress__fill",
+    "dk-progress__track",
+    "dk-progress__value"
+   ],
+   "include": []
+  },
+  {
+   "id": "list-cell",
+   "title": "Интерактивная строка",
+   "kind": "компонент",
+   "group": "Данные",
+   "status": "стабильный",
+   "purpose": "Строка списка с человеком, счётчиком и действием — для очередей и назначений.",
+   "use_when": [
+    "Очередь задач с исполнителем и счётчиком непрочитанного.",
+    "Строка открывает детали, а отдельная кнопка — быстрое действие («Взять», «Назначить»)."
+   ],
+   "instead": [
+    {
+     "when": "События без человека — Список событий.",
+     "use": "list"
+    },
+    {
+     "when": "Ранжирование по одному числу — Рейтинг.",
+     "use": "rank"
+    },
+    {
+     "when": "Несколько показателей — Таблица.",
+     "use": "table"
+    }
+   ],
+   "owns": [
+    "dk-list",
+    "dk-list__line",
+    "dk-list__row",
+    "dk-avatar",
+    "dk-counter",
+    "dk-btn"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [],
+   "data": [],
+   "js": [],
+   "docs": [
+    "component-list-cell.html"
+   ],
+   "api": [
+    {
+     "name": "dk-list__line",
+     "type": "обёртка",
+     "what": "Строка и отдельное действие."
+    },
+    {
+     "name": "aria-current=\"true\"",
+     "type": "атрибут",
+     "what": "Выбранная строка."
+    },
+    {
+     "name": "disabled",
+     "type": "атрибут кнопки",
+     "what": "Недоступная строка."
+    }
+   ],
+   "example": "<div class=\"dk-list__line\">\n  <button type=\"button\" class=\"dk-list__row\" aria-current=\"true\">\n    <span class=\"dk-list__icon\">\n      <span class=\"dk-avatar dk-avatar--sm\" role=\"img\" aria-label=\"Анна Кузнецова\">АК</span>\n    </span>\n    <span class=\"dk-list__text\">\n      <span class=\"dk-list__name\">Заявка на согласование лимита…</span>\n      <span class=\"dk-list__sub\">В работе · 14:20</span>\n    </span>\n    <span class=\"dk-counter dk-counter--sm\" aria-label=\"3 сообщения\">3</span>\n  </button>\n  <button type=\"button\" class=\"dk-btn dk-btn--sm\">Взять</button>\n</div>",
+   "rules": [
+    "Подстрока «статус · время».",
+    "Счётчик с доступным именем: aria-label «3 сообщения»."
+   ],
+   "avoid": [
+    "Кнопка внутри кнопки строки.",
+    "Скрытое длинное название без способа прочитать целиком."
+   ],
+   "a11y": [
+    "Строка — кнопка: Tab, Enter; выбранная — `aria-current=\"true\"`.",
+    "disabled убирает фокус и клик.",
+    "Две кнопки в line — сначала строка, потом действие в порядке Tab."
+   ],
+   "related": [
+    "avatar",
+    "button",
+    "counter",
+    "list"
+   ],
+   "classes": [
+    "dk-avatar",
+    "dk-avatar--lg",
+    "dk-avatar--more",
+    "dk-avatar--sm",
+    "dk-btn",
+    "dk-btn--ghost",
+    "dk-btn--lg",
+    "dk-btn--md",
+    "dk-btn--primary",
+    "dk-btn--sm",
+    "dk-counter",
+    "dk-counter--brand",
+    "dk-counter--crit",
+    "dk-counter--plain",
+    "dk-counter--sm",
+    "dk-list",
+    "dk-list__icon",
+    "dk-list__line",
+    "dk-list__more",
+    "dk-list__name",
+    "dk-list__row",
+    "dk-list__sub",
+    "dk-list__text",
+    "dk-list__v"
    ],
    "include": []
   },
@@ -2625,6 +2780,7 @@
     "dk-fold__title",
     "dk-list",
     "dk-list__icon",
+    "dk-list__line",
     "dk-list__more",
     "dk-list__name",
     "dk-list__row",
@@ -2656,7 +2812,7 @@
     },
     {
      "when": "Доля выполненного — Прогресс.",
-     "use": "badge"
+     "use": "progress"
     },
     {
      "when": "Событие с длительностью и описанием — Календарь.",
@@ -3838,17 +3994,20 @@
   },
   {
    "id": "empty",
-   "title": "Состояния: загрузка, пусто, ошибка",
+   "title": "Пусто и ошибка",
    "kind": "компонент",
    "group": "Обратная связь",
    "status": "стабильный",
-   "purpose": "Объясняет загрузку, отсутствие результатов или ошибку и подсказывает следующий шаг.",
+   "purpose": "Объясняет отсутствие результатов или сбой и подсказывает следующий шаг.",
    "use_when": [
-    "Загрузка: запрос ещё выполняется, под содержимое сохранено место.",
     "Пустой результат: запрос выполнен, но подходящих записей нет.",
     "Ошибка: запрос не выполнен. Объясните, какие данные сейчас показаны и можно ли повторить действие."
    ],
    "instead": [
+    {
+     "when": "Запрос ещё выполняется — Загрузка (скелет и aria-busy).",
+     "use": "loading"
+    },
     {
      "when": "Служба не отвечает сутки — это Баннер страницы, не ошибка виджета.",
      "use": "banner"
@@ -3917,7 +4076,8 @@
    ],
    "related": [
     "banner",
-    "chart"
+    "chart",
+    "loading"
    ],
    "classes": [
     "dk-empty",
@@ -3937,6 +4097,93 @@
     "dk-skel--text",
     "dk-skel--tiles",
     "dk-skel--title"
+   ],
+   "include": []
+  },
+  {
+   "id": "loading",
+   "title": "Загрузка",
+   "kind": "компонент",
+   "group": "Обратная связь",
+   "status": "стабильный",
+   "purpose": "Показывает, что данные ещё приходят, и сохраняет ожидаемую форму будущего содержимого.",
+   "use_when": [
+    "Первый запрос: под сохранённое место и форму будущих строк или графика.",
+    "Обновление среза: прежние данные остаются с пометкой busy, фильтры не сбрасываются."
+   ],
+   "instead": [
+    {
+     "when": "Ответ пришёл пустым — Пусто и ошибка.",
+     "use": "empty"
+    },
+    {
+     "when": "Запрос упал — ошибка виджета там же.",
+     "use": null
+    },
+    {
+     "when": "Доля плана без ожидания сети — Прогресс.",
+     "use": "progress"
+    }
+   ],
+   "owns": [
+    "dk-skel",
+    "dk-progress",
+    "dk-vh"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [],
+   "data": [],
+   "js": [],
+   "docs": [
+    "component-loading.html"
+   ],
+   "api": [
+    {
+     "name": "aria-busy",
+     "type": "атрибут",
+     "what": "true пока ждём; false после ответа."
+    },
+    {
+     "name": "dk-skel--bars | --tiles",
+     "type": "класс",
+     "what": "Форма будущего графика или сетки."
+    }
+   ],
+   "example": "<div class=\"dk-widget\" aria-busy=\"true\">\n  <span class=\"dk-vh\">Загружаем показатели</span>\n  <div class=\"dk-skel\" style=\"height:14px;width:60%\"></div>\n</div>\n\n<div class=\"dk-skel dk-skel--bars\" style=\"height:160px\" aria-hidden=\"true\"></div>",
+   "rules": [
+    "«Загружаем показатели», не «Подождите» без объекта.",
+    "Скелет похож на то, что появится."
+   ],
+   "avoid": [
+    "Бесконечный скелет без выхода в успех, пусто или ошибку.",
+    "Фиктивные 95% без известного объёма."
+   ],
+   "a11y": [
+    "aria-busy=\"true\" на области загрузки.",
+    "dk-vh рядом со скелетом.",
+    "reduced motion: анимация скелета уважает системную настройку."
+   ],
+   "related": [
+    "chart",
+    "empty",
+    "progress"
+   ],
+   "classes": [
+    "dk-progress",
+    "dk-progress--indeterminate",
+    "dk-progress__fill",
+    "dk-progress__track",
+    "dk-progress__value",
+    "dk-skel",
+    "dk-skel--bars",
+    "dk-skel--circle",
+    "dk-skel--fill",
+    "dk-skel--text",
+    "dk-skel--tiles",
+    "dk-skel--title",
+    "dk-vh"
    ],
    "include": []
   },
@@ -6697,8 +6944,8 @@
  },
  "hooks": {},
  "counts": {
-  "parts": 67,
-  "classes": 538,
+  "parts": 70,
+  "classes": 539,
   "functions": 50,
   "chart_types": 12
  }

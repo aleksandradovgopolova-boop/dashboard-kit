@@ -20,13 +20,13 @@
 | Calendar, CalendarRange, DateInput | Период с Air Datepicker | Покрывает фильтр по дате; самостоятельный ввод даты в форме не выделен |
 | Tabs, SegmentedControl, Pagination | tabs, segment, pager | Есть |
 | Accordion | dk-fold | Добавлена самостоятельная страница «Аккордеон»: независимые разделы, open/name, клавиатура |
-| Progress | dk-progress | Есть, внутри страницы бейджа; стоит выделить страницу |
-| Skeleton, Spinner | Состояния empty | Общая загрузка есть; отдельные атомы не выделены |
+| Progress | dk-progress | Отдельная страница «Прогресс» в каталоге |
+| Skeleton, Spinner | Состояния empty | Страница «Загрузка»; пусто и ошибка — отдельно |
 | Snackbar, Alert | banner / modal | Есть уведомление и подтверждение; не все варианты VKUI нужны |
 | Tooltip | Popover только стили | Нет завершённого доступного поведения подсказки; приоритет |
 | Popover, ActionSheet | Popover только стили | Нет завершённого общего контроллера размещения, закрытия и фокуса; приоритет |
 | ModalPage, ModalCard | dkModal | Есть; не нужны отдельные компоненты для каждого вида контейнера |
-| Cell, SimpleCell, RichCell | list, table | Основные строки есть; интерактивный список с аватаром/счётчиком/действием нужен как документированный рецепт |
+| Cell, SimpleCell, RichCell | list, list-cell, table | Рецепт интерактивной строки — страница «Интерактивная строка» |
 | Image, Gallery | Нет | Изображение в аватаре есть; общий контейнер изображения и галерея — отдельный пробел, ниже приоритет |
 | Card, ContentCard | dk-widget, dk-tile | Есть контейнеры и KPI; карточка произвольного контента — рецепт |
 | PullToRefresh, Touch | dkTouch | Pointer Events реализованы; PullToRefresh остаётся отдельным сценарием |
@@ -57,4 +57,4 @@
 
 Добавлены AdaptiveIconRenderer, CustomScrollView, OnboardingTooltip, PopoutWrapper, ScrollArrow, Touch, FocusTrap, Flex, CardScroll и CardGrid в статической архитектуре кита. Пошаговые подсказки не заменяют общий Tooltip/Popover.
 
-Оставшиеся задачи: [Popover/Tooltip #22](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/22), [ввод файлов и диапазона #23](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/23), [рецепты строк и загрузки #24](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/24), [исследование MCP #25](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/25).
+Оставшиеся задачи: [ввод файлов и диапазона #23](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/23), [исследование MCP #25](https://github.com/aleksandradovgopolova-boop/dashboard-kit/issues/25).

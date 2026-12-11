@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Бейдж, статус, прогресс · dashboard-kit</title>
+<title>Бейдж и статус · dashboard-kit</title>
 <!-- СОБРАНО СКРИПТОМ tools/build-component-pages.py, РУКАМИ НЕ ПРАВИТЬ.
      Содержание — tools/component_pages/p3_data.py. Проверка СТРАНИЦЫ
      в tools/check.py сверяет этот файл с тем, что собирает скрипт. -->
@@ -52,8 +52,8 @@
         </div>
       </details>
     </div><p class="sc-share-status" role="status"></p>
-    <h1>Бейдж, статус, прогресс</h1>
-    <p class="sc-hero__lead">Обозначает короткую метку, состояние объекта или долю выполненной работы.</p>
+    <h1>Бейдж и статус</h1>
+    <p class="sc-hero__lead">Обозначает короткую метку или состояние объекта в строке и навигации.</p>
     <div class="sc-meta">
       <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
     </div>
@@ -62,73 +62,60 @@
 
   <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
     <h2>В работе</h2>
-    <p>Бейдж обозначает метку, статус — состояние, прогресс — выполненную долю. Цвет дополняет подпись и число.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-panel"><div class="dk-stack">
+    <p>Бейдж обозначает метку, статус — состояние. Цвет дополняет подпись и число, а не заменяет их.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-panel"><div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-badge">12</span><span class="dk-badge dk-badge--brand">новое</span><span class="dk-badge dk-badge--crit">23</span><span class="dk-badge dk-badge--high">27</span><span class="dk-badge dk-badge--calm">38</span><span class="dk-badge dk-badge--pill">БПЛА</span></div>
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--crit"><svg class="dk-i"><use href="#ti-alert-circle"/></svg>Авария</span><span class="dk-status dk-status--high"><svg class="dk-i"><use href="#ti-clock"/></svg>В работе</span><span class="dk-status dk-status--calm"><svg class="dk-i"><use href="#ti-circle-check"/></svg>Устранено</span><span class="dk-status"><svg class="dk-i"><use href="#ti-circle-x"/></svg>Нет данных</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:72%"></span></span><span class="dk-progress__value">72%</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:34%;--accent:var(--crit)"></span></span><span class="dk-progress__value">34%</span></div>
-      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
-      <div class="dk-inline"><span class="dk-avatars"><span class="dk-avatar" aria-label="Анна">АК</span><span class="dk-avatar" aria-label="Борис">БМ</span><span class="dk-avatar dk-avatar--more" aria-label="ещё 4">+4</span></span><span class="dk-caption">следят за регионом</span></div>
     </div></div></div><div class="sc-playground__footer"><a href="#kod">Код примера ↗</a></div></div>
   </section>
   <section class="sc-sec" id="kogda-ispolzovat">
     <h2>Когда использовать</h2>
-    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Бейдж: число или короткая метка рядом с названием — «23» у вкладки, «БПЛА» у региона.</li><li>Статус: состояние объекта в строке таблицы или карточке.</li><li>Прогресс: доля выполненного, когда есть известный конец: устранение, готовность.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Удаляемое выбранное значение — <a href="component-chip.html">Чип</a>.</li><li>Главное число экрана — <a href="component-tile.html">KPI-плитка</a>.</li><li>Доступность службы во времени — <a href="component-uptime.html">Доступность служб</a>.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-consistency">Консистентность</a></li><li><a href="index.html#pattern-visual-hierarchy">Иерархия без декоративного шума</a></li><li><a href="index.html#pattern-tables">Таблицы для чтения и сравнения</a></li></ul></details>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Бейдж: число или короткая метка рядом с названием — «23» у вкладки, «БПЛА» у региона.</li><li>Статус: состояние объекта в строке таблицы или карточке.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Доля выполненного с известным концом — <a href="component-progress.html">Прогресс</a>.</li><li>Удаляемое выбранное значение — <a href="component-chip.html">Чип</a>.</li><li>Главное число экрана — <a href="component-tile.html">KPI-плитка</a>.</li><li>Доступность службы во времени — <a href="component-uptime.html">Доступность служб</a>.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-consistency">Консистентность</a></li><li><a href="index.html#pattern-visual-hierarchy">Иерархия без декоративного шума</a></li><li><a href="index.html#pattern-tables">Таблицы для чтения и сравнения</a></li></ul></details>
   </section>
   <section class="sc-sec" id="anatomiya">
     <h2>Из чего состоит</h2>
     <div class="sc-anatomy"><div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-badge dk-badge--crit"><b class="sc-callout">1</b>23</span><span class="dk-badge dk-badge--pill"><b class="sc-callout">2</b>БПЛА</span></div>
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--high"><b class="sc-callout">3</b><svg class="dk-i"><use href="#ti-clock"/></svg><b class="sc-callout">4</b>В работе</span></div>
-      <div class="dk-progress"><b class="sc-callout">5</b><span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span><b class="sc-callout">6</b><span class="dk-progress__value">64%</span></div>
-    </div></div><ol class="sc-anatomy__list"><li><b>Бейдж с числом</b> — цвет смысла — только если число сравнивают с порогом (балл риска); иначе нейтральный.</li><li><b>Бейдж-метка</b> — <code>dk-badge--pill</code>: короткое слово-категория, всегда нейтральный.</li><li><b>Значок статуса</b> — обязателен: цвет видят не все, в чёрно-белой печати его нет вовсе.</li><li><b>Подпись статуса</b> — обязательна по той же причине; статус без слова — не статус.</li><li><b>Дорожка прогресса</b> — поверхность третьего уровня; заливка — <code>--accent</code> со значением по умолчанию.</li><li><b>Число</b> — рядом с полосой всегда: полоса показывает «примерно», число — «сколько».</li></ol>
+    </div></div><ol class="sc-anatomy__list"><li><b>Бейдж с числом</b> — цвет смысла — только если число сравнивают с порогом (балл риска); иначе нейтральный.</li><li><b>Бейдж-метка</b> — <code>dk-badge--pill</code>: короткое слово-категория, всегда нейтральный.</li><li><b>Значок статуса</b> — обязателен: цвет видят не все, в чёрно-белой печати его нет вовсе.</li><li><b>Подпись статуса</b> — обязательна по той же причине; статус без слова — не статус.</li></ol>
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-status--pill + dk-td-status + dk-norm</code></td><td>Статус пилюлей, под ним время и полоса норматива.</td><td>В таблице: состояние, цифра и доля норматива читаются разом, без строки текста.</td></tr><tr><td><code>dk-badge</code></td><td>Нейтральный бейдж с числом или словом.</td><td>По умолчанию.</td></tr><tr><td><code>dk-badge--crit / --high / --calm</code></td><td>Цвет смысла.</td><td>Число сравнивают с порогом.</td></tr><tr><td><code>dk-badge--brand</code></td><td>Акцентный: «новое».</td><td>Единственный бейдж с акцентом; открыто в REVIEW.md.</td></tr><tr><td><code>dk-badge--pill</code></td><td>Метка-категория.</td><td>Слово, не число.</td></tr><tr><td><code>dk-status / --crit / --high / --calm</code></td><td>Статус со значком и подписью.</td><td>Состояние объекта; без модификатора — «нет данных».</td></tr><tr><td><code>dk-progress / --indeterminate</code></td><td>Полоса; неопределённая бежит.</td><td>Известен конец / не известен.</td></tr><tr><td><code>dk-avatar / --sm / --more</code></td><td>Инициалы человека; «+4».</td><td>Кто отвечает, кто следит.</td></tr></tbody></table></div>
+    <p>Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-status--pill + dk-td-status + dk-norm</code></td><td>Статус пилюлей, под ним время и полоса норматива.</td><td>В таблице: состояние, цифра и доля норматива читаются разом, без строки текста.</td></tr><tr><td><code>dk-badge</code></td><td>Нейтральный бейдж с числом или словом.</td><td>По умолчанию.</td></tr><tr><td><code>dk-badge--crit / --high / --calm</code></td><td>Цвет смысла.</td><td>Число сравнивают с порогом.</td></tr><tr><td><code>dk-badge--brand</code></td><td>Акцентный: «новое».</td><td>Единственный бейдж с акцентом; открыто в REVIEW.md.</td></tr><tr><td><code>dk-badge--pill</code></td><td>Метка-категория.</td><td>Слово, не число.</td></tr><tr><td><code>dk-status / --crit / --high / --calm</code></td><td>Статус со значком и подписью.</td><td>Состояние объекта; без модификатора — «нет данных».</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>
     <div class="dk-panel"><div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--crit"><svg class="dk-i"><use href="#ti-alert-circle"/></svg>Авария</span><span class="dk-status dk-status--high"><svg class="dk-i"><use href="#ti-clock"/></svg>В работе</span><span class="dk-status dk-status--calm"><svg class="dk-i"><use href="#ti-circle-check"/></svg>Устранено</span><span class="dk-status"><svg class="dk-i"><use href="#ti-circle-x"/></svg>Нет данных</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:0%"></span></span><span class="dk-progress__value">0%</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:100%;--accent:var(--calm)"></span></span><span class="dk-progress__value">100%</span></div>
-      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
     </div></div>
-    <div class="sc-note"><b>«Нет данных» — отдельное состояние, а не ноль.</b> Статус без модификатора и прогресс с прочерком говорят «не знаем», а не «ничего». Ноль процентов — это ответ.</div>
+    <div class="sc-note"><b>«Нет данных» — отдельное состояние, а не ноль.</b> Статус без модификатора говорит «не знаем», а не «ничего не случилось».</div>
   </section>
   <section class="sc-sec" id="kontent">
     <h2>Текст и подписи</h2>
-    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Статус — одно-два понятных слова: «Отстаёт», «По плану», «Нет данных». Выбирайте самую короткую формулировку, которая сохраняет смысл.</li><li>Метка — существительное-категория: «БПЛА», «Плановое».</li><li>Прогресс с числом рядом и понятным концом: 64% устранения.</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Статус одним цветом или одним значком.</li><li>Бейдж «новое» на всём подряд — акцент перестаёт значить «новое».</li><li>Прогресс без числа и без известного конца — там неопределённая полоса.</li></ul></div></div>
+    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Статус — одно-два понятных слова: «Отстаёт», «По плану», «Нет данных». Выбирайте самую короткую формулировку, которая сохраняет смысл.</li><li>Метка — существительное-категория: «БПЛА», «Плановое».</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Статус одним цветом или одним значком.</li><li>Бейдж «новое» на всём подряд — акцент перестаёт значить «новое».</li></ul></div></div>
   </section>
   <section class="sc-sec" id="dostupnost">
     <h2>Доступность</h2>
-    <ul class="sc-list sc-list--wide"><li><b>Не только цветом.</b> Статус — значок + подпись; бейдж цвета смысла всегда с числом.</li><li><b>Прогресс</b> — число рядом читается скринридером; сама полоса декоративна.</li><li><b>Аватары</b> — инициалы с <code>aria-label</code> полного имени.</li><li><b>Контраст.</b> Подписи статусов и бейджей на своих заливках проверяются проверкой КОНТРАСТ в обеих темах.</li></ul>
+    <ul class="sc-list sc-list--wide"><li><b>Не только цветом.</b> Статус — значок + подпись; бейдж цвета смысла всегда с числом.</li><li><b>Контраст.</b> Подписи статусов и бейджей на своих заливках проверяются проверкой КОНТРАСТ в обеих темах.</li></ul>
   </section>
   <section class="sc-sec" id="svyazannoe">
     <h2>С чем сочетать</h2>
-    <ul class="sc-list sc-list--wide"><li><a href="component-table.html">Таблица</a> — где атомы живут чаще всего</li><li><a href="component-tabs.html">Вкладки</a> — счётчик того же рода</li><li><a href="component-legend.html">Фильтры-легенда</a> — категория, которую можно снять</li></ul>
+    <ul class="sc-list sc-list--wide"><li><a href="component-progress.html">Прогресс</a> — доля выполненного</li><li><a href="component-table.html">Таблица</a> — где атомы живут чаще всего</li><li><a href="component-tabs.html">Вкладки</a> — счётчик того же рода</li><li><a href="component-legend.html">Фильтры-легенда</a> — категория, которую можно снять</li></ul>
   </section>
   <section class="sc-sec" id="tokeny" data-group="Разработка">
     <h2>Токены оформления</h2>
-    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-badge,dk-status,dk-progress,dk-avatar,dk-avatars,dk-inline,dk-norm,dk-td-status"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
+    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-badge,dk-status,dk-inline,dk-norm,dk-td-status"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
   </section>
   <section class="sc-sec" id="kod">
     <h2>Код и API</h2>
-    <p>Только разметка; скрипта нет. Цвет заливки прогресса задаётся входным параметром <code>--accent</code>.</p><p class="sc-source">Исходники: <a href="css/components.css"><code>css/components.css</code></a></p><pre class="sc-code"><code>&lt;span class=&quot;dk-badge dk-badge--crit&quot;&gt;23&lt;/span&gt;
+    <p>Только разметка; скрипта нет.</p><p class="sc-source">Исходники: <a href="css/components.css"><code>css/components.css</code></a></p><pre class="sc-code"><code>&lt;span class=&quot;dk-badge dk-badge--crit&quot;&gt;23&lt;/span&gt;
 &lt;span class=&quot;dk-badge dk-badge--pill&quot;&gt;БПЛА&lt;/span&gt;
 
 &lt;span class=&quot;dk-status dk-status--high&quot;&gt;
   &lt;svg class=&quot;dk-i&quot;&gt;&lt;use href=&quot;#ti-clock&quot;/&gt;&lt;/svg&gt;В работе
-&lt;/span&gt;
-
-&lt;div class=&quot;dk-progress&quot;&gt;
-  &lt;span class=&quot;dk-progress__track&quot;&gt;&lt;span class=&quot;dk-progress__fill&quot; style=&quot;width:64%;--accent:var(--high)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
-  &lt;span class=&quot;dk-progress__value&quot;&gt;64%&lt;/span&gt;
-&lt;/div&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dk-badge--crit | --high | --calm | --brand | --pill</code></td><td>класс</td><td>Вид бейджа.</td></tr><tr><td><code>dk-status--crit | --high | --calm</code></td><td>класс</td><td>Цвет статуса; без модификатора — «нет данных».</td></tr><tr><td><code>--accent</code></td><td>переменная в style</td><td>Цвет заливки прогресса; по умолчанию акцент (открыто в REVIEW.md).</td></tr><tr><td><code>dk-progress--indeterminate</code></td><td>класс</td><td>Конец неизвестен.</td></tr><tr><td><code>dk-avatar--sm | --more</code></td><td>класс</td><td>Маленький аватар; «ещё N».</td></tr></tbody></table></div>
+&lt;/span&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dk-badge--crit | --high | --calm | --brand | --pill</code></td><td>класс</td><td>Вид бейджа.</td></tr><tr><td><code>dk-status--crit | --high | --calm</code></td><td>класс</td><td>Цвет статуса; без модификатора — «нет данных».</td></tr></tbody></table></div>
   </section>
 
-<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-table.html" rel="prev"><small>← Предыдущий</small>Таблица</a><a href="component-tile.html" rel="next"><small>Следующий →</small>KPI-плитка</a></nav>
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-table.html" rel="prev"><small>← Предыдущий</small>Таблица</a><a href="component-progress.html" rel="next"><small>Следующий →</small>Прогресс</a></nav>
 </div>
 </div>
 
