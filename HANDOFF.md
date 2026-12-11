@@ -1,5 +1,12 @@
 # Где мы остановились
 
+## Child-value cohort · dashboard-kit · 11.12.2026
+
+Второй ребёнок cohort (`aleksandradovgopolova-boop/dashboard-kit`). Kit **4.19.0**
+(`v4.19.0`, hook cwd + `beforeSubmitPrompt` noop как ii-sreda #1431 на 4.18.3).
+Выравнивание с ii-sreda по поведению Cloud-хуков, не по пину минора: product-console
+требует релиз с #1613; откат до 4.18.3 без managed-порта ломает `check-product-console`.
+
 Короткий вход для следующей сессии. Полный журнал с 29.09 по 02.12.2026 —
 [docs/archive/HANDOFF-2026-09_2026-12.md](docs/archive/HANDOFF-2026-09_2026-12.md).
 Действующие решения — [DECISIONS.md](DECISIONS.md) и
