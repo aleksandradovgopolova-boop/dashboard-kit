@@ -726,8 +726,12 @@
   },
   "release_plan": null,
   "upcoming_release_notes": null,
-  "generated_at": "2026-12-11T10:32:34+00:00",
-  "repo": null,
+  "generated_at": "2026-12-10T16:31:11+00:00",
+  "repo": {
+    "owner": "aleksandradovgopolova-boop",
+    "name": "dashboard-kit",
+    "blob_base": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/blob/1579bcb1522a76236e4e05e62a8fffac9e9e14ef"
+  },
   "version": "0.1.0-rc.13",
   "channel": "candidate",
   "maturity": {
@@ -845,12 +849,52 @@
     ],
     "delivery_evidence": {
       "tech": {
-        "state": "unknown",
-        "label": "результаты недоступны",
-        "detail": "Не удалось прочитать проверки GitHub Actions для текущего main."
+        "state": "green",
+        "head": "87e5b9123e279bb0bef1ccc32e56b25e2fba3422",
+        "passed": 5,
+        "total": 5,
+        "label": "Проверки 87e5b91 · 5/5",
+        "detail": "Проверки main 87e5b9123e279bb0bef1ccc32e56b25e2fba3422: 5/5 завершены успешно.",
+        "sources": [
+          {
+            "name": "ai-ops-codeql.yml",
+            "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48541802560",
+            "attempt": 1
+          },
+          {
+            "name": "ai-ops-validate.yml",
+            "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48541801209",
+            "attempt": 1
+          },
+          {
+            "name": "ai-ops-feature-coverage.yml",
+            "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48541801314",
+            "attempt": 1
+          },
+          {
+            "name": "ai-ops-secret-scan.yml",
+            "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48541801303",
+            "attempt": 1
+          },
+          {
+            "name": "dashboard-check.yml",
+            "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48541801292",
+            "attempt": 1
+          }
+        ]
+      },
+      "deploy": {
+        "state": "green",
+        "label": "Опубликовано: 87e5b91",
+        "sha": "87e5b9123e279bb0bef1ccc32e56b25e2fba3422",
+        "url": "https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/48542109747",
+        "detail": "Источник: pages.yml, job publish. GitHub Release — отдельный факт.",
+        "pending": false
       },
       "release": null,
-      "deploy": null
+      "observed_at": "2026-12-10T16:31:11+00:00",
+      "main_sha": "87e5b9123e279bb0bef1ccc32e56b25e2fba3422",
+      "default_branch": "main"
     },
     "field_readout": null
   },
@@ -898,19 +942,19 @@
   },
   "recent_changes": [
     {
-      "sha": "bcf54712d8c9ee2e4af6c12bfc8100f3a13233e5",
-      "title": "Merge pull request #101 from aleksandradovgopolova-boop/cursor/child-value-work1-635c",
-      "date": "2026-12-11T10:27:03+00:00"
+      "sha": "1579bcb1522a76236e4e05e62a8fffac9e9e14ef",
+      "title": "fix(console): clarify product sources and publication contract",
+      "date": "2026-12-10T19:30:34+03:00"
     },
     {
-      "sha": "24ce6e7429dcd9687cc762356fe878bd51934ffe",
-      "title": "ci: перезапуск dashboard-check (GitHub rate limit)",
-      "date": "2026-12-11T10:08:52+00:00"
+      "sha": "36ab252cbd641c18abd217e9725eeb1cc7ecb63e",
+      "title": "chore(ai-ops): install v4.19.0 qualification once",
+      "date": "2026-12-10T19:29:22+03:00"
     },
     {
-      "sha": "bb6c1604d2a56e5cdb2863654bbd78657856a249",
-      "title": "chore(release): пин kit-manifest.json после пересборки",
-      "date": "2026-12-11T10:01:37+00:00"
+      "sha": "03778a0caf6329bec8dc79262d93fc19a3354f9e",
+      "title": "fix(console): bind known product sources and reject ignored mappings",
+      "date": "2026-12-10T16:38:53+03:00"
     }
   ],
   "waiting_on_owner": [],
@@ -942,7 +986,78 @@
       "total": 3
     }
   ],
-  "issues": null,
+  "issues": [
+    {
+      "id": 70,
+      "title": "dashboard-build: реальные evals минимального текста и сборки в Codex и Claude",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 63,
+      "title": "Развитие dashboard-kit: лаконичные экраны, проверяемая сборка и точные метрики",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 43,
+      "title": "Мобильный каркас дашборда: липкий поиск + таб-бар + порядок блоков (по референсу)",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 36,
+      "title": "Дашборды: экспорт обзорного экрана целиком",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-10-09"
+    },
+    {
+      "id": 34,
+      "title": "Дашборды: узкий набор иконок — нет денег/процентов/трендов",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-10-09"
+    },
+    {
+      "id": 31,
+      "title": "Реальные данные: выбор и приёмка первого источника",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 29,
+      "title": "Автономная сборка: приёмка Claude после проверенного Codex-пути",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 25,
+      "title": "MCP: приёмка реального клиентского пути поиска и подключения кита",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-11-03"
+    },
+    {
+      "id": 24,
+      "title": "Дополнить каталог рецептами строк и состояниями загрузки",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-10-06"
+    },
+    {
+      "id": 23,
+      "title": "Добавить загрузку файлов и числовой диапазон",
+      "kind": "task",
+      "kind_ru": "задача",
+      "updated": "2026-10-06"
+    }
+  ],
   "field_evidence": [],
   "reach_registered": null,
   "passport_sections": [
@@ -1041,7 +1156,7 @@
     "capability": {
       "title": "Каталог кита",
       "path": "kit-manifest.json",
-      "lead": "Позиций в каталоге: 70. Наличие в описи не подтверждает применение в production.",
+      "lead": "Позиций в каталоге: 67. Наличие в описи не подтверждает применение в production.",
       "sections": [
         {
           "h": "Управление",
@@ -1137,16 +1252,8 @@
               "desc": "Помогает сравнивать объекты по нескольким признакам и находить точные значения. · статус в описи: стабильный"
             },
             {
-              "name": "Бейдж и статус",
-              "desc": "Обозначает короткую метку или состояние объекта в строке и навигации. · статус в описи: стабильный"
-            },
-            {
-              "name": "Прогресс",
-              "desc": "Показывает долю выполненной работы, когда известен конец, или ход без известного конца. · статус в описи: стабильный"
-            },
-            {
-              "name": "Интерактивная строка",
-              "desc": "Строка списка с человеком, счётчиком и действием — для очередей и назначений. · статус в описи: стабильный"
+              "name": "Бейдж, статус, прогресс",
+              "desc": "Обозначает короткую метку, состояние объекта или долю выполненной работы. · статус в описи: стабильный"
             },
             {
               "name": "KPI-плитка",
@@ -1235,12 +1342,8 @@
               "desc": "Помогает выполнить короткую задачу или подтвердить действие, сохраняя контекст страницы. · статус в описи: стабильный"
             },
             {
-              "name": "Пусто и ошибка",
-              "desc": "Объясняет отсутствие результатов или сбой и подсказывает следующий шаг. · статус в описи: стабильный"
-            },
-            {
-              "name": "Загрузка",
-              "desc": "Показывает, что данные ещё приходят, и сохраняет ожидаемую форму будущего содержимого. · статус в описи: стабильный"
+              "name": "Состояния: загрузка, пусто, ошибка",
+              "desc": "Объясняет загрузку, отсутствие результатов или ошибку и подсказывает следующий шаг. · статус в описи: стабильный"
             },
             {
               "name": "Онбординг-подсказка",
@@ -1556,7 +1659,24 @@
       "state": "unmeasured",
       "source": ".ai/project/context/product/MetricCatalog.md"
     }
-  ]
+  ],
+  "github_sources": {
+    "public_api": true,
+    "checks": [
+      "dashboard-check.yml",
+      "ai-ops-validate.yml",
+      "ai-ops-codeql.yml",
+      "ai-ops-secret-scan.yml",
+      "ai-ops-feature-coverage.yml"
+    ],
+    "deployment": {
+      "workflow": "pages.yml",
+      "job": "publish"
+    }
+  },
+  "github_observed_at": "2026-12-10T16:31:11+00:00",
+  "github_refresh_error": null,
+  "github_issues_error": null
 };
   /* SNAPSHOT:END */
   (function(){
@@ -2259,4 +2379,4 @@
       .then(d=>{LIVE=true;render(d);}).catch(()=>{LIVE=false;render(DATA||SNAPSHOT||{});});
   })();
 </script>
-<!-- ai-ops product-console sha256=8699e9b9495a7ca76c508586a21416d41e6ac9c671ea089113bf3af4485efc5a -->
+<!-- ai-ops product-console sha256=f4d60ee3094ef9ccf1911ca5c4dec9100fd0933f6693ec5e423169e5389eb082 -->
