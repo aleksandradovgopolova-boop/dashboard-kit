@@ -122,7 +122,8 @@
 
       <div class="dk-top__tools dk-head__actions">
 <div class="dk-seg dk-seg--icons" id="d-views" role="tablist" aria-label="Представления сводки"><button type="button" role="tab" id="d-tab-country" aria-controls="d-view-country" aria-selected="true" tabindex="0" aria-label="Обзор" title="Обзор"><svg class="dk-i" aria-hidden="true"><use href="#ti-layout-grid"/></svg></button><button type="button" role="tab" id="d-tab-work" aria-controls="d-view-work" aria-selected="false" tabindex="-1" aria-label="Работа" title="Работа"><svg class="dk-i" aria-hidden="true"><use href="#ti-bolt"/></svg></button><button type="button" role="tab" id="d-tab-causes" aria-controls="d-view-causes" aria-selected="false" tabindex="-1" aria-label="Аналитика" title="Аналитика"><svg class="dk-i" aria-hidden="true"><use href="#ti-arrow-up-right"/></svg></button></div>
-        <div class="dk-seg dk-seg--icons" role="group" aria-label="Тема"><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
+        <div class="dk-seg dk-seg--icons" role="group" aria-label="Экспорт и тема"><button type="button" id="d-overview-export" disabled title="Экспорт обзора в CSV" aria-label="Экспорт обзора в CSV"><svg aria-hidden="true" class="dk-i"><use href="#ti-download"/></svg></button><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
+        <p class="dk-vh" role="status" id="d-overview-export-status"></p>
       </div>
     </header>
 
@@ -391,10 +392,66 @@
 
 
   window.addEventListener('DOMContentLoaded', function () {
-    fetch('data/monitor-demo.json').then(function (response) {
-      if (!response.ok) throw Error('Не удалось загрузить состав риска');
-      return response.json();
-    }).then(function (data) {
+  var overviewSlice = { risk: null, tiles: null, ready: false };
+  function riskLevel(value, thresholds) {
+    if (value == null) return 'Нет данных';
+    if (value >= thresholds.high) return 'Высокий';
+    if (value >= thresholds.medium) return 'Средний';
+    return 'Низкий';
+  }
+  function overviewExportRows() {
+    var risk = overviewSlice.risk, tiles = overviewSlice.tiles, rows = [];
+    document.querySelectorAll('#d-kpis .dk-tile').forEach(function (tile) {
+      rows.push({
+        kind: 'KPI',
+        name: tile.querySelector('.dk-tile__label').textContent.trim(),
+        value: tile.querySelector('.dk-metric-lg').textContent.replace(/\s+/g, ' ').trim(),
+        district: '',
+        level: ''
+      });
+    });
+    tiles.forEach(function (tile) {
+      var score = risk.values[tile.id];
+      rows.push({
+        kind: 'Регион',
+        name: tile.name,
+        value: score == null ? '' : String(score),
+        district: tile.fd,
+        level: riskLevel(score, risk.thresholds)
+      });
+    });
+    return rows;
+  }
+  var overviewExportBtn = document.getElementById('d-overview-export');
+  var overviewExportStatus = document.getElementById('d-overview-export-status');
+  if (overviewExportBtn) {
+    overviewExportBtn.addEventListener('click', function () {
+      if (!overviewSlice.ready) {
+        overviewExportStatus.textContent = 'Данные обзора недоступны';
+        return;
+      }
+      var columns = [
+        { key: 'kind', label: 'Раздел' },
+        { key: 'name', label: 'Показатель или регион' },
+        { key: 'value', label: 'Значение' },
+        { key: 'district', label: 'Округ' },
+        { key: 'level', label: 'Уровень риска' }
+      ];
+      dkExport.csv(overviewExportRows(), columns, 'dashboard-overview');
+      overviewExportStatus.textContent = 'CSV обзора подготовлен браузером: KPI сводки и ' + dkFmt.num(overviewSlice.tiles.length) + ' регионов';
+    });
+  }
+    Promise.all(['data/monitor-demo.json', 'data/regions-tiles.json'].map(function (url) {
+      return fetch(url).then(function (response) {
+        if (!response.ok) throw Error('Не удалось загрузить данные обзора');
+        return response.json();
+      });
+    })).then(function (files) {
+      var data = files[0], tiles = files[1].tiles;
+      overviewSlice.risk = data.risk;
+      overviewSlice.tiles = tiles;
+      overviewSlice.ready = true;
+      if (overviewExportBtn) overviewExportBtn.disabled = false;
       var risk = data.risk, counts = risk.counts;
       var hero = document.getElementById('d-risk-summary');
       hero.querySelector('.dk-hero__n').textContent = dkFmt.num(counts.high);
@@ -418,6 +475,8 @@
       document.getElementById('d-country-state').textContent = 'Данные риска недоступны';
       document.getElementById('d-risk-keys').textContent = 'Нет данных';
       document.getElementById('d-insight-text').textContent = 'Не удалось загрузить данные риска.';
+      overviewSlice.ready = false;
+      if (overviewExportBtn) overviewExportBtn.disabled = true;
     });
 
     if (typeof dkChart !== 'function') return;

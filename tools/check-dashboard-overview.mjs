@@ -140,6 +140,9 @@ try {
     })()`), `${theme}: forecast is dashed with hollow markers and retains its three demo values`);
 
     assert(result.riskReady && result.riskHigh==='18', `${theme}: shared region counts must load without invented deltas`);
+    assert(await evaluate(`document.getElementById('d-overview-export').disabled===false`), `${theme}: overview export waits for loaded slice`);
+    await evaluate(`document.getElementById('d-overview-export').click()`);
+    assert(await evaluate(`(()=>{const status=document.getElementById('d-overview-export-status').textContent;return status.includes('89')&&status.includes('CSV');})()`), `${theme}: overview export announces KPI and 89 regions`);
     assert(result.hiddenWork && result.hiddenCauses && result.canvas>0, `${theme}: hidden details and visible chart`);
     assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))})`), `${theme}: cards use the current material thin edge; elevation comes from the shared shadow token (09.12.2026)`);
 
