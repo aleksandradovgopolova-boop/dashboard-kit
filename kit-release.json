@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-rc.13",
+  "version": "0.1.0-rc.14",
   "channel": "candidate",
   "dataContractVersion": 1,
   "files": {
@@ -18,7 +18,7 @@
     "assets/graphite-dark.png": "d212df2d6f3f6d41befd4b11ca743d791db767188120508b873966494cde8a5d",
     "assets/graphite-light.png": "cd330a9ef8bb163f2ffd1fb86e78a875c06e0638eaacf8bba082c191ae6d4d72",
     "css/chrome.css": "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
-    "css/components.css": "d42bf83bed3c5e7211740ee0972074bf9bc4db031c1c4e9026d5e113a50ae177",
+    "css/components.css": "6bc8e377124eb2b83463ffbd304c4f61eb9e2279353e3e74d32356150c3c08f7",
     "css/glass.css": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
     "css/kit2-preview-frame.css": "3230716ea0c33b5eb50fc3eb57d756898caa2ec59f88cb1dc0667fa1522a99ef",
     "css/kit2-preview.css": "aa44c4d6145b5d80239ea86ffd821e6dba322c7d43d37ab4c7366c2c95bdabf1",
@@ -59,6 +59,7 @@
     "js/dk-chrome.js": "e8e2a5f061277b8d3e2ee50a94b0796b6ed7d855462e5e0d61987d1d9fd39b9a",
     "js/dk-context.js": "a1191301715ef4c0010c177d5b1b4315cedf23e1a5a6de12cae7e6617bdff0e9",
     "js/dk-dashboard.js": "de3eba24df18553235ebf1afb2dc1b089ea8a7bd684b445c2353f667ea5cffaf",
+    "js/dk-file.js": "5637065c67305769e7555d2707ce1ee811f3e5be938a4fae13a73dd256f866e8",
     "js/dk-focus-trap.js": "8808e071a9d81bd70210cf672fafaaad0d6e6882f0385976342c821b600c9de9",
     "js/dk-form.js": "6d89e0cb84c8959774365990d65a2c7028f8e7d59ad8138c740621ef13ad87c5",
     "js/dk-icons.js": "12a11c6727ff33cf840305f3315d569bac862eb3b79a2f223e03f62aade83a2f",
@@ -73,6 +74,7 @@
     "js/dk-popover.js": "bcefa5ddcd10ff5e179b86742c15679877c315b58ff2a3871db1180a2bd6e451",
     "js/dk-screen.js": "c70c8813261e6ee144c74465ec9037360d71bf4883bac5dbc2180203ec6cabbd",
     "js/dk-select.js": "3d333b4e03d7793fc52cac11228d4970ec46495ed6af014784b7e3c99152b46d",
+    "js/dk-slider.js": "8e8eecdafb12b763cfc856028028716f33f588453a1fbce72432fdeca352ef59",
     "js/dk-table.js": "e5b75840a74be1133150596c2fc55fed26c47dbb34fa39510eb540ad33050659",
     "js/dk-theme.js": "712e8aa734c8c76e0502a42161fbd4577d62787aa9b5ba77920b23679e0ed78e",
     "js/dk-touch.js": "7bbb4b76c7097ef87cdb4668e6cdb35620ef8a16736075362a5edf06fdb3abd0",
@@ -84,7 +86,7 @@
     "js/family-mortgage.js": "7aab920870958194da30a6d7e7ec67fd2dbb1aef486bea1117806e8ab263b571",
     "js/kit2-preview.js": "7725d975b8cc741f38c96633f13b4acf50dd1323e177127f40632f5a62a1687e",
     "js/reference-dashboard.js": "56b743dd8d89d55e0a28ddbd2967c880ceb49bedc1a306c4adfd49f24f84d1b5",
-    "kit-manifest.json": "3f56bf6d1927cbf57027b13285102edaa196b2f421ed41bfd6a87e0deec62589",
+    "kit-manifest.json": "d287e040cc8b3ab1bc6621c5592294acbac4c7ec3220fabb9578bd15e60697b5",
     "reference-dashboard.html": "5bf7b7b181470fc50713f826349ae562c347c36ae0a03ea5e18f430c35c070bc",
     "tools/reference-server.py": "31a9b6c531f46d523776199447e030c55c5d439d4146a57e9a468ea77809cddf",
     "vendor/air-datepicker.css": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
@@ -105,5 +107,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:51da8c505831d52846270b232232c8c548abb97c655b22dd08f065cf88906fdb"
+  "contentDigest": "sha256:4fc0bda9ed6621d07cf1084767638565de9aff79dcf15c5aec25e3493b656206"
 }
