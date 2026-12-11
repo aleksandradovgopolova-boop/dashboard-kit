@@ -47,6 +47,29 @@ try {
         aspect:map.width/map.height,dominant:primary.width>summary.width*1.8&&summary.left>=primary.right,
         columns:document.getElementById('r-count-crit').textContent+'|'+document.getElementById('r-k-high').textContent+'|'+document.getElementById('r-k-low').textContent};})()`);
     assert(!geometry.overflow&&Math.abs(geometry.aspect-1.9)<0.02&&geometry.columns==='18|20|51'&&(width<1200||geometry.dominant),`${theme}/${width}: ${JSON.stringify(geometry)}`);
+    if(width<768){
+      const shell=await evaluate(`(()=>{
+        const panel=document.querySelector('.r-filter-panel');
+        const primary=document.querySelector('.dk-region-tools__primary');
+        const results=document.getElementById('r-results');
+        const search=document.getElementById('r-search');
+        search.value='а';
+        search.dispatchEvent(new Event('input',{bubbles:true}));
+        if(!results.textContent) throw Error('search status line missing');
+        const sticky={panel:getComputedStyle(panel).position,primary:getComputedStyle(primary).position};
+        const before={resultsTop:results.getBoundingClientRect().top,primaryH:primary.getBoundingClientRect().height};
+        window.scrollTo(0,200);
+        const after={resultsTop:results.getBoundingClientRect().top,primaryTop:primary.getBoundingClientRect().top,primaryH:primary.getBoundingClientRect().height};
+        search.value='';
+        search.dispatchEvent(new Event('input',{bubbles:true}));
+        return {sticky,before,after};
+      })()`);
+      assert(shell.sticky.panel!=='sticky'&&shell.sticky.primary==='sticky',`${theme}/${width}: sticky shell ${JSON.stringify(shell.sticky)}`);
+      assert(shell.before.primaryH<120,`${theme}/${width}: primary block too tall ${shell.before.primaryH}`);
+      assert(shell.after.primaryTop>=-2&&shell.after.primaryTop<=4,`${theme}/${width}: primary not pinned ${JSON.stringify(shell.after)}`);
+      assert(shell.after.resultsTop<shell.before.resultsTop-8,`${theme}/${width}: status line should scroll ${JSON.stringify(shell)}`);
+      await evaluate(`window.scrollTo(0,0)`);
+    }
   }
   await evaluate(`(()=>{
     const assert=(v,m)=>{if(!v)throw Error(m)};
