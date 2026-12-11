@@ -52,10 +52,16 @@ try {
         const panel=document.querySelector('.r-filter-panel');
         const primary=document.querySelector('.dk-region-tools__primary');
         const results=document.getElementById('r-results');
+        const search=document.getElementById('r-search');
+        search.value='а';
+        search.dispatchEvent(new Event('input',{bubbles:true}));
+        if(!results.textContent) throw Error('search status line missing');
         const sticky={panel:getComputedStyle(panel).position,primary:getComputedStyle(primary).position};
         const before={resultsTop:results.getBoundingClientRect().top,primaryH:primary.getBoundingClientRect().height};
-        window.scrollTo(0,Math.max(document.documentElement.scrollHeight-innerHeight,320));
+        window.scrollTo(0,200);
         const after={resultsTop:results.getBoundingClientRect().top,primaryTop:primary.getBoundingClientRect().top,primaryH:primary.getBoundingClientRect().height};
+        search.value='';
+        search.dispatchEvent(new Event('input',{bubbles:true}));
         return {sticky,before,after};
       })()`);
       assert(shell.sticky.panel!=='sticky'&&shell.sticky.primary==='sticky',`${theme}/${width}: sticky shell ${JSON.stringify(shell.sticky)}`);

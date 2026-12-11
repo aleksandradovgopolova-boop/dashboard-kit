@@ -50,7 +50,8 @@
 }
 @media (max-width: 1199px) {
   #r-page .dk-focus-layout__aside { display: contents; }
-  #r-page .r-filter-panel { order: -1; }
+  #r-page .r-filter-panel { order: -2; }
+  #r-page #r-results { order: -1; }
   #r-page .r-focus-rank { max-height: 480px; }
   #r-page .dk-focus-layout__primary { min-height: 0; }
   #r-page #r-map .dk-map__canvas { height: auto; }
@@ -61,15 +62,24 @@
   #r-page #r-map .dk-map__canvas { height: auto; }
   #r-page .r-map-note summary { min-height: 44px; }
   /* Тонкий липкий поиск (#43, phone.md): липнет .dk-region-tools__primary
-     (поиск + период + настройки), а не вся .r-filter-panel со строкой статуса.
-     Высокая шапка карты и сводка уезжают при прокрутке — решение 06.10. */
-  #r-page .r-filter-panel .dk-region-tools__primary {
+     (поиск + период + настройки); #r-results вынесен из панели и уезжает при
+     прокрутке. display:contents поднимает sticky в dk-focus-layout. */
+  #r-page .r-filter-panel,
+  #r-page .r-filter-panel .dk-region-tools--stacked {
+    display: contents;
+  }
+  #r-page .dk-region-tools__primary {
+    order: -2;
     position: sticky;
     top: 0;
     z-index: 5;
     background: var(--bg);
     padding-block: var(--space-4);
     margin-block: calc(var(--space-4) * -1);
+  }
+  #r-page #r-results {
+    order: -1;
+    margin-block: 0 var(--space-4);
   }
 }
 
