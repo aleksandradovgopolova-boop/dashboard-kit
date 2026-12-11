@@ -3,6 +3,11 @@ kind: repository-profile
 status: draft
 monorepo: false
 monorepo_reason: null
+ui_evidence:
+  profile: static-html
+  trusted_reports:
+  - .ai/ui-evidence/browser-checks.json
+  - .ai/ui-evidence/download-content.json
 stacks:
 - language: node
   package_manager: none

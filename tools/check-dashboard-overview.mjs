@@ -1,7 +1,8 @@
 // Проверяет выбранную композицию страны и рабочие представления в Chrome.
 import { launch, findChrome } from './browser-harness.mjs';
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
 
@@ -141,8 +142,92 @@ try {
 
     assert(result.riskReady && result.riskHigh==='18', `${theme}: shared region counts must load without invented deltas`);
     assert(await evaluate(`document.getElementById('d-overview-export').disabled===false`), `${theme}: overview export waits for loaded slice`);
+    // Сообщение об успехе — только UX. Содержимое CSV сверяем с независимыми JSON (ревью 11.12.2026).
+    await evaluate(`(()=>{
+      window.__overviewCsvOriginal=dkExport.csv;
+      dkExport.csv=function(rows,columns,name){
+        window.__overviewExport={rows,columns,name,blob:window.__overviewCsvOriginal(rows,columns)};
+        return window.__overviewExport.blob;
+      };
+    })()`);
     await evaluate(`document.getElementById('d-overview-export').click()`);
     assert(await evaluate(`(()=>{const status=document.getElementById('d-overview-export-status').textContent;return status.includes('89')&&status.includes('CSV');})()`), `${theme}: overview export announces KPI and 89 regions`);
+    const exported = await evaluate(`(async()=>{
+      const result=window.__overviewExport;
+      dkExport.csv=window.__overviewCsvOriginal;
+      const regions=result.rows.filter(r=>r.kind==='Регион');
+      const kpis=result.rows.filter(r=>r.kind==='KPI');
+      return {
+        name: result.name,
+        text: await result.blob.text(),
+        kpi: kpis.map(r=>({name:r.name,value:r.value})),
+        regions: regions.map(r=>({name:r.name,value:r.value,district:r.district,level:r.level})),
+        uniqueRegions: new Set(regions.map(r=>r.name)).size
+      };
+    })()`);
+    const tiles = JSON.parse(await readFile(resolve(root, 'data/regions-tiles.json'), 'utf8')).tiles;
+    const risk = JSON.parse(await readFile(resolve(root, 'data/monitor-demo.json'), 'utf8')).risk;
+    const screenKpis = await evaluate(`[...document.querySelectorAll('#d-kpis .dk-tile')].map(tile=>({
+      name: tile.querySelector('.dk-tile__label').textContent.trim(),
+      value: tile.querySelector('.dk-metric-lg').textContent.replace(/\\s+/g,' ').trim()
+    }))`);
+    assert(exported.name === 'dashboard-overview', `${theme}: export filename stem is dashboard-overview`);
+    assert(exported.kpi.length === 5 && JSON.stringify(exported.kpi) === JSON.stringify(screenKpis),
+      `${theme}: CSV KPI rows match on-screen tiles`);
+    assert(exported.regions.length === 89 && exported.uniqueRegions === 89,
+      `${theme}: CSV has 89 unique regions, got ${exported.regions.length}/${exported.uniqueRegions}`);
+    assert(exported.regions.length === tiles.length, `${theme}: CSV region count matches regions-tiles.json`);
+    for (const tile of tiles) {
+      const row = exported.regions.find(r => r.name === tile.name);
+      assert(row, `${theme}: missing region ${tile.name} in CSV`);
+      const score = risk.values[tile.id];
+      const expectedValue = score == null ? '' : String(score);
+      assert(row.value === expectedValue, `${theme}: risk score mismatch for ${tile.name}: csv=${row.value} source=${expectedValue}`);
+      assert(row.district === tile.fd, `${theme}: district mismatch for ${tile.name}`);
+    }
+    assert(exported.text.includes('Раздел') && exported.text.includes('Показатель или регион'),
+      `${theme}: CSV retains required headers`);
+    if (theme === 'dark') {
+      // Одно реальное скачивание на прогон: файл на диске совпадает с сериализатором.
+      const downloadDirectory = await mkdtemp(resolve(tmpdir(), 'dk-overview-csv-'));
+      try {
+        await browser.send('Browser.setDownloadBehavior', {
+          behavior: 'allow', downloadPath: downloadDirectory, eventsEnabled: true
+        });
+        let guid, timer, listener;
+        const completion = new Promise((resolveDownload, reject) => {
+          timer = setTimeout(() => reject(Error('overview CSV download did not complete')), 20000);
+          listener = message => {
+            if (message.method === 'Browser.downloadWillBegin') {
+              if (message.params.suggestedFilename !== 'dashboard-overview.csv') {
+                reject(Error('Unexpected overview CSV filename: ' + message.params.suggestedFilename));
+                return;
+              }
+              guid = message.params.guid;
+            }
+            if (message.method === 'Browser.downloadProgress' && message.params.guid === guid) {
+              if (message.params.state === 'completed') resolveDownload();
+              if (message.params.state === 'canceled') reject(Error('overview CSV download canceled'));
+            }
+          };
+          browser.on(listener);
+        });
+        completion.catch(() => {});
+        try {
+          await evaluate(`document.getElementById('d-overview-export').click()`);
+          await completion;
+          const bytes = await readFile(resolve(downloadDirectory, 'dashboard-overview.csv'));
+          assert(bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF, `${theme}: UTF-8 BOM retained on disk`);
+          assert(bytes.toString('utf8').replace(/^\uFEFF/, '') === exported.text,
+            `${theme}: saved overview CSV matches serializer`);
+        } finally {
+          clearTimeout(timer);
+          browser.off(listener);
+        }
+      } finally {
+        await rm(downloadDirectory, { recursive: true, force: true });
+      }
+    }
     assert(result.hiddenWork && result.hiddenCauses && result.canvas>0, `${theme}: hidden details and visible chart`);
     assert(await evaluate(`[...document.querySelectorAll('#d-view-country .dk-widget, #d-risk-summary')].every(el=>{const s=getComputedStyle(el);return ['Top','Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])<=(el.closest('.dk-glass')?1:0))})`), `${theme}: cards use the current material thin edge; elevation comes from the shared shadow token (09.12.2026)`);
 
