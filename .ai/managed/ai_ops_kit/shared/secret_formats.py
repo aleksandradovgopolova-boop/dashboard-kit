@@ -39,7 +39,15 @@ REDACTION_MARKER = "«***REDACTED-SECRET***»"
 
 SECRET_FORMATS: list[tuple[str, re.Pattern[str]]] = [
     ("aws_access_key_id", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
-    ("private_key_block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----")),
+
+
+
+
+
+    ("private_key_block",
+     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----"
+                r"(?:[A-Za-z0-9+/=\s]*-----END (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----"
+                r"|[A-Za-z0-9+/=\s]*)")),
     ("github_pat", re.compile(r"\bghp_[A-Za-z0-9]{36}\b")),
     ("slack_token", re.compile(r"\bxox[baprs]-[0-9A-Za-z-]{10,}\b")),
     ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b")),

@@ -1,4 +1,4 @@
-// Test the real native public artifact: no API/assets, responsive layout and dialogs.
+// Test the native public artifact: offline GitHub fallback, layout and dialogs.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
@@ -7,14 +7,39 @@ import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {findChrome,launch,navigateLoaded} from './browser-harness.mjs';
 
+// The metadata request reads the repository root; descendants share this boundary.
+const githubRepoPath='/repos/aleksandradovgopolova-boop/dashboard-kit';
+function isPublicGitHubRead(request){
+ let url;try{url=new URL(request.url);}catch{return false;}
+ return url.origin==='https://api.github.com'&&!url.username&&!url.password&&
+  (url.pathname===githubRepoPath||url.pathname.startsWith(githubRepoPath+'/'))&&
+  request.method==='GET'&&!Object.keys(request.headers||{}).some(k=>k.toLowerCase()==='authorization');
+}
+const evidenceRequest=(url,method='GET',headers={})=>({url,method,headers});
+assert(isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath)),'Repository metadata GET is allowed');
+assert(isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath+'/actions/runs?head_sha=abc')),'Repository descendant GET is allowed');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath+'-other')),'A repository prefix is not the same repository');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com/repos/another/project')),'Another repository is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com.evil.example'+githubRepoPath)),'Another origin is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('http://api.github.com'+githubRepoPath)),'HTTP is forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://user:password@api.github.com'+githubRepoPath)),'URL credentials are forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'POST')),'Mutations are forbidden');
+assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPath,'GET',{Authorization:'Bearer fixture'})),'Authorization is forbidden');
+// Browser fixture.
+const args=process.argv.slice(2);
+assert(args.length===0||(args.length===2&&args[0]==='--artifact'),'Usage: check-product-console.mjs [--artifact verified-public.html]');
+const providedArtifact=args.length?resolve(args[1]):null;
 const root=new URL('../',import.meta.url).pathname;
 const artifact=await mkdtemp(join(tmpdir(),'dashboard-native-console-'));
 const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-console-evidence-'));
 await mkdir(out,{recursive:true});
 let browser,server;
 try{
- execFileSync('python3',['tools/product-console.py','export',join(artifact,'public')],{cwd:root,stdio:'pipe'});
- const html=await readFile(join(artifact,'public/index.html'),'utf8');
+ if(!providedArtifact)execFileSync('python3',['tools/product-console.py','export',join(artifact,'public')],{cwd:root,stdio:'pipe'});
+ const publicPage=providedArtifact||join(artifact,'public/index.html');
+ // Accept only the exact installed public template with connected source guards.
+ execFileSync('python3',['-c',"import sys;from pathlib import Path;sys.path.insert(0,'tools');from aiops_console import verify_console,verify_source_wiring;data=verify_console(Path(sys.argv[1]),public=True);verify_source_wiring(data)",publicPage],{cwd:root,stdio:'pipe'});
+ const html=await readFile(publicPage,'utf8');
  const data=JSON.parse(html.match(/const SNAPSHOT = (.*?);\s*\/\* SNAPSHOT:END/s)[1]);
  const requests=[];
  server=createServer((req,res)=>{requests.push(req.url);if(req.url.startsWith('/product-console.html')){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
@@ -26,8 +51,8 @@ try{
  const send=(method,params={})=>browser.send(method,params,sessionId);
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  const errors=[],external=[];
- browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&!m.params.request.url.startsWith(base))external.push(m.params.request.url);});
- await send('Page.enable');await send('Page.setLifecycleEventsEnabled',{enabled:true});await send('Runtime.enable');await send('Network.enable');
+ browser.on(m=>{if(m.sessionId!==sessionId)return;if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&!m.params.request.url.startsWith(base))external.push({url:m.params.request.url,method:m.params.request.method,headers:m.params.request.headers});});
+ await send('Page.enable');await send('Page.setLifecycleEventsEnabled',{enabled:true});await send('Runtime.enable');await send('Network.enable');await send('Network.setBlockedURLs',{urls:['https://api.github.com/*']});
  const settle=()=>ev('new Promise(r=>setTimeout(r,220))');
  let view=0;
  for(const width of [320,390,768,1280,1536]){
@@ -52,9 +77,9 @@ try{
   assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches("[data-modal=metrics]")'),'Escape returns focus');
   const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`native-console-${width}.png`),Buffer.from(shot.data,'base64'));
  }
- assert.deepEqual(external,[],'Public console requests no fonts, API, scripts or styles from another host');
+ assert(external.every(isPublicGitHubRead),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');
  assert(!requests.some(url=>/data\.json|api\/|snapshot\.(js|json)/.test(url)),'Standalone console does not fetch stale data or local API');
  assert.deepEqual(errors,[],'No uncaught JavaScript exceptions');
- console.log('PASS: exact native public artifact, 5 viewports, project identity/unknown version, keyboard details/focus trap/Escape, no external assets or API');
+ console.log('PASS: exact native public artifact, 5 viewports, project identity, keyboard details/focus trap/Escape, no external assets or local API; public GitHub failure keeps the snapshot');
  console.log('Evidence: '+out);
 }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await rm(artifact,{recursive:true,force:true});}

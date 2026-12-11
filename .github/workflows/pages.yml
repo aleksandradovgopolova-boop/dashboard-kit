@@ -69,6 +69,8 @@ jobs:
         timeout-minutes: 8
         run: node tools/capture-previews.mjs --out _site/assets/previews
       - name: Prepare static files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _site
           cp -- *.html *.md kit-manifest.json LICENSE THIRD_PARTY_NOTICES.txt _site/

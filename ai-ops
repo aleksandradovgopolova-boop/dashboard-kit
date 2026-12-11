@@ -11,6 +11,20 @@ set -e
 here=$(cd "$(dirname "$0")" && pwd)
 managed="$here/.ai/managed"
 
+# Справка init доступна и без локального установщика или сети.
+if [ "${1:-}" = init ]; then
+  for arg in "$@"; do
+    case "$arg" in
+      --) break ;;
+      -h | --help)
+        echo "Использование: ./ai-ops init <путь-к-репозиторию> [--preset <имя>]"
+        echo "Установить Кит в проект. Чтобы выбрать подборку навыков, укажите --preset."
+        exit 0
+        ;;
+    esac
+  done
+fi
+
 if [ "${1:-}" = update ]; then
   for arg in "$@"; do
     case "$arg" in
@@ -34,7 +48,16 @@ if [ "${1:-}" = update ]; then
 fi
 
 if [ ! -d "$managed" ]; then
-  echo "AI Ops в этом репозитории не установлен (нет .ai/managed)." >&2
+  if [ -e "$here/.ai-ops.yaml" ] || [ -L "$here/.ai-ops.yaml" ] \
+    || [ -e "$here/.ai" ] || [ -L "$here/.ai" ] \
+    || git -C "$here" ls-files -- .ai .ai-ops.yaml 2>/dev/null | grep -q . \
+    || git -C "$here" ls-tree --name-only HEAD -- .ai .ai-ops.yaml 2>/dev/null | grep -q .; then
+    echo "В проекте есть следы установки Кита, но нет .ai/managed." >&2
+    echo "Откройте каталог проекта и проверьте git status --short -- .ai .ai-ops.yaml и текущую ветку." >&2
+  else
+    echo "AI Ops в этом репозитории не установлен (нет .ai/managed)." >&2
+    echo "Для первой установки запустите из каталога исходников Кита: ./ai-ops init \"<путь к этому проекту>\"" >&2
+  fi
   exit 2
 fi
 
