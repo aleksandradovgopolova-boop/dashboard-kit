@@ -60,13 +60,10 @@
   #r-page .dk-focus-layout__primary > .dk-widget__head { flex-wrap: wrap; }
   #r-page #r-map .dk-map__canvas { height: auto; }
   #r-page .r-map-note summary { min-height: 44px; }
-  /* Липкий поиск+фильтры (по продакшн-референсу): панель поиска/фильтра держится
-     у верха при прокрутке. Вешаем на .r-filter-panel, а не на вложенную строку:
-     sticky работает, пока виден КОНТЕЙНЕР, а на ≤1199 .r-filter-panel —
-     прямой ребёнок focus-layout (aside: display contents), контейнер высокий.
-     Липнет только панель поиска/фильтра, не высокая шапка со статусом/составом —
-     решение 06.10 про «липкую высокую шапку» сохраняется. */
-  #r-page .r-filter-panel {
+  /* Тонкий липкий поиск (#43, phone.md): липнет .dk-region-tools__primary
+     (поиск + период + настройки), а не вся .r-filter-panel со строкой статуса.
+     Высокая шапка карты и сводка уезжают при прокрутке — решение 06.10. */
+  #r-page .r-filter-panel .dk-region-tools__primary {
     position: sticky;
     top: 0;
     z-index: 5;
