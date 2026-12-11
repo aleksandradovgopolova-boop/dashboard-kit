@@ -358,6 +358,8 @@ seg.addEventListener('click', function (e) {
     "when_yes": ['Нужно ввести текст, число или другие данные: название работы, количество жителей, комментарий.', 'Изменения проверяются и применяются по кнопке. Длинную форму лучше вынести на самостоятельную страницу.'],
     "when_no": ["Выбор значения из известного списка для среза данных — <a href=\"component-select.html\">Фильтр</a>: он применяется сразу.",
                 "Выбор дат — <a href=\"component-period.html\">Период</a>.",
+                "Порог или доля ползунком — <a href=\"component-slider.html\">Числовой диапазон</a>.",
+                "Загрузка файла выгрузки — <a href=\"component-file.html\">Загрузка файла</a>.",
                 "Подтверждение действия без ввода — <a href=\"component-modal.html\">Модальное окно</a>."],
     "anatomy_html": """<form class="dk-form" onsubmit="return false"><div class="dk-form__alarm"><b class="sc-callout">1</b>Заполните обязательные поля — 2 из 3</div>
       <div class="dk-ff"><label class="dk-label"><b class="sc-callout">2</b>Подпись <span class="dk-label__req">обязательно</span></label>
@@ -429,6 +431,174 @@ api.clear();      // снять ошибки
     "related": [("component-check.html", "Флажок, радио, тумблер", "выбор внутри формы"),
                 ("component-select.html", "Фильтр", "выбор из списка для среза, не для формы"),
                 ("component-period.html", "Период", "даты"),
+                ("component-slider.html", "Числовой диапазон", "порог на шкале"),
+                ("component-file.html", "Загрузка файла", "выгрузка для импорта"),
                 ("component-modal.html", "Модальное окно", "короткая форма в окне")],
+},
+{
+    "slug": "slider", "title": "Числовой диапазон", "group": "Управление", "status": "стабильный",
+    "purpose": 'Задаёт порог или долю на шкале с известным минимумом, максимумом и шагом.',
+    "files": ["css/components.css", "js/dk-slider.js"], "scripts": ["dk-slider.js"],
+    "live_intro": 'Ползунок меняет значение с клавиатуры и показывает точное число рядом. На странице — настройка порога оповещения; данные не отправляются.',
+    "live": """<div class="dk-panel"><form class="dk-form" onsubmit="return false">
+      <div class="dk-ff dk-ff--wide">
+        <label class="dk-label" for="ex-thresh">Порог оповещения, %</label>
+        <div class="dk-slider" id="ex-slider">
+          <input class="dk-slider__input" type="range" id="ex-thresh" name="threshold" min="0" max="100" step="5" value="40" data-format="percent">
+          <output class="dk-slider__value" id="ex-thresh-out" for="ex-thresh">40%</output>
+        </div>
+        <div class="dk-slider__limits" aria-hidden="true"><span>0%</span><span>100%</span></div>
+        <div class="dk-hint">Оповещение сработает, когда доля превысит порог</div>
+      </div>
+    </form></div>""",
+    "live_script": """  window.addEventListener('DOMContentLoaded', function () { if (typeof dkSlider === 'function') dkSlider(document); });""",
+    "when_yes": ['Нужно задать число на ограниченной шкале: порог срабатывания, чувствительность, долю на слайдере.',
+                 'Минимум, максимум и шаг известны заранее — человеку не нужно вводить число с клавиатуры.',
+                 'Точное значение должно быть видно рядом с полосой, а не только при наведении.'],
+    "when_no": ['Свободное число без шкалы — поле в <a href="component-field.html">форме</a>.',
+                'Выбор одного из нескольких именованных вариантов — <a href="component-check.html">радио</a> или <a href="component-segment.html">сегмент</a>.',
+                'Доля выполненного процесса — <a href="component-progress.html">прогресс</a>, а не настройка.'],
+    "anatomy_html": """<div class="dk-ff"><label class="dk-label">Порог</label>
+      <div class="dk-slider"><b class="sc-callout">1</b>
+        <input class="dk-slider__input" type="range" min="0" max="100" value="55" aria-label="Порог" data-format="percent">
+        <b class="sc-callout">2</b><output class="dk-slider__value">55%</output>
+      </div></div>""",
+    "anatomy": [("Ползунок", "Нативный <code>input type=range</code>: роль slider, стрелки и Page Up/Down."),
+                ("Значение", "<code>dk-slider__value</code> — точное число рядом; обновляет dk-slider.js."),
+                ("Подписи краёв", "Необязательный <code>dk-slider__limits</code> под шкалой для ориентира."),
+                ("Подпись поля", "<code>dk-label</code> называет, что настраивается, а не повторяет «ползунок».")],
+    "sizes": 'Высота цели — не меньше 44 px на таче за счёт увеличенного бегунка. Ширину задаёт сетка формы: <code>dk-ff--wide</code> для одиночного порога.',
+    "variants": [("dk-slider", "Шкала и значение в одной строке.", "Один порог на экране или в форме."),
+                 ("data-format=percent", "К подписи добавляется знак процента.", "Доли 0–100."),
+                 ("dk-slider__limits", "Минимум и максимум под полосой.", "Когда края шкалы неочевидны.")],
+    "states": """<div class="dk-panel"><div class="dk-form">
+      <div class="dk-ff"><label class="dk-label">Обычный</label>
+        <div class="dk-slider"><input class="dk-slider__input" type="range" min="0" max="10" value="4" aria-label="Обычный"><output class="dk-slider__value">4</output></div></div>
+      <div class="dk-ff"><label class="dk-label">Фокус</label>
+        <div class="dk-slider" style="outline:var(--focus-width) solid var(--brand);outline-offset:var(--focus-offset)"><input class="dk-slider__input" type="range" min="0" max="10" value="4" aria-label="Фокус"><output class="dk-slider__value">4</output></div></div>
+      <div class="dk-ff"><label class="dk-label">Недоступен</label>
+        <div class="dk-slider"><input class="dk-slider__input" type="range" min="0" max="10" value="4" disabled aria-label="Недоступен"><output class="dk-slider__value">4</output></div></div>
+    </div></div>""",
+    "content_ok": ['Подпись — что настраивается: «Порог оповещения», не «Слайдер».',
+                   'Число рядом совпадает с положением бегунка.',
+                   'Края шкалы подписаны или очевидны из контекста.'],
+    "content_bad": ['Только полоса без числа — нельзя зафиксировать выбранное значение.',
+                    'Минимум и максимум спрятаны в подсказке при наведении.',
+                    'Шаг не совпадает с сеткой — бегунок «залипает» между метками.'],
+    "a11y": ["<b>Роль slider.</b> Нативный range; <code>aria-valuemin</code>, <code>aria-valuemax</code>, <code>aria-valuenow</code> обновляются при движении.",
+             "<b>Подпись.</b> Видимый <code>label for</code> или <code>aria-label</code> на input.",
+             "<b>Значение для скринридера.</b> <code>output</code> связан через <code>aria-describedby</code> после инициализации скрипта.",
+             "<b>Клавиатура.</b> Стрелки, Home/End, Page Up/Down — поведение браузера; не перехватывать."],
+    "tokens": ["dk-slider", "dk-slider__input", "dk-slider__value", "dk-slider__limits"],
+    "code_intro": "Разметка с нативным range; <code>dk-slider.js</code> синхронизирует подпись значения.",
+    "code": """<div class="dk-slider">
+  <input class="dk-slider__input" type="range" id="thresh" min="0" max="100" step="5" value="40" data-format="percent">
+  <output class="dk-slider__value" id="thresh-out">40%</output>
+</div>
+<script>dkSlider(document.getElementById('thresh').closest('.dk-slider'));</script>""",
+    "api": [("dkSlider(root)", "функция", "Найти все <code>.dk-slider</code> внутри root и привязать синхронизацию значения."),
+            ("data-format=percent", "атрибут input", "Добавляет % к подписи значения."),
+            ("min, max, step", "атрибуты input", "Границы и шаг — правила браузера.")],
+    "related": [("component-field.html", "Поле и форма", "свободный ввод числа"),
+                ("component-progress.html", "Прогресс", "отображение доли, не настройка"),
+                ("component-check.html", "Флажок и радио", "выбор из списка")],
+},
+{
+    "slug": "file", "title": "Загрузка файла", "group": "Управление", "status": "стабильный",
+    "purpose": 'Принимает файл выгрузки с клавиатуры или перетаскиванием; проверяет формат и размер.',
+    "files": ["css/components.css", "js/dk-file.js"], "scripts": ["dk-form.js", "dk-file.js"],
+    "live_intro": 'Выберите файл кнопкой или перетащите в зону. Допустимы CSV и JSON до 5 МБ; другой формат или размер покажет ошибку и кнопку повтора.',
+    "live": """<div class="dk-panel"><form class="dk-form" id="ex-file-form">
+      <div class="dk-ff dk-ff--wide">
+        <span class="dk-label" id="ex-file-lbl">Файл выгрузки для импорта</span>
+        <div class="dk-dropzone" id="ex-drop" data-accept=".csv,.json,application/json,text/csv" data-accept-hint="CSV или JSON" data-max-bytes="5242880">
+          <input class="dk-dropzone__input" type="file" id="ex-file-in" accept=".csv,.json,text/csv,application/json" aria-labelledby="ex-file-lbl">
+          <div class="dk-dropzone__idle">
+            <button type="button" class="dk-btn dk-dropzone__browse">Выбрать файл</button>
+            <span class="dk-caption">или перетащите сюда · CSV, JSON · до 5 МБ</span>
+          </div>
+          <div class="dk-dropzone__picked" hidden>
+            <svg class="dk-i" aria-hidden="true"><use href="#ti-file-text"/></svg>
+            <span class="dk-dropzone__name"></span>
+            <span class="dk-dropzone__meta"></span>
+            <button type="button" class="dk-iconbtn dk-dropzone__clear" title="Убрать файл" aria-label="Убрать файл"><svg class="dk-i"><use href="#ti-x"/></svg></button>
+          </div>
+          <div class="dk-dropzone__error" hidden role="alert"></div>
+          <div class="dk-dropzone__actions">
+            <button type="button" class="dk-btn dk-dropzone__retry" hidden>Повторить</button>
+          </div>
+        </div>
+      </div>
+      <div class="dk-result" id="ex-file-out" style="margin-top:var(--space-6)"></div>
+    </form></div>""",
+    "live_script": """  window.addEventListener('DOMContentLoaded', function () {
+    if (typeof dkFile !== 'function') return;
+    var out = document.getElementById('ex-file-out');
+    dkFile(document.getElementById('ex-drop'), {
+      onPick: function (file) { out.textContent = 'Готово к импорту: ' + file.name; },
+      onClear: function () { out.textContent = ''; },
+      onError: function (msg) { out.textContent = ''; }
+    });
+  });""",
+    "when_yes": ['Нужно один раз подключить выгрузку: CSV, JSON, отчёт для дашборда.',
+                 'Формат и максимальный размер известны — их можно проверить до отправки на сервер.',
+                 'Перетаскивание уместно, но выбор с клавиатуры обязателен.'],
+    "when_no": ['Выбор значения из списка — <a href="component-select.html">фильтр</a>, не файл.',
+                'Доля загрузки с известным объёмом — <a href="component-progress.html">прогресс</a>.',
+                'Много файлов подряд без подтверждения — отдельный сценарий, не эта зона.'],
+    "anatomy_html": """<div class="dk-dropzone"><b class="sc-callout">1</b>
+  <input class="dk-dropzone__input" type="file" aria-label="Файл">
+  <div class="dk-dropzone__idle"><b class="sc-callout">2</b><button type="button" class="dk-btn dk-dropzone__browse">Выбрать файл</button></div>
+  <div class="dk-dropzone__picked" hidden><b class="sc-callout">3</b><span class="dk-dropzone__name">regions.csv</span></div>
+  <div class="dk-dropzone__error" hidden role="alert"><b class="sc-callout">4</b>Текст ошибки</div>
+</div>""",
+    "anatomy": [("Скрытый input", "Настоящий <code>type=file</code>; кнопка открывает системный выбор."),
+                ("Пустое состояние", "<code>dk-dropzone__idle</code>: действие и формат файла словами."),
+                ("Выбранный файл", "<code>dk-dropzone__picked</code>: имя, размер, снять выбор."),
+                ("Ошибка", "<code>dk-dropzone__error</code> с <code>role=alert</code> и кнопка «Повторить».")],
+    "sizes": 'Зона растягивается на ширину формы (<code>dk-ff--wide</code>). Внутренние отступы — <code>--space-6</code>; на телефоне кнопка и подпись остаются в столбец.',
+    "variants": [("dk-dropzone", "Пунктирная рамка и заливка поверхности.", "Один файл за раз."),
+                 ("data-accept / accept", "Список расширений и MIME для проверки.", "CSV, JSON и т.д."),
+                 ("data-max-bytes", "Лимит размера в байтах.", "Защита от слишком больших выгрузок."),
+                 ("dk-dropzone--drag", "Подсветка при перетаскивании.", "Ставит dk-file.js на время drag.")],
+    "states": """<div class="dk-panel">
+      <div class="dk-dropzone"><div class="dk-dropzone__idle"><button type="button" class="dk-btn dk-dropzone__browse">Выбрать файл</button><span class="dk-caption">Пусто</span></div></div>
+      <div class="dk-dropzone" style="margin-top:var(--space-6)"><div class="dk-dropzone__picked"><span class="dk-dropzone__name">plan-fact.json</span><span class="dk-dropzone__meta">240 КБ</span></div></div>
+      <div class="dk-dropzone" data-invalid="true" style="margin-top:var(--space-6)"><div class="dk-dropzone__error" role="alert">Нужен CSV или JSON — выбран .xlsx</div><button type="button" class="dk-btn dk-dropzone__retry">Повторить</button></div>
+    </div>""",
+    "content_ok": ['Рядом с кнопкой сказано, какие форматы и лимит: «CSV, JSON · до 5 МБ».',
+                   'После выбора видно имя и размер файла.',
+                   'Ошибка объясняет, что сделать: другой формат или меньший файл.'],
+    "content_bad": ['Только иконка без подписи — непонятно, что загружать.',
+                    '«Ошибка загрузки» без причины.',
+                    'Нельзя выбрать файл с клавиатуры — только перетаскивание.'],
+    "a11y": ["<b>Клавиатура.</b> Кнопка «Выбрать файл» открывает нативный диалог; input не убирается с фокусной цепочки навсегда — он визуально скрыт, но доступен.",
+             "<b>Имя поля.</b> <code>aria-labelledby</code> на input ссылается на видимую подпись.",
+             "<b>Ошибка.</b> Текст в <code>role=alert</code>; зона помечается <code>data-invalid</code>.",
+             "<b>Повтор.</b> Кнопка «Повторить» снова открывает выбор файла."],
+    "tokens": ["dk-dropzone"],
+    "code_intro": "Разметка зоны и <code>dk-file.js</code> для выбора, drag-and-drop, проверки и повтора.",
+    "code": """<div class="dk-dropzone" id="import" data-accept=".csv,.json" data-max-bytes="5242880">
+  <input class="dk-dropzone__input" type="file" id="import-in" accept=".csv,.json" aria-labelledby="import-lbl">
+  <div class="dk-dropzone__idle"><button type="button" class="dk-btn dk-dropzone__browse">Выбрать файл</button></div>
+  <div class="dk-dropzone__picked" hidden>
+    <span class="dk-dropzone__name"></span>
+    <button type="button" class="dk-iconbtn dk-dropzone__clear" aria-label="Убрать файл">…</button>
+  </div>
+  <div class="dk-dropzone__error" hidden role="alert"></div>
+</div>
+<script>
+dkFile(document.getElementById('import'), {
+  onPick: function (file) { /* отправить на сервер или прочитать локально */ },
+  onError: function (message) { /* журнал */ }
+});
+</script>""",
+    "api": [("dkFile(host, opts)", "функция", "Привязать зону; opts: onPick(file), onClear(), onError(msg)."),
+            ("data-accept", "атрибут зоны", "Расширения и MIME через запятую для проверки."),
+            ("data-max-bytes", "атрибут зоны", "Максимальный размер файла в байтах."),
+            ("clear() / pick()", "методы", "Снять файл или снова открыть диалог выбора.")],
+    "related": [("component-field.html", "Поле и форма", "текстовый ввод рядом в форме"),
+                ("component-progress.html", "Прогресс", "ход загрузки на сервер"),
+                ("component-loading.html", "Загрузка", "ожидание ответа")],
 },
 ]

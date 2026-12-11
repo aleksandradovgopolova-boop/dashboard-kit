@@ -92,7 +92,7 @@
   </section>
   <section class="sc-sec" id="kogda-ispolzovat">
     <h2>Когда использовать</h2>
-    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Нужно ввести текст, число или другие данные: название работы, количество жителей, комментарий.</li><li>Изменения проверяются и применяются по кнопке. Длинную форму лучше вынести на самостоятельную страницу.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Выбор значения из известного списка для среза данных — <a href="component-select.html">Фильтр</a>: он применяется сразу.</li><li>Выбор дат — <a href="component-period.html">Период</a>.</li><li>Подтверждение действия без ввода — <a href="component-modal.html">Модальное окно</a>.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-copy">Текст интерфейса</a></li><li><a href="index.html#pattern-micro">Микровзаимодействия</a></li><li><a href="index.html#pattern-sizes">Размеры элементов</a></li><li><a href="index.html#pattern-design-review">Проверка реального сценария</a></li><li><a href="index.html#pattern-ux-writing">Текст для действия и восстановления</a></li></ul></details>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Нужно ввести текст, число или другие данные: название работы, количество жителей, комментарий.</li><li>Изменения проверяются и применяются по кнопке. Длинную форму лучше вынести на самостоятельную страницу.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Выбор значения из известного списка для среза данных — <a href="component-select.html">Фильтр</a>: он применяется сразу.</li><li>Выбор дат — <a href="component-period.html">Период</a>.</li><li>Порог или доля ползунком — <a href="component-slider.html">Числовой диапазон</a>.</li><li>Загрузка файла выгрузки — <a href="component-file.html">Загрузка файла</a>.</li><li>Подтверждение действия без ввода — <a href="component-modal.html">Модальное окно</a>.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-copy">Текст интерфейса</a></li><li><a href="index.html#pattern-micro">Микровзаимодействия</a></li><li><a href="index.html#pattern-sizes">Размеры элементов</a></li><li><a href="index.html#pattern-design-review">Проверка реального сценария</a></li><li><a href="index.html#pattern-ux-writing">Текст для действия и восстановления</a></li></ul></details>
   </section>
   <section class="sc-sec" id="anatomiya">
     <h2>Из чего состоит</h2>
@@ -129,7 +129,7 @@
   </section>
   <section class="sc-sec" id="svyazannoe">
     <h2>С чем сочетать</h2>
-    <ul class="sc-list sc-list--wide"><li><a href="component-check.html">Флажок, радио, тумблер</a> — выбор внутри формы</li><li><a href="component-select.html">Фильтр</a> — выбор из списка для среза, не для формы</li><li><a href="component-period.html">Период</a> — даты</li><li><a href="component-modal.html">Модальное окно</a> — короткая форма в окне</li></ul>
+    <ul class="sc-list sc-list--wide"><li><a href="component-check.html">Флажок, радио, тумблер</a> — выбор внутри формы</li><li><a href="component-select.html">Фильтр</a> — выбор из списка для среза, не для формы</li><li><a href="component-period.html">Период</a> — даты</li><li><a href="component-slider.html">Числовой диапазон</a> — порог на шкале</li><li><a href="component-file.html">Загрузка файла</a> — выгрузка для импорта</li><li><a href="component-modal.html">Модальное окно</a> — короткая форма в окне</li></ul>
   </section>
   <section class="sc-sec" id="tokeny" data-group="Разработка">
     <h2>Токены оформления</h2>
@@ -159,7 +159,7 @@ api.clear();      // снять ошибки
 &lt;/script&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>onSubmit(data)</code></td><td>функция</td><td>Зовётся только после успешной проверки; <code>data</code> — FormData.</td></tr><tr><td><code>check(el)</code></td><td>функция</td><td>Своя проверка поля поверх браузерной: вернуть текст ошибки или null.</td></tr><tr><td><code>validate()</code></td><td>метод</td><td>Проверить все поля, показать ошибки; вернуть true/false.</td></tr><tr><td><code>clear()</code></td><td>метод</td><td>Снять ошибки и сводку.</td></tr><tr><td><code>required, minlength, min, max, type</code></td><td>атрибуты input</td><td>Правила задаёт браузер; кит только формулирует ошибку по-русски.</td></tr></tbody></table></div>
   </section>
 
-<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-check.html" rel="prev"><small>← Предыдущий</small>Флажок, радио, тумблер</a><a href="component-breadcrumbs.html" rel="next"><small>Следующий →</small>Навигационный путь</a></nav>
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-check.html" rel="prev"><small>← Предыдущий</small>Флажок, радио, тумблер</a><a href="component-slider.html" rel="next"><small>Следующий →</small>Числовой диапазон</a></nav>
 </div>
 </div>
 

@@ -200,6 +200,20 @@
     ]
    },
    {
+    "file": "js/dk-slider.js",
+    "how": "defer",
+    "defer": true,
+    "requires": []
+   },
+   {
+    "file": "js/dk-file.js",
+    "how": "defer",
+    "defer": true,
+    "requires": [
+     "js/dk-util.js"
+    ]
+   },
+   {
     "file": "js/dk-map.js",
     "how": "defer",
     "defer": true,
@@ -735,6 +749,14 @@
      "use": "period"
     },
     {
+     "when": "Порог или доля ползунком — Числовой диапазон.",
+     "use": "slider"
+    },
+    {
+     "when": "Загрузка файла выгрузки — Загрузка файла.",
+     "use": "file"
+    },
+    {
      "when": "Подтверждение действия без ввода — Модальное окно.",
      "use": "modal"
     }
@@ -810,9 +832,11 @@
    ],
    "related": [
     "check",
+    "file",
     "modal",
     "period",
-    "select"
+    "select",
+    "slider"
    ],
    "classes": [
     "dk-area",
@@ -836,6 +860,202 @@
    "include": [
     "js/dk-util.js",
     "js/dk-form.js"
+   ]
+  },
+  {
+   "id": "slider",
+   "title": "Числовой диапазон",
+   "kind": "компонент",
+   "group": "Управление",
+   "status": "стабильный",
+   "purpose": "Задаёт порог или долю на шкале с известным минимумом, максимумом и шагом.",
+   "use_when": [
+    "Нужно задать число на ограниченной шкале: порог срабатывания, чувствительность, долю на слайдере.",
+    "Минимум, максимум и шаг известны заранее — человеку не нужно вводить число с клавиатуры.",
+    "Точное значение должно быть видно рядом с полосой, а не только при наведении."
+   ],
+   "instead": [
+    {
+     "when": "Свободное число без шкалы — поле в форме.",
+     "use": "field"
+    },
+    {
+     "when": "Выбор одного из нескольких именованных вариантов — радио или сегмент.",
+     "use": "check"
+    },
+    {
+     "when": "Доля выполненного процесса — прогресс, а не настройка.",
+     "use": "progress"
+    }
+   ],
+   "owns": [
+    "dk-slider",
+    "dk-slider__input",
+    "dk-slider__value",
+    "dk-slider__limits"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [
+    "js/dk-slider.js"
+   ],
+   "data": [],
+   "js": [
+    "dkSlider"
+   ],
+   "docs": [
+    "component-slider.html"
+   ],
+   "api": [
+    {
+     "name": "dkSlider(root)",
+     "type": "функция",
+     "what": "Найти все `.dk-slider` внутри root и привязать синхронизацию значения."
+    },
+    {
+     "name": "data-format=percent",
+     "type": "атрибут input",
+     "what": "Добавляет % к подписи значения."
+    },
+    {
+     "name": "min, max, step",
+     "type": "атрибуты input",
+     "what": "Границы и шаг — правила браузера."
+    }
+   ],
+   "example": "<div class=\"dk-slider\">\n  <input class=\"dk-slider__input\" type=\"range\" id=\"thresh\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" data-format=\"percent\">\n  <output class=\"dk-slider__value\" id=\"thresh-out\">40%</output>\n</div>\n<script>dkSlider(document.getElementById('thresh').closest('.dk-slider'));</script>",
+   "rules": [
+    "Подпись — что настраивается: «Порог оповещения», не «Слайдер».",
+    "Число рядом совпадает с положением бегунка.",
+    "Края шкалы подписаны или очевидны из контекста."
+   ],
+   "avoid": [
+    "Только полоса без числа — нельзя зафиксировать выбранное значение.",
+    "Минимум и максимум спрятаны в подсказке при наведении.",
+    "Шаг не совпадает с сеткой — бегунок «залипает» между метками."
+   ],
+   "a11y": [
+    "Роль slider. Нативный range; `aria-valuemin`, `aria-valuemax`, `aria-valuenow` обновляются при движении.",
+    "Подпись. Видимый `label for` или `aria-label` на input.",
+    "Значение для скринридера. `output` связан через `aria-describedby` после инициализации скрипта.",
+    "Клавиатура. Стрелки, Home/End, Page Up/Down — поведение браузера; не перехватывать."
+   ],
+   "related": [
+    "check",
+    "field",
+    "progress"
+   ],
+   "classes": [
+    "dk-slider",
+    "dk-slider__input",
+    "dk-slider__limits",
+    "dk-slider__value"
+   ],
+   "include": [
+    "js/dk-slider.js"
+   ]
+  },
+  {
+   "id": "file",
+   "title": "Загрузка файла",
+   "kind": "компонент",
+   "group": "Управление",
+   "status": "стабильный",
+   "purpose": "Принимает файл выгрузки с клавиатуры или перетаскиванием; проверяет формат и размер.",
+   "use_when": [
+    "Нужно один раз подключить выгрузку: CSV, JSON, отчёт для дашборда.",
+    "Формат и максимальный размер известны — их можно проверить до отправки на сервер.",
+    "Перетаскивание уместно, но выбор с клавиатуры обязателен."
+   ],
+   "instead": [
+    {
+     "when": "Выбор значения из списка — фильтр, не файл.",
+     "use": "select"
+    },
+    {
+     "when": "Доля загрузки с известным объёмом — прогресс.",
+     "use": "progress"
+    },
+    {
+     "when": "Много файлов подряд без подтверждения — отдельный сценарий, не эта зона.",
+     "use": null
+    }
+   ],
+   "owns": [
+    "dk-dropzone"
+   ],
+   "css": [
+    "css/components.css"
+   ],
+   "scripts": [
+    "js/dk-file.js"
+   ],
+   "data": [],
+   "js": [
+    "dkFile"
+   ],
+   "docs": [
+    "component-file.html"
+   ],
+   "api": [
+    {
+     "name": "dkFile(host, opts)",
+     "type": "функция",
+     "what": "Привязать зону; opts: onPick(file), onClear(), onError(msg)."
+    },
+    {
+     "name": "data-accept",
+     "type": "атрибут зоны",
+     "what": "Расширения и MIME через запятую для проверки."
+    },
+    {
+     "name": "data-max-bytes",
+     "type": "атрибут зоны",
+     "what": "Максимальный размер файла в байтах."
+    },
+    {
+     "name": "clear() / pick()",
+     "type": "методы",
+     "what": "Снять файл или снова открыть диалог выбора."
+    }
+   ],
+   "example": "<div class=\"dk-dropzone\" id=\"import\" data-accept=\".csv,.json\" data-max-bytes=\"5242880\">\n  <input class=\"dk-dropzone__input\" type=\"file\" id=\"import-in\" accept=\".csv,.json\" aria-labelledby=\"import-lbl\">\n  <div class=\"dk-dropzone__idle\"><button type=\"button\" class=\"dk-btn dk-dropzone__browse\">Выбрать файл</button></div>\n  <div class=\"dk-dropzone__picked\" hidden>\n    <span class=\"dk-dropzone__name\"></span>\n    <button type=\"button\" class=\"dk-iconbtn dk-dropzone__clear\" aria-label=\"Убрать файл\">…</button>\n  </div>\n  <div class=\"dk-dropzone__error\" hidden role=\"alert\"></div>\n</div>\n<script>\ndkFile(document.getElementById('import'), {\n  onPick: function (file) { /* отправить на сервер или прочитать локально */ },\n  onError: function (message) { /* журнал */ }\n});\n</script>",
+   "rules": [
+    "Рядом с кнопкой сказано, какие форматы и лимит: «CSV, JSON · до 5 МБ».",
+    "После выбора видно имя и размер файла.",
+    "Ошибка объясняет, что сделать: другой формат или меньший файл."
+   ],
+   "avoid": [
+    "Только иконка без подписи — непонятно, что загружать.",
+    "«Ошибка загрузки» без причины.",
+    "Нельзя выбрать файл с клавиатуры — только перетаскивание."
+   ],
+   "a11y": [
+    "Клавиатура. Кнопка «Выбрать файл» открывает нативный диалог; input не убирается с фокусной цепочки навсегда — он визуально скрыт, но доступен.",
+    "Имя поля. `aria-labelledby` на input ссылается на видимую подпись.",
+    "Ошибка. Текст в `role=alert`; зона помечается `data-invalid`.",
+    "Повтор. Кнопка «Повторить» снова открывает выбор файла."
+   ],
+   "related": [
+    "field",
+    "loading",
+    "progress"
+   ],
+   "classes": [
+    "dk-dropzone",
+    "dk-dropzone--drag",
+    "dk-dropzone__actions",
+    "dk-dropzone__error",
+    "dk-dropzone__idle",
+    "dk-dropzone__input",
+    "dk-dropzone__meta",
+    "dk-dropzone__name",
+    "dk-dropzone__picked"
+   ],
+   "include": [
+    "js/dk-util.js",
+    "js/dk-file.js"
    ]
   },
   {
@@ -6942,11 +7162,15 @@
   ],
   "doc": "README.md#Какой график выбрать"
  },
- "hooks": {},
+ "hooks": {
+  "dk-dropzone__browse": "зацепка dk-file.js: кнопка открывает скрытый input type=file",
+  "dk-dropzone__clear": "зацепка dk-file.js: снять выбранный файл",
+  "dk-dropzone__retry": "зацепка dk-file.js: повторить выбор после ошибки"
+ },
  "counts": {
-  "parts": 70,
-  "classes": 539,
-  "functions": 50,
+  "parts": 72,
+  "classes": 552,
+  "functions": 52,
   "chart_types": 12
  }
 }
