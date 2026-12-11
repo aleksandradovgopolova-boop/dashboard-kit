@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html class="dk-root" lang="ru" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Интерактивная строка · dashboard-kit</title>
+<!-- СОБРАНО СКРИПТОМ tools/build-component-pages.py, РУКАМИ НЕ ПРАВИТЬ.
+     Содержание — tools/component_pages/p3_data.py. Проверка СТРАНИЦЫ
+     в tools/check.py сверяет этот файл с тем, что собирает скрипт. -->
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/dk-theme.js?v=20261209-fix"></script>
+<link rel="stylesheet" href="vendor/air-datepicker.css">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
+</head>
+<body class="dk-page dk-glass">
+
+<header class="sc-bar">
+  <a class="sc-brand" href="index.html">
+    <span class="sc-brand__t">dashboard-kit</span>
+  </a>
+  <div class="sc-ctl">
+    <div class="dk-seg dk-seg--icons" role="group" aria-label="Тема"><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
+  </div>
+</header>
+
+<div class="sc-shell sc-shell--closed">
+<nav hidden class="sc-nav" aria-label="Разделы страницы"></nav>
+
+<div class="dk-wrap" id="top">
+
+  <header class="sc-hero sc-hero--component">
+    <div class="sc-article-tools"><p class="sc-hero__o">Компоненты · Данные</p>
+      <details class="sc-share"><summary>Поделиться <svg class="dk-i dk-i--sm" aria-hidden="true"><use href="#ti-chevron-down"/></svg></summary>
+        <div class="sc-share__items">
+          <button type="button" data-doc-action="link">Скопировать ссылку</button>
+          <a href="component-list-cell.md" target="_blank" rel="noopener">Открыть как Markdown ↗</a>
+          <button type="button" data-doc-action="chatgpt">Открыть в ChatGPT ↗</button>
+          <button type="button" data-doc-action="claude">Открыть в Claude ↗</button>
+          <button type="button" data-doc-action="claude-code">Скопировать Claude Code команду</button>
+          <button type="button" data-doc-action="codex">Скопировать Codex команду</button>
+        </div>
+      </details>
+    </div><p class="sc-share-status" role="status"></p>
+    <h1>Интерактивная строка</h1>
+    <p class="sc-hero__lead">Строка списка с человеком, счётчиком и действием — для очередей и назначений.</p>
+    <div class="sc-meta">
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
+    </div>
+  </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
+
+  <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
+    <h2>В работе</h2>
+    <p>Аватар помогает узнать исполнителя, счётчик — сколько ждёт, кнопка — действие без вложенных кнопок. Длинные названия переносятся.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-widget" style="max-width:32rem"><div class="dk-widget__head"><h3 class="dk-widget__title">Очередь обработки</h3></div><div class="dk-list">
+      <div class="dk-list__line">
+        <button type="button" class="dk-list__row" aria-current="true">
+          <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Анна Кузнецова">АК</span></span>
+          <span class="dk-list__text"><span class="dk-list__name">Заявка на согласование лимита по региону Южный федеральный округ</span><span class="dk-list__sub">В работе · обновлено 14:20</span></span>
+          <span class="dk-counter dk-counter--sm" aria-label="3 сообщения">3</span>
+        </button>
+        <button type="button" class="dk-btn dk-btn--sm">Взять</button>
+      </div>
+      <button type="button" class="dk-list__row">
+        <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Борис Михайлов">БМ</span></span>
+        <span class="dk-list__text"><span class="dk-list__name">Продление отчёта по аварии №4821</span><span class="dk-list__sub">Ожидает · нет данных по сроку</span></span>
+        <span class="dk-list__v">—</span>
+      </button>
+      <button type="button" class="dk-list__row" disabled>
+        <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Светлана Ильина">СИ</span></span>
+        <span class="dk-list__text"><span class="dk-list__name">Архивная запись — только просмотр</span><span class="dk-list__sub">Закрыта · 09.12.2026</span></span>
+        <span class="dk-list__v">0</span>
+      </button>
+    </div></div></div><div class="sc-playground__footer"><a href="#kod">Код примера ↗</a></div></div>
+  </section>
+  <section class="sc-sec" id="kogda-ispolzovat">
+    <h2>Когда использовать</h2>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Очередь задач с исполнителем и счётчиком непрочитанного.</li><li>Строка открывает детали, а отдельная кнопка — быстрое действие («Взять», «Назначить»).</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>События без человека — <a href="component-list.html">Список событий</a>.</li><li>Ранжирование по одному числу — <a href="component-rank.html">Рейтинг</a>.</li><li>Несколько показателей — <a href="component-table.html">Таблица</a>.</li></ul></div></div>
+  </section>
+  <section class="sc-sec" id="anatomiya">
+    <h2>Из чего состоит</h2>
+    <div class="sc-anatomy"><div class="dk-list__line">
+      <button type="button" class="dk-list__row"><span class="dk-list__icon"><b class="sc-callout">1</b><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Анна Кузнецова">АК</span></span>
+        <span class="dk-list__text"><span class="dk-list__name"><b class="sc-callout">2</b>Заявка…</span><span class="dk-list__sub"><b class="sc-callout">3</b>В работе · 14:20</span></span>
+        <span class="dk-counter dk-counter--sm"><b class="sc-callout">4</b>3</span></button>
+      <button type="button" class="dk-btn dk-btn--sm"><b class="sc-callout">5</b>Взять</button></div></div><ol class="sc-anatomy__list"><li><b>Аватар</b> — в слоте значка; полное имя в <code>aria-label</code>.</li><li><b>Название</b> — переносится целиком; не обрезать многоточием без доступной полной строки.</li><li><b>Подстрока</b> — статус и время; прочерк, если срок неизвестен.</li><li><b>Счётчик или значение</b> — число справа; «—» при неизвестном, 0 при реальном нуле.</li><li><b>Действие</b> — отдельная кнопка <code>dk-btn--sm</code> в <code>dk-list__line</code>, не внутри строки.</li></ol>
+  </section>
+  <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
+    <h2>Варианты и размеры</h2>
+    <p>Строка не уже 44 px по высоте касания. Кнопка действия — размер S.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-list__row</code></td><td>Основной клик — открыть или выбрать.</td><td>Кнопка на всю ширину в строке без действия.</td></tr><tr><td><code>dk-list__line</code></td><td>Строка + действие справа.</td><td>Очередь с «Взять».</td></tr><tr><td><code>aria-current=&quot;true&quot;</code></td><td>Выбранная строка.</td><td>Текущий объект в списке.</td></tr><tr><td><code>disabled</code></td><td>Строка недоступна; ноль остаётся числом.</td><td>Архив только для чтения.</td></tr></tbody></table></div>
+  </section>
+  <section class="sc-sec" id="sostoyaniya">
+    <h2>Состояния</h2>
+    <div class="dk-panel"><div class="dk-list">
+      <button type="button" class="dk-list__row" aria-current="true"><span class="dk-list__text"><span class="dk-list__name">Выбранная</span><span class="dk-list__sub">aria-current</span></span></button>
+      <button type="button" class="dk-list__row" disabled><span class="dk-list__text"><span class="dk-list__name">Недоступная</span><span class="dk-list__sub">disabled</span></span><span class="dk-list__v">0</span></button>
+    </div></div>
+    <div class="sc-note"><b>Ноль и прочерк.</b> 0 заявок — это ответ. Прочерк в подстроке или в значении — «нет данных», не замена нуля.</div>
+  </section>
+  <section class="sc-sec" id="kontent">
+    <h2>Текст и подписи</h2>
+    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Подстрока «статус · время».</li><li>Счётчик с доступным именем: aria-label «3 сообщения».</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Кнопка внутри кнопки строки.</li><li>Скрытое длинное название без способа прочитать целиком.</li></ul></div></div>
+  </section>
+  <section class="sc-sec" id="dostupnost">
+    <h2>Доступность</h2>
+    <ul class="sc-list sc-list--wide"><li><b>Строка — кнопка</b>: Tab, Enter; выбранная — <code>aria-current="true"</code>.</li><li><b>disabled</b> убирает фокус и клик.</li><li><b>Две кнопки в line</b> — сначала строка, потом действие в порядке Tab.</li></ul>
+  </section>
+  <section class="sc-sec" id="svyazannoe">
+    <h2>С чем сочетать</h2>
+    <ul class="sc-list sc-list--wide"><li><a href="component-list.html">Список</a> — события без аватара</li><li><a href="component-avatar.html">Аватар</a> — инициалы и группа</li><li><a href="component-counter.html">Счётчик</a> — число на кнопке и в строке</li><li><a href="component-button.html">Кнопка</a> — размер S для действия</li></ul>
+  </section>
+  <section class="sc-sec" id="tokeny" data-group="Разработка">
+    <h2>Токены оформления</h2>
+    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-list,dk-list__line,dk-list__row,dk-avatar,dk-counter,dk-btn"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
+  </section>
+  <section class="sc-sec" id="kod">
+    <h2>Код и API</h2>
+    <p>Действие выносится в соседнюю кнопку — вложенные кнопки запрещены.</p><p class="sc-source">Исходники: <a href="css/components.css"><code>css/components.css</code></a></p><pre class="sc-code"><code>&lt;div class=&quot;dk-list__line&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dk-list__row&quot; aria-current=&quot;true&quot;&gt;
+    &lt;span class=&quot;dk-list__icon&quot;&gt;
+      &lt;span class=&quot;dk-avatar dk-avatar--sm&quot; role=&quot;img&quot; aria-label=&quot;Анна Кузнецова&quot;&gt;АК&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;dk-list__text&quot;&gt;
+      &lt;span class=&quot;dk-list__name&quot;&gt;Заявка на согласование лимита…&lt;/span&gt;
+      &lt;span class=&quot;dk-list__sub&quot;&gt;В работе · 14:20&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class=&quot;dk-counter dk-counter--sm&quot; aria-label=&quot;3 сообщения&quot;&gt;3&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dk-btn dk-btn--sm&quot;&gt;Взять&lt;/button&gt;
+&lt;/div&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>dk-list__line</code></td><td>обёртка</td><td>Строка и отдельное действие.</td></tr><tr><td><code>aria-current=&quot;true&quot;</code></td><td>атрибут</td><td>Выбранная строка.</td></tr><tr><td><code>disabled</code></td><td>атрибут кнопки</td><td>Недоступная строка.</td></tr></tbody></table></div>
+  </section>
+
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-progress.html" rel="prev"><small>← Предыдущий</small>Прогресс</a><a href="component-tile.html" rel="next"><small>Следующий →</small>KPI-плитка</a></nav>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+})();
+</script>
+</body>
+</html>

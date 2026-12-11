@@ -180,80 +180,191 @@ t.selected; t.clear();
                 ("accidents.html", "Страница «Аварии»", "таблица в живом дашборде")],
 },
 {
-    "slug": "badge", "title": "Бейдж, статус, прогресс", "group": "Данные", "status": "стабильный",
-    "purpose": 'Обозначает короткую метку, состояние объекта или долю выполненной работы.',
+    "slug": "badge", "title": "Бейдж и статус", "group": "Данные", "status": "стабильный",
+    "purpose": 'Обозначает короткую метку или состояние объекта в строке и навигации.',
     "files": ["css/components.css"], "scripts": [],
-    "live_intro": 'Бейдж обозначает метку, статус — состояние, прогресс — выполненную долю. Цвет дополняет подпись и число.',
+    "live_intro": 'Бейдж обозначает метку, статус — состояние. Цвет дополняет подпись и число, а не заменяет их.',
     "live": """<div class="dk-panel"><div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-badge">12</span><span class="dk-badge dk-badge--brand">новое</span><span class="dk-badge dk-badge--crit">23</span><span class="dk-badge dk-badge--high">27</span><span class="dk-badge dk-badge--calm">38</span><span class="dk-badge dk-badge--pill">БПЛА</span></div>
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--crit"><svg class="dk-i"><use href="#ti-alert-circle"/></svg>Авария</span><span class="dk-status dk-status--high"><svg class="dk-i"><use href="#ti-clock"/></svg>В работе</span><span class="dk-status dk-status--calm"><svg class="dk-i"><use href="#ti-circle-check"/></svg>Устранено</span><span class="dk-status"><svg class="dk-i"><use href="#ti-circle-x"/></svg>Нет данных</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:72%"></span></span><span class="dk-progress__value">72%</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:34%;--accent:var(--crit)"></span></span><span class="dk-progress__value">34%</span></div>
-      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
-      <div class="dk-inline"><span class="dk-avatars"><span class="dk-avatar" aria-label="Анна">АК</span><span class="dk-avatar" aria-label="Борис">БМ</span><span class="dk-avatar dk-avatar--more" aria-label="ещё 4">+4</span></span><span class="dk-caption">следят за регионом</span></div>
     </div></div>""",
     "when_yes": ["Бейдж: число или короткая метка рядом с названием — «23» у вкладки, «БПЛА» у региона.",
-                 "Статус: состояние объекта в строке таблицы или карточке.",
-                 "Прогресс: доля выполненного, когда есть известный конец: устранение, готовность."],
-    "when_no": ['Удаляемое выбранное значение — <a href="component-chip.html">Чип</a>.', 'Главное число экрана — <a href="component-tile.html">KPI-плитка</a>.', 'Доступность службы во времени — <a href="component-uptime.html">Доступность служб</a>.'],
+                 "Статус: состояние объекта в строке таблицы или карточке."],
+    "when_no": ['Доля выполненного с известным концом — <a href="component-progress.html">Прогресс</a>.',
+                'Удаляемое выбранное значение — <a href="component-chip.html">Чип</a>.',
+                'Главное число экрана — <a href="component-tile.html">KPI-плитка</a>.',
+                'Доступность службы во времени — <a href="component-uptime.html">Доступность служб</a>.'],
     "anatomy_html": """<div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-badge dk-badge--crit"><b class="sc-callout">1</b>23</span><span class="dk-badge dk-badge--pill"><b class="sc-callout">2</b>БПЛА</span></div>
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--high"><b class="sc-callout">3</b><svg class="dk-i"><use href="#ti-clock"/></svg><b class="sc-callout">4</b>В работе</span></div>
-      <div class="dk-progress"><b class="sc-callout">5</b><span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span><b class="sc-callout">6</b><span class="dk-progress__value">64%</span></div>
     </div>""",
     "anatomy": [("Бейдж с числом", "цвет смысла — только если число сравнивают с порогом (балл риска); иначе нейтральный."),
                 ("Бейдж-метка", "<code>dk-badge--pill</code>: короткое слово-категория, всегда нейтральный."),
                 ("Значок статуса", "обязателен: цвет видят не все, в чёрно-белой печати его нет вовсе."),
-                ("Подпись статуса", "обязательна по той же причине; статус без слова — не статус."),
-                ("Дорожка прогресса", "поверхность третьего уровня; заливка — <code>--accent</code> со значением по умолчанию."),
-                ("Число", "рядом с полосой всегда: полоса показывает «примерно», число — «сколько».")],
+                ("Подпись статуса", "обязательна по той же причине; статус без слова — не статус.")],
     "sizes": "Размер один — под строку таблицы и текст карточки. Крупнее нужен не бейдж, а число KPI.",
     "variants": [("dk-status--pill + dk-td-status + dk-norm", "Статус пилюлей, под ним время и полоса норматива.", "В таблице: состояние, цифра и доля норматива читаются разом, без строки текста."),
                  ("dk-badge", "Нейтральный бейдж с числом или словом.", "По умолчанию."),
                  ("dk-badge--crit / --high / --calm", "Цвет смысла.", "Число сравнивают с порогом."),
                  ("dk-badge--brand", "Акцентный: «новое».", "Единственный бейдж с акцентом; открыто в REVIEW.md."),
                  ("dk-badge--pill", "Метка-категория.", "Слово, не число."),
-                 ("dk-status / --crit / --high / --calm", "Статус со значком и подписью.", "Состояние объекта; без модификатора — «нет данных»."),
-                 ("dk-progress / --indeterminate", "Полоса; неопределённая бежит.", "Известен конец / не известен."),
-                 ("dk-avatar / --sm / --more", "Инициалы человека; «+4».", "Кто отвечает, кто следит.")],
+                 ("dk-status / --crit / --high / --calm", "Статус со значком и подписью.", "Состояние объекта; без модификатора — «нет данных».")],
     "states": """<div class="dk-panel"><div class="dk-stack">
       <div class="sc-row" style="margin:0"><span class="dk-status dk-status--crit"><svg class="dk-i"><use href="#ti-alert-circle"/></svg>Авария</span><span class="dk-status dk-status--high"><svg class="dk-i"><use href="#ti-clock"/></svg>В работе</span><span class="dk-status dk-status--calm"><svg class="dk-i"><use href="#ti-circle-check"/></svg>Устранено</span><span class="dk-status"><svg class="dk-i"><use href="#ti-circle-x"/></svg>Нет данных</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:0%"></span></span><span class="dk-progress__value">0%</span></div>
-      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:100%;--accent:var(--calm)"></span></span><span class="dk-progress__value">100%</span></div>
-      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
     </div></div>
-    <div class="sc-note"><b>«Нет данных» — отдельное состояние, а не ноль.</b> Статус без модификатора и прогресс с прочерком говорят «не знаем», а не «ничего». Ноль процентов — это ответ.</div>""",
+    <div class="sc-note"><b>«Нет данных» — отдельное состояние, а не ноль.</b> Статус без модификатора говорит «не знаем», а не «ничего не случилось».</div>""",
     "content_ok": ["Статус — одно-два понятных слова: «Отстаёт», «По плану», «Нет данных». Выбирайте самую короткую формулировку, которая сохраняет смысл.",
-                   "Метка — существительное-категория: «БПЛА», «Плановое».",
-                   "Прогресс с числом рядом и понятным концом: 64% устранения."],
+                   "Метка — существительное-категория: «БПЛА», «Плановое»."],
     "content_bad": ["Статус одним цветом или одним значком.",
-                    "Бейдж «новое» на всём подряд — акцент перестаёт значить «новое».",
-                    "Прогресс без числа и без известного конца — там неопределённая полоса."],
+                    "Бейдж «новое» на всём подряд — акцент перестаёт значить «новое»."],
     "a11y": ["<b>Не только цветом.</b> Статус — значок + подпись; бейдж цвета смысла всегда с числом.",
-             "<b>Прогресс</b> — число рядом читается скринридером; сама полоса декоративна.",
-             "<b>Аватары</b> — инициалы с <code>aria-label</code> полного имени.",
              "<b>Контраст.</b> Подписи статусов и бейджей на своих заливках проверяются проверкой КОНТРАСТ в обеих темах."],
-    "tokens": ["dk-badge", "dk-status", "dk-progress", "dk-avatar", "dk-avatars", "dk-inline", "dk-norm", "dk-td-status"],
-    "code_intro": "Только разметка; скрипта нет. Цвет заливки прогресса задаётся входным параметром <code>--accent</code>.",
+    "tokens": ["dk-badge", "dk-status", "dk-inline", "dk-norm", "dk-td-status"],
+    "code_intro": "Только разметка; скрипта нет.",
     "code": """<span class="dk-badge dk-badge--crit">23</span>
 <span class="dk-badge dk-badge--pill">БПЛА</span>
 
 <span class="dk-status dk-status--high">
   <svg class="dk-i"><use href="#ti-clock"/></svg>В работе
-</span>
-
-<div class="dk-progress">
-  <span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span>
-  <span class="dk-progress__value">64%</span>
-</div>""",
+</span>""",
     "api": [("dk-badge--crit | --high | --calm | --brand | --pill", "класс", "Вид бейджа."),
-            ("dk-status--crit | --high | --calm", "класс", "Цвет статуса; без модификатора — «нет данных»."),
-            ("--accent", "переменная в style", "Цвет заливки прогресса; по умолчанию акцент (открыто в REVIEW.md)."),
-            ("dk-progress--indeterminate", "класс", "Конец неизвестен."),
-            ("dk-avatar--sm | --more", "класс", "Маленький аватар; «ещё N».")],
-    "related": [("component-table.html", "Таблица", "где атомы живут чаще всего"),
+            ("dk-status--crit | --high | --calm", "класс", "Цвет статуса; без модификатора — «нет данных».")],
+    "related": [("component-progress.html", "Прогресс", "доля выполненного"),
+                ("component-table.html", "Таблица", "где атомы живут чаще всего"),
                 ("component-tabs.html", "Вкладки", "счётчик того же рода"),
                 ("component-legend.html", "Фильтры-легенда", "категория, которую можно снять")],
+},
+{
+    "slug": "progress", "title": "Прогресс", "group": "Данные", "status": "стабильный",
+    "purpose": 'Показывает долю выполненной работы, когда известен конец, или ход без известного конца.',
+    "files": ["css/components.css"], "scripts": [],
+    "live_intro": 'Полоса показывает долю примерно, число рядом — точное значение. Неопределённая полоса — когда конец неизвестен.',
+    "live": """<div class="dk-panel"><div class="dk-stack" style="max-width:28rem">
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:72%"></span></span><span class="dk-progress__value">72%</span></div>
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:34%;--accent:var(--crit)"></span></span><span class="dk-progress__value">34%</span></div>
+      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
+    </div></div>""",
+    "when_yes": ['Устранение аварии, готовность отчёта, заполнение лимита — когда есть 0–100% или известная ёмкость.',
+                 'Файл или пакет загружается и известен объём — можно показать процент.'],
+    "when_no": ['Запрос ещё идёт и объёма нет — <a href="component-loading.html">Загрузка</a> (скелет или неопределённая полоса).',
+                'Статус объекта словами — <a href="component-badge.html">Бейдж и статус</a>.',
+                'Сравнение долей без «выполнения» — <a href="component-list.html">полосы списка</a>.'],
+    "anatomy_html": """<div class="dk-progress"><b class="sc-callout">1</b><span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span><b class="sc-callout">2</b><span class="dk-progress__value">64%</span></div>""",
+    "anatomy": [("Дорожка", "поверхность третьего уровня; заливка — <code>--accent</code>."),
+                ("Заливка", "ширина в процентах от известного конца."),
+                ("Число", "рядом с полосой всегда: полоса «примерно», число «сколько».")],
+    "sizes": "Одна высота под строку таблицы и подпись карточки. Ширину задаёт контейнер.",
+    "variants": [("dk-progress", "Известный конец; число и заливка согласованы.", "Устранение, план."),
+                 ("dk-progress--indeterminate", "Конец неизвестен; значение — прочерк.", "Долгая операция без объёма."),
+                 ("--accent", "Цвет заливки.", "Смысл: отставание, норма.")],
+    "states": """<div class="dk-panel"><div class="dk-stack" style="max-width:28rem">
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:0%"></span></span><span class="dk-progress__value">0%</span></div>
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:100%;--accent:var(--calm)"></span></span><span class="dk-progress__value">100%</span></div>
+      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
+    </div></div>
+    <div class="sc-note"><b>Ноль процентов — ответ.</b> Прочерк на неопределённой полосе и отсутствие строки прогресса — «не знаем», а не ноль.</div>""",
+    "content_ok": ["Число рядом: «64% устранения», «72% лимита».",
+                   "Неопределённая полоса только без известного объёма."],
+    "content_bad": ["Полоса без числа при известном конце.",
+                    "Процент «ради красоты», когда объём неизвестен."],
+    "a11y": ["<b>Число рядом</b> читается скринридером; полоса декоративна.",
+             "<b>Контраст</b> заливки на дорожке — проверка КОНТРАСТ."],
+    "tokens": ["dk-progress"],
+    "code_intro": "Только разметка. Цвет заливки — <code>--accent</code> на <code>dk-progress__fill</code>.",
+    "code": """<div class="dk-progress">
+  <span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span>
+  <span class="dk-progress__value">64%</span>
+</div>
+
+<div class="dk-progress dk-progress--indeterminate">
+  <span class="dk-progress__track"><span class="dk-progress__fill"></span></span>
+  <span class="dk-progress__value">—</span>
+</div>""",
+    "api": [("--accent", "переменная в style", "Цвет заливки; по умолчанию акцент."),
+            ("dk-progress--indeterminate", "класс", "Конец неизвестен; значение «—».")],
+    "related": [("component-loading.html", "Загрузка", "скелет и ожидание без процента"),
+                ("component-badge.html", "Бейдж и статус", "состояние словами"),
+                ("component-tile.html", "KPI-плитка", "прогресс под главным числом")],
+},
+{
+    "slug": "list-cell", "title": "Интерактивная строка", "group": "Данные", "status": "стабильный",
+    "purpose": 'Строка списка с человеком, счётчиком и действием — для очередей и назначений.',
+    "files": ["css/components.css"], "scripts": [],
+    "live_intro": 'Аватар помогает узнать исполнителя, счётчик — сколько ждёт, кнопка — действие без вложенных кнопок. Длинные названия переносятся.',
+    "live": """<div class="dk-widget" style="max-width:32rem"><div class="dk-widget__head"><h3 class="dk-widget__title">Очередь обработки</h3></div><div class="dk-list">
+      <div class="dk-list__line">
+        <button type="button" class="dk-list__row" aria-current="true">
+          <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Анна Кузнецова">АК</span></span>
+          <span class="dk-list__text"><span class="dk-list__name">Заявка на согласование лимита по региону Южный федеральный округ</span><span class="dk-list__sub">В работе · обновлено 14:20</span></span>
+          <span class="dk-counter dk-counter--sm" aria-label="3 сообщения">3</span>
+        </button>
+        <button type="button" class="dk-btn dk-btn--sm">Взять</button>
+      </div>
+      <button type="button" class="dk-list__row">
+        <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Борис Михайлов">БМ</span></span>
+        <span class="dk-list__text"><span class="dk-list__name">Продление отчёта по аварии №4821</span><span class="dk-list__sub">Ожидает · нет данных по сроку</span></span>
+        <span class="dk-list__v">—</span>
+      </button>
+      <button type="button" class="dk-list__row" disabled>
+        <span class="dk-list__icon"><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Светлана Ильина">СИ</span></span>
+        <span class="dk-list__text"><span class="dk-list__name">Архивная запись — только просмотр</span><span class="dk-list__sub">Закрыта · 09.12.2026</span></span>
+        <span class="dk-list__v">0</span>
+      </button>
+    </div></div>""",
+    "when_yes": ['Очередь задач с исполнителем и счётчиком непрочитанного.',
+                 'Строка открывает детали, а отдельная кнопка — быстрое действие («Взять», «Назначить»).'],
+    "when_no": ['События без человека — <a href="component-list.html">Список событий</a>.',
+                'Ранжирование по одному числу — <a href="component-rank.html">Рейтинг</a>.',
+                'Несколько показателей — <a href="component-table.html">Таблица</a>.'],
+    "anatomy_html": """<div class="dk-list__line">
+      <button type="button" class="dk-list__row"><span class="dk-list__icon"><b class="sc-callout">1</b><span class="dk-avatar dk-avatar--sm" role="img" aria-label="Анна Кузнецова">АК</span></span>
+        <span class="dk-list__text"><span class="dk-list__name"><b class="sc-callout">2</b>Заявка…</span><span class="dk-list__sub"><b class="sc-callout">3</b>В работе · 14:20</span></span>
+        <span class="dk-counter dk-counter--sm"><b class="sc-callout">4</b>3</span></button>
+      <button type="button" class="dk-btn dk-btn--sm"><b class="sc-callout">5</b>Взять</button></div>""",
+    "anatomy": [("Аватар", "в слоте значка; полное имя в <code>aria-label</code>."),
+                ("Название", "переносится целиком; не обрезать многоточием без доступной полной строки."),
+                ("Подстрока", "статус и время; прочерк, если срок неизвестен."),
+                ("Счётчик или значение", "число справа; «—» при неизвестном, 0 при реальном нуле."),
+                ("Действие", "отдельная кнопка <code>dk-btn--sm</code> в <code>dk-list__line</code>, не внутри строки.")],
+    "sizes": "Строка не уже 44 px по высоте касания. Кнопка действия — размер S.",
+    "variants": [("dk-list__row", "Основной клик — открыть или выбрать.", "Кнопка на всю ширину в строке без действия."),
+                 ("dk-list__line", "Строка + действие справа.", "Очередь с «Взять»."),
+                 ("aria-current=\"true\"", "Выбранная строка.", "Текущий объект в списке."),
+                 ("disabled", "Строка недоступна; ноль остаётся числом.", "Архив только для чтения.")],
+    "states": """<div class="dk-panel"><div class="dk-list">
+      <button type="button" class="dk-list__row" aria-current="true"><span class="dk-list__text"><span class="dk-list__name">Выбранная</span><span class="dk-list__sub">aria-current</span></span></button>
+      <button type="button" class="dk-list__row" disabled><span class="dk-list__text"><span class="dk-list__name">Недоступная</span><span class="dk-list__sub">disabled</span></span><span class="dk-list__v">0</span></button>
+    </div></div>
+    <div class="sc-note"><b>Ноль и прочерк.</b> 0 заявок — это ответ. Прочерк в подстроке или в значении — «нет данных», не замена нуля.</div>""",
+    "content_ok": ["Подстрока «статус · время».",
+                   "Счётчик с доступным именем: aria-label «3 сообщения»."],
+    "content_bad": ["Кнопка внутри кнопки строки.",
+                    "Скрытое длинное название без способа прочитать целиком."],
+    "a11y": ["<b>Строка — кнопка</b>: Tab, Enter; выбранная — <code>aria-current=\"true\"</code>.",
+             "<b>disabled</b> убирает фокус и клик.",
+             "<b>Две кнопки в line</b> — сначала строка, потом действие в порядке Tab."],
+    "tokens": ["dk-list", "dk-list__line", "dk-list__row", "dk-avatar", "dk-counter", "dk-btn"],
+    "code_intro": "Действие выносится в соседнюю кнопку — вложенные кнопки запрещены.",
+    "code": """<div class="dk-list__line">
+  <button type="button" class="dk-list__row" aria-current="true">
+    <span class="dk-list__icon">
+      <span class="dk-avatar dk-avatar--sm" role="img" aria-label="Анна Кузнецова">АК</span>
+    </span>
+    <span class="dk-list__text">
+      <span class="dk-list__name">Заявка на согласование лимита…</span>
+      <span class="dk-list__sub">В работе · 14:20</span>
+    </span>
+    <span class="dk-counter dk-counter--sm" aria-label="3 сообщения">3</span>
+  </button>
+  <button type="button" class="dk-btn dk-btn--sm">Взять</button>
+</div>""",
+    "api": [("dk-list__line", "обёртка", "Строка и отдельное действие."),
+            ("aria-current=\"true\"", "атрибут", "Выбранная строка."),
+            ("disabled", "атрибут кнопки", "Недоступная строка.")],
+    "related": [("component-list.html", "Список", "события без аватара"),
+                ("component-avatar.html", "Аватар", "инициалы и группа"),
+                ("component-counter.html", "Счётчик", "число на кнопке и в строке"),
+                ("component-button.html", "Кнопка", "размер S для действия")],
 },
 {
     "slug": "tile", "title": "KPI-плитка", "group": "Данные", "status": "стабильный",
@@ -714,7 +825,7 @@ car.go(2);    // пролистать к третьей
                  "Несколько служб сравнивают по одной шкале времени.",
                  "Период — сутки или неделя с равными делениями."],
     "when_no": ["Значение, а не да/нет, во времени — <a href=\"component-chart.html\">График</a>.",
-                "Доля выполненного — <a href=\"component-badge.html\">Прогресс</a>.",
+                "Доля выполненного — <a href=\"component-progress.html\">Прогресс</a>.",
                 "Событие с длительностью и описанием — <a href=\"component-calendar.html\">Календарь</a>."],
     "anatomy_html": """<div class="dk-uptime"><div class="dk-uptime__row"><span class="dk-uptime__name"><b class="sc-callout">1</b><span class="dk-dot" style="--accent:var(--high)"></span>Телеметрия сетей</span><span class="dk-uptime__strip" tabindex="0" role="group" aria-label="Телеметрия сетей: делений с перебоями 2"><b class="sc-callout">2</b><span class="dk-uptime__seg" data-state="up"></span><span class="dk-uptime__seg" data-state="up"></span><span class="dk-uptime__seg" data-state="down"></span><span class="dk-uptime__seg" data-state="down"></span><span class="dk-uptime__seg" data-state="up"></span><span class="dk-uptime__seg" data-state="none"></span></span><span class="dk-uptime__v"><b class="sc-callout">3</b>96%</span></div>
       <div class="dk-uptime__axis"><b class="sc-callout">4</b><span>24 ч назад</span><span>сейчас</span></div>

@@ -165,18 +165,18 @@ m.el.addEventListener('close', function () { if (m.returnValue === 'ok') closeAc
                 ("accidents.html", "Страница «Аварии»", "окно «Удалить запись» в живом дашборде")],
 },
 {
-    "slug": "empty", "title": "Состояния: загрузка, пусто, ошибка", "group": "Обратная связь", "status": "стабильный",
-    "purpose": 'Объясняет загрузку, отсутствие результатов или ошибку и подсказывает следующий шаг.',
+    "slug": "empty", "title": "Пусто и ошибка", "group": "Обратная связь", "status": "стабильный",
+    "purpose": 'Объясняет отсутствие результатов или сбой и подсказывает следующий шаг.',
     "files": ["css/components.css"], "scripts": [],
-    "live_intro": 'Загрузка, пустой результат и ошибка требуют разных сообщений. Покажите причину и действие, которое поможет продолжить.',
+    "live_intro": 'Пустой результат и ошибка требуют разных сообщений. Покажите причину и действие, которое поможет продолжить.',
     "live": """<div class="dk-grid--even">
-      <div class="dk-panel"><div class="dk-overline" style="margin-bottom:var(--space-6)">Загрузка</div><span class="dk-vh">Загружаем показатели</span><div class="dk-skel" style="height:14px;width:60%;margin-bottom:var(--space-5)"></div><div class="dk-skel" style="height:14px;width:85%;margin-bottom:var(--space-5)"></div><div class="dk-skel" style="height:14px;width:45%"></div></div>
       <div class="dk-panel"><div class="dk-empty"><div class="dk-empty__t">Ничего не найдено</div><div>Под выбранные фильтры не попал ни один регион.</div><div class="dk-empty__do">Снимите фильтр по округу или расширьте период.</div></div></div>
       <div class="dk-widget"><div class="dk-widget__head"><h3 class="dk-widget__title">Динамика балла</h3><div class="dk-widget__actions"><button class="dk-iconbtn dk-iconbtn--sm" title="Обновить" aria-label="Обновить"><svg class="dk-i"><use href="#ti-refresh"/></svg></button></div></div><div class="dk-error"><span class="dk-error__icon"><svg class="dk-i"><use href="#ti-plug-connected-x"/></svg></span><h4 class="dk-error__title">Виджет не загрузился</h4><p class="dk-error__text">Остальные показатели на странице актуальны.</p><div class="dk-error__actions"><button class="dk-btn dk-btn--sm">Повторить</button></div></div></div>
     </div>
     <div class="dk-panel" style="margin-top:var(--space-6)"><div class="dk-error dk-error--alarm"><span class="dk-error__icon"><svg class="dk-i"><use href="#ti-plug-connected-x"/></svg></span><h3 class="dk-error__title">Данные не загрузились</h3><p class="dk-error__text">Сервер не ответил. Показатели на экране могли остаться со вчерашнего среза — на них сейчас нельзя опираться.</p><div class="dk-error__actions"><button class="dk-btn dk-btn--primary"><svg class="dk-i"><use href="#ti-refresh"/></svg>Попробовать снова</button></div><div class="dk-error__code">ERR_TIMEOUT · 22.09.2026 23:14</div></div></div>""",
-    "when_yes": ['Загрузка: запрос ещё выполняется, под содержимое сохранено место.', 'Пустой результат: запрос выполнен, но подходящих записей нет.', 'Ошибка: запрос не выполнен. Объясните, какие данные сейчас показаны и можно ли повторить действие.'],
-    "when_no": ["Служба не отвечает сутки — это <a href=\"component-banner.html\">Баннер</a> страницы, не ошибка виджета.",
+    "when_yes": ['Пустой результат: запрос выполнен, но подходящих записей нет.', 'Ошибка: запрос не выполнен. Объясните, какие данные сейчас показаны и можно ли повторить действие.'],
+    "when_no": ['Запрос ещё выполняется — <a href="component-loading.html">Загрузка</a> (скелет и aria-busy).',
+                "Служба не отвечает сутки — это <a href=\"component-banner.html\">Баннер</a> страницы, не ошибка виджета.",
                 "Ноль значений — не «пусто»: ноль — это ответ, и его показывает сам компонент (график, таблица).",
                 "Нет доступа — страница ошибки 403 (на <a href=\"showcase.html#stranicy-oshibok\">витрине</a>), а не пустое состояние."],
     "anatomy_html": """<div class="dk-grid--even"><div class="dk-panel"><div class="dk-empty"><div class="dk-empty__t"><b class="sc-callout">1</b>Ничего не найдено</div><div><b class="sc-callout">2</b>Под фильтры не попал ни один регион.</div><div class="dk-empty__do"><b class="sc-callout">3</b>Снимите фильтр по округу.</div></div></div>
@@ -237,8 +237,68 @@ m.el.addEventListener('close', function () { if (m.returnValue === 'ok') closeAc
             ("dk-error--alarm", "класс", "Данные ненадёжны."),
             ("dk-error__code", "элемент", "Код и время для поддержки."),
             ("aria-busy", "атрибут", "На контейнере во время загрузки.")],
-    "related": [("component-banner.html", "Баннер", "состояние всей страницы"),
+    "related": [("component-loading.html", "Загрузка", "скелет пока ждём ответ"),
+                ("component-banner.html", "Баннер", "состояние всей страницы"),
                 ("component-chart.html", "График", "пустое состояние графика — встроенное"),
                 ("showcase.html#stranicy-oshibok", "Витрина: страницы ошибок", "все четыре страницы целиком")],
+},
+{
+    "slug": "loading", "title": "Загрузка", "group": "Обратная связь", "status": "стабильный",
+    "purpose": 'Показывает, что данные ещё приходят, и сохраняет ожидаемую форму будущего содержимого.',
+    "files": ["css/components.css"], "scripts": [],
+    "live_intro": 'Скелет повторяет будущую структуру. Скрытый текст и aria-busy объясняют ожидание. Процент — только при известном объёме.',
+    "live": """<div class="dk-grid--even">
+      <div class="dk-widget" aria-busy="true"><div class="dk-widget__head"><h3 class="dk-widget__title">Показатели региона</h3></div>
+        <span class="dk-vh">Загружаем показатели</span>
+        <div class="dk-skel" style="height:14px;width:60%;margin-bottom:var(--space-5)"></div>
+        <div class="dk-skel" style="height:14px;width:85%;margin-bottom:var(--space-5)"></div>
+        <div class="dk-skel" style="height:14px;width:45%"></div>
+      </div>
+      <div class="dk-widget" aria-busy="true"><div class="dk-widget__head"><h3 class="dk-widget__title">Динамика</h3></div>
+        <span class="dk-vh">Загружаем график</span>
+        <div class="dk-skel dk-skel--bars" style="height:160px"></div>
+      </div>
+    </div>
+    <div class="dk-panel" style="margin-top:var(--space-6);max-width:28rem">
+      <div class="dk-overline" style="margin-bottom:var(--space-5)">Известный объём</div>
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:48%"></span></span><span class="dk-progress__value">48%</span></div>
+      <p class="dk-caption" style="margin-top:var(--space-4)">Пакет 12 из 25 — см. <a href="component-progress.html">Прогресс</a>.</p>
+    </div>""",
+    "when_yes": ['Первый запрос: под сохранённое место и форму будущих строк или графика.',
+                 'Обновление среза: прежние данные остаются с пометкой busy, фильтры не сбрасываются.'],
+    "when_no": ['Ответ пришёл пустым — <a href="component-empty.html">Пусто и ошибка</a>.',
+                'Запрос упал — ошибка виджета там же.',
+                'Доля плана без ожидания сети — <a href="component-progress.html">Прогресс</a>.'],
+    "anatomy_html": """<div class="dk-widget" aria-busy="true"><span class="dk-vh"><b class="sc-callout">1</b>Загружаем…</span>
+      <div class="dk-skel" style="height:14px;width:60%"><b class="sc-callout">2</b></div></div>""",
+    "anatomy": [("aria-busy", "на контейнере, пока ждём."),
+                ("Скрытый текст", "<code>dk-vh</code>: «Загружаем…» для скринридера."),
+                ("Скелет", "полосы или <code>dk-skel--bars</code> / <code>--tiles</code> под будущий вид.")],
+    "sizes": "Высота полос — как у будущего текста или графика; не выше реального блока.",
+    "variants": [("dk-skel", "Текстовые полосы разной ширины.", "Таблица, список, KPI."),
+                 ("dk-skel--bars", "Столбцы будущего графика.", "График."),
+                 ("dk-skel--tiles", "Сетка плиток.", "Карта или KPI-сетка."),
+                 ("dk-progress + число", "Процент только при известном объёме.", "Загрузка файла.")],
+    "states": "<div class=\"dk-panel\"><div class=\"dk-widget\" aria-busy=\"true\"><span class=\"dk-vh\">Обновляем срез</span><h3 class=\"dk-widget__title\">Сводка</h3><p class=\"dk-caption\">Прежние цифры остаются на экране до ответа.</p><div class=\"dk-skel\" style=\"height:12px;width:40%;margin-top:var(--space-5)\"></div></div></div>",
+    "content_ok": ["«Загружаем показатели», не «Подождите» без объекта.",
+                   "Скелет похож на то, что появится."],
+    "content_bad": ["Бесконечный скелет без выхода в успех, пусто или ошибку.",
+                    "Фиктивные 95% без известного объёма."],
+    "a11y": ["<b>aria-busy=\"true\"</b> на области загрузки.",
+             "<b>dk-vh</b> рядом со скелетом.",
+             "<b>reduced motion</b>: анимация скелета уважает системную настройку."],
+    "tokens": ["dk-skel", "dk-progress", "dk-vh"],
+    "code_intro": "Только разметка на время запроса; busy снимается скриптом страницы.",
+    "code": """<div class="dk-widget" aria-busy="true">
+  <span class="dk-vh">Загружаем показатели</span>
+  <div class="dk-skel" style="height:14px;width:60%"></div>
+</div>
+
+<div class="dk-skel dk-skel--bars" style="height:160px" aria-hidden="true"></div>""",
+    "api": [("aria-busy", "атрибут", "true пока ждём; false после ответа."),
+            ("dk-skel--bars | --tiles", "класс", "Форма будущего графика или сетки.")],
+    "related": [("component-empty.html", "Пусто и ошибка", "после ответа"),
+                ("component-progress.html", "Прогресс", "известный процент"),
+                ("component-chart.html", "График", "встроенная загрузка графика")],
 },
 ]

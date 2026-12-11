@@ -30,6 +30,36 @@
 
 .dk-list__row:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: -2px; }
 
+.dk-list__row[aria-current="true"] { background: var(--surface-2); }
+
+.dk-list__row:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dk-list__row:disabled:hover { background: none; }
+}
+
+/* Строка с отдельным действием: основной клик — открыть, кнопка справа — вторичное действие. */
+.dk-list__line {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+.dk-list__line > .dk-list__row { flex: 1; min-width: 0; }
+.dk-list__line > .dk-btn.dk-btn--sm {
+  align-self: center;
+  flex: none;
+  white-space: nowrap;
+}
+
+.dk-list__icon .dk-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-caption);
+}
+
 .dk-list__icon {
   display: inline-flex;
   align-items: center;

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="dk-root" lang="ru" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Прогресс · dashboard-kit</title>
+<!-- СОБРАНО СКРИПТОМ tools/build-component-pages.py, РУКАМИ НЕ ПРАВИТЬ.
+     Содержание — tools/component_pages/p3_data.py. Проверка СТРАНИЦЫ
+     в tools/check.py сверяет этот файл с тем, что собирает скрипт. -->
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/dk-theme.js?v=20261209-fix"></script>
+<link rel="stylesheet" href="vendor/air-datepicker.css">
+<link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
+<link rel="stylesheet" href="css/components.css?v=20261209-fix">
+<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<script src="js/dk-util.js?v=20261209-fix"></script>
+<script src="js/dk-icons.js?v=20261209-fix" defer></script>
+<script src="js/docs-index.js?v=20261209-fix" defer></script>
+<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
+<script src="js/docs.js?v=20261210-search" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
+</head>
+<body class="dk-page dk-glass">
+
+<header class="sc-bar">
+  <a class="sc-brand" href="index.html">
+    <span class="sc-brand__t">dashboard-kit</span>
+  </a>
+  <div class="sc-ctl">
+    <div class="dk-seg dk-seg--icons" role="group" aria-label="Тема"><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
+  </div>
+</header>
+
+<div class="sc-shell sc-shell--closed">
+<nav hidden class="sc-nav" aria-label="Разделы страницы"></nav>
+
+<div class="dk-wrap" id="top">
+
+  <header class="sc-hero sc-hero--component">
+    <div class="sc-article-tools"><p class="sc-hero__o">Компоненты · Данные</p>
+      <details class="sc-share"><summary>Поделиться <svg class="dk-i dk-i--sm" aria-hidden="true"><use href="#ti-chevron-down"/></svg></summary>
+        <div class="sc-share__items">
+          <button type="button" data-doc-action="link">Скопировать ссылку</button>
+          <a href="component-progress.md" target="_blank" rel="noopener">Открыть как Markdown ↗</a>
+          <button type="button" data-doc-action="chatgpt">Открыть в ChatGPT ↗</button>
+          <button type="button" data-doc-action="claude">Открыть в Claude ↗</button>
+          <button type="button" data-doc-action="claude-code">Скопировать Claude Code команду</button>
+          <button type="button" data-doc-action="codex">Скопировать Codex команду</button>
+        </div>
+      </details>
+    </div><p class="sc-share-status" role="status"></p>
+    <h1>Прогресс</h1>
+    <p class="sc-hero__lead">Показывает долю выполненной работы, когда известен конец, или ход без известного конца.</p>
+    <div class="sc-meta">
+      <span class="dk-badge dk-badge--calm sc-status">Стабильный</span>
+    </div>
+  </header>
+  <nav class="sc-page-tabs" aria-label="Блоки страницы"><a href="#zhivoy-primer">Обзор</a><a href="#varianty-i-razmery">Варианты и состояния</a><a href="#dostupnost">Доступность</a><a href="#tokeny">Код и API</a></nav>
+
+  <section class="sc-sec" id="zhivoy-primer" data-group="Знакомство">
+    <h2>В работе</h2>
+    <p>Полоса показывает долю примерно, число рядом — точное значение. Неопределённая полоса — когда конец неизвестен.</p><div class="sc-playground"><div class="sc-playground__canvas"><div class="dk-panel"><div class="dk-stack" style="max-width:28rem">
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:72%"></span></span><span class="dk-progress__value">72%</span></div>
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:34%;--accent:var(--crit)"></span></span><span class="dk-progress__value">34%</span></div>
+      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
+    </div></div></div><div class="sc-playground__footer"><a href="#kod">Код примера ↗</a></div></div>
+  </section>
+  <section class="sc-sec" id="kogda-ispolzovat">
+    <h2>Когда использовать</h2>
+    <div class="sc-cols"><div class="sc-note"><b>Когда использовать</b><ul class="sc-list"><li>Устранение аварии, готовность отчёта, заполнение лимита — когда есть 0–100% или известная ёмкость.</li><li>Файл или пакет загружается и известен объём — можно показать процент.</li></ul></div><div class="sc-note"><b>Когда выбрать другое</b><ul class="sc-list"><li>Запрос ещё идёт и объёма нет — <a href="component-loading.html">Загрузка</a> (скелет или неопределённая полоса).</li><li>Статус объекта словами — <a href="component-badge.html">Бейдж и статус</a>.</li><li>Сравнение долей без «выполнения» — <a href="component-list.html">полосы списка</a>.</li></ul></div></div><details class="sc-related-rules"><summary>Правила сочетания</summary><ul class="sc-list"><li><a href="index.html#pattern-loading">Загрузка</a></li></ul></details>
+  </section>
+  <section class="sc-sec" id="anatomiya">
+    <h2>Из чего состоит</h2>
+    <div class="sc-anatomy"><div class="dk-progress"><b class="sc-callout">1</b><span class="dk-progress__track"><span class="dk-progress__fill" style="width:64%;--accent:var(--high)"></span></span><b class="sc-callout">2</b><span class="dk-progress__value">64%</span></div></div><ol class="sc-anatomy__list"><li><b>Дорожка</b> — поверхность третьего уровня; заливка — <code>--accent</code>.</li><li><b>Заливка</b> — ширина в процентах от известного конца.</li><li><b>Число</b> — рядом с полосой всегда: полоса «примерно», число «сколько».</li></ol>
+  </section>
+  <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
+    <h2>Варианты и размеры</h2>
+    <p>Одна высота под строку таблицы и подпись карточки. Ширину задаёт контейнер.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-progress</code></td><td>Известный конец; число и заливка согласованы.</td><td>Устранение, план.</td></tr><tr><td><code>dk-progress--indeterminate</code></td><td>Конец неизвестен; значение — прочерк.</td><td>Долгая операция без объёма.</td></tr><tr><td><code>--accent</code></td><td>Цвет заливки.</td><td>Смысл: отставание, норма.</td></tr></tbody></table></div>
+  </section>
+  <section class="sc-sec" id="sostoyaniya">
+    <h2>Состояния</h2>
+    <div class="dk-panel"><div class="dk-stack" style="max-width:28rem">
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:0%"></span></span><span class="dk-progress__value">0%</span></div>
+      <div class="dk-progress"><span class="dk-progress__track"><span class="dk-progress__fill" style="width:100%;--accent:var(--calm)"></span></span><span class="dk-progress__value">100%</span></div>
+      <div class="dk-progress dk-progress--indeterminate"><span class="dk-progress__track"><span class="dk-progress__fill"></span></span><span class="dk-progress__value">—</span></div>
+    </div></div>
+    <div class="sc-note"><b>Ноль процентов — ответ.</b> Прочерк на неопределённой полосе и отсутствие строки прогресса — «не знаем», а не ноль.</div>
+  </section>
+  <section class="sc-sec" id="kontent">
+    <h2>Текст и подписи</h2>
+    <div class="sc-cols"><div class="sc-note sc-note--ok"><b>Понятно</b><ul class="sc-list"><li>Число рядом: «64% устранения», «72% лимита».</li><li>Неопределённая полоса только без известного объёма.</li></ul></div><div class="sc-note sc-note--bad"><b>Вызывает вопросы</b><ul class="sc-list"><li>Полоса без числа при известном конце.</li><li>Процент «ради красоты», когда объём неизвестен.</li></ul></div></div>
+  </section>
+  <section class="sc-sec" id="dostupnost">
+    <h2>Доступность</h2>
+    <ul class="sc-list sc-list--wide"><li><b>Число рядом</b> читается скринридером; полоса декоративна.</li><li><b>Контраст</b> заливки на дорожке — проверка КОНТРАСТ.</li></ul>
+  </section>
+  <section class="sc-sec" id="svyazannoe">
+    <h2>С чем сочетать</h2>
+    <ul class="sc-list sc-list--wide"><li><a href="component-loading.html">Загрузка</a> — скелет и ожидание без процента</li><li><a href="component-badge.html">Бейдж и статус</a> — состояние словами</li><li><a href="component-tile.html">KPI-плитка</a> — прогресс под главным числом</li></ul>
+  </section>
+  <section class="sc-sec" id="tokeny" data-group="Разработка">
+    <h2>Токены оформления</h2>
+    <p>Токены компонента из <code>css/components.css</code> для текущей темы. </p><ul class="sc-tokens" data-tokens="dk-progress"><li class="sc-tokens__wait">Загружаем токены…</li></ul>
+  </section>
+  <section class="sc-sec" id="kod">
+    <h2>Код и API</h2>
+    <p>Только разметка. Цвет заливки — <code>--accent</code> на <code>dk-progress__fill</code>.</p><p class="sc-source">Исходники: <a href="css/components.css"><code>css/components.css</code></a></p><pre class="sc-code"><code>&lt;div class=&quot;dk-progress&quot;&gt;
+  &lt;span class=&quot;dk-progress__track&quot;&gt;&lt;span class=&quot;dk-progress__fill&quot; style=&quot;width:64%;--accent:var(--high)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;dk-progress__value&quot;&gt;64%&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dk-progress dk-progress--indeterminate&quot;&gt;
+  &lt;span class=&quot;dk-progress__track&quot;&gt;&lt;span class=&quot;dk-progress__fill&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;dk-progress__value&quot;&gt;—&lt;/span&gt;
+&lt;/div&gt;</code></pre><h3>Параметры и методы</h3><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:26%">Параметр</th><th style="width:22%">Тип</th><th>Что делает</th></tr></thead><tbody><tr><td><code>--accent</code></td><td>переменная в style</td><td>Цвет заливки; по умолчанию акцент.</td></tr><tr><td><code>dk-progress--indeterminate</code></td><td>класс</td><td>Конец неизвестен; значение «—».</td></tr></tbody></table></div>
+  </section>
+
+<nav class="sc-pager-docs" aria-label="Соседние компоненты"><a href="component-badge.html" rel="prev"><small>← Предыдущий</small>Бейдж и статус</a><a href="component-list-cell.html" rel="next"><small>Следующий →</small>Интерактивная строка</a></nav>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+})();
+</script>
+</body>
+</html>
