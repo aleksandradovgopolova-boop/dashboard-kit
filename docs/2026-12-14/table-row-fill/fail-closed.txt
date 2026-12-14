@@ -1,0 +1,7 @@
+Injected into component CSS:
+  .x{background:color-mix(in srgb, var(--ink-3) 7%, transparent);}
+
+Result:
+  [ЗАЛИВКА] формула зебры повторяется в слое компонентов — менять чередование нужно только в --row-fill
+
+Clean tree: python3 tools/check.py --fast reports ЗАЛИВКА PASS.

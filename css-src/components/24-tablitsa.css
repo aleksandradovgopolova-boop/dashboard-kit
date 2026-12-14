@@ -55,7 +55,7 @@
 .dk-table .dk-td-num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .dk-table--zebra tbody tr:nth-child(even) > td {
-  background: color-mix(in srgb, var(--ink-3) 7%, transparent);
+  background: linear-gradient(var(--row-fill), var(--row-fill)), var(--surface);
 }
 
 .dk-table--ruled tbody td { border-bottom: var(--hairline) solid var(--rule); }
@@ -67,9 +67,11 @@
    Шапке нужен контейнер с ограниченной высотой — .dk-tablewrap--tall: иначе
    листается страница, а не таблица, и sticky не к чему прилипать. Первой
    колонке нужна непрозрачная заливка: под ней проезжают остальные ячейки.
-   Заливка — поверхность виджета, а зебра, наведение и выбор кладутся поверх
-   неё вторым слоем, потому что сами они полупрозрачные (см. .dk-table--zebra):
-   на прозрачной ячейке они верны, на закреплённой показали бы проезжающий
+   Заливка — поверхность виджета. Зебра кладётся тем же правилом на каждую
+   ячейку чётной строки: токен --row-fill слоем на --surface. Закреплённой
+   колонке отдельная формула не нужна — иначе полупрозрачная заливка и
+   непрозрачная подложка расходятся, и при смене зебры правят два места.
+   Без непрозрачной подложки закреплённая ячейка показала бы проезжающий
    текст сквозь строку. */
 .dk-tablewrap--tall { max-height: var(--table-max, 480px); overflow-y: auto; }
 .dk-table--sticky-head thead th { position: sticky; top: 0; z-index: 2; }
@@ -82,11 +84,6 @@
 .dk-table--sticky-col .dk-th-pick + th,
 .dk-table--sticky-col .dk-td-pick + td { position: sticky; left: 48px; z-index: 1; background: var(--surface); }
 .dk-table--sticky-col thead .dk-th-pick + th { background: var(--surface-2); z-index: 3; }
-.dk-table--zebra.dk-table--sticky-col tbody tr:nth-child(even) > td:first-child,
-.dk-table--zebra.dk-table--sticky-col tbody tr:nth-child(even) > .dk-td-pick + td {
-  background: linear-gradient(color-mix(in srgb, var(--ink-3) 7%, transparent),
-                              color-mix(in srgb, var(--ink-3) 7%, transparent)), var(--surface);
-}
 .dk-table--sticky-col tbody tr[aria-selected="true"] > td:first-child,
 .dk-table--sticky-col tbody tr[aria-selected="true"] > .dk-td-pick + td {
   background: linear-gradient(var(--control-soft), var(--control-soft)), var(--surface);
@@ -125,9 +122,9 @@
    На широком экране это обычная таблица, модификатор ничего не меняет.
 
    Селекторы усилены повтором класса, а не !important: под карточкой лежат
-   все украшения таблицы — зебра, наведение, закрепление, выбор, — и каждое
-   красит ячейку своим правилом. Сильнее всех из них закреплённая зебра
-   (четыре класса), поэтому здесь их тоже четыре. Ширины колонок из разметки
+   украшения таблицы — зебра, наведение, закрепление, выбор, — и каждое
+   красит ячейку своим правилом. Четыре класса перекрывают и закреплённую
+   колонку, и выбранную строку. Ширины колонок из разметки
    (style="width:24%") без !important не перебить — это та же причина, что у
    закреплённой колонки выше, и тот же единственный способ. */
 @media (max-width: 767px) {
@@ -246,7 +243,7 @@
   letter-spacing: var(--type-overline-track);
   text-transform: uppercase;
   color: var(--ink-3);
-  background: color-mix(in srgb, var(--ink-3) 7%, transparent);
+  background: var(--row-fill);
   padding-top: var(--space-4);
   padding-bottom: var(--space-4);
   text-align: left;

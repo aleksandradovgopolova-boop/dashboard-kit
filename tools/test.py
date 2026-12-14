@@ -53,7 +53,7 @@ def main():
     run(['python3', 'tools/check-product-console.py'])
     run(['python3', 'tools/kit-release.py', '--check'])
     run(['python3', 'tools/check.py'], timeout=600)
-    for name in ['controls', 'product-console', 'screen-builder', 'popover', 'numeric-browser', 'docs', 'reference-dashboard', 'family-mortgage', 'select', 'chips', 'meaning', 'advanced', 'runtime', 'filter-context', 'dashboard-overview', 'composition', 'region-focus', 'example-shell', 'sdk-snippets']:
+    for name in ['controls', 'product-console', 'screen-builder', 'popover', 'numeric-browser', 'docs', 'reference-dashboard', 'family-mortgage', 'select', 'chips', 'meaning', 'table-row-fill', 'advanced', 'runtime', 'filter-context', 'dashboard-overview', 'composition', 'region-focus', 'example-shell', 'sdk-snippets']:
         print('RUN: browser/' + name, flush=True)
         if name == 'product-console':
             # Browser fallback uses the SAME freshly verified Pages artifact;
