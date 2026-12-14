@@ -1804,6 +1804,45 @@ def check_css_build() -> None:
         notes.append(f"CSS-СБОРКА · components.css собран из {len(list(src.glob('*.css')))} частей")
 
 
+def check_row_fill(semantic: str, layers: list[tuple[str, str]]) -> None:
+    """Зебра и закреплённая колонка делят один токен заливки строки.
+
+    Раньше формула color-mix(--ink-3 7%) стояла и у обычной ячейки, и у
+    закреплённой. Менять зебру значило править оба места, и они расходились.
+    Теперь цвет живёт в --row-fill, а компонент только ссылается.
+    """
+    declared = {n: v for n, v in declarations(semantic)}
+    if "--row-fill" not in declared:
+        fail("ЗАЛИВКА", "--row-fill не объявлен в tokens.semantic.css")
+        return
+    value = re.sub(r"\s+", " ", declared["--row-fill"]).strip()
+    if "color-mix" not in value or "var(--ink-3)" not in value:
+        fail("ЗАЛИВКА", f"--row-fill должен быть color-mix от --ink-3, сейчас {value}")
+    joined = "\n".join(text for _, text in layers)
+    mix = re.compile(
+        r"color-mix\(\s*in\s+srgb\s*,\s*var\(--ink-3\)\s+7%\s*,\s*transparent\s*\)"
+    )
+    if mix.search(joined):
+        fail("ЗАЛИВКА", "формула зебры повторяется в слое компонентов — "
+                        "менять чередование нужно только в --row-fill")
+        return
+    zebra = re.search(
+        r"\.dk-table--zebra tbody tr:nth-child\(even\) > td\s*\{([^}]+)\}",
+        joined,
+    )
+    if not zebra or "var(--row-fill)" not in zebra.group(1):
+        fail("ЗАЛИВКА", "зебра не читает var(--row-fill)")
+        return
+    if "var(--surface)" not in zebra.group(1):
+        fail("ЗАЛИВКА", "зебра должна класть --row-fill на --surface одним правилом, "
+                        "иначе закреплённая ячейка снова получит отдельную формулу")
+        return
+    if ".dk-table--zebra.dk-table--sticky-col" in joined:
+        fail("ЗАЛИВКА", "отдельное правило закреплённой зебры снова дублирует заливку")
+        return
+    notes.append("ЗАЛИВКА · одно правило и токен --row-fill на --surface; закреплённая колонка не копирует формулу")
+
+
 def check_pages() -> None:
     """Страницы компонентов совпадают с генератором, блоки все и по порядку.
 
@@ -2681,6 +2720,7 @@ def main() -> int:
     notes.append("UI/UX: реестр и десять эвристик согласованы; ручное ревью отдельно")
     check_pages()
     check_css_build()
+    check_row_fill(semantic, layers)
     check_manifest()
     check_classes()
     check_app_icons()
