@@ -695,7 +695,8 @@
       Object.assign(option.tooltip,{backgroundColor:inkColor('--surface-2'),borderColor:inkColor('--glass-edge'),borderWidth:1,padding:[12,16],extraCssText:'border-radius:'+inkColor('--radius-lg')+';box-shadow:none;'});
     }
 
-    /* ЛИНИЯ ПОРОГА ИЛИ ЦЕЛИ. target: 60 или { value: 60, label: 'норма' }.
+    /* ЛИНИЯ ПОРОГА ИЛИ ЦЕЛИ. target: 60 или
+       { value: 60, label: 'норма', series?: имя|индекс, scope?: 'series'|'total'|'group' }.
 
        Столбец в 74 аварии сам по себе ничего не значит — значение появляется
        рядом с нормой в 60. Без линии читатель сравнивает с соседним столбцом,
@@ -707,18 +708,24 @@
        Линия серая и сплошная — это ориентир, а не серия и не «плохо»:
        красной она сама превращалась бы в тревогу. Подпись у правого края,
        где заканчивается взгляд, прошедший по графику. Рисуется одной серией
-       (первой): ECharts держит markLine на серии, а вторая такая же линия
-       поверх первой только утолщила бы линию. */
+       (указанной или первой): ECharts держит markLine на серии, а вторая
+       такая же линия поверх первой только утолщила бы линию.
+
+       На накопительных столбцах порог читается как правило для суммы — подпись
+       автора не трогаем. На группированных без явной привязки линия всё равно
+       одна: подпись обязана назвать серию или сказать, что это правило для
+       суммы/группы (scope: 'total'|'group'), иначе «норма» выглядит общей. */
     if (spec.target != null && option.series && option.series.length &&
         (type === 'line' || type === 'area' || type === 'step' ||
          type === 'bar' || type === 'bar-stacked' || type === 'bar-h')) {
-      var цель = typeof spec.target === 'object' ? spec.target : { value: spec.target };
+      var цель = resolveTarget(spec, type);
       var точка = type === 'bar-h' ? { xAxis: цель.value } : { yAxis: цель.value };
-      option.series[0].markLine = {
+      var host = option.series[цель.seriesIndex] || option.series[0];
+      host.markLine = {
         silent: true, symbol: 'none', animation: false,
         lineStyle: { type: 'solid', width: 1, color: inkColor('--ink-3') },
         label: {
-          show: цель.label != null, formatter: String(цель.label || ''),
+          show: цель.showLabel, formatter: String(цель.label || ''),
           position: type === 'bar-h' ? 'insideStartTop' : 'end',
           color: inkColor('--ink-3'), fontSize: 12,
           fontFamily: getComputedStyle(cur).getPropertyValue('--font-sans')
@@ -729,7 +736,7 @@
       // налезала на последний столбец, если тот выше нормы (на телефоне
       // «норма» закрывала столбец в 5 при норме 4, разбор 29.09). Место под
       // подпись оставляем справа от сетки, по её измеренной ширине.
-      if (type !== 'bar-h' && цель.label != null && option.grid) {
+      if (type !== 'bar-h' && цель.showLabel && option.grid) {
         measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
         measureCtx.font = '12px ' + getComputedStyle(cur).getPropertyValue('--font-sans');
         option.grid.right = Math.max(option.grid.right || 0, Math.ceil(measureCtx.measureText(String(цель.label)).width) + 10);
@@ -845,6 +852,61 @@
     'bar-stacked': 'Накопительные столбцы', 'bar-h': 'Горизонтальные столбцы', pie: 'Круговая',
     donut: 'Пончик', radar: 'Лепестковая', sankey: 'Поток', scatter: 'Точечный', spark: 'Спарклайн' };
 
+  /* Разбор target для рисунка и для aria: одна подпись, одна серия-носитель.
+     На группированных столбцах без series/scope подпись дописывает имя первой
+     серии — там же лежит markLine. На накопительных подпись автора не меняем:
+     порог там про сумму. */
+  function resolveTarget(spec, type) {
+    var raw = typeof spec.target === 'object' && spec.target != null
+      ? spec.target : { value: spec.target };
+    var series = spec.series || [];
+    var multiGrouped = type === 'bar' && series.length > 1;
+    var scope = raw.scope;
+    var seriesIndex = 0;
+    var seriesName = null;
+
+    if (raw.series != null) {
+      if (typeof raw.series === 'number' && isFinite(raw.series)) {
+        seriesIndex = Math.max(0, Math.min(series.length - 1, Math.floor(raw.series)));
+      } else {
+        var named = -1;
+        for (var i = 0; i < series.length; i++) {
+          if (series[i] && series[i].name === raw.series) { named = i; break; }
+        }
+        seriesIndex = named >= 0 ? named : 0;
+      }
+      seriesName = series[seriesIndex] && series[seriesIndex].name;
+      if (scope == null) scope = 'series';
+    } else if (multiGrouped && scope !== 'total' && scope !== 'group') {
+      seriesName = series[0] && series[0].name;
+      scope = 'series';
+    } else if (scope === 'group') {
+      scope = 'total';
+    }
+
+    var label = raw.label != null ? String(raw.label) : null;
+    if (multiGrouped && label == null) label = 'порог';
+
+    if (label != null && multiGrouped) {
+      var lower = label.toLowerCase();
+      if (scope === 'total') {
+        if (!/(сумм|групп|итог|всем сери|всех сери|на всю группу)/i.test(label)) {
+          label = label + ' · сумма';
+        }
+      } else if (scope === 'series' && seriesName &&
+                 lower.indexOf(String(seriesName).toLowerCase()) === -1) {
+        label = label + ' · ' + seriesName;
+      }
+    }
+
+    return {
+      value: raw.value,
+      label: label,
+      seriesIndex: seriesIndex,
+      showLabel: label != null
+    };
+  }
+
   function describe(spec) {
     var n = window.dkFmt ? window.dkFmt.num : function (v) { return String(v); };
     var unit = spec.unit ? ' ' + spec.unit : '';
@@ -887,7 +949,7 @@
       if ((spec.series || []).length > 3) parts.push('Ещё серий: ' + (spec.series.length - 3));
     }
     if (spec.target != null) {
-      var t = typeof spec.target === 'object' ? spec.target : { value: spec.target };
+      var t = resolveTarget(spec, type);
       var tl = t.label || 'порог';
       parts.push(tl.charAt(0).toUpperCase() + tl.slice(1) + ' ' + n(t.value) + unit);
     }
