@@ -1,5 +1,14 @@
 # Где мы остановились
 
+## AI Ops 4.19.1 · blocked-on-release · 15.12.2026
+
+Нужен выпуск **v4.19.1** (причина отказа validate без раскрытия данных, #1734).
+Bump готов в ai-ops-kit на `cursor/release-1734-child-diag-635c`; тега ещё нет.
+`./ai-ops update` из установленного 4.19.0 при канале stable не находит 4.19.1 и
+отказывает. Подробности и шаги после тега:
+[docs/2026-12-15/kit-update-4.19.1-blocked.md](docs/2026-12-15/kit-update-4.19.1-blocked.md).
+`installed_version` остаётся **4.19.0** до штатного update после Release.
+
 ## Child-value · dashboard-kit work8 · 14.12.2026
 
 На группированных столбцах подпись порога называет серию или правило для
