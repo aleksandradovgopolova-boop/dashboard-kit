@@ -137,8 +137,11 @@ jobs:
           queries: security-and-quality
           # Managed Kit is not product source (same boundary as language detect above).
           # Without this, every kit update PR surfaces Kit-internal CodeQL noise as "new alerts".
-          paths-ignore: |
-            .ai/**
+          # paths-ignore must live under `config:` — top-level `with.paths-ignore` is not a
+          # valid input for codeql-action/init@v4 and is silently ignored (warning in job log).
+          config: |
+            paths-ignore:
+              - .ai/**
       - if: steps.preflight.outputs.enabled == 'true'
         uses: github/codeql-action/autobuild@v4
       - if: steps.preflight.outputs.enabled == 'true'
