@@ -2,14 +2,15 @@ schema_version: 1
 kind: delivery-plan
 goals:
 - id: reliable-dashboard-work
-  status: active
+  status: achieved
   outcome:
     search_input_survives_filtering: true
     ci_limitations_are_explicit: true
 - id: accessible-dashboard-data
   status: active
   outcome:
-    dynamic_semantic_colors_checked: true
+    Проверены смысловые цвета в динамических элементах: true
+    Проверены фильтры на телефоне и речь скринридера: false
 work:
 - id: live-accessibility
   title: Проверить фильтры скринридером и на живом телефоне/WebView
@@ -24,4 +25,9 @@ work:
   affects:
     delivery_operations: false
     engineering_quality_security: true
-  human_decision: Нужны доступ к живым устройствам и скринридеру
+  decision_by: team
+  human_decision: Для ручной проверки нужен телефон со скринридером. Автоматический аудит не проверяет речь.
+open_questions:
+- to: owner
+  title: Какой реальный источник данных подключить первым?
+  detail: "В задаче #31 ещё не выбраны набор данных, его владелец и способ чтения и обновления."

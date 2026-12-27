@@ -61,7 +61,8 @@ try{
   await navigateLoaded(browser,sessionId,`${base}/product-console.html?view=${++view}`);await settle();
   assert.equal(await ev('document.querySelector("#product-name").textContent'),data.product_name);
   assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Page overflow '+width);
-  assert(await ev('getComputedStyle(document.querySelector("#focus-block")).display==="none"'),'Stale completed goal is not presented as current focus');
+  assert(await ev('document.querySelector("#focus-block").getClientRects().length>0'),'Shared focus is visible '+width);
+  assert.equal(await ev('document.querySelector("#focus-title").textContent'),data.roadmap[0].items[0],'Current roadmap goal '+width);
   assert.equal(await ev('document.querySelector("#version").textContent'),data.version||'—','Do not display parent AI Ops version as product version');
   assert(await ev('document.querySelector("#src-text").textContent.length>0'),'Dated snapshot status');
   await ev('document.querySelector("[data-modal=metrics]").focus()');
