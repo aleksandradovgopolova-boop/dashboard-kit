@@ -280,11 +280,20 @@
     if (target) { target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }
   });
   if (!articleRouter) buildToc(null);
+  // Пульт доступен из подвала и поиска, но не входит в разделы навигации.
+  var searchEntries = entries.slice();
+  (siteMap.footer || []).forEach(function (column) {
+    column.pages.forEach(function (page) {
+      if (page[1] === 'product-console.html' && !searchEntries.some(function (item) { return item.href === page[1]; })) {
+        searchEntries.push({ text: page[0], href: page[1], group: column.title });
+      }
+    });
+  });
   function renderSearch() {
     var query = search.value.trim().toLocaleLowerCase('ru');
     results.replaceChildren(); status.textContent = '';
     resultsTitle.textContent = query ? 'Результаты' : 'Разделы и компоненты';
-    var matches = entries.filter(function (item) { return (item.text + ' ' + item.group).toLocaleLowerCase('ru').includes(query); });
+    var matches = (query ? searchEntries : entries).filter(function (item) { return (item.text + ' ' + item.group).toLocaleLowerCase('ru').includes(query); });
     if (query) {
       function score(item) { var title = item.text.toLocaleLowerCase('ru'); return title === query ? 0 : (title.startsWith(query) ? 1 : (title.includes(query) ? 2 : 3)); }
       matches.sort(function (a, b) { return score(a) - score(b); });

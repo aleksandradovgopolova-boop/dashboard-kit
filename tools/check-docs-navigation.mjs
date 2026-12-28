@@ -69,6 +69,27 @@ try {
  assert(await ev(`document.querySelector('.sc-search').open&&!!document.querySelector('.sc-search__results a[href="family-mortgage.html"]')`),'Search finds examples');
  await key('Escape','Escape',27);
  assert(await ev(`!!document.querySelector('.sc-footer a[href="product-console.html"]')`),'Team console is reachable from the footer');
+ for(const width of [390,1280]){
+  await visit('index.html',width);
+  await ev(`document.querySelector('.sc-search-trigger').click()`);
+  for(const [query,href] of [['Кнопка','component-button.html'],['Пульт','product-console.html'],['Пульт продукта','product-console.html']]){
+   const links=await ev(`(()=>{const input=document.querySelector('.sc-search input');
+    input.value=${JSON.stringify(query)};input.dispatchEvent(new Event('input'));
+    return Array.from(document.querySelectorAll('.sc-search__results a'),a=>a.getAttribute('href'));})()`);
+   assert(links[0]===href&&links.filter(link=>link===href).length===1,'Unique first result for '+query+' at '+width+': '+links);
+  }
+  await settled();
+  if(width===390){
+   const point=await ev(`(()=>{const r=document.querySelector('.sc-search__results a').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};})()`);
+   await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+   await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else await key('Enter','Enter',13);
+  for(let i=0;i<100;i++){
+   if(await ev(`location.pathname==='/product-console.html'&&document.querySelector('#product-name')?.textContent.trim()==='dashboard-kit'`))break;
+   if(i===99)throw Error('Search did not open the product console at '+width);
+   await new Promise(r=>setTimeout(r,60));
+  }
+ }
  console.log('PASS: '+count+' views; five header sections as links, sidebar with the current page, sections sheet with Escape and focus return, search and footer');
  assert(errors.length===0,'Runtime errors: '+errors.join(', '));
 } finally {if(browser)await browser.close();server.close();}
