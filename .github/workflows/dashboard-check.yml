@@ -6,6 +6,10 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: read
+# Повторные запуски, push и ручные проверки получают отдельную группу.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.run_attempt == '1' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == '1' }}
 jobs:
   static-check:
     runs-on: ubuntu-latest
