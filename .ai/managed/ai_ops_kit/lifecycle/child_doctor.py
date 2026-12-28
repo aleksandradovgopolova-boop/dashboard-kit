@@ -35,10 +35,7 @@ from pathlib import Path
 
 import yaml
 
-from ai_ops_kit.lifecycle import project_session
-
-PKG = next((_p for _p in Path(__file__).resolve().parents if (_p / "VERSION").is_file()),
-           Path(__file__).resolve().parents[2])
+from ai_ops_kit.lifecycle import project_session_config
 
 ZONES = ("managed", "project", "custom", "generated", "runtime")
 _VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[.-][0-9A-Za-z.-]+)?$")
@@ -207,6 +204,9 @@ def _layer_checks(root: Path) -> list:
     if not skills.is_dir() or not any(skills.iterdir()):
         problems.append(".claude/skills: навыки кита не доставлены")
     if (lint.lower() if isinstance(lint, str) else lint) not in (False, 0, "off", "false", "no", "disabled"):
+        for rel in ("templates/runtime/lint_hook.py", "templates/lint/profiles.yaml"):
+            if not (root / ".ai/managed" / rel).is_file():
+                problems.append(f".ai/managed/{rel}: файл хука линта не доставлен")
         try:
             doc = json.loads((root / ".claude" / "settings.json").read_text(encoding="utf-8"))
             groups = (doc.get("hooks") or {}).get("PostToolUse") or []
@@ -255,7 +255,7 @@ def assess(child_root) -> dict:
     checks += _policy_form_checks(root)
     checks += _layer_checks(root)
     try:
-        team_required = project_session.required(root)
+        team_required = project_session_config.required(root)
     except OSError as exc:
         checks.append({"check": "проектное подключение Claude/Codex", "ok": None,
                        "detail": f"не запустился: не прочитан .ai-ops.yaml: {exc}"})
@@ -264,7 +264,7 @@ def assess(child_root) -> dict:
                        "detail": f"некорректный .ai-ops.yaml: {exc}"})
     else:
         if team_required:
-            problems = project_session.configuration_problems(root)
+            problems = project_session_config.configuration_problems(root)
             checks.append({"check": "проектное подключение Claude/Codex", "ok": not problems,
                            "detail": "; ".join(problems) or "файлы целы; доверие runtime ещё не проверено"})
 

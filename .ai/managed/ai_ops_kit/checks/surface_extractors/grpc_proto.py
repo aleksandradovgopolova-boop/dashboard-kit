@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import re
 
-from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _matching_brace
+from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _lineno, _mask_text_noise, _matching_brace
 
 
 _SERVICE_HEAD_RE = re.compile(r"\bservice\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{")
@@ -46,11 +46,6 @@ _SERVICE_HEAD_RE = re.compile(r"\bservice\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{")
 _RPC_RE = re.compile(r"\brpc\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 
 
-def _lineno(source: str, pos: int) -> int:
-    """Номер строки (1-базный) позиции pos в source — по числу переводов строки до неё."""
-    return source.count("\n", 0, pos) + 1
-
-
 def _mask_comments_and_strings(src: str) -> str:
     """Заменить комментарии и строки proto пробелами, сохранив длину, позиции и переводы строк.
 
@@ -58,42 +53,7 @@ def _mask_comments_and_strings(src: str) -> str:
     (`"…"` / `'…'` — значения опций и дефолтов). Так текст внутри них не даёт ложного rpc, а номера
     строк остаются точными (замена посимвольно, `\n` сохраняются).
     """
-    out = list(src)
-    i, n = 0, len(src)
-    while i < n:
-        ch = src[i]
-        if src.startswith("//", i):                       # строчный комментарий → до \n
-            j = i
-            while j < n and src[j] != "\n":
-                out[j] = " "
-                j += 1
-            i = j
-        elif src.startswith("/*", i):                     # блочный комментарий `/* … */`
-            j = i + 2
-            while j < n and not src.startswith("*/", j):
-                j += 1
-            end = min(j + 2, n)
-            for k in range(i, end):
-                if src[k] != "\n":
-                    out[k] = " "
-            i = end
-        elif ch == '"' or ch == "'":                      # строковый литерал (опция / дефолт)
-            quote = ch
-            out[i] = " "
-            j = i + 1
-            while j < n and src[j] != quote and src[j] != "\n":
-                if src[j] == "\\" and j + 1 < n:          # экранированный символ внутри строки
-                    out[j] = " "
-                    j += 1
-                out[j] = " "
-                j += 1
-            if j < n and src[j] == quote:
-                out[j] = " "
-                j += 1
-            i = j
-        else:
-            i += 1
-    return "".join(out)
+    return _mask_text_noise(src, line_comment="//", block=("/*", "*/"), quotes="\"'")
 
 
 

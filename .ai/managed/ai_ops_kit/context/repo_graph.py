@@ -312,27 +312,23 @@ def _dependency_uncertainty(path: Path, *, text=None, tree=None, known_paths=Non
             if tree is None:
                 tree = ast.parse(text, filename=str(path))
 
-            if any(isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)
-                   and n.id == "pytest_plugins" for n in ast.walk(tree)):
-                return "test-hook"
-            dynamic_names = {"__import__", "eval", "exec", "import_module",
-                             "run_path", "run_module"}
-
-            if any(isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
-                   and n.id in ("__import__", "eval", "exec") for n in ast.walk(tree)):
-                return "dynamic"
 
 
-            if any(isinstance(n, ast.Attribute) and n.attr in dynamic_names
-                   for n in ast.walk(tree)):
-                return "dynamic"
-            if any(isinstance(n, ast.ImportFrom) and any(
-                    a.name in dynamic_names for a in n.names) for n in ast.walk(tree)):
-                return "dynamic"
-            dynamic = any(isinstance(n, ast.Call) and (
-                isinstance(n.func, ast.Name) and n.func.id in ("__import__", "eval", "exec") or
-                isinstance(n.func, ast.Attribute) and n.func.attr in
-                ("import_module", "run_path", "run_module")) for n in ast.walk(tree))
+            builtins = {"__import__", "eval", "exec"}
+            dynamic_names = builtins | {"import_module", "run_path", "run_module"}
+            dynamic = False
+            for n in ast.walk(tree):
+                if isinstance(n, ast.Name):
+                    if n.id == "pytest_plugins" and isinstance(n.ctx, ast.Store):
+                        return "test-hook"
+                    if n.id in builtins and isinstance(n.ctx, ast.Load):
+                        dynamic = True
+                elif isinstance(n, ast.Attribute) and n.attr in dynamic_names:
+                    dynamic = True
+                elif isinstance(n, ast.ImportFrom) and any(a.name in dynamic_names for a in n.names):
+                    dynamic = True
+                elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in builtins:
+                    dynamic = True
             if dynamic:
                 return "dynamic"
 

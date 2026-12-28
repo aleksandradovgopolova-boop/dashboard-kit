@@ -29,7 +29,7 @@ assert(!isPublicGitHubRead(evidenceRequest('https://api.github.com'+githubRepoPa
 const args=process.argv.slice(2);
 assert(args.length===0||(args.length===2&&args[0]==='--artifact'),'Usage: check-product-console.mjs [--artifact verified-public.html]');
 const providedArtifact=args.length?resolve(args[1]):null;
-const root=new URL('../',import.meta.url).pathname;
+const root=decodeURIComponent(new URL('../',import.meta.url).pathname);
 const artifact=await mkdtemp(join(tmpdir(),'dashboard-native-console-'));
 const out=process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-console-evidence-'));
 await mkdir(out,{recursive:true});
@@ -56,26 +56,28 @@ try{
  const settle=()=>ev('new Promise(r=>setTimeout(r,220))');
  let view=0;
  for(const width of [320,390,768,1280,1536]){
-  await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<768});
+  await send('Emulation.setDeviceMetricsOverride',{width,height:width===1280?720:1000,deviceScaleFactor:1,mobile:width<768});
   await send('Emulation.setTouchEmulationEnabled',{enabled:width<768,maxTouchPoints:5});
   await navigateLoaded(browser,sessionId,`${base}/product-console.html?view=${++view}`);await settle();
   assert.equal(await ev('document.querySelector("#product-name").textContent'),data.product_name);
   assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Page overflow '+width);
-  assert(await ev('document.querySelector("#focus-block").getClientRects().length>0'),'Shared focus is visible '+width);
-  assert.equal(await ev('document.querySelector("#focus-title").textContent'),data.roadmap[0].items[0],'Current roadmap goal '+width);
+  assert(await ev('document.querySelector("#brief-rows [data-block=focus]").getClientRects().length>0'),'Shared focus is visible '+width);
+  assert.equal(await ev('document.querySelector("#brief-rows [data-block=focus] h2").textContent'),data.brief.focus,'Current roadmap goal '+width);
+  assert.equal(await ev('Array.from(document.querySelectorAll(".mapstrip .node")).filter(n=>n.getClientRects().length).length'),8,"Eight visible artifacts");
+  if(width===1280)assert(await ev('document.documentElement.scrollHeight<=innerHeight+1'),"Desktop viewport");
   assert.equal(await ev('document.querySelector("#version").textContent'),data.version||'—','Do not display parent AI Ops version as product version');
   assert(await ev('document.querySelector("#src-text").textContent.length>0'),'Dated snapshot status');
-  await ev('document.querySelector("[data-modal=metrics]").focus()');
+  await ev('document.querySelector(".measure .eyebrow button").focus()');
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',text:'\r',windowsVirtualKeyCode:13});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await settle();
-  assert(await ev('!document.querySelector("#backdrop").hidden&&document.activeElement.id==="modal-x"'),'Keyboard opens details '+width+' '+JSON.stringify(await ev('({active:document.activeElement.outerHTML,hidden:document.querySelector("#backdrop").hidden,button:document.querySelector("[data-modal=metrics]").outerHTML})')));
+  assert(await ev('!document.querySelector("#backdrop").hidden&&document.activeElement.id==="modal-x"'),'Keyboard opens details '+width+' '+JSON.stringify(await ev('({active:document.activeElement.outerHTML,hidden:document.querySelector("#backdrop").hidden,button:document.querySelector(".measure .eyebrow button").outerHTML})')));
   assert(await ev('document.querySelector("[role=dialog]").getAttribute("aria-labelledby")==="modal-title"&&document.querySelector("#modal-title").textContent.length>0'),'Named dialog');
   assert(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Dialog overflow '+width);
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',modifiers:8,windowsVirtualKeyCode:9});
   assert(await ev('document.querySelector("#backdrop").contains(document.activeElement)'),'Focus stays in dialog');
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await settle();
-  assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches("[data-modal=metrics]")'),'Escape returns focus');
+  assert(await ev('document.querySelector("#backdrop").hidden&&document.activeElement.matches(".measure .eyebrow button")'),'Escape returns focus');
   const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(out,`native-console-${width}.png`),Buffer.from(shot.data,'base64'));
  }
  assert(external.every(isPublicGitHubRead),'Only read-only public GitHub evidence is allowed; no hosted fonts or credentials');

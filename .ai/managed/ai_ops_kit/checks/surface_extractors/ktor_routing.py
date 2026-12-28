@@ -44,7 +44,7 @@ from __future__ import annotations
 
 import re
 
-from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _matching_brace
+from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _lineno, _matching_brace
 
 
 
@@ -69,11 +69,6 @@ _ROUTE_BLOCK_RE = re.compile(r"(?<![.\w])route\b\s*\(([^(){}]*)\)\s*\{")
 
 _LEAD_RAW_RE = re.compile(r'\s*"""(.*?)"""', re.DOTALL)
 _LEAD_STR_RE = re.compile(r'\s*"((?:[^"\\]|\\.)*)"')
-
-
-def _lineno(source: str, pos: int) -> int:
-    """Номер строки (1-базный) позиции pos в source — по числу переводов строки до неё."""
-    return source.count("\n", 0, pos) + 1
 
 
 def _mask_kotlin(src: str) -> str:
