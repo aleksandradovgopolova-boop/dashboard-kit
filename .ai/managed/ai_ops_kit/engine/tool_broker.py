@@ -212,11 +212,11 @@ def _canon_rel(rel: str) -> str:
 
     ЧЕСТНО про границы: нормализация ЛЕКСИЧЕСКАЯ. Регистр она не трогает — им заведует
     `_under(ignore_case=...)`, потому что для запрета и для разрешения ответ РАЗНЫЙ (см. ниже).
-    Симлинки сюда НЕ входят и `_within_root` их НЕ ловит (R-42): та проверяет лишь ПОБЕГ за корень,
-    поэтому симлинк, чья цель остаётся ВНУТРИ корня (`src/out -> migrations/destructive`), проходил
-    и переписывал protected-цель. Их ловит отдельный symlink-target-guard в execute(): он судит
-    РАЗЫМЕНОВАННУЮ цель записи по deny-стороне (protected + побег), не трогая write_scope."""
-    p = (rel or "").strip().strip("/")
+    Файловые ссылки проверяются отдельно в execute(): указанный и конечный пути
+    записи должны оба получить разрешение той же политики scope/protected/containment.
+    Проверка конечного пути не заменяет проверку исходного. Пробелы в имени
+    сохраняются: политика и файловая операция должны обозначать один путь."""
+    p = (rel or "").strip("/")
     if not p:
         return ""
     return os.path.normpath(p).strip("/")
@@ -238,6 +238,9 @@ def _under(path: str, prefix: str, *, ignore_case: bool = False) -> bool:
     Второй довод за константу вместо определения регистрозависимости ФС: вердикт политики
     обязан быть одинаковым на машине владельца и в CI. Судья, который щупает ФС, даёт разные
     вердикты на разных машинах — а на них ссылается evidence, привязанный к SHA."""
+    if ignore_case:
+
+        path, prefix = (path or "").strip(), (prefix or "").strip()
     p = _canon_rel(path)
     pre = _canon_rel(prefix)
     if not p or not pre:
@@ -518,10 +521,6 @@ def _execute(action: dict, root, policy: Policy) -> dict:
             return ev
 
 
-
-
-
-
         if op == "write":
             _resolved = (root / action["path"]).resolve()
             try:
@@ -530,12 +529,11 @@ def _execute(action: dict, root, policy: Policy) -> dict:
                 ev.update({"ok": False, "error": "цель симлинка вне корня (containment)",
                            "allowed": False, "reason": "symlink-target-guard: цель вне корня"})
                 return ev
-            if _tgt_rel != action["path"]:
-                _why = policy.path_violation(_tgt_rel, check_scope=False)
-                if _why:
-                    ev.update({"ok": False, "error": f"симлинк ведёт в '{_tgt_rel}': {_why}",
-                               "allowed": False, "reason": f"symlink-target-guard: {_why}"})
-                    return ev
+            _why = policy.path_violation(_tgt_rel)
+            if _why:
+                ev.update({"ok": False, "error": f"конечный путь '{_tgt_rel}': {_why}",
+                           "allowed": False, "reason": f"symlink-target-guard: {_why}"})
+                return ev
         if op == "read":
             p = root / action["path"]
             text = p.read_text(encoding="utf-8", errors="ignore") if p.exists() else ""

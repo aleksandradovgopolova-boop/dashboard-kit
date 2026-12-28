@@ -40,6 +40,7 @@ from pathlib import Path
 import yaml
 
 from ai_ops_kit.planning import artifact_registry as AR
+from ai_ops_kit.planning.contours import resolve_overlay
 
 PKG = next((_p for _p in Path(__file__).resolve().parents if (_p / "VERSION").is_file()),
            Path(__file__).resolve().parents[2])
@@ -49,10 +50,11 @@ MIGRATIONS_DIR = PKG / "migrations" / "product-layer-templates"
 MISSING, INVALID, OUTDATED, VALID = "missing", "invalid", "outdated", "valid"
 
 _HEADER = re.compile(r"^#{1,6}\s+(.*\S)\s*$", re.MULTILINE)
+_HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 
 
 def _markdown_headers(text: str) -> list:
-    return [m.group(1).strip() for m in _HEADER.finditer(text)]
+    return [m.group(1).strip() for m in _HEADER.finditer(_HTML_COMMENT.sub("", text))]
 
 
 def _has_section(headers: list, section: str) -> bool:
@@ -66,7 +68,7 @@ def _empty_sections(text: str, sections: list) -> list:
 
     Комментарии и пустые строки телом не считаются: `is_file()` != заполнен. Отсутствующие разделы
     здесь НЕ учитываются — их ловит проверка структуры отдельно (отсутствие != пустота)."""
-    no_comments = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    no_comments = _HTML_COMMENT.sub("", text)
     positions = [(m.group(1).strip(), m.start(), m.end()) for m in _HEADER.finditer(no_comments)]
     empty = []
     for sec in sections:
@@ -161,11 +163,7 @@ def check(reg: dict | None = None, pkg_root: Path = PKG) -> list:
 
 def _resolve_instance(repo_root: Path, rel: str) -> Path | None:
     """Экземпляр артефакта в репозитории с учётом project/custom-оверлея. -> путь или None."""
-    for pre in ("", ".ai/project/", ".ai/custom/"):
-        p = Path(repo_root) / (pre + rel)
-        if p.exists():
-            return p
-    return None
+    return resolve_overlay(repo_root, rel)
 
 
 def state_of(repo_root: Path, artifact: dict, reg: dict | None = None) -> dict:

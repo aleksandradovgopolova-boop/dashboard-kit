@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import re
 
-from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _matching_brace
+from ai_ops_kit.checks.surface_extractors._common import ParsedFile, Surface, _lineno, _mask_text_noise, _matching_brace
 
 
 
@@ -55,11 +55,6 @@ _ROOT_BLOCK_HEAD_RE = re.compile(
 _IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
-def _lineno(source: str, pos: int) -> int:
-    """Номер строки (1-базный) позиции pos в source — по числу переводов строки до неё."""
-    return source.count("\n", 0, pos) + 1
-
-
 def _mask_comments_and_strings(src: str) -> str:
     """Заменить комментарии и строки SDL пробелами, сохранив длину, позиции и переводы строк.
 
@@ -67,41 +62,7 @@ def _mask_comments_and_strings(src: str) -> str:
     строковые значения аргументов) и строчные комментарии `#…` до конца строки. Так текст внутри них
     не может дать ложное поле, а номера строк остаются точными (замена посимвольно, `\n` сохраняются).
     """
-    out = list(src)
-    i, n = 0, len(src)
-    while i < n:
-        ch = src[i]
-        if ch == "#":                                    # строчный комментарий → до \n
-            j = i
-            while j < n and src[j] != "\n":
-                out[j] = " "
-                j += 1
-            i = j
-        elif src.startswith('"""', i):                   # блок-строка (описание)
-            j = i + 3
-            while j < n and not src.startswith('"""', j):
-                j += 1
-            end = min(j + 3, n)
-            for k in range(i, end):
-                if src[k] != "\n":
-                    out[k] = " "
-            i = end
-        elif ch == '"':                                  # обычная строка (описание / дефолт-значение)
-            out[i] = " "
-            j = i + 1
-            while j < n and src[j] != '"' and src[j] != "\n":
-                if src[j] == "\\" and j + 1 < n:         # экранированная кавычка внутри строки
-                    out[j] = " "
-                    j += 1
-                out[j] = " "
-                j += 1
-            if j < n and src[j] == '"':
-                out[j] = " "
-                j += 1
-            i = j
-        else:
-            i += 1
-    return "".join(out)
+    return _mask_text_noise(src, line_comment="#", block=('"""', '"""'), quotes='"')
 
 
 

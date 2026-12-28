@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 
 # ─── зависимости из TOML ──────────────────────────────────────────────────────────────────────
@@ -58,19 +59,46 @@ def _is_dep_section(name: str, section: str) -> bool:
     return section.startswith("tool.poetry.group.") and section.endswith(".dependencies")
 
 
+def _table(doc, *path) -> dict:
+    """TOML может быть синтаксически верным, но иметь не табличное поле."""
+    for key in path:
+        doc = doc.get(key) if isinstance(doc, dict) else None
+    return doc if isinstance(doc, dict) else {}
+
+
+def _table_names(tables, *, poetry=False) -> set:
+
+    return {name.lower() for table in tables for name, version in table.items()
+            if not isinstance(version, list) or
+            (poetry and version and all(isinstance(item, dict) for item in version))}
+
+
+def _cargo_names(doc) -> set:
+    scopes = [doc, _table(doc, "workspace"), *_table(doc, "target").values()]
+    return _table_names(_table(scope, section) for scope in scopes for section in _CARGO_SECTIONS)
+
+
+def _python_names(doc) -> set:
+    arrays = [_table(doc, section).get(key) for section, key in _PY_ARRAY_KEYS]
+    arrays.extend(_table(doc, "project", "optional-dependencies").values())
+    deps = {_requirement_name(spec) for array in arrays if isinstance(array, list)
+            for spec in array if isinstance(spec, str)}
+    tables = [_table(doc, *section.split(".")) for section in _PY_TABLE_SECTIONS]
+    tables.extend(_table(group, "dependencies") for group in _table(doc, "tool", "poetry", "group").values())
+    return deps | _table_names(tables, poetry=True)
+
+
 def _toml_dep_names(text: str, manifest_name: str = "pyproject.toml") -> set:
-    """Имена зависимостей из TOML. Секции объявлены, всё прочее не считается зависимостью.
+    """Валидный TOML читается stdlib на поддерживаемом Python >=3.12; битый — прежним сканером."""
+    try:
+        doc = tomllib.loads(text)
+    except (ValueError, RecursionError):  # TOMLDecodeError is ValueError; also int conversion limits.
 
-    РАЗБОР ОДИН, БЕЗ `tomllib`. Он появился в stdlib только с 3.11, а объявленный пол кита — 3.9
-    (`requires-python`), и собственный `validate_python_compat` этот импорт отклоняет. Два пути
-    разбора означали бы ещё и два поведения: на 3.11 один ответ, на 3.9 другой — ровно тот класс
-    «у меня работает», против которого стоит охват `compatibility-matrix`.
 
-    Первая версия этой правки имела оба пути; расхождение между ними тест поймал сразу (фолбэк
-    принимал имя ГРУППЫ `dev`/`test` за пакет). Это и есть довод: сверять два разбора дешевле не
-    получается, а один разбор сверять не с чем — он просто один.
-    """
-    return _toml_dep_names_scanned(text, manifest_name)
+
+        return _toml_dep_names_scanned(text, manifest_name)
+    names = _cargo_names(doc) if manifest_name == "Cargo.toml" else _python_names(doc)
+    return names - {""}
 
 
 _SECTION = re.compile(r"^\s*\[\s*([^\]]+?)\s*\]\s*$")
@@ -80,7 +108,7 @@ _QUOTED = re.compile(r"[\"']([^\"']+)[\"']")
 
 
 def _toml_dep_names_scanned(text: str, manifest_name: str) -> set:
-    """Фолбэк для Python 3.9/3.10 и для битого TOML: тот же ответ, построчным сканером.
+    """Best-effort для синтаксически битого TOML: сохраняем построчный сканер.
 
     Секция отслеживается, потому что именно её отсутствие и было дефектом: ключ `name` в
     `[project]` — это имя проекта, а не пакет. Две формы записи различаются, и это не мелочь:

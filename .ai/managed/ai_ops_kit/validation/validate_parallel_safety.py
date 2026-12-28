@@ -46,9 +46,6 @@ from pathlib import Path
 
 import yaml
 
-PKG = next((_p for _p in Path(__file__).resolve().parents if (_p / "VERSION").is_file()),
-           Path(__file__).resolve().parents[2])
-
 _REG = "registry/coordination-files.yaml"
 _CHILD_REG = ".ai/project/coordination-files.yaml"
 # #384: файл-признак машинного install/update-PR кита. ДЕФОЛТ на случай реестра без ключа
@@ -70,11 +67,6 @@ def _read_list_key(p: Path, key: str, out: set) -> None:
     for x in doc.get(key) or []:
         if isinstance(x, str) and x.strip():
             out.add(x.strip())
-
-
-def _read_paths(p: Path, out: set) -> None:
-    """Прочитать paths: из одного реестра в накопитель. Молча пропускает отсутствующий/битый файл."""
-    _read_list_key(p, "paths", out)
 
 
 def _collect(root: Path, key: str, defaults=None) -> set:
