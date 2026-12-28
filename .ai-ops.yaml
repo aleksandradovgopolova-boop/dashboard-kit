@@ -80,3 +80,19 @@ communication: {audience: product, detail_level: concise, explain_jargon: true, 
 #     research_decisions:
 #       source_of_truth: [docs/architecture/decisions/]
 #       change_signals: ["docs/architecture/decisions/**", "**/ADR-*.md"]
+
+# Детектор не видит статический стек. Проверки пакета выполняет штатный Kit.
+# Для сверки нужен внешний хеш после приёмки. Из самого пакета его брать нельзя.
+release:
+  checks:
+    - python3 tools/kit-release.py --check
+    - python3 tools/check-release.py
+    - |
+      set -eu
+      : "${DK_APPROVED_DIGEST:?STOP — нет внешнего хеша принятого пакета}"
+      work=$(mktemp -d)
+      trap 'rm -rf "$work"' EXIT
+      python3 tools/kit-release.py --pack "$work/package"
+      python3 tools/kit-release.py --verify "$work/package" --expect "$DK_APPROVED_DIGEST"
+    - python3 tools/check.py
+    - node tools/check-sdk-snippets.mjs
