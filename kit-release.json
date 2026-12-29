@@ -36,7 +36,7 @@
     "data/regions-tiles.json": "0d00d82e37f415fed67035b0995d9c20c78365e6763c1fad986cb9cf12d52e0b",
     "data/regions.topojson": "a8d17bd7017f9a1bd115c82596a17a1b77e89fc7d45af408420c23fbe7d265b4",
     "docs/2026-10-28/DASHBOARD-DETAIL-MODAL-001.md": "a9bf9b59c02815cf89e49e61731562271e3873d43622471ed03035b15d2a997e",
-    "docs/assembly-rules.md": "fd9cca017d34029df57e5683d95450664c18140ab584f4e379c2ad45bcd00c47",
+    "docs/assembly-rules.md": "051174ed0f99661fa75c691fd7b804d21c15374eb8b83acb725192c3b292df2e",
     "docs/current-state.md": "fda2bcdd99345aee8fa543b834ec4f446af4a2ab4dbca267a60c64ef801db200",
     "docs/dashboard-data.md": "e98e767bba8d25c908c36fdc2d5c50fbc3c70f2a53cd1c3c1749b44b9a267146",
     "docs/family-mortgage.md": "04692554c26bb81bc4595eba11096bc1b8798007052e09cf8956001248fe9771",
@@ -109,5 +109,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:ae1c40ef3c7dd1919f188c4311b1ec9f081244ec4a4004627a56ccf503f5904b"
+  "contentDigest": "sha256:4648d1f8ad2044fc02d312c4f00167c19b8f6282bdc5ef0aac465af7bb12c360"
 }
