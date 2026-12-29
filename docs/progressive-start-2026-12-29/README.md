@@ -2,7 +2,7 @@
 
 Основная UX-итерация #124 уже [опубликована](https://aleksandradovgopolova-boop.github.io/dashboard-kit/#start) из `6b483bdf8358c24a21eaf808da49bac568676baf`: [Pages run 52508285215](https://github.com/aleksandradovgopolova-boop/dashboard-kit/actions/runs/52508285215). В живом браузере проверены два обязательных поля, подготовка и копирование запроса, поиск КПЭ/план факт, реальный переход к примеру и пересчёт 50 → 80 → 50 % через фильтр/сброс. Это учебный источник. Эта следующая правка ещё не объявляется опубликованной.
 
-База этой ветки: `2030ced2eb7c8e2b39e0b08b5e51f7673a9673cd`, включая отдельную оптимизацию проверки #127. Её `tools/check-docs.mjs`, workflows, dispatcher, SDK/tag/release и пульт здесь не меняются.
+База этой ветки: `2030ced2eb7c8e2b39e0b08b5e51f7673a9673cd`, включая отдельную оптимизацию проверки #127. Её `tools/check-docs.mjs`, workflows и dispatcher сохранены; SDK tag/release, adapter/template пульта не меняются. Исходный candidate и native snapshot согласованы ниже.
 
 ## Наблюдаемый дефект
 
@@ -117,7 +117,7 @@ renderer байт-в-байт прежний, ownership/checksum валиден,
 высоты S32/M36/L44 на desktop и44 на touch; плюс симметричные поля,200% текст,
 keyboard/AX/hover и16 реальных представлений.
 [Новый report с exact source SHA/PNG hashes](evidence/padding-controls-final189/controls.json).
-Обычные SVG используют семантические20/16px, явно adaptive остаются отдельным
-API. Финальный fast check — PASS; source contract native console — PASS8.
+Обычные SVG используют семантические icon-size-control/compact (сейчас оба20px);
+явно adaptive сохраняют отдельный API с16px для S/fine. Финальный fast check — PASS; source contract native console — PASS8.
 Повторная отправка включает реальные исправления причин выявленных сбоев,
 ручной повтор полного QA/CI без изменения не выполнялся.
