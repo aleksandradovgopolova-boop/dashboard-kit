@@ -64,7 +64,7 @@ try {
       errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
     }
   });
-  const evidence = resolve(process.env.DK_EVIDENCE_DIR || resolve(tmpdir(), 'dashboard-kit-evidence'));
+  const evidence = process.env.DK_EVIDENCE_DIR ? resolve(process.env.DK_EVIDENCE_DIR) : await mkdtemp(resolve(tmpdir(), 'dashboard-kit-mortgage-'));
   await mkdir(evidence, {recursive:true});
   const sourceSha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),captures=[];
   const saveCapture=async(name,shot)=>{
