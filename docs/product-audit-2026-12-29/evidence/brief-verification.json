@@ -1,7 +1,8 @@
 {
   "sdkContentDigest": "sha256:1899304df3590a33f0057e2b60ca69199c0618f77f0b0088c2f673244aca2b53",
   "sourceDigests": {
-    "index.html": "a6f9d66f0b7ea25595aef957edf7192389b34e3b043393053ac0961889f6b650",
+    "index.html": "9d216373f1ce621ed10098a54e9a366da58f3d9d936b50c13b05903841460899",
+    "showcase.html": "8ef1dff399248afbf5d75c1d50e802b40992144cb77415db7dc907b3cecbc1b7",
     "plan-fact.html": "3b91abc131fe701dd521462d376289f7ef0e702f476f091312e86cd8c9e2603e",
     "js/docs.js": "e55dee49b0cbf6ce0342ee0ec00e1081c203a9fc680a1ef165faa9c1f3127900",
     "js/docs-sitemap.js": "852f3390e245833e92fc1c39c0773d584015a2f8cfdb4222eccf2237685046be",
@@ -11,7 +12,7 @@
     "css/components.css": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
     "tools/browser-harness.mjs": "56beceed87d33925126b6df850b532718b01a9a011ffb82b7a0340441f12e365",
     "tools/screen_spec.py": "7bcc9659adeb1537b64fa347eda154261dc5330a4c711b087af394d8bc5540a4",
-    "docs/product-audit-2026-12-29/verify-briefs.mjs": "3abf666ff86da73ce27ba3ddfa2843ac1ee31c869a9da4bc2fe91f7d328c2e72",
+    "docs/product-audit-2026-12-29/verify-briefs.mjs": "704220443a67f69a878b6e56047983e21e518d5ae3ff5c07517229458ab17ece",
     "docs/product-audit-2026-12-29/fixtures/sales-source.json": "120edee4a2a85f13aad5d4283dde8c55bfba3e73f742f0e4f6ec98c68b0cd217",
     "docs/product-audit-2026-12-29/fixtures/sales-metrics.json": "9e0f67634c0fd4e2dc7cc37aeda5dd2494ef955dd55ad6401493b84005244023",
     "docs/product-audit-2026-12-29/fixtures/sales-screen.json": "e126252de2e61411df3715ff0ce3306cb2d7c113cb3e60aefdb56b8a1f262212",
@@ -40,7 +41,7 @@
         "200",
         "86,5%"
       ],
-      "compilerSeconds": 0.919
+      "compilerSeconds": 0.305
     },
     {
       "id": "budget",
@@ -62,7 +63,7 @@
         "100",
         "90,0%"
       ],
-      "compilerSeconds": 2.64
+      "compilerSeconds": 0.302
     }
   ],
   "documentation": [
