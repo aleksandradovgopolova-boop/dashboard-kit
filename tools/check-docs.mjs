@@ -25,67 +25,79 @@ try {
   const chrome = findChrome();
   if (!chrome) throw Error('Chrome required');
   browser = await launch(chrome);
-  const {targetId} = await browser.send('Target.createTarget', {url:'about:blank'});
-  const {sessionId} = await browser.send('Target.attachToTarget', {targetId, flatten:true});
-  const send = (method, params = {}) => browser.send(method, params, sessionId);
-  let currentView = 'startup';
-  const evaluate = async expression => {
-    let result;
-    try { result=await send('Runtime.evaluate', {expression, returnByValue:true, awaitPromise:true}); }
-    catch(error){throw Error(error.message+'; view: '+currentView);}
-    if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
-    return result.result.value;
+  const openView = async (options = {}) => {
+    const {targetId} = await browser.send('Target.createTarget', {url:'about:blank', ...options});
+    const {sessionId} = await browser.send('Target.attachToTarget', {targetId, flatten:true});
+    const send = (method, params = {}) => browser.send(method, params, sessionId);
+    let currentView = 'startup';
+    const evaluate = async expression => {
+      let result;
+      try { result=await send('Runtime.evaluate', {expression, returnByValue:true, awaitPromise:true}); }
+      catch(error){throw Error(error.message+'; view: '+currentView);}
+      if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+      return result.result.value;
+    };
+    const settle = () => evaluate('new Promise(r=>setTimeout(r,150))');
+    const visit = async (file, width, theme = 'light') => {
+      currentView=file+' '+width+' '+theme;
+      // Dispose the previous chart-heavy page before changing emulated dimensions.
+      await navigateLoaded(browser, sessionId, 'about:blank');
+      await send('Emulation.setDeviceMetricsOverride', {width,height:900,deviceScaleFactor:1,mobile:false});
+      const url = new URL(file, `http://127.0.0.1:${server.address().port}/`);
+      url.searchParams.set('theme', theme);
+      await navigateLoaded(browser, sessionId, url.href);
+      for (let i = 0; i < 100; i++) {
+        if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-topnav')`)) break;
+        if (i === 99) throw Error('Documentation did not load: ' + file);
+        await settle();
+      }
+      await evaluate('document.fonts.ready'); await settle();
+    };
+    await send('Page.enable');
+    await send('Page.setLifecycleEventsEnabled', {enabled:true});
+    return {sessionId, send, evaluate, settle, visit};
   };
+  const dark = await openView();
+  const {browserContextId} = await browser.send('Target.createBrowserContext');
+  const light = await openView({browserContextId});
   const assert = (condition, message) => { if (!condition) throw Error(message); };
-  const settle = () => evaluate('new Promise(r=>setTimeout(r,150))');
-  const visit = async (file, width, theme = 'light') => {
-    currentView=file+' '+width+' '+theme;
-    // Dispose the previous chart-heavy page before changing emulated dimensions.
-    await navigateLoaded(browser, sessionId, 'about:blank');
-    await send('Emulation.setDeviceMetricsOverride', {width,height:900,deviceScaleFactor:1,mobile:false});
-    const url = new URL(file, `http://127.0.0.1:${server.address().port}/`);
-    url.searchParams.set('theme', theme);
-    await navigateLoaded(browser, sessionId, url.href);
-    for (let i = 0; i < 100; i++) {
-      if (await evaluate(`location.pathname===${JSON.stringify(new URL(url).pathname)}&&document.readyState==='complete'&&!!document.querySelector('.sc-topnav')`)) break;
-      if (i === 99) throw Error('Documentation did not load: ' + file);
-      await settle();
-    }
-    await evaluate('document.fonts.ready'); await settle();
-  };
-  await send('Page.enable');
-  await send('Page.setLifecycleEventsEnabled', {enabled:true});
-  const failures = [];
   const evidence = process.env.DK_EVIDENCE_DIR ? resolve(process.env.DK_EVIDENCE_DIR) : await mkdtemp(resolve(tmpdir(), 'dashboard-kit-docs-'));
   await mkdir(evidence, {recursive:true});
   const pages = (await readdir(root)).filter(name => name.startsWith('component-') && name.endsWith('.html'));
-  // Каждый компонент использует общую оболочку; проверяем все её потребители.
-  for (const theme of ['light','dark']) for (const width of [320,768,1280,1536]) {
-    for (const file of ['index.html', ...pages]) {
-      await visit(file, width, theme);
-      const state = await evaluate(`(()=>{
-        const nav=document.querySelector('.sc-nav'), active=nav.querySelector('.sc-nav__items a[aria-current="page"]');
-        return {overflow:document.documentElement.scrollWidth>innerWidth+1,
-          sections:[...document.querySelectorAll('.sc-topnav__link')].map(x=>x.textContent).join('|'),
-          section:(document.querySelector('.sc-topnav__link[aria-current]')||{}).textContent||'',
-          nested:!!nav.querySelector('details details'),
-          visible:[...document.querySelectorAll('h1')].filter(x=>x.getClientRects().length).map(x=>x.textContent),
-          side:!!nav.getClientRects().length, current:active?active.getAttribute('href'):'',
-          inert:!!document.querySelector('.sc-shell>.dk-wrap').inert,
-          toc:!!document.querySelector('.sc-toc:not([hidden])')&&getComputedStyle(document.querySelector('.sc-toc')).display!=='none',
-          focus:[...document.querySelectorAll('.dk-tablewrap')].every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1||x.tabIndex===0)};
-      })()`);
-      const home = file === 'index.html', wide = width >= 1024;
-      if (state.overflow || state.nested || state.inert || state.sections !== 'Начать|Примеры|Компоненты|Основы|Правила сборки' || state.visible.length !== 1 || !state.focus
-        || (home ? state.side || state.section || state.visible[0] !== 'Опишите задачу — получите рабочий дашборд'
-                 : state.section !== 'Компоненты' || state.side !== wide || (wide && state.current !== file))
-        || (width < 1440 && state.toc)) failures.push({file,width,theme,...state});
-      if ((width===1280 && theme==='dark') || (['index.html','component-table.html'].includes(file) && [320,1280].includes(width))) {
-        const shot = await send('Page.captureScreenshot', {format:'png'});
-        await writeFile(resolve(evidence, `docs-${file.replace('.html','')}-${theme}-${width}.png`), Buffer.from(shot.data,'base64'));
+  // Обе темы покрывают все страницы и ширины, но ждут отрисовки независимо.
+  const checkTheme = async (theme, {send, evaluate, visit}) => {
+    const failures = [];
+    for (const width of [320,768,1280,1536]) {
+      for (const file of ['index.html', ...pages]) {
+        await visit(file, width, theme);
+        const state = await evaluate(`(()=>{
+          const nav=document.querySelector('.sc-nav'), active=nav.querySelector('.sc-nav__items a[aria-current="page"]');
+          return {overflow:document.documentElement.scrollWidth>innerWidth+1,
+            sections:[...document.querySelectorAll('.sc-topnav__link')].map(x=>x.textContent).join('|'),
+            section:(document.querySelector('.sc-topnav__link[aria-current]')||{}).textContent||'',
+            nested:!!nav.querySelector('details details'),
+            visible:[...document.querySelectorAll('h1')].filter(x=>x.getClientRects().length).map(x=>x.textContent),
+            side:!!nav.getClientRects().length, current:active?active.getAttribute('href'):'',
+            inert:!!document.querySelector('.sc-shell>.dk-wrap').inert,
+            toc:!!document.querySelector('.sc-toc:not([hidden])')&&getComputedStyle(document.querySelector('.sc-toc')).display!=='none',
+            focus:[...document.querySelectorAll('.dk-tablewrap')].every(x=>!x.clientWidth||x.scrollWidth<=x.clientWidth+1||x.tabIndex===0)};
+        })()`);
+        const home = file === 'index.html', wide = width >= 1024;
+        if (state.overflow || state.nested || state.inert || state.sections !== 'Начать|Примеры|Компоненты|Основы|Правила сборки' || state.visible.length !== 1 || !state.focus
+          || (home ? state.side || state.section || state.visible[0] !== 'Опишите задачу — получите рабочий дашборд'
+                   : state.section !== 'Компоненты' || state.side !== wide || (wide && state.current !== file))
+          || (width < 1440 && state.toc)) failures.push({file,width,theme,...state});
+        if ((width===1280 && theme==='dark') || (['index.html','component-table.html'].includes(file) && [320,1280].includes(width))) {
+          const shot = await send('Page.captureScreenshot', {format:'png'});
+          await writeFile(resolve(evidence, `docs-${file.replace('.html','')}-${theme}-${width}.png`), Buffer.from(shot.data,'base64'));
+        }
       }
     }
-  }
+    return failures;
+  };
+  const failures = (await Promise.all([checkTheme('light', light), checkTheme('dark', dark)])).flat();
+  await browser.send('Target.disposeBrowserContext', {browserContextId});
+  const {sessionId, send, evaluate, settle, visit} = dark;
   assert(!failures.length, 'Docs layout: ' + JSON.stringify(failures.slice(0,12)));
 
   await visit('index.html',1280);
