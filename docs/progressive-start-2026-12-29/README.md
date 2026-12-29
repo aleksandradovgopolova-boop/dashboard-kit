@@ -72,7 +72,7 @@ Textarea имеет самостоятельный многострочный in
 цель обычной ссылки сохраняется, собственные отступы/композиция компонентов
 побеждают. Это распространяется и на карточки, оформленные через ancestor,
 у которых у самого `<a>` нет класса. Панели/уведомления с уже достаточными
-12–24 px не раздувались. После основного снимка этот cascade-edge уточнён
+10–24 px не раздувались. После основного снимка этот cascade-edge уточнён
 одной строкой; screen source28b56b9 не выдаётся за финальный head.
 
 Адресный `node tools/check-controls.mjs` **PASS**: 8 base/glass×theme×pointer
@@ -85,3 +85,21 @@ fixtures и16 реальных представлений. Сохраняютс�
 [после1440Dark](evidence/padding-after/start-1440-dark.png).
 Mobile: [до390Light](evidence/padding-before/start-390-light.png),
 [после390Light](evidence/padding-after/start-390-light.png).
+
+
+Независимое геометрическое review c927 выявило два исправляемых остатка:
+старые тексты в верхней части current-state/собранном index и ordinary SVG24px
+у base text+icon M/L на touch (высота48 вместо44). Причина SVG — позднее
+правило61, которое увеличивало значок вместе с pointer type. Обычный значок
+теперь использует icon-size-control; явный adaptive API остаётся отдельным.
+В существующий control fixture добавлены text+icon и текстовые сегменты.
+[Независимые измерения и10PNG c927](evidence/padding-independent-c927/report.json)
+сохраняют найденное состояние, не выдаются за исправленный вариант.
+
+Обычный CI c927 завершился failure в NativeConsoleChecks: новый SDK source
+candidate rc17 расходился с версией сохранённого native snapshot rc16.
+Штатный `tools/product-console.py snapshot` согласовал снимок; normalized
+renderer байт-в-байт прежний, ownership/checksum валиден, адаптер и источники
+не менялись. `tools/check-product-console.py` — PASS8. Это необходимая
+синхронизация в отдельном служебном commit, а не замена пульта или его
+независимого workflow. Последующие версии/публикация проверяются отдельно.
