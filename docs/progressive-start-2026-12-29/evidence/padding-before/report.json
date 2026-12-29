@@ -1,0 +1,483 @@
+{
+  "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+  "method": "Actual documentation page, real Chrome; 390 uses emulated coarse pointer. Styles fetched from the same loaded page and compared to the stated commit. Viewport PNG hashes recorded at capture.",
+  "sourceStyles": [
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/vendor/air-datepicker.css",
+      "path": "vendor/air-datepicker.css",
+      "sha256": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
+      "expectedSha256": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/tokens.primitives.css?v=20261209-fix",
+      "path": "css/tokens.primitives.css",
+      "sha256": "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "expectedSha256": "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/tokens.semantic.css?v=20261209-fix",
+      "path": "css/tokens.semantic.css",
+      "sha256": "5c98b2c0d1f2438838f9f80f6bf1e332f342ec04232252b95e869c8a9b55437a",
+      "expectedSha256": "5c98b2c0d1f2438838f9f80f6bf1e332f342ec04232252b95e869c8a9b55437a",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/components.css?v=20261209-fix",
+      "path": "css/components.css",
+      "sha256": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
+      "expectedSha256": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/docs.css?v=20261229-recovery",
+      "path": "css/docs.css",
+      "sha256": "b000c60ae98d7f5e3619693cfb7346032d531cd969448b590adccc11d81d6a27",
+      "expectedSha256": "b000c60ae98d7f5e3619693cfb7346032d531cd969448b590adccc11d81d6a27",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/glass.css?v=20261209-fix",
+      "path": "css/glass.css",
+      "sha256": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
+      "expectedSha256": "59c53af174567a459938653e53e38e917a589a1b86b98dc8f985a7011b1c312f",
+      "matchesSource": true
+    },
+    {
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/css/page.overview.css?v=20261229-start",
+      "path": "css/page.overview.css",
+      "sha256": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+      "expectedSha256": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+      "matchesSource": true
+    }
+  ],
+  "records": [
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=dark#start",
+      "width": 1280,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:36:10.026Z",
+      "png": "start-1280-dark.png",
+      "pngSha256": "ef44235a396a51790f7e3ee07191227dac7dff9ffd43a889b7a8430608b97756",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 181.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 6,
+            "right": 34,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 968,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=light#start",
+      "width": 1280,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:36:15.501Z",
+      "png": "start-1280-light.png",
+      "pngSha256": "0f21fef247ba3fac0803c56aa5e3806eacc3fd6a4afcf1c89f68d57f6c1b883e",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 181.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 6,
+            "right": 34,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 968,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=dark#start",
+      "width": 1440,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:36:15.646Z",
+      "png": "start-1440-dark.png",
+      "pngSha256": "4d82500f4f9d2ef010b77f2f8ba04eef457c1575238306080acc07a1d3c31c53",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 181.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 6,
+            "right": 34,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 900,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=light#start",
+      "width": 1440,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:36:15.814Z",
+      "png": "start-1440-light.png",
+      "pngSha256": "b54c621f57f3dc9d0d3e7eb22e9917629ec093791014c8dc6cd742ecc88463fd",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 181.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 6,
+            "right": 34,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "6px",
+            "6px",
+            "6px",
+            "6px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 900,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=dark#start",
+      "width": 390,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:36:15.945Z",
+      "png": "start-390-dark.png",
+      "pngSha256": "812b2fe2a3e52eaed25b25053dbd3c36fb9e59c48261a6a0e2db2d1eb3a22930",
+      "coarse": true,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 13,
+            "bottom": 14
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+      "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html?theme=light#start",
+      "width": 390,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:36:16.062Z",
+      "png": "start-390-light.png",
+      "pngSha256": "b14f297f5ae016adb03319018b5a94efc9fba75e8b55b10e2b606bca58ce657a",
+      "coarse": true,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 13,
+            "bottom": 14
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "12px",
+            "12px",
+            "12px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    }
+  ]
+}

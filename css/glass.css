@@ -95,21 +95,25 @@
   --glass-control-size: var(--control-md);
   --glass-control-icon: var(--icon-size-control);
   --glass-control-pad: var(--control-pad-md);
+  --glass-control-inset: var(--control-inset-md);
 }
 .dk-glass :is(.dk-btn--sm, .dk-iconbtn--sm, .dk-select--sm, .dk-seg--sm) {
   --glass-control-size: var(--control-sm);
   --glass-control-pad: var(--control-pad-sm);
+  --glass-control-inset: var(--control-inset-sm);
   --glass-control-icon: var(--icon-size-compact);
 }
 .dk-glass :is(.dk-btn, .dk-iconbtn, .dk-seg) {
   --glass-control-size: var(--control-sm);
   --glass-control-pad: var(--control-pad-sm);
+  --glass-control-inset: var(--control-inset-sm);
 }
 .dk-glass :is(.dk-btn--md, .dk-iconbtn--md, .dk-seg--md) {
   --glass-control-size: var(--control-md);
   --glass-control-pad: var(--control-pad-md);
+  --glass-control-inset: var(--control-inset-md);
 }
-.dk-glass :is(.dk-btn--lg,.dk-iconbtn--lg,.dk-seg--lg) { --glass-control-size:var(--control-lg); --glass-control-pad:var(--control-pad-lg); --glass-control-icon:var(--icon-size-control); }
+.dk-glass :is(.dk-btn--lg,.dk-iconbtn--lg,.dk-seg--lg) { --glass-control-size:var(--control-lg); --glass-control-pad:var(--control-pad-lg); --glass-control-inset:var(--control-inset-lg); --glass-control-icon:var(--icon-size-control); }
 .dk-glass :is(.dk-field--md, .dk-select--md) { --glass-control-size: var(--control-md); }
 .dk-glass :is(.dk-field, .dk-search, .dk-select__trigger, .dk-iconbtn) {
   height: var(--glass-control-size);
@@ -142,11 +146,11 @@
   padding: var(--glass-control-pad);
   border-radius: var(--radius-md);
 }
-/* One existing spacing token on all four sides, without optical offsets. */
+/* Text controls share symmetric horizontal gutters, independently of height. */
 .dk-root .dk-glass .dk-btn,
 .dk-root .dk-glass .dk-select > .dk-select__trigger,
 .dk-root .dk-glass .dk-pager__size select {
-  padding: var(--glass-control-pad);
+  padding: var(--glass-control-pad) var(--glass-control-inset);
   gap: var(--gap-tight);
 }
 .dk-glass :is(.dk-btn, .dk-iconbtn):disabled,
@@ -352,7 +356,7 @@
 .dk-glass .dk-pager { padding-top:var(--space-7); }
 .dk-glass .dk-pager__p { border-radius:var(--radius-sm); font-weight:var(--weight-ui); }
 .dk-glass .dk-pager__p[aria-current] { box-shadow:inset 0 1px 0 var(--glass-edge-top); }
-.dk-glass .dk-pager__size select { --glass-control-pad:var(--control-pad-sm); --glass-control-size:var(--control-sm); border:1px solid var(--glass-edge); border-radius:var(--radius-sm); background:var(--glass-control); }
+.dk-glass .dk-pager__size select { --glass-control-pad:var(--control-pad-sm); --glass-control-inset:var(--control-inset-sm); --glass-control-size:var(--control-sm); border:1px solid var(--glass-edge); border-radius:var(--radius-sm); background:var(--glass-control); }
 @media (hover: hover) and (pointer: fine) {
  .dk-glass .dk-th-sort:hover { background:var(--glass-hover); }
  .dk-glass .dk-pager__p:not([aria-current]):hover { background:var(--glass-hover); }
@@ -439,11 +443,11 @@
 .dk-glass .dk-map__zoom button .dk-i{ width:var(--icon-size-control); height:var(--icon-size-control); }
 .dk-glass .dk-map__zoom button + button{ border-top:0; box-shadow:inset 0 var(--hairline) 0 var(--glass-edge-soft); }
 /* Select content is one 20px row; one even inset keeps every edge aligned. */
-.dk-glass .dk-select{ --glass-control-pad:var(--control-pad-md); }
-.dk-glass .dk-select--sm{ --glass-control-pad:var(--control-pad-sm); }
+.dk-glass .dk-select{ --glass-control-pad:var(--control-pad-md); --glass-control-inset:var(--control-inset-md); }
+.dk-glass .dk-select--sm{ --glass-control-pad:var(--control-pad-sm); --glass-control-inset:var(--control-inset-sm); }
 .dk-root .dk-glass .dk-select > .dk-select__trigger,
 .dk-root .dk-glass .dk-pager__size select{ border:0; box-shadow:inset 0 0 0 var(--hairline) var(--glass-edge-soft); }
-.dk-root .dk-glass .dk-select > .dk-select__trigger { padding-inline-start:var(--field-inset); }
+
 .dk-root .dk-glass :is(.dk-btn,.dk-iconbtn,.dk-seg button):focus-visible {
  outline:none; box-shadow:none; background:var(--control-focus); color:var(--control-focus-ink);
  text-decoration:underline; text-underline-offset:var(--space-1);
@@ -456,7 +460,7 @@
 @media(pointer:coarse){ .dk-glass .dk-select{ --glass-control-pad:var(--control-pad-lg); } }
 
 @media(pointer:coarse){
- .dk-root .dk-glass :is(.dk-field,.dk-search) > svg.dk-i,.dk-glass .dk-menu__search > .dk-i{ margin-inline-start:var(--control-pad-lg); }
+ .dk-root .dk-glass :is(.dk-field,.dk-search) > svg.dk-i,.dk-glass .dk-menu__search > .dk-i{ margin-inline-start:var(--field-inset); }
 }
 
 /* МАТЕРИАЛ ПО УМОЛЧАНИЮ — ПЛОСКИЙ (решение владельца 02.12.2026).

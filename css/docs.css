@@ -344,7 +344,7 @@
 
 /* Ссылки справочника — самостоятельные цели выбора на таче. */
 @media (pointer: coarse) {
-  .sc-guide .sc-sec a, .sc-meta__i a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: var(--space-3) var(--space-2); box-sizing: border-box; }
+  .sc-guide .sc-sec a:not([class]), .sc-guide .sc-sec .sc-anchor, .sc-meta__i a:not([class]) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: var(--space-3) var(--space-2); box-sizing: border-box; }
 }
 
 /* Стартовая страница и компактные справочные таблицы. */

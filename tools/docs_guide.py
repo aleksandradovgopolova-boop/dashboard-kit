@@ -88,7 +88,7 @@ def render(pages, component_render):
 </header>
 <section class="sc-sec" id="examples"><h2>Примеры дашбордов</h2><p>Рабочие экраны, собранные из компонентов кита на учебных данных. Откройте пример и посмотрите, как сочетаются показатели, графики, фильтры и состояния.</p><div class="sc-example-cards sc-example-cards--all">{all_examples}</div></section>
 <section class="sc-sec" id="start"><h2>Собрать дашборд</h2><p>Посмотрите готовый экран или подготовьте задачу для ИИ-помощника. Выбирать компоненты заранее не нужно.</p>
-<div class="sc-overview-actions sc-start-actions"><a class="dk-btn dk-btn--primary" href="plan-fact.html">Открыть готовый план и факт <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a><a href="#start--recipe">Повторить сборку по рецепту</a></div>
+<div class="sc-overview-actions sc-start-actions"><a class="dk-btn dk-btn--lg dk-btn--primary" href="plan-fact.html">Открыть готовый план и факт <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></a><a href="#start--recipe">Повторить сборку по рецепту</a></div>
 <p class="dk-hint">В примере — учебные данные, связанные фильтры, график и таблица. Он собран тем же инструментом, который получает помощник.</p>
 <h3 id="start--task">Подготовить задание помощнику</h3>
 <form class="dk-form dk-form--one sc-task-form" id="dashboard-task-form"><div class="dk-form__alarm" hidden></div>

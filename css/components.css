@@ -525,7 +525,7 @@
   text-decoration: none;
   gap: var(--space-3);
   min-height: var(--control-sm);
-  padding: var(--control-pad-sm);
+  padding: var(--control-pad-sm) var(--control-inset-sm);
   font: var(--type-body);
   font-weight: var(--weight-ui);
   color: var(--ink-2);
@@ -566,9 +566,9 @@
 
 /* По умолчанию S; M выбирается явно для соседних контролов той же высоты.
    L для одиночного главного действия на странице. */
-.dk-btn--sm { min-height: var(--control-sm); padding: var(--control-pad-sm); font:var(--type-body); }
-.dk-btn--md { min-height: var(--control-md); padding: var(--control-pad-md); }
-.dk-btn--lg { min-height: var(--control-lg); padding: var(--control-pad-lg); font: var(--type-h3); }
+.dk-btn--sm { min-height: var(--control-sm); padding: var(--control-pad-sm) var(--control-inset-sm); font:var(--type-body); }
+.dk-btn--md { min-height: var(--control-md); padding: var(--control-pad-md) var(--control-inset-md); }
+.dk-btn--lg { min-height: var(--control-lg); padding: var(--control-pad-lg) var(--control-inset-lg); font: var(--type-h3); }
 
 .dk-btn--primary {
   color: var(--brand-ink);
@@ -650,6 +650,7 @@
 .dk-seg {
   --segment-size: var(--control-sm);
   --segment-pad: var(--space-2);
+  --segment-inset: var(--control-inset-sm);
   display: inline-flex;
   gap: var(--space-1);
   background: var(--surface-2);
@@ -668,7 +669,7 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: calc(var(--segment-size) - 2 * var(--track-pad));
-  padding: var(--segment-pad);
+  padding: var(--segment-pad) var(--segment-inset);
   font: var(--type-body);
   color: var(--ink-2);
   background: transparent;
@@ -711,8 +712,8 @@
   .dk-seg button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 }
 
-.dk-seg--md { --segment-size: var(--control-md); --segment-pad: var(--space-3); }
-.dk-seg--lg { --segment-size: var(--control-lg); --segment-pad: var(--space-5); }
+.dk-seg--md { --segment-size: var(--control-md); --segment-pad: var(--space-3); --segment-inset: var(--control-inset-md); }
+.dk-seg--lg { --segment-size: var(--control-lg); --segment-pad: var(--space-5); --segment-inset: var(--control-inset-lg); }
 
 /* Сегмент значками. Стоит ПОСЛЕ модификаторов размера намеренно: у них та же
    специфичность, и правило, написанное выше, проигрывало им поля — кнопка
@@ -956,7 +957,7 @@
   gap: var(--space-4);
   height: var(--control-md);
   max-width: 100%;
-  padding: var(--control-pad-md);
+  padding: var(--control-pad-md) var(--control-inset-md);
   font: inherit;
   font-size: var(--text-body);
   font-weight: inherit;
@@ -1045,7 +1046,7 @@
 
 .dk-select__clear:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
 
-.dk-select--sm .dk-select__trigger { height: var(--control-sm); padding: var(--control-pad-sm); font-size: var(--text-caption); }
+.dk-select--sm .dk-select__trigger { height: var(--control-sm); padding: var(--control-pad-sm) var(--control-inset-sm); font-size: var(--text-caption); }
 .dk-select--md .dk-select__trigger { height: var(--control-md); }
 
 /* --- меню ---------------------------------------------------------------- */
@@ -4047,7 +4048,7 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-area {
   width: 100%;
   min-height: 84px;
-  padding: var(--control-pad-sm);
+  padding: var(--control-pad-lg) var(--field-inset);
   font: inherit;
   font-size: var(--text-body);
   color: var(--ink);
@@ -5331,14 +5332,14 @@ html:has(.dk-page .dk-modal[open]) { overflow: hidden; }
 .dk-modal--detail .dk-modal__metrics > .dk-tile { background:var(--surface); }
 
 /* Editable controls own the inset once; the native input is the whole hit box. */
-.dk-field input,.dk-field select,.dk-search__input{ box-sizing:border-box; padding:var(--control-pad-md); padding-inline-start:var(--field-inset); height:auto; min-height:var(--control-md); align-self:center; }
+.dk-field input,.dk-field select,.dk-search__input{ box-sizing:border-box; padding:var(--control-pad-md) var(--field-inset); height:auto; min-height:var(--control-md); align-self:center; }
 .dk-field,.dk-search{ height:auto; min-height:var(--control-md); gap:0; }
 .dk-search__clear .dk-i{ width:var(--icon-size-control); height:var(--icon-size-control); }
 .dk-search__at{ height:auto; min-height:var(--control-sm); }
 .dk-field > .dk-i,.dk-search > .dk-i,.dk-search__icon{ margin-inline-start:var(--field-inset); }
 /* Search owns one inset; the input remains a full-size native touch target. */
 .dk-menu__search{ padding:0; gap:0; }
-.dk-menu__search input{ height:auto; min-height:var(--control-md); align-self:center; padding:var(--control-pad-md); }
+.dk-menu__search input{ height:auto; min-height:var(--control-md); align-self:center; padding:var(--control-pad-md) var(--field-inset); }
 .dk-menu__search > .dk-i{ margin-inline-start:var(--field-inset); }
 /* Keep the 48px selection column and its sticky offset in agreement. */
 .dk-table :is(.dk-td-pick,.dk-th-pick) .dk-check{ width:44px; min-width:44px; justify-content:center; }

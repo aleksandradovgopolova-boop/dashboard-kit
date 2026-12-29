@@ -34,7 +34,7 @@
   gap: var(--space-4);
   height: var(--control-md);
   max-width: 100%;
-  padding: var(--control-pad-md);
+  padding: var(--control-pad-md) var(--control-inset-md);
   font: inherit;
   font-size: var(--text-body);
   font-weight: inherit;
@@ -123,6 +123,6 @@
 
 .dk-select__clear:focus-visible { outline: var(--focus-width) solid var(--brand); outline-offset: var(--focus-offset-tight); }
 
-.dk-select--sm .dk-select__trigger { height: var(--control-sm); padding: var(--control-pad-sm); font-size: var(--text-caption); }
+.dk-select--sm .dk-select__trigger { height: var(--control-sm); padding: var(--control-pad-sm) var(--control-inset-sm); font-size: var(--text-caption); }
 .dk-select--md .dk-select__trigger { height: var(--control-md); }
 
