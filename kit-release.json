@@ -25,7 +25,7 @@
     "css/kit2-preview-frame.css": "3230716ea0c33b5eb50fc3eb57d756898caa2ec59f88cb1dc0667fa1522a99ef",
     "css/kit2-preview.css": "aa44c4d6145b5d80239ea86ffd821e6dba322c7d43d37ab4c7366c2c95bdabf1",
     "css/page.dashboard.css": "c346b00dcd7193a211dab94015cdab9dca92b2c5cd59258ef67c27178d0f9246",
-    "css/page.family-mortgage.css": "f49db28c182cb4ea0d92b0de6a0918ca5844ca90a90a2e44fca30a27a870524f",
+    "css/page.family-mortgage.css": "46ca82cc9ec80eae51ac760eb0437ff828eee092f410c48c6ca977ae9e20ec45",
     "css/page.grid.css": "1fc41e82d8098975e512edb416a3a86bc18d5eee245ec10ee2748efb90190eec",
     "css/page.regions.css": "4f31f1b6a9cb782a64521be29a5d1c0eab41e2787d7000a6657e62cb4b795aba",
     "css/reference-dashboard.css": "ff1c3dcd9b0074ff9bbd219e6cb76193a08b14c85c65fc04a47e84bab5d8512c",
@@ -44,7 +44,7 @@
     "docs/reference-server.md": "5a9ff2ec2ed8e84114f6ca48e1a70dc9cffd2339deed0b649cb43d7c207a756d",
     "docs/releases.md": "e7ebb20b240a5626a5b992833390b429d2164fff9769739a1dce6612a3520c49",
     "docs/screen-spec.md": "ce79dfcb1676f6cf5476fba7635ffe46149efd22b7d58365fab86458f4072013",
-    "family-mortgage.html": "6c571676160749346d5b023ec200f57ae295af4a9b1ea7a193339948ea570f3b",
+    "family-mortgage.html": "f703d3200ad16f35e2c25750e0ce559aee77f1910579f31395577000c30a7dea",
     "icons/apple-touch-icon.png": "11d35853bab7b756d693b044964a73dc08468a5192ef5e2f183e1d9100828c31",
     "icons/favicon.svg": "884cd77cd185f618b6ce0c987a51047934c1c26da8ff957be6fc7bd545834535",
     "icons/icon-192.png": "15e12cb6b6722944935e356937382ab363c6bdeb0c29e9153cc4bf2509339815",
@@ -109,5 +109,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:4648d1f8ad2044fc02d312c4f00167c19b8f6282bdc5ef0aac465af7bb12c360"
+  "contentDigest": "sha256:dc8b0005687675916a34648914478cab16b2f0a0c757387471081412f26fa86c"
 }

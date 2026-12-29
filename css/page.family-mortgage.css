@@ -414,7 +414,6 @@
  #fm-dashboard .fm-topbar__inner { padding-inline:var(--space-5); gap:var(--space-4); }
  #fm-dashboard .fm-brand__name { font:var(--type-h3); white-space:nowrap; }
  #fm-dashboard .fm-topbar .fm-filter:first-child { flex-basis:150px; width:150px; }
- #fm-dashboard .fm-topbar .fm-filter:nth-child(2) { flex-basis:130px; width:130px; }
  #fm-dashboard .fm-topbar .fm-filter:nth-child(3) { flex-basis:142px; width:142px; }
 }
 @media(max-width:859px){

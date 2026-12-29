@@ -284,7 +284,8 @@ try {
       assert.equal(await actions(),collapsed,'No reserved width remains after reset');
       const shot=await send('Page.captureScreenshot',{format:'png'});await saveCapture('mortgage-header-'+theme+'-886.png',shot);
     }
-    assert(await evaluate(`Array.from(document.querySelectorAll('.fm-topbar .dk-select__label')).filter(x=>x.getClientRects().length).every(x=>x.scrollWidth<=x.clientWidth+1)`),'Default filter labels remain readable');
+    const defaultLabels=await evaluate(`Array.from(document.querySelectorAll('.fm-topbar .dk-select__label')).filter(x=>x.getClientRects().length).map(x=>({text:x.textContent,contentWidth:x.scrollWidth,availableWidth:x.clientWidth}))`);
+    assert(defaultLabels.every(x=>x.contentWidth<=x.availableWidth+1),'Default filter labels remain readable: '+JSON.stringify({theme,width,defaultLabels}));
     const baseline = await view();
     const periodText=baseline.period.from.split('-').reverse().join('.')+'–'+baseline.period.to.split('-').reverse().join('.');
     assert.equal(await evaluate(`document.querySelector('#fm-context').textContent`),'Учебные данные · '+periodText,'Working overview exposes data kind and actual date range');
