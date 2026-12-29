@@ -244,7 +244,7 @@ try {
     await send('Emulation.setTouchEmulationEnabled',{enabled:false});
   };
 
-  for (const theme of ['light', 'dark']) for (const width of [320, 390, 600, 768, 859, 860, 886, 1024, 1100, 1280, 1536]) {
+  for (const theme of ['light', 'dark']) for (const width of [320, 390, 600, 768, 859, 860, 885, 886, 1024, 1100, 1280, 1536]) {
     await send('Emulation.setDeviceMetricsOverride', {width, height:900, deviceScaleFactor:1, mobile:width < 768});
     const url = `${base}/family-mortgage.html?theme=${theme}`;
     await send('Page.navigate', {url});
@@ -255,8 +255,8 @@ try {
     await click(`[data-theme-set="${theme}"]`);
     assert(await evaluate(`document.documentElement.dataset.theme===${JSON.stringify(theme)}`), 'Requested theme must be applied');
     const header=await evaluate(`(()=>{const r=x=>{const a=x.getBoundingClientRect();return {l:a.left,r:a.right,t:a.top,b:a.bottom,h:a.height,cy:(a.top+a.bottom)/2};};return {inner:r(document.querySelector('.fm-topbar__inner')),brand:r(document.querySelector('.fm-brand')),filters:r(document.querySelector('.fm-filters')),tools:r(document.querySelector('.fm-topbar__tools')),toggle:r(document.querySelector('#fm-filter-toggle')),compact:!document.querySelector('#fm-filter-toggle').hidden,hidden:document.querySelector('.fm-filters').hidden};})()`);
-    assert(header.inner.h<=58&&header.brand.r<= (width<860?header.toggle.l:header.filters.l)+1&&header.tools.r<=width+1,'One family header row without overlap: '+width+' '+JSON.stringify(header));
-    if(width>=860){
+    assert(header.inner.h<=58&&header.brand.r<= (width<886?header.toggle.l:header.filters.l)+1&&header.tools.r<=width+1,'One family header row without overlap: '+width+' '+JSON.stringify(header));
+    if(width>=886){
       assert(!header.compact&&!header.hidden&&header.filters.r<=header.tools.l+1&&Math.abs(header.filters.cy-header.tools.cy)<1,'Inline filters stay in the title row');
       await equalHeaderInsets();
     }else{
@@ -270,7 +270,7 @@ try {
       assert(await evaluate(`!document.querySelector('.fm-filters').hidden`),'First Escape closes select only');
       await escape();assert(await evaluate(`document.querySelector('.fm-filters').hidden&&document.activeElement.id==='fm-filter-toggle'`),'Second Escape closes filters and restores focus');
     }
-    if(width===886){
+    if([860,886].includes(width)){
       const widths=()=>evaluate(`Array.from(document.querySelectorAll('.fm-topbar .fm-filter')).map(e=>e.getBoundingClientRect().width)`);
       const actions=()=>evaluate(`document.querySelector('.fm-filter-actions').getBoundingClientRect().width`);
       const original=await widths(),collapsed=await actions();
@@ -280,9 +280,12 @@ try {
       assert.deepEqual(await widths(),original,'Selected value must not expand any filter');
       assert(await evaluate(`!document.querySelector('#fm-reset').hidden`),'Active filter exposes reset');
       assert((await actions())>collapsed+20,'Reset occupies its real space only while present');
+      const activeHeader=await evaluate(`(()=>{const r=x=>x.getBoundingClientRect(),brand=r(document.querySelector('.fm-brand')),filters=r(document.querySelector('.fm-filters')),tools=r(document.querySelector('.fm-topbar__tools')),head=r(document.querySelector('.fm-topbar__inner'));return {brandRight:brand.right,left:filters.left,right:filters.right,toolsLeft:tools.left,top:filters.top,headerBottom:head.bottom};})()`);
+      if(width>=886)assert(activeHeader.brandRight<=activeHeader.left+1&&activeHeader.right<=activeHeader.toolsLeft+1,'Active inline filters do not overlap: '+JSON.stringify(activeHeader));
+      else assert(activeHeader.left>=0&&activeHeader.right<=width+1&&activeHeader.top>=activeHeader.headerBottom-1,'Active disclosed filters stay in the viewport: '+JSON.stringify(activeHeader));
       await click('#fm-reset');await ready();assert.deepEqual(await widths(),original,'Reset restores the same field sizes');
       assert.equal(await actions(),collapsed,'No reserved width remains after reset');
-      const shot=await send('Page.captureScreenshot',{format:'png'});await saveCapture('mortgage-header-'+theme+'-886.png',shot);
+      const shot=await send('Page.captureScreenshot',{format:'png'});await saveCapture('mortgage-header-'+theme+'-'+width+'.png',shot);
     }
     const defaultLabels=await evaluate(`Array.from(document.querySelectorAll('.fm-topbar .dk-select__label')).filter(x=>x.getClientRects().length).map(x=>({text:x.textContent,contentWidth:x.scrollWidth,availableWidth:x.clientWidth}))`);
     assert(defaultLabels.every(x=>x.contentWidth<=x.availableWidth+1),'Default filter labels remain readable: '+JSON.stringify({theme,width,defaultLabels}));
