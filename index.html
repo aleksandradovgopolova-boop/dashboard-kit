@@ -108,4 +108,14 @@ python3 -m http.server 8780 --directory /tmp/my-dashboard</code></pre><p>Отк�
 <h3>Что делает помощник</h3><p>Изучает данные и правила кита, предлагает понятную структуру экрана, выбирает компоненты, подключает расчёты и взаимодействия. Проверяет результат и сообщает о недостающих данных, доступах и непроверенных сценариях.</p>
 <h3>Как принять результат</h3><ul class="sc-list"><li>Дашборд отвечает на ваш исходный вопрос.</li><li>Показатели понятны и сходятся с источником; примеры не выданы за реальные данные.</li><li>Фильтры обновляют весь связанный срез, а детализация помогает объяснить результат.</li><li>Помощник показал рабочий экран и назвал ограничения проверки.</li></ul>
 <h3>Когда нужен справочник</h3><p>Компоненты, API и правила доступны для помощника и для тех, кто хочет углубиться в детали. Читать их перед постановкой задачи не обязательно.</p><p><a href="#catalog">Компоненты ↗</a> · <a href="#development">Техническое подключение ↗</a> · <a href="#rules">Правила сборки ↗</a></p></section>
-</div></div></body></html>
+</div></div><script>
+// The browser can defer its first :target/scroll until deferred scripts load.
+(function () {
+  var target = document.getElementById(location.hash.slice(1));
+  var section = target && target.closest('section.sc-sec');
+  if (section && section.parentElement.id === 'top') {
+    section.setAttribute('data-docs-initial', '');
+    target.scrollIntoView({block:'start'});
+  }
+})();
+</script></body></html>

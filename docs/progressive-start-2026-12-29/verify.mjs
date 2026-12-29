@@ -45,21 +45,29 @@ try{
  const records=[];
  for(const item of [{variant:'before',width:1365,theme:'dark'},{variant:'before',width:390,theme:'light'},
   {variant:'after',width:390,theme:'light',focus:'input'},{variant:'after',width:320,theme:'dark',focus:'search'},
-  {variant:'after',width:1365,theme:'dark',focus:'nav'},{variant:'after',width:1365,theme:'light',focus:'input'}]){
+  {variant:'after',width:1365,theme:'dark',focus:'nav'},{variant:'after',width:1365,theme:'light',focus:'input'},
+  {variant:'before',width:1365,theme:'dark',entry:'start'},{variant:'before',width:390,theme:'light',entry:'catalog'},
+  {variant:'after',width:1365,theme:'dark',focus:'nav',entry:'start'},{variant:'after',width:390,theme:'light',focus:'input',entry:'catalog'}]){
   console.log('CASE: '+item.variant+' '+item.width+' '+item.theme);
   gate={open:false,pending:[]};
   await send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/blank.html`});
   await until("document.title==='Fixture origin'");
   await ev(`sessionStorage.setItem('dk-overview-task-v1',JSON.stringify({goal:'Старый черновик',data:'Старый источник'}));`);
   await send('Emulation.setDeviceMetricsOverride',{width:item.width,height:900,deviceScaleFactor:1,mobile:item.width<768});
-  const url=`http://127.0.0.1:${server.address().port}/${item.variant}/index.html?theme=${item.theme}`;
+  const url=`http://127.0.0.1:${server.address().port}/${item.variant}/index.html?theme=${item.theme}${item.entry?'#'+item.entry:''}`;
   await send('Page.navigate',{url});
-  await until("!!document.querySelector('.sc-hero--overview')&&getComputedStyle(document.querySelector('.sc-bar')).position==='sticky'");
+  await until("document.readyState==='interactive'&&!!document.querySelector('.sc-hero--overview')&&getComputedStyle(document.querySelector('.sc-bar')).position==='sticky'");
   await ev('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
   await until("Array.from(document.fonts).every(face=>face.status!=='loading')");
   assert(await ev("!document.body.classList.contains('sc-routed')"),'Deferred scripts must still be held');
-  const label=`${item.variant}-${item.width}-${item.theme}`;
+  const label=`${item.variant}-${item.width}-${item.theme}${item.entry?'-direct-'+item.entry:''}`;
   await shot(label+'-initial');
+  if(item.entry){
+   const initial=await callPage(browser,sessionId,function(id){const el=document.getElementById(id),r=el.getBoundingClientRect();return {visible:getComputedStyle(el).display!=='none',inViewport:r.bottom>64&&r.top<innerHeight};},item.entry);
+   assert.equal(initial.visible,item.variant==='after','Direct fragment visibility before any click: '+JSON.stringify({item,initial}));
+   if(item.variant==='after')assert(initial.inViewport,'Direct fragment scroll before deferred scripts');
+  }
+
   if(item.variant==='before'){
    assert.equal(await ev("document.querySelectorAll('.sc-topnav a').length"),0,'Reproduce missing navigation');
    await click('.sc-hero--overview a[href="#start"]');
@@ -101,5 +109,5 @@ try{
  const sourceDigests={};
  for(const file of ['index.html','js/docs.js','js/docs-overview.js','css/docs.css','tools/docs_guide.py','tools/build-component-pages.py','docs/progressive-start-2026-12-29/verify.mjs'])sourceDigests[file]=createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
  await writeFile(resolve(output,'report.json'),JSON.stringify({base,method:'Real Chrome and native pointer/input events; the two deferred docs-script responses are held, then released. A deterministic functional regression, not a network benchmark.',records,sourceDigests},null,2));
- console.log('PASS: baseline reproduced; native Start/catalog, truthful pending state, early typing and keyboard focus, enhanced form/search at320/390/1365 in both themes. '+output);
+ console.log('PASS: baseline/direct-fragment failures reproduced; native Start/catalog, truthful pending state, early typing and keyboard focus, enhanced form/search at320/390/1365 in both themes. '+output);
 }finally{gate?.pending.splice(0).forEach(respond=>respond());if(browser)await browser.close();server.close();}
