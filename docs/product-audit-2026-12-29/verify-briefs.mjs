@@ -89,7 +89,7 @@ try{
   records.push({case:item.id,theme,width,geometry,total:item.expected,ratio:item.ratio,filtered:item.filtered,filteredRatio:item.filteredRatio});
  }
  const sdkContentDigest=JSON.parse(await readFile(resolve(root,'kit-release.json'),'utf8')).contentDigest;
- const sourceDigests={};for(const file of ['index.html','plan-fact.html','js/docs.js','js/docs-sitemap.js','js/docs-overview.js','css/page.overview.css','css/components.css','tools/browser-harness.mjs','tools/screen_spec.py','docs/product-audit-2026-12-29/verify-briefs.mjs',...cases.flatMap(item=>['source','metrics','screen'].map(kind=>'docs/product-audit-2026-12-29/fixtures/'+item.id+'-'+kind+'.json'))])sourceDigests[file]=createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
+ const sourceDigests={};for(const file of ['index.html','plan-fact.html','js/docs.js','js/docs-sitemap.js','js/docs-overview.js','css/page.overview.css','css/docs.css','css/components.css','tools/browser-harness.mjs','tools/screen_spec.py','docs/product-audit-2026-12-29/verify-briefs.mjs',...cases.flatMap(item=>['source','metrics','screen'].map(kind=>'docs/product-audit-2026-12-29/fixtures/'+item.id+'-'+kind+'.json'))])sourceDigests[file]=createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
  await writeFile(resolve(output,'report.json'),JSON.stringify({sdkContentDigest,sourceDigests,cases,documentation,records,limits:'Synthetic sources only; browser emulation is not a physical device or screen-reader speech test.'},null,2));
  console.log('PASS: two compiler builds, three documentation journeys, 12 screen views, complete columns, linked filters, details, Escape/focus and reset. Evidence: '+output);
 }finally{if(browser)await browser.close();server.close();}

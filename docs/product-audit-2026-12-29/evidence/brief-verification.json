@@ -6,11 +6,12 @@
     "js/docs.js": "e55dee49b0cbf6ce0342ee0ec00e1081c203a9fc680a1ef165faa9c1f3127900",
     "js/docs-sitemap.js": "852f3390e245833e92fc1c39c0773d584015a2f8cfdb4222eccf2237685046be",
     "js/docs-overview.js": "6335a17b2262c148a28e1732d51bef558fe80644468f05e3326780c9b2819163",
-    "css/page.overview.css": "7fd98f117eeae90aeb92ece651d228119684399797043cdc367017d09b38b8f4",
+    "css/page.overview.css": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+    "css/docs.css": "b000c60ae98d7f5e3619693cfb7346032d531cd969448b590adccc11d81d6a27",
     "css/components.css": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
     "tools/browser-harness.mjs": "56beceed87d33925126b6df850b532718b01a9a011ffb82b7a0340441f12e365",
     "tools/screen_spec.py": "7bcc9659adeb1537b64fa347eda154261dc5330a4c711b087af394d8bc5540a4",
-    "docs/product-audit-2026-12-29/verify-briefs.mjs": "e1e70e1aa67f5ed207dd3b59136c2385fc78fdea59c3a643a4ef918dafe3671e",
+    "docs/product-audit-2026-12-29/verify-briefs.mjs": "3abf666ff86da73ce27ba3ddfa2843ac1ee31c869a9da4bc2fe91f7d328c2e72",
     "docs/product-audit-2026-12-29/fixtures/sales-source.json": "120edee4a2a85f13aad5d4283dde8c55bfba3e73f742f0e4f6ec98c68b0cd217",
     "docs/product-audit-2026-12-29/fixtures/sales-metrics.json": "9e0f67634c0fd4e2dc7cc37aeda5dd2494ef955dd55ad6401493b84005244023",
     "docs/product-audit-2026-12-29/fixtures/sales-screen.json": "e126252de2e61411df3715ff0ce3306cb2d7c113cb3e60aefdb56b8a1f262212",
@@ -39,7 +40,7 @@
         "200",
         "86,5%"
       ],
-      "compilerSeconds": 1.164
+      "compilerSeconds": 0.919
     },
     {
       "id": "budget",
@@ -61,7 +62,7 @@
         "100",
         "90,0%"
       ],
-      "compilerSeconds": 0.652
+      "compilerSeconds": 2.64
     }
   ],
   "documentation": [
