@@ -1,0 +1,597 @@
+{
+  "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+  "method": "Actual documentation page, real Chrome; 390 uses emulated coarse pointer. Styles fetched from the same loaded page and compared to the stated commit. Viewport PNG hashes recorded at capture.",
+  "sourceStyles": [
+    {
+      "url": "http://127.0.0.1:52066/vendor/air-datepicker.css",
+      "path": "vendor/air-datepicker.css",
+      "sha256": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
+      "expectedSha256": "110391f897ba0abc6c563bc8d1e7afa135b26955ae57a5fc0a1228e79c394f73",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/tokens.primitives.css?v=20261209-fix",
+      "path": "css/tokens.primitives.css",
+      "sha256": "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "expectedSha256": "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/tokens.semantic.css?v=20261229-insets",
+      "path": "css/tokens.semantic.css",
+      "sha256": "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "expectedSha256": "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/components.css?v=20261229-insets",
+      "path": "css/components.css",
+      "sha256": "8cbc57ec8f0710e91ff8c375e92433354192da35e8ba71c47d49612f3086ab9a",
+      "expectedSha256": "8cbc57ec8f0710e91ff8c375e92433354192da35e8ba71c47d49612f3086ab9a",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/docs.css?v=20261229-insets",
+      "path": "css/docs.css",
+      "sha256": "808426f116b7dd401a75c2f4feb23e1efec9a80f5e6ce6732a2bc5c5a71c5368",
+      "expectedSha256": "808426f116b7dd401a75c2f4feb23e1efec9a80f5e6ce6732a2bc5c5a71c5368",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/glass.css?v=20261229-insets",
+      "path": "css/glass.css",
+      "sha256": "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732",
+      "expectedSha256": "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732",
+      "matchesSource": true
+    },
+    {
+      "url": "http://127.0.0.1:52066/css/page.overview.css?v=20261229-start",
+      "path": "css/page.overview.css",
+      "sha256": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+      "expectedSha256": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+      "matchesSource": true
+    }
+  ],
+  "records": [
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=dark#start",
+      "width": 1280,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:41:13.282Z",
+      "png": "start-1280-dark.png",
+      "pngSha256": "d0466126383af0f6e67dc833178302b8d082295c95e623a905dd48f5085178cf",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 303.921875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 20,
+            "right": 48,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "12px",
+            "6px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 968,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=light#start",
+      "width": 1280,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:41:13.484Z",
+      "png": "start-1280-light.png",
+      "pngSha256": "4fd4a107c517878d39f71e33e648a05d067ec4e29681fcc3334780b207db5834",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 303.921875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 20,
+            "right": 48,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "12px",
+            "6px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 968,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=dark#start",
+      "width": 1440,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:41:13.779Z",
+      "png": "start-1440-dark.png",
+      "pngSha256": "522e3041c3ae45aae359e60114b1317a4cafab7ffc43b56265e77760a4dbf495",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 303.921875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 20,
+            "right": 48,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "12px",
+            "6px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 900,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=light#start",
+      "width": 1440,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:41:14.001Z",
+      "png": "start-1440-light.png",
+      "pngSha256": "9dd21804b1bb2a2c9aee6cebcf11a2bd6576bce8706ecbc8c0f4d9298f493bb6",
+      "coarse": false,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 303.921875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 20,
+            "right": 48,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 193.296875,
+          "height": 32,
+          "padding": [
+            "6px",
+            "12px",
+            "6px",
+            "12px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 12,
+            "right": 40,
+            "top": 7,
+            "bottom": 8
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 800,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 900,
+          "height": 36,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=dark#start",
+      "width": 390,
+      "theme": "dark",
+      "capturedAt": "2026-12-29T12:41:14.258Z",
+      "png": "start-390-dark.png",
+      "pngSha256": "80784886ce83e909b61db4c919144a8425fe27d96e7e9e6841f271b5fb080e42",
+      "coarse": true,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 49.03125,
+            "right": 77.046875,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 201.296875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 16,
+            "right": 44,
+            "top": 13,
+            "bottom": 14
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    },
+    {
+      "sourceSha": "28b56b9300e0de707f796fb4c1ba90eec3202472",
+      "url": "http://127.0.0.1:52066/index.html?theme=light#start",
+      "width": 390,
+      "theme": "light",
+      "capturedAt": "2026-12-29T12:41:14.422Z",
+      "png": "start-390-light.png",
+      "pngSha256": "d5fc1045cea1741d1fdfe09b84dfe51e5a253c4e3af12de91bcbe0ea8091f4e4",
+      "coarse": true,
+      "overflow": false,
+      "controls": [
+        {
+          "selector": ".sc-start-actions .dk-btn",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "12px",
+            "20px",
+            "12px",
+            "20px"
+          ],
+          "font": "600 16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 49.03125,
+            "right": 77.046875,
+            "top": 12,
+            "bottom": 12
+          }
+        },
+        {
+          "selector": "#dashboard-task-form button[type=submit]",
+          "width": 201.296875,
+          "height": 44,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "600 14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px",
+          "textRect": {
+            "left": 16,
+            "right": 44,
+            "top": 13,
+            "bottom": 14
+          }
+        },
+        {
+          "selector": "#task-goal",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": "#task-data",
+          "width": 362,
+          "height": 84,
+          "padding": [
+            "12px",
+            "16px",
+            "12px",
+            "16px"
+          ],
+          "font": "16px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        },
+        {
+          "selector": ".sc-start-recipe",
+          "width": 362,
+          "height": 44,
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "font": "14px / 20px \"Golos Text\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+          "lineHeight": "20px"
+        }
+      ]
+    }
+  ]
+}
