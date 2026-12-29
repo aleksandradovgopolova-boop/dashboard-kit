@@ -1,0 +1,232 @@
+{
+  "url": "https://aleksandradovgopolova-boop.github.io/dashboard-kit/",
+  "publishedSha": "6b483bdf8358c24a21eaf808da49bac568676baf",
+  "method": "Two new disposable Chrome profiles; profile2 also revisits with its own cache. Native network, no throttling. Nav readiness is visible header structure with five links and search; not a Core Web Vitals score or field measurement.",
+  "results": [
+    {
+      "sample": "profile-1-cold",
+      "navReadyMs": 2809.0999999940395,
+      "domContentLoadedMs": 2816.2999999821186,
+      "loadMs": 2838.9000000059605,
+      "paint": [
+        {
+          "name": "first-paint",
+          "atMs": 1780
+        },
+        {
+          "name": "first-contentful-paint",
+          "atMs": 1780
+        }
+      ],
+      "newExample": true,
+      "requiredFields": 2,
+      "headerLinks": [
+        "Начать",
+        "Примеры",
+        "Компоненты",
+        "Основы",
+        "Правила сборки"
+      ],
+      "scripts": [
+        {
+          "path": "/dashboard-kit/js/dk-theme.js",
+          "durationMs": 959.5,
+          "responseEndMs": 1550.5999999940395,
+          "transferBytes": 4380
+        },
+        {
+          "path": "/dashboard-kit/js/dk-util.js",
+          "durationMs": 980,
+          "responseEndMs": 1571.4000000059605,
+          "transferBytes": 10366
+        },
+        {
+          "path": "/dashboard-kit/js/docs-index.js",
+          "durationMs": 1837.5999999940395,
+          "responseEndMs": 2429,
+          "transferBytes": 4709
+        },
+        {
+          "path": "/dashboard-kit/js/dk-icons.js",
+          "durationMs": 1841.199999988079,
+          "responseEndMs": 2432.5999999940395,
+          "transferBytes": 3722
+        },
+        {
+          "path": "/dashboard-kit/js/docs-sitemap.js",
+          "durationMs": 2201.2999999821186,
+          "responseEndMs": 2792.699999988079,
+          "transferBytes": 2346
+        },
+        {
+          "path": "/dashboard-kit/js/docs.js",
+          "durationMs": 2201,
+          "responseEndMs": 2792.4000000059605,
+          "transferBytes": 13983
+        },
+        {
+          "path": "/dashboard-kit/js/dk-form.js",
+          "durationMs": 1838,
+          "responseEndMs": 2429.5,
+          "transferBytes": 3483
+        },
+        {
+          "path": "/dashboard-kit/js/docs-overview.js",
+          "durationMs": 2195.699999988079,
+          "responseEndMs": 2787.2999999821186,
+          "transferBytes": 2555
+        }
+      ]
+    },
+    {
+      "sample": "profile-2-cold",
+      "navReadyMs": 2620.9000000059605,
+      "domContentLoadedMs": 2622.0999999940395,
+      "loadMs": 2796.7000000178814,
+      "paint": [
+        {
+          "name": "first-paint",
+          "atMs": 1272
+        },
+        {
+          "name": "first-contentful-paint",
+          "atMs": 1272
+        }
+      ],
+      "newExample": true,
+      "requiredFields": 2,
+      "headerLinks": [
+        "Начать",
+        "Примеры",
+        "Компоненты",
+        "Основы",
+        "Правила сборки"
+      ],
+      "scripts": [
+        {
+          "path": "/dashboard-kit/js/dk-theme.js",
+          "durationMs": 209,
+          "responseEndMs": 1018.3000000119209,
+          "transferBytes": 4380
+        },
+        {
+          "path": "/dashboard-kit/js/dk-util.js",
+          "durationMs": 368,
+          "responseEndMs": 1177.5999999940395,
+          "transferBytes": 10366
+        },
+        {
+          "path": "/dashboard-kit/js/dk-icons.js",
+          "durationMs": 1804.9000000059605,
+          "responseEndMs": 2614.5,
+          "transferBytes": 3722
+        },
+        {
+          "path": "/dashboard-kit/js/docs-index.js",
+          "durationMs": 1805,
+          "responseEndMs": 2614.5999999940395,
+          "transferBytes": 4709
+        },
+        {
+          "path": "/dashboard-kit/js/docs-sitemap.js",
+          "durationMs": 1805.1000000238419,
+          "responseEndMs": 2614.7000000178814,
+          "transferBytes": 2346
+        },
+        {
+          "path": "/dashboard-kit/js/docs.js",
+          "durationMs": 1788.199999988079,
+          "responseEndMs": 2597.9000000059605,
+          "transferBytes": 13983
+        },
+        {
+          "path": "/dashboard-kit/js/docs-overview.js",
+          "durationMs": 1788.199999988079,
+          "responseEndMs": 2598,
+          "transferBytes": 2555
+        },
+        {
+          "path": "/dashboard-kit/js/dk-form.js",
+          "durationMs": 1788.4000000059605,
+          "responseEndMs": 2598.2000000178814,
+          "transferBytes": 3483
+        }
+      ]
+    },
+    {
+      "sample": "profile-2-warm",
+      "navReadyMs": 36,
+      "domContentLoadedMs": 37.400000005960464,
+      "loadMs": 40.400000005960464,
+      "paint": [
+        {
+          "name": "first-paint",
+          "atMs": 40
+        },
+        {
+          "name": "first-contentful-paint",
+          "atMs": 40
+        }
+      ],
+      "newExample": true,
+      "requiredFields": 2,
+      "headerLinks": [
+        "Начать",
+        "Примеры",
+        "Компоненты",
+        "Основы",
+        "Правила сборки"
+      ],
+      "scripts": [
+        {
+          "path": "/dashboard-kit/js/dk-theme.js",
+          "durationMs": 0.800000011920929,
+          "responseEndMs": 5.200000017881393,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/dk-util.js",
+          "durationMs": 2.0999999940395355,
+          "responseEndMs": 6.5999999940395355,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/dk-icons.js",
+          "durationMs": 3,
+          "responseEndMs": 7.5,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/docs-index.js",
+          "durationMs": 5.300000011920929,
+          "responseEndMs": 9.900000005960464,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/docs-sitemap.js",
+          "durationMs": 5.4000000059604645,
+          "responseEndMs": 10,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/dk-form.js",
+          "durationMs": 7.200000017881393,
+          "responseEndMs": 11.800000011920929,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/docs-overview.js",
+          "durationMs": 7.100000023841858,
+          "responseEndMs": 11.700000017881393,
+          "transferBytes": 0
+        },
+        {
+          "path": "/dashboard-kit/js/docs.js",
+          "durationMs": 7.100000023841858,
+          "responseEndMs": 11.700000017881393,
+          "transferBytes": 0
+        }
+      ]
+    }
+  ]
+}

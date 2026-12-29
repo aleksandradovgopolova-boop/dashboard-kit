@@ -8,14 +8,13 @@ from assembly_rules import render as render_assembly_rules
 
 def render(pages, component_render):
  # Общая оболочка документации, единые стили и навигация.
- template = component_render(pages[0])
+ template = component_render(dict(pages[0], progressive_docs=True))
  start = template.split('  <header class="sc-hero sc-hero--component">')[0]
- start = start.replace('<body class="dk-page dk-glass">', '<body class="dk-page dk-glass sc-guide">')
  start = start.replace('<title>Кнопка · dashboard-kit</title>', '<title>Обзор · dashboard-kit</title>')
  # Static hero illustration; the task form is the only page-specific component.
  start = start.replace('</head>', '''<link rel="stylesheet" href="css/page.overview.css?v=20261229-start">
 <script src="js/dk-form.js?v=20261209-fix" defer></script>
-<script src="js/docs-overview.js?v=20261229-start" defer></script>
+<script src="js/docs-overview.js?v=20261229-progressive" defer></script>
 </head>''')
  start = start.replace('tools/component_pages/p1_controls.py', 'tools/docs_guide.py')
  # Пульт продукта — внутренний инструмент команды: он в подвале (js/docs-sitemap.js), не в шапке.
@@ -44,12 +43,12 @@ def render(pages, component_render):
  release = json.loads((Path(__file__).resolve().parent.parent/'kit-release.json').read_text())['version']
  stable = sum(1 for p in pages if p['status'] == 'стабильный')
  # Примеры: снимки есть у четырёх экранов (assets/examples), у остальных — карточка без снимка.
- examples = [('regions','Мониторинг регионов','Карта, КПЭ, рейтинг',True),('accidents','Аварии и инциденты','Графики, статусы, таблица',True),('calendar','Календарь работ','Планирование и события',True),('family-mortgage','Семейная ипотека','План и факт по регионам',True),('dashboard','Сводка показателей','КПЭ и динамика',False),('reference-dashboard','Эталон: данные и действия','Сервер, фильтры, действия',False),('mobile','Мобильный дашборд','Экран для телефона',False)]
+ examples = [('regions','Мониторинг регионов','Карта, КПЭ, рейтинг',True),('accidents','Аварии и инциденты','Графики, статусы, таблица',True),('calendar','Календарь работ','Планирование и события',True),('family-mortgage','Семейная ипотека','План и факт по регионам',True),('dashboard','Сводка показателей','КПЭ и динамика',False),('reference-dashboard','Эталон: данные и действия','Сервер, фильтры, действия',False),('mobile','Мобильный дашборд','Экран для телефона',False),('plan-fact','План и факт · готовый рецепт','Фильтры, расчёты и детали из screen-spec',True)]
  def example_card(slug, title, tags, shot, eager=False):
   image = ('<span class="sc-example-card__shot"><img src="assets/examples/'+slug+'-dark.png" data-example-image="'+slug+'" width="640" height="450" alt="" decoding="async"'+('' if eager else ' loading="lazy"')+'></span>') if shot else '<span class="sc-example-card__shot sc-example-card__shot--empty" aria-hidden="true"></span>'
   return '<a class="sc-example-card" href="'+slug+'.html">'+image+'<strong>'+e(title)+'</strong><span>'+e(tags)+'</span></a>'
  home_examples = ''.join(example_card(*x, eager=True) for x in examples[:4])
- all_examples = ''.join(example_card(*x) for x in examples) + example_card('plan-fact','План и факт · готовый рецепт','Фильтры, расчёты и детали из screen-spec',True)
+ all_examples = ''.join(example_card(*x) for x in examples)
  return start + f'''<header class="sc-hero sc-hero--overview">
 <div class="sc-overview-intro">
 <div class="sc-overview-copy"><p class="sc-hero__o">Кит для дашбордов на HTML, CSS и JavaScript</p><h1>Опишите задачу — получите рабочий дашборд</h1><p class="sc-hero__lead">Готовые компоненты, визуальный язык и правила сборки. ИИ-помощник подбирает части под вашу задачу и собирает экран, который проходит проверки кита.</p>
@@ -83,7 +82,7 @@ def render(pages, component_render):
 <div class="dk-ff"><label class="dk-label" for="task-data">Какие данные есть <span class="dk-label__req">обязательно</span></label><textarea class="dk-area" id="task-data" name="data" required maxlength="4000" aria-describedby="task-data-hint" placeholder="CSV с продажами по месяцам и регионам; есть факт, план и категория продукта. Или: данных пока нет"></textarea><p class="dk-hint" id="task-data-hint">Укажите файл, доступный источник или напишите, что данных пока нет. Сам файл приложите в чате с помощником.</p></div>
 <details class="dk-data-summary sc-task-options"><summary>Аудитория и ограничения · необязательно</summary><div class="dk-ff"><label class="dk-label" for="task-audience">Кто будет пользоваться</label><div class="dk-field"><input id="task-audience" name="audience" maxlength="500" placeholder="Руководители региональных команд"></div></div>
 <div class="dk-ff"><label class="dk-label" for="task-context">Период и ограничения</label><textarea class="dk-area" id="task-context" name="context" maxlength="2000" placeholder="По месяцам за 2026 год. Нужны сравнение с планом, фильтр по региону и работа на телефоне"></textarea></div></details>
-<div class="dk-form__foot"><button class="dk-btn dk-btn--primary" type="submit">Подготовить запрос <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></button></div></form>
+<div class="dk-form__foot"><button class="dk-btn dk-btn--primary" type="submit" disabled>Подготовить запрос <svg class="dk-i" aria-hidden="true"><use href="#ti-chevron-right"/></svg></button></div><p class="sc-overview-note" role="status" data-task-loading>Загружается подготовка запроса…</p></form>
 <div class="sc-task-result" data-task-result hidden><h3 tabindex="-1" data-task-result-title>Задание готово</h3><div class="sc-overview-actions"><button class="dk-btn dk-btn--primary" type="button" data-copy-task>Скопировать запрос</button><button class="dk-btn" type="button" data-download-task>Скачать задание .txt <svg class="dk-i" aria-hidden="true"><use href="#ti-download"/></svg></button></div><p class="sc-copy-status" role="status" aria-live="polite" data-copy-task-status></p><p>Вставьте запрос в Codex, Claude Code или другого помощника с доступом к dashboard-kit и приложите свои данные. На этой странице создаётся задание; дашборд собирает помощник.</p><details class="dk-data-summary"><summary>Посмотреть полный запрос</summary><pre class="sc-code"><code id="dashboard-task-prompt"></code></pre></details></div>
 <details class="dk-data-summary sc-start-recipe" id="start--recipe"><summary>Повторить готовый рецепт без ИИ</summary><p>В папке dashboard-kit выполните команды ниже. Получите отдельную страницу с теми же данными и возможностями, что в <a href="plan-fact.html">готовом примере</a>. Каталог результата должен быть новым.</p><pre class="sc-code"><code>python3 tools/build-screen.py examples/spec/plan-fact.json --out /tmp/my-dashboard
 python3 -m http.server 8780 --directory /tmp/my-dashboard</code></pre><p>Откройте <code>http://localhost:8780</code>. Для другой задачи помощник адаптирует описание и данные. Этот рецепт поддерживает локальный план/факт, а не произвольный экран.</p><p><a href="examples/spec/plan-fact.json">Описание экрана JSON</a> · <a href="docs/screen-spec.md">Контракт и ограничения сборщика</a></p></details>

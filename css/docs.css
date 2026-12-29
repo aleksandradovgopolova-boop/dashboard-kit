@@ -660,3 +660,12 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
 }
 
 @media (pointer: coarse){ .sc-search-trigger{ min-width:var(--control-lg); min-height:var(--control-lg); } }
+
+/* Before deferred docs code, native fragments still open the chosen article. */
+html[data-style] body.sc-guide[data-docs-progressive]:not(.sc-routed) .sc-shell .dk-wrap > section.sc-sec:is(:target, :has(:target)){ display:block; }
+body[data-docs-progressive]:not(.sc-routed) .sc-catalog-filter{ visibility:hidden; }
+.sc-search-fallback{ text-decoration:none; }
+@media (max-width:1279px){
+  .dk-root .sc-docs .sc-bar__tools .sc-search-fallback{ width:auto; padding:0 var(--space-5); }
+  .sc-search-fallback .sc-search-trigger__text{ display:inline; }
+}

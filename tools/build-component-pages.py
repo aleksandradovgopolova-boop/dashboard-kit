@@ -22,6 +22,7 @@ import html
 import importlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -64,7 +65,28 @@ def li(items) -> str:
 PAGE_EMOJI = {'button': '🔘', 'segment': '↔️', 'tabs': '🗂️', 'check': '☑️', 'field': '✍️', 'slider': '🎚️', 'file': '📎', 'select': '🔎', 'period': '📆', 'search': '🔍', 'legend': '🎨', 'pager': '📑', 'chips-input': '🏷️', 'chips-select': '🏷️', 'table': '📋', 'badge': '🔖', 'progress': '▰', 'list-cell': '👥', 'tile': '🔢', 'hero': '🎯', 'car': '🗃️', 'rank': '🏆', 'list': '📝', 'uptime': '📶', 'avatar': '👤', 'counter': '🔢', 'chip': '🏷️', 'accordion': '🪗', 'chart': '📊', 'map': '🗺️', 'calendar': '🗓️', 'banner': '💬', 'modal': '🪟', 'empty': '📭', 'loading': '⏳', 'adaptive-icons': '🔣', 'scrollview': '📜', 'onboarding': '👋', 'flex': '↔️', 'card-grid': '🧩', 'card-scroll': '🗃️', 'scroll-arrow': '➡️', 'popout': '🪟', 'focus-trap': '⌨️', 'touch': '👆', 'breadcrumbs': '🧭', 'tooltip': '💡', 'popover': '🪟', 'details-sidebar': '📌', 'heatmap': '🌡️', 'bullet-chart': '🎯', 'period-comparison': '⚖️', 'timeline-annotations': '📍', 'fullscreen': '🔎', 'export': '📤', 'density-controls': '📏', 'tree-select': '🌳', 'saved-views': '💾', 'layout-editor': '🧱', 'page-header': '📰', 'widget-header': '🏷️', 'widget': '🧩'}
 
 
+def initial_navigation() -> str:
+    # Use the same site map as runtime; no second navigation registry.
+    code = "global.window={};require('./js/docs-sitemap.js');process.stdout.write(JSON.stringify(window.dkSiteMap.sections));"
+    result = subprocess.run(["node", "-e", code], cwd=ROOT, check=True, capture_output=True, text=True)
+    sections = json.loads(result.stdout)
+    links = []
+    for section in sections:
+        href = section["groups"][0]["pages"][0][1]
+        if href.startswith("index.html#"):
+            href = href[len("index.html"):]
+        links.append(f'<a class="sc-topnav__link" data-section="{esc(section["id"])}" href="{esc(href)}">{esc(section["title"])}</a>')
+    return '<nav class="sc-topnav" aria-label="Разделы кита">' + ''.join(links) + '</nav>\n'
+
+
 def render(p: dict) -> str:
+    progressive = p.get("progressive_docs", False)
+    page_body_class = 'dk-page dk-glass sc-guide sc-docs' if progressive else 'dk-page dk-glass'
+    body_attr = ' data-docs-progressive' if progressive else ''
+    skip = '<a class="sc-skip" href="#top">Перейти к содержимому</a>\n' if progressive else ''
+    initial_nav = initial_navigation() if progressive else ''
+    tools_open = ('<div class="sc-bar__tools"><a class="sc-search-trigger sc-search-fallback" href="#catalog" aria-label="Найти компонент в каталоге"><span class="sc-search-trigger__text">Каталог</span></a>\n' if progressive else '')
+    tools_close = '</div>\n' if progressive else ''
     # scripts может быть пустым честно: у кнопки скрипта нет. Остальное — нет.
     missing = [k for k in REQUIRED if k not in p or (k not in ("scripts", "anatomy_html") and p[k] in ("", [], None))]
     if missing:
@@ -138,24 +160,24 @@ def render(p: dict) -> str:
 <link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
 <link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
 <link rel="stylesheet" href="css/components.css?v=20261209-fix">
-<link rel="stylesheet" href="css/docs.css?v=20261229-recovery">
+<link rel="stylesheet" href="css/docs.css?v=20261229-progressive">
 <script src="js/dk-util.js?v=20261209-fix"></script>
 <script src="js/dk-icons.js?v=20261209-fix" defer></script>
 {scripts}<script src="js/docs-index.js?v=20261209-fix" defer></script>
 <script src="js/docs-sitemap.js?v=20261229-start" defer></script>
-<script src="js/docs.js?v=20261229-search" defer></script>
+<script src="js/docs.js?v=20261229-progressive" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
-<body class="dk-page dk-glass">
-
+<body class="{page_body_class}"{body_attr}>
+{skip}
 <header class="sc-bar">
   <a class="sc-brand" href="index.html">
     <span class="sc-brand__t">dashboard-kit</span>
   </a>
-  <div class="sc-ctl">
+{initial_nav}{tools_open}  <div class="sc-ctl">
     <div class="dk-seg dk-seg--icons" role="group" aria-label="Тема"><button type="button" data-theme-set="dark" aria-pressed="true" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div>
   </div>
-</header>
+{tools_close}</header>
 
 <div class="sc-shell sc-shell--closed">
 <nav hidden class="sc-nav" aria-label="Разделы страницы"></nav>

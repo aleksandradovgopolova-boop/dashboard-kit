@@ -1,0 +1,73 @@
+{
+  "base": "2030ced2eb7c8e2b39e0b08b5e51f7673a9673cd",
+  "method": "Real Chrome and native pointer/input events; the two deferred docs-script responses are held, then released. A deterministic functional regression, not a network benchmark.",
+  "records": [
+    {
+      "variant": "before",
+      "width": 1365,
+      "theme": "dark",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "before",
+      "width": 390,
+      "theme": "light",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "after",
+      "width": 390,
+      "theme": "light",
+      "focus": "input",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 320,
+      "theme": "dark",
+      "focus": "search",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 1365,
+      "theme": "dark",
+      "focus": "nav",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 1365,
+      "theme": "light",
+      "focus": "input",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    }
+  ],
+  "sourceDigests": {
+    "index.html": "7c86eb49eaf27cc4a033328395602abc6f005a445f9447b7540c3283e5e71300",
+    "js/docs.js": "d98d0a7f409567627d6824c2edbef8a8571db8ac4f264f36160b4e6404b3dade",
+    "js/docs-overview.js": "64274b2b9ab4bb3ff0171081f707f2e062dbf25aa3eac46ded2dc2ea999bea7a",
+    "css/docs.css": "14dd64cbdbd45f4c0989e01d0ddfa1b70a00bca193681a197e8275014d37e377",
+    "tools/docs_guide.py": "99bfeaaffc2f01826139c2d23d5e7b6a41082a4077a669aadfe581baaeea2995",
+    "tools/build-component-pages.py": "ecd3a108425154f34a87c1521280e79555ee47c8da78a636ca0082540f38a12a",
+    "docs/progressive-start-2026-12-29/verify.mjs": "f90ecd0060e5a3a0148a87874a166e5e78a75f3ff25b1d1889e46c0c228e7309"
+  }
+}
