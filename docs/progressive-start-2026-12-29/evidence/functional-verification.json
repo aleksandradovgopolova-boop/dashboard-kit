@@ -102,12 +102,12 @@
     }
   ],
   "sourceDigests": {
-    "index.html": "32282f6fcd5de21d051f6e4ce5f468c103f44762691feb0b2328cd9bd59c5131",
+    "index.html": "46c3bf334beec7b5d7434a8aed104e24a0e15a82b7a4f64f072034f2f315e60f",
     "js/docs.js": "d98d0a7f409567627d6824c2edbef8a8571db8ac4f264f36160b4e6404b3dade",
     "js/docs-overview.js": "64274b2b9ab4bb3ff0171081f707f2e062dbf25aa3eac46ded2dc2ea999bea7a",
     "css/docs.css": "566b7ed077d8aa3b9bbbf4c31144602fac0f8c8c3b8fbac3e6aa640548bc8c8d",
-    "tools/docs_guide.py": "01cb8983eb5320c41d57ffad4ca8706c0fc78447adf3e39973499bb86b1018b7",
+    "tools/docs_guide.py": "57ef4910a9f325d68e4dbcc08517343b36f46e41ee048fa9cd48a075fb4d8a1c",
     "tools/build-component-pages.py": "ecd3a108425154f34a87c1521280e79555ee47c8da78a636ca0082540f38a12a",
-    "docs/progressive-start-2026-12-29/verify.mjs": "8eef79b0c174727f53404c796abe35cdeebe3a2f51318f0dfa2dd97d426ae97d"
+    "docs/progressive-start-2026-12-29/verify.mjs": "64e6578bd74346789ed052f8cd78d875a7fc084f4a57a4db5bec3648d4f8a162"
   }
 }

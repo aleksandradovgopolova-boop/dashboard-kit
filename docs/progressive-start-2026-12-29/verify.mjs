@@ -75,6 +75,8 @@ try{
    records.push({...item,missingNavigation:true,nativeStartWorks:false});
   }else{
    assert.equal(await ev("document.querySelectorAll('.sc-topnav a').length"),5);
+   assert(await ev("Array.from(document.querySelectorAll('[data-theme-set]')).every(button=>button.getAttribute('aria-pressed')===String(button.dataset.themeSet===document.documentElement.dataset.style))"),'Initial theme controls reflect the chosen tone before DOMContentLoaded');
+   assert(await ev("document.querySelector('.sc-start-recipe a[href*=\"examples/spec/plan-fact.json\"]').hostname==='github.com'"),'Recipe JSON points to the public repository rather than an uncopied Pages directory');
    assert(await ev("document.querySelector('.sc-search-fallback').getClientRects().length>0&&document.documentElement.scrollWidth<=innerWidth+1"),'Real catalog alternative and no overflow');
    await click('.sc-search-fallback');await until("location.hash==='#catalog'");
    assert(await ev("getComputedStyle(document.querySelector('#catalog')).display!=='none'&&document.querySelectorAll('#catalog .sc-gallery>li').length===62&&getComputedStyle(document.querySelector('.sc-catalog-filter')).visibility==='hidden'"),'Catalog links work before the search engine');
