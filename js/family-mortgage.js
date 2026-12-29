@@ -15,7 +15,7 @@
     function node(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
     function text(id, value) { el(id).textContent = value; }
     function listen(target, name, fn) { target.addEventListener(name, fn); releases.push(function () { target.removeEventListener(name, fn); }); }
-    var compactHeader = window.matchMedia('(max-width:859px)');
+    var compactHeader = window.matchMedia('(max-width:885px)');
     var filterToggle = el('fm-filter-toggle'), filterPanel = el('fm-filter-panel'), topbar = root.querySelector('.fm-topbar');
     function setHeaderFilters(open, restore) {
       filterPanel.hidden = compactHeader.matches && !open;

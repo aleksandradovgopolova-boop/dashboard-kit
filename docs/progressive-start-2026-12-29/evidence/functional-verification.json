@@ -1,0 +1,113 @@
+{
+  "base": "2030ced2eb7c8e2b39e0b08b5e51f7673a9673cd",
+  "method": "Real Chrome and native pointer/input events; the two deferred docs-script responses are held, then released. A deterministic functional regression, not a network benchmark.",
+  "records": [
+    {
+      "variant": "before",
+      "width": 1365,
+      "theme": "dark",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "before",
+      "width": 390,
+      "theme": "light",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "after",
+      "width": 390,
+      "theme": "light",
+      "focus": "input",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 320,
+      "theme": "dark",
+      "focus": "search",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 1365,
+      "theme": "dark",
+      "focus": "nav",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 1365,
+      "theme": "light",
+      "focus": "input",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "before",
+      "width": 1365,
+      "theme": "dark",
+      "entry": "start",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "before",
+      "width": 390,
+      "theme": "light",
+      "entry": "catalog",
+      "missingNavigation": true,
+      "nativeStartWorks": false
+    },
+    {
+      "variant": "after",
+      "width": 1365,
+      "theme": "dark",
+      "focus": "nav",
+      "entry": "start",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    },
+    {
+      "variant": "after",
+      "width": 390,
+      "theme": "light",
+      "focus": "input",
+      "entry": "catalog",
+      "nativeStartWorks": true,
+      "nativeCatalogWorks": true,
+      "earlyInputPreserved": true,
+      "focusPreserved": true,
+      "formAndSearchEnhanced": true
+    }
+  ],
+  "sourceDigests": {
+    "index.html": "46c3bf334beec7b5d7434a8aed104e24a0e15a82b7a4f64f072034f2f315e60f",
+    "js/docs.js": "d98d0a7f409567627d6824c2edbef8a8571db8ac4f264f36160b4e6404b3dade",
+    "js/docs-overview.js": "64274b2b9ab4bb3ff0171081f707f2e062dbf25aa3eac46ded2dc2ea999bea7a",
+    "css/docs.css": "566b7ed077d8aa3b9bbbf4c31144602fac0f8c8c3b8fbac3e6aa640548bc8c8d",
+    "tools/docs_guide.py": "57ef4910a9f325d68e4dbcc08517343b36f46e41ee048fa9cd48a075fb4d8a1c",
+    "tools/build-component-pages.py": "ecd3a108425154f34a87c1521280e79555ee47c8da78a636ca0082540f38a12a",
+    "docs/progressive-start-2026-12-29/verify.mjs": "64e6578bd74346789ed052f8cd78d875a7fc084f4a57a4db5bec3648d4f8a162"
+  }
+}

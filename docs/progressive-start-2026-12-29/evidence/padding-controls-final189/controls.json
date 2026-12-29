@@ -1,0 +1,2138 @@
+[
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:53:49.507Z",
+    "png": "controls-base-dark-mouse.png",
+    "pngSha256": "c65c32471c888beb3df9f9573c74d8c3cc3d7b06bb59007d4056d503a3d13bc7",
+    "glass": false,
+    "theme": "dark",
+    "touch": false,
+    "hoverCapability": "native",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 116.1875,
+            "height": 32,
+            "padding": [
+              "6px",
+              "12px",
+              "6px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 32,
+            "height": 32,
+            "padding": [
+              "6px",
+              "6px",
+              "6px",
+              "6px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 58,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 142.234375,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 36,
+            "padding": [
+              "8px",
+              "16px",
+              "8px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 36,
+            "height": 36,
+            "padding": [
+              "8px",
+              "8px",
+              "8px",
+              "8px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 66,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 158.234375,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 142.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 82,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 174.234375,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(245, 246, 250)",
+      "color": "rgb(18, 20, 25)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:53:51.568Z",
+    "png": "controls-base-dark-touch.png",
+    "pngSha256": "891f89f15548d5c5c7ee487f86d0131b954907353e2f9028c0c93994c8344f46",
+    "glass": false,
+    "theme": "dark",
+    "touch": true,
+    "hoverCapability": "touch",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 142.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 182.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(245, 246, 250)",
+      "color": "rgb(18, 20, 25)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:53:53.995Z",
+    "png": "controls-base-light-mouse.png",
+    "pngSha256": "654741c546f659972504150bef5003a60112bf43a40b546e6128f893f5dc0e55",
+    "glass": false,
+    "theme": "light",
+    "touch": false,
+    "hoverCapability": "native",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 116.1875,
+            "height": 32,
+            "padding": [
+              "6px",
+              "12px",
+              "6px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 32,
+            "height": 32,
+            "padding": [
+              "6px",
+              "6px",
+              "6px",
+              "6px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 58,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 142.234375,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 36,
+            "padding": [
+              "8px",
+              "16px",
+              "8px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 36,
+            "height": 36,
+            "padding": [
+              "8px",
+              "8px",
+              "8px",
+              "8px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 66,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 158.234375,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 142.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 82,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 174.234375,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(32, 38, 51)",
+      "color": "rgb(232, 235, 242)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:53:57.199Z",
+    "png": "controls-base-light-touch.png",
+    "pngSha256": "f135722c227f1b5b3c7b4249fe9a98d2c96ca3a9c5f00008baf035755dc89502",
+    "glass": false,
+    "theme": "light",
+    "touch": true,
+    "hoverCapability": "touch",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 124.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 142.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 182.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(32, 38, 51)",
+      "color": "rgb(232, 235, 242)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:53:59.402Z",
+    "png": "controls-glass-dark-mouse.png",
+    "pngSha256": "a91089aa9011f508994d8ebd7769a18a847f3ab74b95e2d53d8b672df7bc6d08",
+    "glass": true,
+    "theme": "dark",
+    "touch": false,
+    "hoverCapability": "fixture-cssom",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 118.1875,
+            "height": 32,
+            "padding": [
+              "6px",
+              "12px",
+              "6px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 32,
+            "height": 32,
+            "padding": [
+              "6px",
+              "6px",
+              "6px",
+              "6px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 58,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 142.234375,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 36,
+            "padding": [
+              "8px",
+              "16px",
+              "8px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 36,
+            "height": 36,
+            "padding": [
+              "8px",
+              "8px",
+              "8px",
+              "8px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 66,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 158.234375,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 144.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 82,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 174.234375,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(245, 246, 250)",
+      "color": "rgb(18, 20, 25)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:54:01.185Z",
+    "png": "controls-glass-dark-touch.png",
+    "pngSha256": "117ca3330b43139ab9c75d81ccce9045d13c86925cdd267c2c2bd60c8923d8e8",
+    "glass": true,
+    "theme": "dark",
+    "touch": true,
+    "hoverCapability": "touch",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 144.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 182.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(245, 246, 250)",
+      "color": "rgb(18, 20, 25)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:54:03.177Z",
+    "png": "controls-glass-light-mouse.png",
+    "pngSha256": "b0a379a267ee87546fa7e70a35d37d10394cb5d4d6e60fc019e2ca10439f9abe",
+    "glass": true,
+    "theme": "light",
+    "touch": false,
+    "hoverCapability": "fixture-cssom",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 118.1875,
+            "height": 32,
+            "padding": [
+              "6px",
+              "12px",
+              "6px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 32,
+            "height": 32,
+            "padding": [
+              "6px",
+              "6px",
+              "6px",
+              "6px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 58,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 142.234375,
+            "height": 32,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 36,
+            "padding": [
+              "8px",
+              "16px",
+              "8px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 36,
+            "height": 36,
+            "padding": [
+              "8px",
+              "8px",
+              "8px",
+              "8px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 66,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 158.234375,
+            "height": 36,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 144.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 82,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 174.234375,
+            "height": 44,
+            "padding": [
+              "4px",
+              "4px",
+              "4px",
+              "4px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "8px",
+          "16px",
+          "8px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(32, 38, 51)",
+      "color": "rgb(232, 235, 242)"
+    }
+  },
+  {
+    "sourceSha": "189eee97d9b7329aa9a3cc3cf68b24a27f4b084c",
+    "sourceStyleSha256": [
+      "c101dd4a42868ae50b19acdbf035fe63508709553dc96018b7c81a62e1dc8cc9",
+      "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+      "4bd58790c5454278a304f5a04292a7806f70123b9ed86daac5d4e45b05ac5377",
+      "d57217362d39d88980ea9bb7782ada62e021662ed5283dd25d0e64523a58594a",
+      "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732"
+    ],
+    "capturedAt": "2026-12-29T12:54:06.774Z",
+    "png": "controls-glass-light-touch.png",
+    "pngSha256": "a7eb03d2cddd199d14ce4833e2fc1dfc27e26925fb863a548e8b1a8b515c6dbf",
+    "glass": true,
+    "theme": "light",
+    "touch": true,
+    "hoverCapability": "touch",
+    "geometry": [
+      {
+        "size": "s",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "md",
+        "items": [
+          {
+            "width": 126.1875,
+            "height": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 166.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      },
+      {
+        "size": "lg",
+        "items": [
+          {
+            "width": 144.140625,
+            "height": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 44,
+            "height": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 90,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": {
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "width": 182.234375,
+            "height": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "icon": null
+          }
+        ]
+      }
+    ],
+    "editable": [
+      {
+        "selector": ".dk-area",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-field input",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      },
+      {
+        "selector": ".dk-select__trigger",
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ]
+      }
+    ],
+    "focus": {
+      "button": true,
+      "visible": true,
+      "outline": "none",
+      "bg": "rgb(32, 38, 51)",
+      "color": "rgb(232, 235, 242)"
+    }
+  },
+  {
+    "page": "dashboard",
+    "theme": "dark",
+    "width": 390,
+    "segments": [
+      {
+        "id": "d-views",
+        "label": "Представления сводки",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Экспорт и тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "dashboard",
+    "theme": "dark",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "d-views",
+        "label": "Представления сводки",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Экспорт и тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "dashboard",
+    "theme": "light",
+    "width": 390,
+    "segments": [
+      {
+        "id": "d-views",
+        "label": "Представления сводки",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Экспорт и тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "dashboard",
+    "theme": "light",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "d-views",
+        "label": "Представления сводки",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Экспорт и тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "family-mortgage",
+    "theme": "dark",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "family-mortgage",
+    "theme": "dark",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "family-mortgage",
+    "theme": "light",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "family-mortgage",
+    "theme": "light",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "regions",
+    "theme": "dark",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "regions",
+    "theme": "dark",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "regions",
+    "theme": "light",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "regions",
+    "theme": "light",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Вид данных",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "calendar",
+    "theme": "dark",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид календаря",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "calendar",
+    "theme": "dark",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид календаря",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  },
+  {
+    "page": "calendar",
+    "theme": "light",
+    "width": 390,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 44,
+        "expected": 44
+      },
+      {
+        "id": "",
+        "label": "Вид календаря",
+        "height": 44,
+        "expected": 44
+      }
+    ]
+  },
+  {
+    "page": "calendar",
+    "theme": "light",
+    "width": 1280,
+    "segments": [
+      {
+        "id": "",
+        "label": "Тема",
+        "height": 32,
+        "expected": 32
+      },
+      {
+        "id": "",
+        "label": "Вид календаря",
+        "height": 32,
+        "expected": 32
+      }
+    ]
+  }
+]

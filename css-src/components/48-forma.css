@@ -62,7 +62,7 @@
 .dk-area {
   width: 100%;
   min-height: 84px;
-  padding: var(--control-pad-sm);
+  padding: var(--control-pad-lg) var(--field-inset);
   font: inherit;
   font-size: var(--text-body);
   color: var(--ink);

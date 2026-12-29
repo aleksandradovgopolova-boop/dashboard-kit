@@ -10,7 +10,7 @@
   text-decoration: none;
   gap: var(--space-3);
   min-height: var(--control-sm);
-  padding: var(--control-pad-sm);
+  padding: var(--control-pad-sm) var(--control-inset-sm);
   font: var(--type-body);
   font-weight: var(--weight-ui);
   color: var(--ink-2);
@@ -51,9 +51,9 @@
 
 /* По умолчанию S; M выбирается явно для соседних контролов той же высоты.
    L для одиночного главного действия на странице. */
-.dk-btn--sm { min-height: var(--control-sm); padding: var(--control-pad-sm); font:var(--type-body); }
-.dk-btn--md { min-height: var(--control-md); padding: var(--control-pad-md); }
-.dk-btn--lg { min-height: var(--control-lg); padding: var(--control-pad-lg); font: var(--type-h3); }
+.dk-btn--sm { min-height: var(--control-sm); padding: var(--control-pad-sm) var(--control-inset-sm); font:var(--type-body); }
+.dk-btn--md { min-height: var(--control-md); padding: var(--control-pad-md) var(--control-inset-md); }
+.dk-btn--lg { min-height: var(--control-lg); padding: var(--control-pad-lg) var(--control-inset-lg); font: var(--type-h3); }
 
 .dk-btn--primary {
   color: var(--brand-ink);

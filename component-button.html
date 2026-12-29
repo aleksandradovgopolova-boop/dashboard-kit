@@ -13,15 +13,15 @@
 <script src="js/dk-theme.js?v=20261209-fix"></script>
 <link rel="stylesheet" href="vendor/air-datepicker.css">
 <link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
-<link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
-<link rel="stylesheet" href="css/components.css?v=20261209-fix">
-<link rel="stylesheet" href="css/docs.css?v=20261229-recovery">
+<link rel="stylesheet" href="css/tokens.semantic.css?v=20261229-insets">
+<link rel="stylesheet" href="css/components.css?v=20261229-insets">
+<link rel="stylesheet" href="css/docs.css?v=20261229-insets">
 <script src="js/dk-util.js?v=20261209-fix"></script>
 <script src="js/dk-icons.js?v=20261209-fix" defer></script>
 <script src="js/docs-index.js?v=20261209-fix" defer></script>
 <script src="js/docs-sitemap.js?v=20261229-start" defer></script>
-<script src="js/docs.js?v=20261229-search" defer></script>
-<link rel="stylesheet" href="css/glass.css?v=20261209-fix">
+<script src="js/docs.js?v=20261229-progressive" defer></script>
+<link rel="stylesheet" href="css/glass.css?v=20261229-insets">
 </head>
 <body class="dk-page dk-glass">
 
@@ -97,7 +97,7 @@
   </section>
   <section class="sc-sec" id="varianty-i-razmery" data-group="Использование">
     <h2>Варианты и размеры</h2>
-    <p>Высота и отступы задаются токенами контролов. По умолчанию S — 32 px (--control-sm), явный M — 36 px (--control-md), CTA L — 44 px (--control-lg). Поля симметричны и берутся из --control-pad-sm/md/lg; текст 14 px, CTA 16 px. На таче цель не меньше 44 px, значок 18–20 px. Соседние кнопки и фильтры выбирайте одной высоты; приоритет задаётся оформлением, а не размером.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-btn</code></td><td>Обычная кнопка, размер S.</td><td>По умолчанию.</td></tr><tr><td><code>dk-btn--primary</code></td><td>Основное действие, заливка акцентом.</td><td>Одна на экран или на форму.</td></tr><tr><td><code>dk-btn--ghost</code></td><td>Тихая: без заливки до наведения.</td><td>Второстепенное рядом с основным: «Отмена», «Снять выбор».</td></tr><tr><td><code>dk-btn--sm / dk-btn--md / dk-btn--lg</code></td><td>Высота 32 / 36 / 44 px.</td><td>Строка действий в таблице (sm), шапка страницы (lg).</td></tr><tr><td><code>dk-iconbtn</code></td><td>Квадратная кнопка под значок, те же три размера.</td><td>Действия виджета: обновить, скачать, настройки.</td></tr><tr><td><code>disabled</code></td><td>Атрибут: приглушена, не нажимается.</td><td>Только когда причина видна рядом.</td></tr></tbody></table></div>
+    <p>Высота и отступы задаются токенами контролов. По умолчанию S — 32 px (--control-sm), явный M — 36 px (--control-md), CTA L — 44 px (--control-lg). Горизонтальные поля S/M/L — 12/16/20 px (--control-inset-sm/md/lg), вертикальные — 6/8/12 px (--control-pad-sm/md/lg); противоположные стороны симметричны; текст 14 px, CTA 16 px. На таче цель не меньше 44 px, значок 18–20 px. Соседние кнопки и фильтры выбирайте одной высоты; приоритет задаётся оформлением, а не размером.</p><div class="dk-tablewrap"><table class="dk-table sc-api"><thead><tr><th style="width:30%">Класс или параметр</th><th>Что делает</th><th style="width:30%">Когда</th></tr></thead><tbody><tr><td><code>dk-btn</code></td><td>Обычная кнопка, размер S.</td><td>По умолчанию.</td></tr><tr><td><code>dk-btn--primary</code></td><td>Основное действие, заливка акцентом.</td><td>Одна на экран или на форму.</td></tr><tr><td><code>dk-btn--ghost</code></td><td>Тихая: без заливки до наведения.</td><td>Второстепенное рядом с основным: «Отмена», «Снять выбор».</td></tr><tr><td><code>dk-btn--sm / dk-btn--md / dk-btn--lg</code></td><td>Высота 32 / 36 / 44 px.</td><td>Строка действий в таблице (sm), шапка страницы (lg).</td></tr><tr><td><code>dk-iconbtn</code></td><td>Квадратная кнопка под значок, те же три размера.</td><td>Действия виджета: обновить, скачать, настройки.</td></tr><tr><td><code>disabled</code></td><td>Атрибут: приглушена, не нажимается.</td><td>Только когда причина видна рядом.</td></tr></tbody></table></div>
   </section>
   <section class="sc-sec" id="sostoyaniya">
     <h2>Состояния</h2>

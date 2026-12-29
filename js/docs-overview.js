@@ -18,9 +18,10 @@
   var names = ['goal','audience','data','context'];
   // Session-only recovery avoids persisting task details on a shared computer.
   var storageKey = 'dk-overview-task-v1';
+  var enteredBeforeReady = names.some(function (name) { return !!form.elements[name].value; });
   try {
     var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-    names.forEach(function (name) { if (saved && typeof saved[name] === 'string') form.elements[name].value = saved[name]; });
+    names.forEach(function (name) { if (!enteredBeforeReady && saved && typeof saved[name] === 'string') form.elements[name].value = saved[name]; });
   } catch (_) { /* The form also works when browser storage is unavailable. */ }
   if (form.elements.audience.value || form.elements.context.value) form.querySelector('.sc-task-options').open = true;
   function save() {
@@ -47,6 +48,10 @@
       result.scrollIntoView({block:'center',behavior:'auto'});
     }
   });
+  form.querySelector('button[type=submit]').disabled = false;
+  var loading = form.querySelector('[data-task-loading]');
+  if (loading) loading.hidden = true;
+  if (enteredBeforeReady) save();
   document.querySelector('[data-download-task]').addEventListener('click',function () {
     var blob = new Blob([output.textContent],{type:'text/plain;charset=utf-8'});
     var url = URL.createObjectURL(blob), link = document.createElement('a');

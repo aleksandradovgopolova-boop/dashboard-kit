@@ -38,6 +38,7 @@
   var here = location.pathname.split('/').pop() || 'index.html';
   var showcase = here === 'showcase.html';
   var overview = here === 'index.html';
+  var entryFocus = document.activeElement;
   var articleRouter = showcase || overview;
   var compactNav = window.matchMedia('(max-width:1023px)');
   var sheetToggle = null, sheetReturn = null, activeSection = null, activeHref = '';
@@ -68,7 +69,7 @@
   });
 
   bar.querySelector('.sc-brand').href = 'index.html';
-  var skip = document.createElement('a'); skip.className = 'sc-skip'; skip.href = '#top'; skip.textContent = 'Перейти к содержимому'; document.body.insertBefore(skip, document.body.firstChild);
+  var skip = document.querySelector('.sc-skip') || document.createElement('a'); skip.className = 'sc-skip'; skip.href = '#top'; skip.textContent = 'Перейти к содержимому'; if (!skip.isConnected) document.body.insertBefore(skip, document.body.firstChild);
   skip.addEventListener('click', function (e) { e.preventDefault(); var destination = main.querySelector('.sc-sec:not([hidden]) h1') || main.querySelector('h1'); destination.setAttribute('tabindex','-1'); destination.focus(); });
 
   /* Плоский список страниц: из него ищется текущая страница, строится поиск
@@ -111,11 +112,15 @@
   }
 
   /* Шапка: пять разделов. Пункт ведёт на первую страницу раздела. */
-  var topnav = document.createElement('nav'); topnav.className = 'sc-topnav'; topnav.setAttribute('aria-label', 'Разделы кита');
+  var topnav = bar.querySelector('.sc-topnav') || document.createElement('nav'); topnav.className = 'sc-topnav'; topnav.setAttribute('aria-label', 'Разделы кита');
   var topLinks = siteMap.sections.map(function (section) {
-    var a = document.createElement('a'); a.className = 'sc-topnav__link';
+    var a = Array.from(topnav.querySelectorAll('a')).find(function (link) { return link.dataset.section === section.id; });
+    if (!a) {
+      a = document.createElement('a'); a.className = 'sc-topnav__link';
+      topnav.appendChild(a);
+    }
     a.href = section.allGroups[0].pages[0][1]; a.textContent = section.title; a.dataset.section = section.id;
-    topnav.appendChild(a); return a;
+    return a;
   });
   var searchButton = document.createElement('button');
   searchButton.type = 'button'; searchButton.className = 'sc-search-trigger';
@@ -126,15 +131,22 @@
   searchKey.textContent = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘K' : 'Ctrl K'; searchButton.appendChild(searchKey);
   sheetToggle = document.createElement('button'); sheetToggle.type = 'button'; sheetToggle.className = 'sc-bar__menu';
   sheetToggle.textContent = 'Разделы'; sheetToggle.setAttribute('aria-controls', nav.id); sheetToggle.setAttribute('aria-expanded', 'false');
-  var barTools = document.createElement('div'); barTools.className = 'sc-bar__tools';
+  var barTools = bar.querySelector('.sc-bar__tools') || document.createElement('div'); barTools.className = 'sc-bar__tools';
+  var searchFallback = barTools.querySelector('.sc-search-fallback');
+  var restoreSearchFocus = searchFallback && document.activeElement === searchFallback;
+  if (entryFocus === searchFallback) entryFocus = searchButton;
+  if (searchFallback) searchFallback.remove();
   var themeControl = bar.querySelector('.sc-ctl');
-  barTools.append(searchButton, sheetToggle, themeControl);
+  barTools.insertBefore(searchButton, themeControl.parentElement === barTools ? themeControl : null);
+  barTools.insertBefore(sheetToggle, themeControl.parentElement === barTools ? themeControl : null);
+  if (themeControl.parentElement !== barTools) barTools.appendChild(themeControl);
   /* На узком телефоне знак, поиск, «Разделы» и тема в одну строку не встают:
      тема переезжает в низ листа разделов. */
   var tinyNav = window.matchMedia('(max-width:479px)');
-  function placeTheme() { if (tinyNav.matches) nav.appendChild(themeControl); else barTools.appendChild(themeControl); }
+  function placeTheme() { var target = tinyNav.matches ? nav : barTools; if (themeControl.parentElement !== target) target.appendChild(themeControl); }
   tinyNav.addEventListener('change', placeTheme);
-  bar.append(topnav, barTools);
+  if (!topnav.isConnected) bar.appendChild(topnav);
+  if (!barTools.isConnected) bar.appendChild(barTools);
 
   /* Боковая панель раздела. На узком экране тот же элемент — лист: сверху
      пять разделов, ниже страницы текущего. */
@@ -330,6 +342,7 @@
   }
   function closeSearch() { searchDialog.close(); searchButton.focus(); }
   searchButton.addEventListener('click', openSearch);
+  if (restoreSearchFocus) searchButton.focus({preventScroll:true});
   searchClose.addEventListener('click', closeSearch);
   searchDialog.addEventListener('cancel', function (e) { e.preventDefault(); closeSearch(); });
   searchDialog.addEventListener('click', function (e) {
@@ -415,13 +428,15 @@
   });
   /* Витрина читается как документация: один выбранный раздел, а не
      непрерывная лента всех образцов. Существующие адреса разделов сохранены. */
-  function showArticle() {
+  function showArticle(event) {
+    var focused = document.activeElement;
     if (!articleRouter) return;
     setSheet(false);
     var id = location.hash.slice(1);
     if (['redpolitika','pishem-chisto','pishem-prosto','pishem-kompetentno','pishem-dlya-cheloveka'].includes(id)) id = 'principy-teksta';
     var target = document.getElementById(id);
     var selected = sections.find(function (sec) { return sec.id === id; }) || (target && target.closest('section.sc-sec'));
+    var keepInitialFocus = !event && overview && document.body.hasAttribute('data-docs-progressive') && (bar.contains(focused) || (selected && selected.contains(focused)));
     for (var owner = target; owner && owner !== main; owner = owner.parentElement) {
       if (owner.tagName === 'DETAILS') owner.open = true;
     }
@@ -444,13 +459,29 @@
     updateNav(selected);
     main.classList.toggle('sc-article', !!selected);
     document.title = (selected ? Array.prototype.filter.call(selected.querySelector('h1').childNodes, function (n) { return !(n.classList && n.classList.contains('sc-doc-emoji')); }).map(function (n) { return n.textContent; }).join('').replace(/#$/, '').trim() : (showcase ? 'Основы' : 'Обзор')) + ' · dashboard-kit';
-    if (selected) { var destination = guidePanels.length ? selected.querySelector('h1') : (target && target !== selected ? target : selected.querySelector('h1')); destination.scrollIntoView({block:'start'}); destination.setAttribute('tabindex','-1'); destination.focus({preventScroll:true}); }
-    else window.scrollTo(0, 0);
+    if (selected && !keepInitialFocus) { var destination = guidePanels.length ? selected.querySelector('h1') : (target && target !== selected ? target : selected.querySelector('h1')); destination.scrollIntoView({block:'start'}); destination.setAttribute('tabindex','-1'); destination.focus({preventScroll:true}); }
+    else if (!selected && !keepInitialFocus) window.scrollTo(0, 0);
   }
   if (articleRouter) { window.addEventListener('hashchange', showArticle); showArticle(); }
   // Снимает предварительное скрытие статей обзора (docs.css): до этой строки
   // браузер не успевает показать все разделы подряд.
   document.body.classList.add('sc-routed');
+  // Completing the initial native fragment navigation can reset focus at load.
+  // Restore only an early control, and only if the user has not moved elsewhere.
+  if (overview && document.body.hasAttribute('data-docs-progressive') && entryFocus && entryFocus !== document.body) {
+    var movedAfterReady = false;
+    function cancelEntryFocus() { movedAfterReady = true; }
+    document.addEventListener('pointerdown', cancelEntryFocus, {once:true});
+    document.addEventListener('keydown', cancelEntryFocus, {once:true});
+    function finishEntryFocus() { requestAnimationFrame(function () {
+      document.removeEventListener('pointerdown', cancelEntryFocus);
+      document.removeEventListener('keydown', cancelEntryFocus);
+      if (!movedAfterReady && document.activeElement === document.body && entryFocus.isConnected && entryFocus.getClientRects().length) entryFocus.focus({preventScroll:true});
+    }); }
+    if (document.readyState === 'complete') finishEntryFocus();
+    else window.addEventListener('load', finishEntryFocus, {once:true});
+  }
+
 
   // Снимки примеров в галерее каталога. Их делает публикация на Pages
   // (tools/capture-previews.mjs) и ставит в index.html метку dk-previews.

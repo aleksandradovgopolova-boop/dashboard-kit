@@ -1,0 +1,1758 @@
+{
+  "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+  "method": "Exact git snapshot served over local HTTP; actual Chrome, viewport PNG hashes captured immediately. Targeted controls omitted from existing test, not a full suite.",
+  "sourceCssSha256": {
+    "css/tokens.semantic.css": "e9b00a838846d93d9b5147e7f0c9700fea8e416f0557dba53843110d917d1fce",
+    "css/components.css": "0273489ab449af8e4d9203abfd86ddb36e3453790d67288dd356874b673b6b71",
+    "css/glass.css": "46de450a176149f30349c199a3b7134eb9ec160401e76825a576a3160427b732",
+    "css/docs.css": "d9f7bb05ac45e21fc2ca98f336036c70472bb3c873ff0a437a9102ad2536afe9"
+  },
+  "records": [
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:27.769Z",
+      "png": "controls-base-dark-390.png",
+      "pngSha256": "e3343e9c51bd43737b2e5dfd814392bd89ac9579e393bac20c909d1458dee69f",
+      "kind": "fixture",
+      "glass": false,
+      "theme": "dark",
+      "width": 390,
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "segments": [
+          {
+            "size": "sm",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--sm",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "md",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--md",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "lg",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--lg",
+            "w": 150.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 85,
+              "h": 44,
+              "padding": [
+                "12px",
+                "20px",
+                "12px",
+                "20px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--sm",
+            "w": 123.8125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--md",
+            "w": 128.375,
+            "h": 48,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--lg",
+            "w": 146.375,
+            "h": 48,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          }
+        ],
+        "other": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 105.171875,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 75.34375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "INPUT",
+            "classes": "",
+            "w": 390,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "block",
+            "overflow": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "classes": "dk-area",
+            "w": 390,
+            "h": 84,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "inline-block",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 67.0625,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 73.28125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "SECTION",
+            "classes": "dk-widget",
+            "w": 390,
+            "h": 110,
+            "padding": [
+              "24px",
+              "24px",
+              "24px",
+              "24px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "DIV",
+            "classes": "dk-banner dk-banner--event",
+            "w": 390,
+            "h": 64,
+            "padding": [
+              "10px",
+              "10px",
+              "10px",
+              "10px"
+            ],
+            "display": "grid",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-iconbtn dk-iconbtn--sm dk-banner__x",
+            "w": 44,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:27.931Z",
+      "png": "controls-base-light-390.png",
+      "pngSha256": "c3e65267c8ec265386f71a3bd3c6ef94a4ac7097afc816881de6d80202613792",
+      "kind": "fixture",
+      "glass": false,
+      "theme": "light",
+      "width": 390,
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "segments": [
+          {
+            "size": "sm",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--sm",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "md",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--md",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "lg",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--lg",
+            "w": 150.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 85,
+              "h": 44,
+              "padding": [
+                "12px",
+                "20px",
+                "12px",
+                "20px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--sm",
+            "w": 123.8125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--md",
+            "w": 128.375,
+            "h": 48,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--lg",
+            "w": 146.375,
+            "h": 48,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          }
+        ],
+        "other": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 105.171875,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 75.34375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "INPUT",
+            "classes": "",
+            "w": 390,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "block",
+            "overflow": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "classes": "dk-area",
+            "w": 390,
+            "h": 84,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "inline-block",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 67.0625,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 73.28125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "SECTION",
+            "classes": "dk-widget",
+            "w": 390,
+            "h": 110,
+            "padding": [
+              "24px",
+              "24px",
+              "24px",
+              "24px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "DIV",
+            "classes": "dk-banner dk-banner--event",
+            "w": 390,
+            "h": 64,
+            "padding": [
+              "10px",
+              "10px",
+              "10px",
+              "10px"
+            ],
+            "display": "grid",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-iconbtn dk-iconbtn--sm dk-banner__x",
+            "w": 44,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:28.104Z",
+      "png": "controls-glass-dark-390.png",
+      "pngSha256": "39030405249ac94129356b549cd626a9b23f2946abdac0513e7374d913d08443",
+      "kind": "fixture",
+      "glass": true,
+      "theme": "dark",
+      "width": 390,
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "segments": [
+          {
+            "size": "sm",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--sm",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "md",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--md",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "lg",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--lg",
+            "w": 150.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 85,
+              "h": 44,
+              "padding": [
+                "12px",
+                "20px",
+                "12px",
+                "20px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--sm",
+            "w": 125.8125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--md",
+            "w": 126.375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--lg",
+            "w": 144.375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          }
+        ],
+        "other": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 109.078125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 81.546875,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "INPUT",
+            "classes": "",
+            "w": 390,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "block",
+            "overflow": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "classes": "dk-area",
+            "w": 390,
+            "h": 84,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "inline-block",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 67.0625,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 73.28125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "SECTION",
+            "classes": "dk-widget",
+            "w": 390,
+            "h": 112,
+            "padding": [
+              "24px",
+              "24px",
+              "24px",
+              "24px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "DIV",
+            "classes": "dk-banner dk-banner--event",
+            "w": 390,
+            "h": 66,
+            "padding": [
+              "10px",
+              "10px",
+              "10px",
+              "10px"
+            ],
+            "display": "grid",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-iconbtn dk-iconbtn--sm dk-banner__x",
+            "w": 44,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:28.252Z",
+      "png": "controls-glass-light-390.png",
+      "pngSha256": "05f30b3ce7ffadae6e888e10de9b55bbce7134fc0bbb24ae790d48f6445db31c",
+      "kind": "fixture",
+      "glass": true,
+      "theme": "light",
+      "width": 390,
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "segments": [
+          {
+            "size": "sm",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--sm",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "md",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--md",
+            "w": 134.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 77,
+              "h": 44,
+              "padding": [
+                "12px",
+                "16px",
+                "12px",
+                "16px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          },
+          {
+            "size": "lg",
+            "tag": "DIV",
+            "classes": "dk-seg dk-seg--lg",
+            "w": 150.03125,
+            "h": 44,
+            "padding": [
+              "0px",
+              "0px",
+              "0px",
+              "0px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "button": {
+              "tag": "BUTTON",
+              "classes": "",
+              "w": 85,
+              "h": 44,
+              "padding": [
+                "12px",
+                "20px",
+                "12px",
+                "20px"
+              ],
+              "display": "flex",
+              "overflow": false
+            }
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--sm",
+            "w": 125.8125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--md",
+            "w": 126.375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-btn dk-btn--lg",
+            "w": 144.375,
+            "h": 44,
+            "padding": [
+              "12px",
+              "20px",
+              "12px",
+              "20px"
+            ],
+            "display": "flex",
+            "overflow": false,
+            "groupCenterError": 0,
+            "groupVerticalError": 0
+          }
+        ],
+        "other": [
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 109.078125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-select__trigger",
+            "w": 81.546875,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "INPUT",
+            "classes": "",
+            "w": 390,
+            "h": 44,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "block",
+            "overflow": false
+          },
+          {
+            "tag": "TEXTAREA",
+            "classes": "dk-area",
+            "w": 390,
+            "h": 84,
+            "padding": [
+              "12px",
+              "16px",
+              "12px",
+              "16px"
+            ],
+            "display": "inline-block",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 67.0625,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "A",
+            "classes": "dk-tab",
+            "w": 73.28125,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "SECTION",
+            "classes": "dk-widget",
+            "w": 390,
+            "h": 112,
+            "padding": [
+              "24px",
+              "24px",
+              "24px",
+              "24px"
+            ],
+            "display": "flex",
+            "overflow": false
+          },
+          {
+            "tag": "DIV",
+            "classes": "dk-banner dk-banner--event",
+            "w": 390,
+            "h": 66,
+            "padding": [
+              "10px",
+              "10px",
+              "10px",
+              "10px"
+            ],
+            "display": "grid",
+            "overflow": false
+          },
+          {
+            "tag": "BUTTON",
+            "classes": "dk-iconbtn dk-iconbtn--sm dk-banner__x",
+            "w": 44,
+            "h": 44,
+            "padding": [
+              "12px",
+              "12px",
+              "12px",
+              "12px"
+            ],
+            "display": "flex",
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:28.548Z",
+      "png": "cards-overview-dark-390.png",
+      "pngSha256": "fb4e863aaa820480aab59f56f4975e83a8bb3d85484564e30e983156f4b9ff43",
+      "kind": "real-page",
+      "theme": "dark",
+      "width": 390,
+      "route": "",
+      "selector": ".sc-overview-inside",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:28.753Z",
+      "png": "cards-rules-dark-390.png",
+      "pngSha256": "5cae5222b1010a398aea0f7e897225a7c77036f2d7396a4df3f4bd830c617162",
+      "kind": "real-page",
+      "theme": "dark",
+      "width": 390,
+      "route": "#rules",
+      "selector": ".sc-rules-summary",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:28.919Z",
+      "png": "cards-examples-dark-390.png",
+      "pngSha256": "dae8864d03e8203c359ef2cbc6ca1a99c1791af281b7196675950d019e0e055c",
+      "kind": "real-page",
+      "theme": "dark",
+      "width": 390,
+      "route": "#examples",
+      "selector": ".sc-example-cards--all",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:29.134Z",
+      "png": "cards-overview-light-390.png",
+      "pngSha256": "5803739efe8a79f1cdd210f5445cb1a8de5de0dbe305ee412dc7c227b7916f4c",
+      "kind": "real-page",
+      "theme": "light",
+      "width": 390,
+      "route": "",
+      "selector": ".sc-overview-inside",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "18px",
+              "18px",
+              "18px",
+              "18px"
+            ],
+            "w": 362,
+            "h": 132,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:29.336Z",
+      "png": "cards-rules-light-390.png",
+      "pngSha256": "da45993fda3b28c9b85ad31a16a7cabba7f4ad3c73a626ed1c0a83456953b806",
+      "kind": "real-page",
+      "theme": "light",
+      "width": 390,
+      "route": "#rules",
+      "selector": ".sc-rules-summary",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 68,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "row",
+            "padding": [
+              "14px",
+              "14px",
+              "14px",
+              "14px"
+            ],
+            "w": 362,
+            "h": 84,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "sourceSha": "c92719e11444d48110ebd77d2747b85d6f986d22",
+      "capturedAt": "2026-12-29T12:48:29.524Z",
+      "png": "cards-examples-light-390.png",
+      "pngSha256": "dd705e0510fa232de6a23e68b640234fa755bdf7244e17404a00ed4cee23781a",
+      "kind": "real-page",
+      "theme": "light",
+      "width": 390,
+      "route": "#examples",
+      "selector": ".sc-example-cards--all",
+      "geometry": {
+        "coarse": true,
+        "pageOverflow": false,
+        "cards": [
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 74,
+            "overflow": false
+          },
+          {
+            "display": "flex",
+            "direction": "column",
+            "padding": [
+              "6px",
+              "6px",
+              "14px",
+              "6px"
+            ],
+            "w": 362,
+            "h": 292.75,
+            "overflow": false
+          }
+        ]
+      }
+    }
+  ]
+}
