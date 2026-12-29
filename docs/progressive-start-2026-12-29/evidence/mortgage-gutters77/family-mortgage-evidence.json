@@ -1,0 +1,77 @@
+{
+  "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+  "captures": [
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:21.258Z",
+      "png": "family-mortgage-light-390.png",
+      "pngSha256": "1a1cb2887943555ee9f0e092126e79fc1a109957f6b6d3c1401ac6b7c0f69c15"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:22.437Z",
+      "png": "family-mortgage-partial-light-390.png",
+      "pngSha256": "499c1d575bfb8fb901b85fa29505269a5ec38fad1546f4969b835915552ea4e9"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:24.932Z",
+      "png": "mortgage-header-light-860.png",
+      "pngSha256": "ad9f969cba768c99adb45732fd621b1f16bdc539d148cb4b84a6a4020a0849f2"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:25.885Z",
+      "png": "mortgage-header-light-886.png",
+      "pngSha256": "d50233c45b039b386f1b9f301efb5719272edee5f69b0cd50d017f53c8c9bcc4"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:27.298Z",
+      "png": "family-mortgage-light-1280.png",
+      "pngSha256": "d19fc99a84714f331590ae59a1cfc57c25ed228e2e79ad3546e09c4a7dba809b"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:27.782Z",
+      "png": "family-mortgage-partial-light-1280.png",
+      "pngSha256": "4012d593a54f0e2467a15b590ac67093dba82e99bd3f2970e1a68735ccffb21b"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:29.704Z",
+      "png": "family-mortgage-dark-390.png",
+      "pngSha256": "e25b29d975a019545bd0d2f56d1b3fea88475c8cb088358bfc6737b38d317fcd"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:30.869Z",
+      "png": "family-mortgage-partial-dark-390.png",
+      "pngSha256": "cad1dd10e5d8e8b438c032d7507cfe5d5a1e7f841fa19de667e2610276ecc066"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:33.331Z",
+      "png": "mortgage-header-dark-860.png",
+      "pngSha256": "7c9c2d39384e08e3e159c67050e3b90d47d979be2290596cd1558e9329b24641"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:34.262Z",
+      "png": "mortgage-header-dark-886.png",
+      "pngSha256": "ad326fd97ce56cb9fe3cc452242edc4c73dec9252007e9e7a8fc3573408724f4"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:35.659Z",
+      "png": "family-mortgage-dark-1280.png",
+      "pngSha256": "4eedbb767e7d6ea7b5effce0813ae633c99a97b5c95cb783155ec5be123ce05b"
+    },
+    {
+      "sourceSha": "77dd0e33651527b1e2d62c92afe6e1a00342cd25",
+      "capturedAt": "2026-12-29T13:23:36.148Z",
+      "png": "family-mortgage-partial-dark-1280.png",
+      "pngSha256": "7df3dbb9feddde2e2550f324d5ef2423b3afd8ee7f1a20adb4994aeb0644909e"
+    }
+  ]
+}
