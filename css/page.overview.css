@@ -61,6 +61,7 @@
 .sc-task-options .dk-ff{ margin-top:var(--space-5); }
 .sc-task-result .sc-overview-actions{ margin-block:var(--space-5); }
 .sc-task-result .sc-code{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.sc-task-result .sc-code code{ display:block; scroll-margin-top:calc(var(--docs-header-height) + var(--space-5)); }
 
 @media (max-width:1023px){
   .sc-overview-intro{ grid-template-columns:minmax(0,1fr); gap:var(--space-8); }

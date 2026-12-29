@@ -176,7 +176,7 @@ def render(config, kit_root=ROOT, prefix="kit/"):
     config_id = spec['id'] + '-config'
     digest = hashlib.sha256(safe_json(config).encode()).hexdigest()
     return f'''<!doctype html>
-<html lang="ru" class="dk-root" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru" class="dk-root" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(spec['title'])}</title>{includes}</head>
 <body class="dk-page dk-glass" data-dk-screen="overview"><main class="dk-wrap dk-sections dk-screen" id="{escape(spec['id'])}" data-dk-screen-config="{escape(config_id)}" aria-busy="true">
 <header class="dk-head"><div class="dk-head__titles"><h1 class="dk-head__title">{escape(spec['title'])}</h1></div><div class="dk-head__actions"><div class="dk-seg" aria-label="Тема"><button data-theme-set="dark" aria-label="Тёмная тема" title="Тёмная тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-moon"/></svg></button><button data-theme-set="light" aria-label="Светлая тема" title="Светлая тема"><svg class="dk-i" aria-hidden="true"><use href="#ti-sun"/></svg></button></div></div></header>

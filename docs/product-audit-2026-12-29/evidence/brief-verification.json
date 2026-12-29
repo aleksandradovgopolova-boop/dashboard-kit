@@ -2,12 +2,21 @@
   "sdkContentDigest": "sha256:1899304df3590a33f0057e2b60ca69199c0618f77f0b0088c2f673244aca2b53",
   "sourceDigests": {
     "index.html": "a6f9d66f0b7ea25595aef957edf7192389b34e3b043393053ac0961889f6b650",
-    "plan-fact.html": "8e165ac477a7d306870c8499f69e08cc183d34f1086b7739c601b052b372d352",
-    "js/docs.js": "f7e2dfb5f91d35eda50ca620acb2f9f2dcd0bddd58b11b29bb761cf4b8349fd2",
+    "plan-fact.html": "3b91abc131fe701dd521462d376289f7ef0e702f476f091312e86cd8c9e2603e",
+    "js/docs.js": "e55dee49b0cbf6ce0342ee0ec00e1081c203a9fc680a1ef165faa9c1f3127900",
     "js/docs-sitemap.js": "852f3390e245833e92fc1c39c0773d584015a2f8cfdb4222eccf2237685046be",
     "js/docs-overview.js": "6335a17b2262c148a28e1732d51bef558fe80644468f05e3326780c9b2819163",
-    "css/page.overview.css": "a6d935332775483f50f2381493314343081eed91d497ad231a216dda0b60b258",
-    "css/components.css": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95"
+    "css/page.overview.css": "7fd98f117eeae90aeb92ece651d228119684399797043cdc367017d09b38b8f4",
+    "css/components.css": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
+    "tools/browser-harness.mjs": "56beceed87d33925126b6df850b532718b01a9a011ffb82b7a0340441f12e365",
+    "tools/screen_spec.py": "7bcc9659adeb1537b64fa347eda154261dc5330a4c711b087af394d8bc5540a4",
+    "docs/product-audit-2026-12-29/verify-briefs.mjs": "e1e70e1aa67f5ed207dd3b59136c2385fc78fdea59c3a643a4ef918dafe3671e",
+    "docs/product-audit-2026-12-29/fixtures/sales-source.json": "120edee4a2a85f13aad5d4283dde8c55bfba3e73f742f0e4f6ec98c68b0cd217",
+    "docs/product-audit-2026-12-29/fixtures/sales-metrics.json": "9e0f67634c0fd4e2dc7cc37aeda5dd2494ef955dd55ad6401493b84005244023",
+    "docs/product-audit-2026-12-29/fixtures/sales-screen.json": "e126252de2e61411df3715ff0ce3306cb2d7c113cb3e60aefdb56b8a1f262212",
+    "docs/product-audit-2026-12-29/fixtures/budget-source.json": "f5cc6fc75d1a421cea725dae6af7276642fd4fa37cf1be9f32b7889929045a95",
+    "docs/product-audit-2026-12-29/fixtures/budget-metrics.json": "528f0e2dbf4f84be4a22bfcd49216d8b753c10cbf063cdf1e644cee25ab56c99",
+    "docs/product-audit-2026-12-29/fixtures/budget-screen.json": "cbf7de57f5f82811a7535d889f6c947325f263cfa3f952bb1ac869192c5e7c3c"
   },
   "cases": [
     {
@@ -30,7 +39,7 @@
         "200",
         "86,5%"
       ],
-      "compilerSeconds": 0.718
+      "compilerSeconds": 1.164
     },
     {
       "id": "budget",
@@ -52,7 +61,7 @@
         "100",
         "90,0%"
       ],
-      "compilerSeconds": 0.725
+      "compilerSeconds": 0.652
     }
   ],
   "documentation": [

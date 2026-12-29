@@ -1,7 +1,7 @@
 // Регрессия документации: маршруты, меню и нативная прокрутка таблиц.
-import {launch, findChrome, navigateLoaded} from './browser-harness.mjs';
+import {launch, findChrome, navigateLoaded, callPage} from './browser-harness.mjs';
 import {createServer} from 'node:http';
-import {readFile, readdir, mkdir, writeFile} from 'node:fs/promises';
+import {readFile, readdir, mkdir, writeFile, mkdtemp} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {resolve, extname, sep} from 'node:path';
@@ -56,7 +56,7 @@ try {
   await send('Page.enable');
   await send('Page.setLifecycleEventsEnabled', {enabled:true});
   const failures = [];
-  const evidence = resolve(process.env.DK_EVIDENCE_DIR || resolve(tmpdir(), 'dashboard-kit-evidence'));
+  const evidence = process.env.DK_EVIDENCE_DIR ? resolve(process.env.DK_EVIDENCE_DIR) : await mkdtemp(resolve(tmpdir(), 'dashboard-kit-docs-'));
   await mkdir(evidence, {recursive:true});
   const pages = (await readdir(root)).filter(name => name.startsWith('component-') && name.endsWith('.html'));
   // Каждый компонент использует общую оболочку; проверяем все её потребители.
@@ -115,7 +115,7 @@ try {
   await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedTask=text;}}});document.querySelector('[data-copy-task]').click()`); await settle();
   assert(await evaluate(`window.copiedTask===document.querySelector('#dashboard-task-prompt').textContent&&document.querySelector('[data-copy-task-status]').textContent.includes('скопирован')`),'Copy must use the prepared task');
   await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied');}}});document.querySelector('[data-copy-task]').click()`); await settle();
-  assert(await evaluate(`document.querySelector('[data-copy-task-status]').textContent.includes('вручную')`),'Clipboard denial must explain manual recovery');
+  assert(await evaluate(`(()=>{const p=document.querySelector('#dashboard-task-prompt'),r=p.getBoundingClientRect();return p.closest('details').open&&document.activeElement===p&&getSelection().toString()===p.textContent&&r.top>=document.querySelector('.sc-bar').getBoundingClientRect().bottom&&r.top<innerHeight&&document.querySelector('[data-copy-task-status]').textContent.includes('вручную');})()`),'Clipboard denial opens, focuses and selects the prompt for manual recovery');
   await visit('index.html#start',1280);
   assert(await evaluate(`document.querySelector('#task-goal').value.includes('Сравнить план и факт')&&document.querySelector('#task-data').value.includes('Данных пока нет')`),'Task draft must survive reload in the current session');
   assert(await evaluate(`document.querySelector('.sc-task-options').open`),'Saved optional task details remain discoverable');
@@ -148,7 +148,7 @@ try {
   for(const width of [390,1280]){
     await visit('index.html',width);await evaluate(`document.querySelector('.sc-search-trigger').click()`);
     for(const [query,href] of searchCases){
-      const links=await evaluate(`(()=>{const q=document.querySelector('.sc-search input');q.value=${JSON.stringify(query)};q.dispatchEvent(new Event('input'));return [...document.querySelectorAll('.sc-search__results a')].map(a=>a.getAttribute('href'));})()`);
+      const links=await callPage(browser,sessionId,function(query){const q=document.querySelector('.sc-search input');q.value=query;q.dispatchEvent(new Event('input'));return [...document.querySelectorAll('.sc-search__results a')].map(a=>a.getAttribute('href'));},query);
       assert(links[0]===href&&links.filter(x=>x===href).length===1,'Unique first search result for '+query+' at '+width);
     }
     await evaluate(`const q=document.querySelector('.sc-search input');q.value='график';q.dispatchEvent(new Event('input'));`);

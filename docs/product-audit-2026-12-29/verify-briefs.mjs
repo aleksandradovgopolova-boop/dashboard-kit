@@ -7,7 +7,7 @@ import {resolve,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {launch,findChrome} from '../../tools/browser-harness.mjs';
+import {launch,findChrome,callPage} from '../../tools/browser-harness.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const output=await mkdtemp(resolve(tmpdir(),'dk-brief-verification-'));
 console.log('Evidence: '+output);
@@ -34,7 +34,7 @@ try{
  const send=(method,params={})=>browser.send(method,params,sessionId);
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;};
  const until=expression=>ev(`new Promise((resolve,reject)=>{let n=0;function poll(){if(${expression})return resolve();if(++n>200)return reject(Error('Not ready'));setTimeout(poll,30);}poll();})`);
- const click=async selector=>{await ev(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);const p=await ev(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:(r.left+r.right)/2,y:(r.top+r.bottom)/2};})()`);for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...p,button:'left',clickCount:1});};
+ const click=async selector=>{const p=await callPage(browser,sessionId,function(selector){const element=document.querySelector(selector);element.scrollIntoView({block:'center'});const r=element.getBoundingClientRect();return {x:(r.left+r.right)/2,y:(r.top+r.bottom)/2};},selector);for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...p,button:'left',clickCount:1});};
  const api="document.querySelector('[data-dk-screen-config]').dashboardScreen";
  const documentation=[];
  for(const width of [320,390,1365]){
@@ -47,7 +47,7 @@ try{
   assert(await ev(`document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('.sc-start-actions a')].every(el=>el.getBoundingClientRect().right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1)`),'Start actions fit '+width);
   const shot=async name=>{const image=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(output,name),Buffer.from(image.data,'base64'));};
   await shot('docs-start-dark-'+width+'.png');
-  await ev(`(()=>{const form=document.querySelector('#dashboard-task-form');for(const [name,value] of Object.entries({goal:'Сравнить план и факт продаж по регионам',data:'Учебные данные: Север173 из200, Юг219 из200, два дня декабря'})){form.elements[name].value=value;form.elements[name].dispatchEvent(new Event('input',{bubbles:true}));}})()`);
+  await ev(`(()=>{const form=document.querySelector('#dashboard-task-form');for(const [name,value] of Object.entries({goal:'Сравнить план и факт продаж по регионам',data:'Учебные данные: Север 173 из 200, Юг 219 из 200, два дня декабря'})){form.elements[name].value=value;form.elements[name].dispatchEvent(new Event('input',{bubbles:true}));}})()`);
   await click('#dashboard-task-form button[type=submit]');await until("!document.querySelector('[data-task-result]').hidden");
   await ev('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
   assert(await ev(`(()=>{const r=document.querySelector('[data-download-task]').getBoundingClientRect(),h=document.querySelector('.sc-bar').getBoundingClientRect();return r.top>=h.bottom&&r.bottom<=innerHeight;})()`),'Visible result actions after actual submit');
@@ -89,7 +89,7 @@ try{
   records.push({case:item.id,theme,width,geometry,total:item.expected,ratio:item.ratio,filtered:item.filtered,filteredRatio:item.filteredRatio});
  }
  const sdkContentDigest=JSON.parse(await readFile(resolve(root,'kit-release.json'),'utf8')).contentDigest;
- const sourceDigests={};for(const file of ['index.html','plan-fact.html','js/docs.js','js/docs-sitemap.js','js/docs-overview.js','css/page.overview.css','css/components.css'])sourceDigests[file]=createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
+ const sourceDigests={};for(const file of ['index.html','plan-fact.html','js/docs.js','js/docs-sitemap.js','js/docs-overview.js','css/page.overview.css','css/components.css','tools/browser-harness.mjs','tools/screen_spec.py','docs/product-audit-2026-12-29/verify-briefs.mjs',...cases.flatMap(item=>['source','metrics','screen'].map(kind=>'docs/product-audit-2026-12-29/fixtures/'+item.id+'-'+kind+'.json'))])sourceDigests[file]=createHash('sha256').update(await readFile(resolve(root,file))).digest('hex');
  await writeFile(resolve(output,'report.json'),JSON.stringify({sdkContentDigest,sourceDigests,cases,documentation,records,limits:'Synthetic sources only; browser emulation is not a physical device or screen-reader speech test.'},null,2));
  console.log('PASS: two compiler builds, three documentation journeys, 12 screen views, complete columns, linked filters, details, Escape/focus and reset. Evidence: '+output);
 }finally{if(browser)await browser.close();server.close();}

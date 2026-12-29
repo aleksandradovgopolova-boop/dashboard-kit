@@ -1,7 +1,7 @@
 // Шапка, боковая панель и лист разделов документации (09.12.2026); без внешних зависимостей.
 // Пять разделов — ссылки без всплывающих панелей; слева — страницы раздела; ниже
 // 1024 px те же ссылки открываются листом «Разделы». Структура — js/docs-sitemap.js.
-import {launch,findChrome} from './browser-harness.mjs';
+import {launch,findChrome,callPage} from './browser-harness.mjs';
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir,mkdtemp} from 'node:fs/promises';
 import {resolve,join,extname,sep} from 'node:path';
@@ -74,9 +74,9 @@ try {
   await visit('index.html',width);
   await ev(`document.querySelector('.sc-search-trigger').click()`);
   for(const [query,href] of searchCases){
-   const links=await ev(`(()=>{const input=document.querySelector('.sc-search input');
-    input.value=${JSON.stringify(query)};input.dispatchEvent(new Event('input'));
-    return Array.from(document.querySelectorAll('.sc-search__results a'),a=>a.getAttribute('href'));})()`);
+   const links=await callPage(browser,sessionId,function(query){const input=document.querySelector('.sc-search input');
+    input.value=query;input.dispatchEvent(new Event('input'));
+    return Array.from(document.querySelectorAll('.sc-search__results a'),a=>a.getAttribute('href'));},query);
    assert(links[0]===href&&links.filter(link=>link===href).length===1,'Unique first result for '+query+' at '+width+': '+links);
   }
   await settled();

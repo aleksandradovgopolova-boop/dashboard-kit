@@ -669,7 +669,17 @@
       await navigator.clipboard.writeText(document.getElementById('dashboard-task-prompt').textContent);
       status.textContent = 'Запрос скопирован. Вставьте его помощнику и добавьте свои данные.';
     } catch (_) {
-      status.textContent = 'Не удалось скопировать автоматически. Выделите текст запроса и скопируйте вручную.';
+      var prompt = document.getElementById('dashboard-task-prompt');
+      prompt.closest('details').open = true;
+      prompt.tabIndex = 0;
+      prompt.focus({preventScroll:true});
+      var range = document.createRange();
+      range.selectNodeContents(prompt);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      prompt.scrollIntoView({block:'start'});
+      status.textContent = 'Не удалось скопировать автоматически. Текст запроса открыт и выделен — скопируйте вручную.';
     }
   });
 })();
