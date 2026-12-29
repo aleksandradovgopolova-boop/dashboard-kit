@@ -649,14 +649,15 @@
 
 .dk-seg {
   --segment-size: var(--control-sm);
-  --segment-pad: var(--space-2);
-  --segment-inset: var(--control-inset-sm);
+  --segment-pad: calc(var(--control-pad-sm) - var(--track-pad));
+  --segment-inset: calc(var(--control-inset-sm) - var(--track-pad));
   display: inline-flex;
   gap: var(--space-1);
   background: var(--surface-2);
   border: 0;
   border-radius: var(--radius-md);
-  /* Отступ дорожки и радиус сегмента связаны: 10 − 4 = 6. См. правило 2. */
+  /* Дорожка входит в общий inset, а не добавляется к нему.
+     Отступ дорожки и радиус сегмента связаны: 10 − 4 = 6. См. правило 2. */
   padding: var(--track-pad);
   width: max-content;
   max-width: 100%;
@@ -712,8 +713,8 @@
   .dk-seg button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 }
 
-.dk-seg--md { --segment-size: var(--control-md); --segment-pad: var(--space-3); --segment-inset: var(--control-inset-md); }
-.dk-seg--lg { --segment-size: var(--control-lg); --segment-pad: var(--space-5); --segment-inset: var(--control-inset-lg); }
+.dk-seg--md { --segment-size: var(--control-md); --segment-pad: calc(var(--control-pad-md) - var(--track-pad)); --segment-inset: calc(var(--control-inset-md) - var(--track-pad)); }
+.dk-seg--lg { --segment-size: var(--control-lg); --segment-pad: calc(var(--control-pad-lg) - var(--track-pad)); --segment-inset: calc(var(--control-inset-lg) - var(--track-pad)); }
 
 /* Сегмент значками. Стоит ПОСЛЕ модификаторов размера намеренно: у них та же
    специфичность, и правило, написанное выше, проигрывало им поля — кнопка
