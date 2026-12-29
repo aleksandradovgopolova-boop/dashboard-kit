@@ -22,6 +22,7 @@
     var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
     names.forEach(function (name) { if (saved && typeof saved[name] === 'string') form.elements[name].value = saved[name]; });
   } catch (_) { /* The form also works when browser storage is unavailable. */ }
+  if (form.elements.audience.value || form.elements.context.value) form.querySelector('.sc-task-options').open = true;
   function save() {
     var draft = {};
     names.forEach(function (name) { draft[name] = form.elements[name].value; });
@@ -37,10 +38,13 @@
       lines.push('Данные: ' + data.get('data').trim());
       if (data.get('context').trim()) lines.push('Период и ограничения: ' + data.get('context').trim());
       lines.push('', 'Изучи README.md, DECISIONS.md и DESIGN-UX-ACCESSIBILITY.md. Перед сборкой прочитай skill/dashboard-build/SKILL.md и нужные references. Найди компоненты через tools/kit.py; используй существующие токены, темы и компоненты кита.',
+        'Если задача подходит под поддерживаемый plan-fact, используй tools/build-screen.py и examples/spec/plan-fact.json как исполнимую опору, адаптировав описание и исходные данные. Границы: docs/screen-spec.md. Не выдавай этот рецепт за сборщик любых экранов.',
         'Сам предложи структуру, показатели и визуализации под задачу. Уточни недостающий контекст и доступ к источнику. Не выдумывай значения, формулы и доступы. Если данных пока нет, предложи структуру данных и обозначь демонстрационные значения.',
         'Собери работающий дашборд. Проверь расчёты, согласованность фильтров, состояния, клавиатуру и отображение на телефоне и компьютере в обеих темах. Выполни применимые проверки кита. Покажи результат и назови непроверенные сценарии. Публикацию согласуй отдельно.');
       output.textContent = lines.join('\n'); result.hidden = false; status.textContent = '';
-      document.querySelector('[data-task-result-title]').focus();
+      result.querySelector('details').open = false;
+      document.querySelector('[data-task-result-title]').focus({preventScroll:true});
+      result.scrollIntoView({block:'center',behavior:'auto'});
     }
   });
   document.querySelector('[data-download-task]').addEventListener('click',function () {

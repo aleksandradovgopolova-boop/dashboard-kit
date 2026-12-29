@@ -1,0 +1,16 @@
+{
+  "startedAt": 1798537311.9343638,
+  "cases": [
+    {
+      "id": "sales",
+      "brief": "Покажи план и факт продаж по двум регионам за два дня: итоги, процент выполнения, график и таблицу, общий фильтр. Учебные значения: Север82+91, Юг115+104, план100 на день для каждого.",
+      "secondsFromBriefToBuilt": 73.5
+    },
+    {
+      "id": "budget",
+      "brief": "Покажи расходы и бюджет двух команд за два дня: сумму, использованную долю, дневную динамику и таблицу с фильтром. Учебные значения: Продукт42+48, Поддержка55+45, бюджет50 на день для каждой, тыс. рублей.",
+      "secondsFromBriefToBuilt": 73.9
+    }
+  ],
+  "notes": "Wall clock of this agent session from recorded briefs to written artifacts, including JSON preparation and concurrent UI work. Not an isolated model benchmark or production data measurement."
+}

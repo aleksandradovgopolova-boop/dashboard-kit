@@ -1,0 +1,263 @@
+{
+  "sdkContentDigest": "sha256:1899304df3590a33f0057e2b60ca69199c0618f77f0b0088c2f673244aca2b53",
+  "sourceDigests": {
+    "index.html": "9d216373f1ce621ed10098a54e9a366da58f3d9d936b50c13b05903841460899",
+    "showcase.html": "8ef1dff399248afbf5d75c1d50e802b40992144cb77415db7dc907b3cecbc1b7",
+    "plan-fact.html": "3b91abc131fe701dd521462d376289f7ef0e702f476f091312e86cd8c9e2603e",
+    "js/docs.js": "e55dee49b0cbf6ce0342ee0ec00e1081c203a9fc680a1ef165faa9c1f3127900",
+    "js/docs-sitemap.js": "852f3390e245833e92fc1c39c0773d584015a2f8cfdb4222eccf2237685046be",
+    "js/docs-overview.js": "6335a17b2262c148a28e1732d51bef558fe80644468f05e3326780c9b2819163",
+    "css/page.overview.css": "0c3b052f6ea3b8694881d4d005028680178410a8f4ea3b1a4007561b2c13b944",
+    "css/docs.css": "b000c60ae98d7f5e3619693cfb7346032d531cd969448b590adccc11d81d6a27",
+    "css/components.css": "69cfe1f59424752e66367fd5ec9bfbd771d419101b3495d9f11196b90bcf9a95",
+    "tools/browser-harness.mjs": "56beceed87d33925126b6df850b532718b01a9a011ffb82b7a0340441f12e365",
+    "tools/screen_spec.py": "7bcc9659adeb1537b64fa347eda154261dc5330a4c711b087af394d8bc5540a4",
+    "docs/product-audit-2026-12-29/verify-briefs.mjs": "704220443a67f69a878b6e56047983e21e518d5ae3ff5c07517229458ab17ece",
+    "docs/product-audit-2026-12-29/fixtures/sales-source.json": "120edee4a2a85f13aad5d4283dde8c55bfba3e73f742f0e4f6ec98c68b0cd217",
+    "docs/product-audit-2026-12-29/fixtures/sales-metrics.json": "9e0f67634c0fd4e2dc7cc37aeda5dd2494ef955dd55ad6401493b84005244023",
+    "docs/product-audit-2026-12-29/fixtures/sales-screen.json": "e126252de2e61411df3715ff0ce3306cb2d7c113cb3e60aefdb56b8a1f262212",
+    "docs/product-audit-2026-12-29/fixtures/budget-source.json": "f5cc6fc75d1a421cea725dae6af7276642fd4fa37cf1be9f32b7889929045a95",
+    "docs/product-audit-2026-12-29/fixtures/budget-metrics.json": "528f0e2dbf4f84be4a22bfcd49216d8b753c10cbf063cdf1e644cee25ab56c99",
+    "docs/product-audit-2026-12-29/fixtures/budget-screen.json": "cbf7de57f5f82811a7535d889f6c947325f263cfa3f952bb1ac869192c5e7c3c"
+  },
+  "cases": [
+    {
+      "id": "sales",
+      "expected": 392,
+      "ratio": 98,
+      "selected": "Север",
+      "filtered": 173,
+      "filteredRatio": 86.5,
+      "shown": [
+        "392",
+        "98,0%"
+      ],
+      "shownFiltered": [
+        "173",
+        "86,5%"
+      ],
+      "detail": [
+        "173",
+        "200",
+        "86,5%"
+      ],
+      "compilerSeconds": 0.305
+    },
+    {
+      "id": "budget",
+      "expected": 190,
+      "ratio": 95,
+      "selected": "Продукт",
+      "filtered": 90,
+      "filteredRatio": 90,
+      "shown": [
+        "190",
+        "95,0%"
+      ],
+      "shownFiltered": [
+        "90",
+        "90,0%"
+      ],
+      "detail": [
+        "90",
+        "100",
+        "90,0%"
+      ],
+      "compilerSeconds": 0.302
+    }
+  ],
+  "documentation": [
+    {
+      "width": 320,
+      "height": 844,
+      "requiredInputs": 2,
+      "workingExampleClicks": 1,
+      "requestTransfer": "manual copy/paste to an agent"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "requiredInputs": 2,
+      "workingExampleClicks": 1,
+      "requestTransfer": "manual copy/paste to an agent"
+    },
+    {
+      "width": 1365,
+      "height": 900,
+      "requiredInputs": 2,
+      "workingExampleClicks": 1,
+      "requestTransfer": "manual copy/paste to an agent"
+    }
+  ],
+  "records": [
+    {
+      "case": "sales",
+      "theme": "dark",
+      "width": 390,
+      "geometry": {
+        "width": 292,
+        "scroll": 292,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "sales",
+      "theme": "dark",
+      "width": 1280,
+      "geometry": {
+        "width": 543,
+        "scroll": 543,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "sales",
+      "theme": "dark",
+      "width": 1365,
+      "geometry": {
+        "width": 585,
+        "scroll": 585,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "sales",
+      "theme": "light",
+      "width": 390,
+      "geometry": {
+        "width": 292,
+        "scroll": 292,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "sales",
+      "theme": "light",
+      "width": 1280,
+      "geometry": {
+        "width": 543,
+        "scroll": 543,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "sales",
+      "theme": "light",
+      "width": 1365,
+      "geometry": {
+        "width": 585,
+        "scroll": 585,
+        "clipped": []
+      },
+      "total": 392,
+      "ratio": 98,
+      "filtered": 173,
+      "filteredRatio": 86.5
+    },
+    {
+      "case": "budget",
+      "theme": "dark",
+      "width": 390,
+      "geometry": {
+        "width": 292,
+        "scroll": 292,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    },
+    {
+      "case": "budget",
+      "theme": "dark",
+      "width": 1280,
+      "geometry": {
+        "width": 543,
+        "scroll": 543,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    },
+    {
+      "case": "budget",
+      "theme": "dark",
+      "width": 1365,
+      "geometry": {
+        "width": 585,
+        "scroll": 585,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    },
+    {
+      "case": "budget",
+      "theme": "light",
+      "width": 390,
+      "geometry": {
+        "width": 292,
+        "scroll": 292,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    },
+    {
+      "case": "budget",
+      "theme": "light",
+      "width": 1280,
+      "geometry": {
+        "width": 543,
+        "scroll": 543,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    },
+    {
+      "case": "budget",
+      "theme": "light",
+      "width": 1365,
+      "geometry": {
+        "width": 585,
+        "scroll": 585,
+        "clipped": []
+      },
+      "total": 190,
+      "ratio": 95,
+      "filtered": 90,
+      "filteredRatio": 90
+    }
+  ],
+  "limits": "Synthetic sources only; browser emulation is not a physical device or screen-reader speech test."
+}

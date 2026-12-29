@@ -138,12 +138,12 @@ def render(p: dict) -> str:
 <link rel="stylesheet" href="css/tokens.primitives.css?v=20261209-fix">
 <link rel="stylesheet" href="css/tokens.semantic.css?v=20261209-fix">
 <link rel="stylesheet" href="css/components.css?v=20261209-fix">
-<link rel="stylesheet" href="css/docs.css?v=20261210-search">
+<link rel="stylesheet" href="css/docs.css?v=20261229-recovery">
 <script src="js/dk-util.js?v=20261209-fix"></script>
 <script src="js/dk-icons.js?v=20261209-fix" defer></script>
 {scripts}<script src="js/docs-index.js?v=20261209-fix" defer></script>
-<script src="js/docs-sitemap.js?v=20261209-fix" defer></script>
-<script src="js/docs.js?v=20261210-search" defer></script>
+<script src="js/docs-sitemap.js?v=20261229-start" defer></script>
+<script src="js/docs.js?v=20261229-search" defer></script>
 <link rel="stylesheet" href="css/glass.css?v=20261209-fix">
 </head>
 <body class="dk-page dk-glass">
@@ -247,6 +247,10 @@ def build() -> dict[str, str]:
         out[f"component-{p['slug']}.md"] = "\n".join(line.rstrip() for line in text.splitlines()) + "\n"
     from docs_guide import render as render_guide
     out["index.html"] = render_guide([dict(p, emoji=PAGE_EMOJI[p["slug"]]) for p in pages], render)
+    # Тот же compiler/renderer, что у tools/build-screen.py; второй примерный
+    # runtime не нужен. Только пути ресурсов относятся к корню документации.
+    from screen_spec import read_json, validate, render as render_screen
+    out["plan-fact.html"] = render_screen(validate(read_json(ROOT/"examples/spec/plan-fact.json")), prefix="")
     index = [{"slug": p["slug"], "title": p["title"], "group": p["group"], "status": p["status"], "description": p["purpose"]} for p in pages]
     out["js/docs-index.js"] = (
         "/* СОБРАНО tools/build-component-pages.py — указатель страниц компонентов для\n"

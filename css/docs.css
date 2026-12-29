@@ -533,6 +533,7 @@ html[data-style] body.sc-guide:not(.sc-routed) .sc-shell .dk-wrap > section.sc-s
 .sc-shell > .dk-wrap{ min-width:0; width:100%; max-width:1200px; margin:0 auto; padding:0 var(--page-pad) calc(var(--space-9) * 2); box-sizing:border-box; }
 .sc-shell > .dk-wrap > [hidden]{ display:none; }
 .sc-docs .sc-sec, .sc-docs .sc-sec :is(h1,h2,h3,h4){ scroll-margin-top:calc(var(--docs-header-height) + var(--space-9)); }
+.sc-docs .sc-task-result .sc-code code{ scroll-margin-top:calc(var(--docs-header-height) + var(--space-5)); }
 
 .sc-nav{ position:sticky; top:var(--docs-header-height); align-self:start; height:calc(100dvh - var(--docs-header-height));
   overflow:auto; overscroll-behavior:contain; padding:var(--space-7) var(--space-5) var(--space-8); box-sizing:border-box;

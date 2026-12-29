@@ -56,6 +56,12 @@
 .sc-task-result{ margin-top:var(--space-8); }
 .sc-task-result[hidden]{ display:none; }
 .sc-task-result h3:focus-visible{ outline:var(--focus-width) solid var(--brand); outline-offset:var(--focus-offset); }
+.sc-start-actions{ margin-block:var(--space-6); }
+.sc-start-actions > a:not(.dk-btn){ display:inline-flex; align-items:center; min-height:44px; color:var(--link); font:var(--type-body); }
+.sc-task-options .dk-ff{ margin-top:var(--space-5); }
+.sc-task-result .sc-overview-actions{ margin-block:var(--space-5); }
+.sc-task-result .sc-code{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.sc-task-result .sc-code code{ display:block; }
 
 @media (max-width:1023px){
   .sc-overview-intro{ grid-template-columns:minmax(0,1fr); gap:var(--space-8); }

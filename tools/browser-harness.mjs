@@ -49,6 +49,24 @@ export async function navigateLoaded(browser, sessionId, url, timeout = 30000) {
   }
 }
 
+// Pass page data as CDP arguments, never as interpolated executable source.
+export async function callPage(browser, sessionId, callback, ...values) {
+  if (typeof callback !== 'function') throw TypeError('Page callback must be a function');
+  const context = await browser.send('Runtime.evaluate', {expression:'globalThis'}, sessionId);
+  const objectId = context.result.objectId;
+  if (!objectId) throw Error('Page execution context is unavailable');
+  try {
+    const result = await browser.send('Runtime.callFunctionOn', {
+      objectId, functionDeclaration:Function.prototype.toString.call(callback),
+      arguments:values.map(value => ({value})), returnByValue:true, awaitPromise:true,
+    }, sessionId);
+    if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+    return result.result.value;
+  } finally {
+    await browser.send('Runtime.releaseObject', {objectId}, sessionId);
+  }
+}
+
 export async function launch(chrome) {
   const profile = await mkdtemp(join(tmpdir(), 'dk-mobile-'));
   const proc = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
