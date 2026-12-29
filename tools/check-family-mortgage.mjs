@@ -271,6 +271,9 @@ try {
       await escape();assert(await evaluate(`document.querySelector('.fm-filters').hidden&&document.activeElement.id==='fm-filter-toggle'`),'Second Escape closes filters and restores focus');
     }
     if([860,886].includes(width)){
+      // The preceding Escape case deliberately closed the compact disclosure.
+      if(width<886)await click('#fm-filter-toggle');
+      assert(await evaluate(`!document.querySelector('#fm-filter-panel').hidden`),'Active-filter geometry is measured on the open panel');
       const widths=()=>evaluate(`Array.from(document.querySelectorAll('.fm-topbar .fm-filter')).map(e=>e.getBoundingClientRect().width)`);
       const actions=()=>evaluate(`document.querySelector('.fm-filter-actions').getBoundingClientRect().width`);
       const original=await widths(),collapsed=await actions();
@@ -286,6 +289,7 @@ try {
       await click('#fm-reset');await ready();assert.deepEqual(await widths(),original,'Reset restores the same field sizes');
       assert.equal(await actions(),collapsed,'No reserved width remains after reset');
       const shot=await send('Page.captureScreenshot',{format:'png'});await saveCapture('mortgage-header-'+theme+'-'+width+'.png',shot);
+      if(width<886)await escape();
     }
     const defaultLabels=await evaluate(`Array.from(document.querySelectorAll('.fm-topbar .dk-select__label')).filter(x=>x.getClientRects().length).map(x=>({text:x.textContent,contentWidth:x.scrollWidth,availableWidth:x.clientWidth}))`);
     assert(defaultLabels.every(x=>x.contentWidth<=x.availableWidth+1),'Default filter labels remain readable: '+JSON.stringify({theme,width,defaultLabels}));
