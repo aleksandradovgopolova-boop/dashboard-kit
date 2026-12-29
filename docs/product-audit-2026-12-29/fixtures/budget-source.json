@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "budget-audit-demo",
+    "label": "Учебные расходы",
+    "kind": "demo",
+    "updatedAt": "2026-12-29T09:00:00Z"
+  },
+  "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-02"
+  },
+  "dimensions": [
+    {
+      "id": "region",
+      "label": "Команда"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "issued",
+      "label": "Расходы",
+      "unit": "тыс. ₽",
+      "aggregation": "sum",
+      "description": "Расходы за день"
+    },
+    {
+      "id": "plan",
+      "label": "Бюджет",
+      "unit": "тыс. ₽",
+      "aggregation": "sum",
+      "description": "План на тот же день"
+    }
+  ],
+  "rows": [
+    {
+      "id": "budget-0",
+      "label": "Север · 01 октября",
+      "date": "2026-12-01",
+      "dimensions": {
+        "region": "Продукт"
+      },
+      "values": {
+        "issued": 42,
+        "plan": 50
+      }
+    },
+    {
+      "id": "budget-1",
+      "label": "Север · 02 октября",
+      "date": "2026-12-01",
+      "dimensions": {
+        "region": "Поддержка"
+      },
+      "values": {
+        "issued": 55,
+        "plan": 50
+      }
+    },
+    {
+      "id": "budget-2",
+      "label": "Юг · 01 октября",
+      "date": "2026-12-02",
+      "dimensions": {
+        "region": "Продукт"
+      },
+      "values": {
+        "issued": 48,
+        "plan": 50
+      }
+    },
+    {
+      "id": "budget-3",
+      "label": "Юг · 02 октября",
+      "date": "2026-12-02",
+      "dimensions": {
+        "region": "Поддержка"
+      },
+      "values": {
+        "issued": 45,
+        "plan": 50
+      }
+    }
+  ]
+}

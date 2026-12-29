@@ -99,7 +99,7 @@
     }
     function panel(widget, result) {
       var column = node('div', null, 'dk-col--half'), card = node('section', null, 'dk-widget'), head = node('div', null, 'dk-widget__head');
-      var heading = widget.props.title + (widget.component === 'chart' ? ', ' + bindings.get(widget.props.metrics[0]).unit : '');
+      var heading = widget.props.title + (widget.component === 'chart' ? ', ' + bindings.get(widget.props.metrics[0]).unit.replace(/ /g, '\u00a0') : '');
       head.append(node('h2', heading, 'dk-head__title')); card.append(head); column.append(card); card.dataset.screenWidget = widget.id;
       var body = node('div', null, 'dk-widget__body'); card.append(body);
       if (widget.component === 'chart') {

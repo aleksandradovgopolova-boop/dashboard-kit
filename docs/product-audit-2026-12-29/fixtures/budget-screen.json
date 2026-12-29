@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "budget-audit",
+  "title": "Бюджет команд",
+  "question": "Как соотносятся факт и план по командам?",
+  "recipe": "plan-fact",
+  "kind": "overview",
+  "source": {
+    "file": "docs/product-audit-2026-12-29/fixtures/budget-source.json",
+    "registry": "docs/product-audit-2026-12-29/fixtures/budget-metrics.json",
+    "grain": {
+      "time": "day",
+      "dimensions": [
+        "region"
+      ]
+    },
+    "coverage": {
+      "expectedRows": 4
+    }
+  },
+  "bindings": [
+    {
+      "id": "issued",
+      "kind": "source",
+      "field": "issued"
+    },
+    {
+      "id": "plan",
+      "kind": "source",
+      "field": "plan"
+    },
+    {
+      "id": "execution",
+      "kind": "named",
+      "field": "execution"
+    }
+  ],
+  "filters": [
+    {
+      "id": "region-filter",
+      "component": "select",
+      "props": {
+        "dimension": "region",
+        "label": "Команда"
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "id": "issued-kpi",
+      "component": "tile",
+      "props": {
+        "metric": "issued"
+      }
+    },
+    {
+      "id": "execution-kpi",
+      "component": "tile",
+      "props": {
+        "metric": "execution"
+      }
+    },
+    {
+      "id": "daily-chart",
+      "component": "chart",
+      "props": {
+        "title": "Расходы и бюджет по дням",
+        "type": "bar",
+        "metrics": [
+          "issued",
+          "plan"
+        ]
+      }
+    },
+    {
+      "id": "region-table",
+      "component": "table",
+      "props": {
+        "title": "Показатели по командам",
+        "dimension": "region",
+        "metrics": [
+          "issued",
+          "plan",
+          "execution"
+        ],
+        "details": true
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "reset-filters",
+      "type": "clear-filters"
+    },
+    {
+      "id": "region-details",
+      "type": "open-details",
+      "target": "region-table"
+    }
+  ],
+  "responsive": {
+    "desktop": "balanced",
+    "mobile": "stack"
+  }
+}

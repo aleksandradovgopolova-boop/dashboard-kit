@@ -4,6 +4,7 @@ import hashlib
 import html
 import importlib.util
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -162,10 +163,15 @@ def safe_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).replace("&", "\\u0026").replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def render(config, kit_root=ROOT):
+def render(config, kit_root=ROOT, prefix="kit/"):
     sys.path.insert(0, str(ROOT/"tools")); import kit
     manifest = read_json(kit_root/"kit-manifest.json")
-    includes = kit.cmd_head(manifest, ["screen", "widget", "page-header", "glass", "--prefix", "kit/"])
+    includes = kit.cmd_head(manifest, ["screen", "widget", "page-header", "glass", "--prefix", prefix])
+    if prefix == "":
+        # Public docs reuse stable URLs; the existing content pin expires cached
+        # resources. Standalone output keeps the package's ordinary kit/ paths.
+        version = read_json(kit_root/"kit-release.json")["contentDigest"].split(":")[1][:12]
+        includes = re.sub(r'(src|href)="([^"]+)"', lambda m: f'{m[1]}="{m[2]}?v={version}"', includes)
     spec = config["spec"]; escape = lambda value: html.escape(str(value), quote=True)
     config_id = spec['id'] + '-config'
     digest = hashlib.sha256(safe_json(config).encode()).hexdigest()

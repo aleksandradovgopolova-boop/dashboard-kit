@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "metrics": [
+    {
+      "id": "execution",
+      "label": "Выполнение плана",
+      "unit": "%",
+      "aggregation": "ratio-of-sums",
+      "inputs": {
+        "numerator": "issued",
+        "denominator": "plan"
+      },
+      "scale": 100,
+      "format": {
+        "type": "percent",
+        "digits": 1
+      },
+      "better": "increase",
+      "grain": {
+        "time": "day",
+        "dimensions": [
+          "region"
+        ]
+      }
+    }
+  ]
+}

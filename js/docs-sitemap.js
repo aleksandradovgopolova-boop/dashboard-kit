@@ -11,10 +11,19 @@
    в порядке групп ниже.
    ============================================================================ */
 window.dkSiteMap = {
+  searchAliases: {
+    'plan-fact.html': ['план факт', 'plan fact', 'готовый рецепт', 'быстрая сборка'],
+    'component-tile.html': ['КПЭ', 'КПИ', 'KPI', 'ключевой показатель'],
+    'component-hero.html': ['главный показатель'],
+    'component-chart.html': ['диаграмма', 'динамика', 'графики'],
+    'component-bullet-chart.html': ['план факт', 'значение цель'],
+    'component-table.html': ['таблицы', 'точные данные']
+  },
   sections: [
     { id: 'start', title: 'Начать', groups: [
       { pages: [
         ['Собрать дашборд', 'index.html#start'],
+        ['План и факт · готовый рецепт', 'plan-fact.html'],
         ['Как работать с ИИ', 'index.html#workflow'],
         ['Сборка по задаче', 'showcase.html#sborka-po-zadache'],
         ['Рабочие сценарии', 'showcase.html#sdk-extensions']

@@ -1,0 +1,11 @@
+[
+  ["Кнопка", "component-button.html"],
+  ["КПЭ", "component-tile.html"],
+  ["KPI", "component-tile.html"],
+  ["план факт", "plan-fact.html"],
+  ["план-факт", "plan-fact.html"],
+  ["графики", "component-chart.html"],
+  ["таблицы", "component-table.html"],
+  ["Пульт", "product-console.html"],
+  ["Пульт продукта", "product-console.html"]
+]

@@ -8,5 +8,8 @@
 .dk-screen__filters { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
 .dk-screen__filter { flex:1 1 200px; min-width:0; max-width:320px; }
 .dk-screen__table { max-height:480px; }
+.dk-screen__table:not(:has(thead th:nth-child(5))) { --table-min:0px; }
+.dk-screen__table th { white-space:normal; overflow-wrap:anywhere; }
+.dk-screen__table td { overflow-wrap:anywhere; }
 
 .dk-screen__detail .dk-modal__metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); }

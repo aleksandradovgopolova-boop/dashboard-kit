@@ -8,6 +8,7 @@ import {resolve,join,extname,sep} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url)).replace(/\/$/,'');
+const searchCases=JSON.parse(await readFile(resolve(root,'tools/fixtures/docs-search.json'),'utf8'));
 const out=(process.env.DK_EVIDENCE_DIR?resolve(process.env.DK_EVIDENCE_DIR):await mkdtemp(join(tmpdir(),'dashboard-kit-nav-')))+'/';
 const server=createServer(async(req,res)=>{try{const f=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!f.startsWith(root+sep)){res.writeHead(403);res.end();return;}const b=await readFile(f);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.topojson':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'})[extname(f)]||'application/octet-stream');res.end(b);}catch{res.writeHead(404);res.end();}});
 await mkdir(out,{recursive:true});
@@ -72,7 +73,7 @@ try {
  for(const width of [390,1280]){
   await visit('index.html',width);
   await ev(`document.querySelector('.sc-search-trigger').click()`);
-  for(const [query,href] of [['Кнопка','component-button.html'],['Пульт','product-console.html'],['Пульт продукта','product-console.html']]){
+  for(const [query,href] of searchCases){
    const links=await ev(`(()=>{const input=document.querySelector('.sc-search input');
     input.value=${JSON.stringify(query)};input.dispatchEvent(new Event('input'));
     return Array.from(document.querySelectorAll('.sc-search__results a'),a=>a.getAttribute('href'));})()`);

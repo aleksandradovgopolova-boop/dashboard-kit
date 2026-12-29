@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve, extname, sep} from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const searchCases=JSON.parse(await readFile(resolve(root,'tools/fixtures/docs-search.json'),'utf8'));
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://local').pathname);
@@ -98,18 +99,32 @@ try {
   assert(await evaluate(`(()=>{const img=document.querySelector('.sc-overview-art img');return img.complete&&img.naturalWidth>0&&!document.querySelector('.sc-live-preview')&&!document.querySelector('.sc-overview-intro canvas');})()`),'Hero must use the accepted static illustration, without live preview');
   assert(await evaluate(`!document.querySelector('script[src*="echarts"]')&&!document.querySelector('script[src*="dk-map"]')`),'Static overview must not load live chart/map dependencies');
   assert(await evaluate(`[...document.querySelectorAll('[data-example-image]')].filter(x=>x.getClientRects().length).every(x=>x.complete&&x.naturalWidth>0)&&document.querySelectorAll('.sc-hero--overview [data-example-image]').length===5`),'Example screenshots on the home page must load');
-  assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-example-cards>a').length===4&&document.querySelectorAll('#examples .sc-example-card').length===7&&!document.querySelector('[data-more-examples],#overview-more-examples,.sc-overview-catalog')`),'Overview contains exactly four examples and no extra examples or library banner');
+  assert(await evaluate(`document.querySelectorAll('.sc-hero--overview .sc-example-cards>a').length===4&&document.querySelectorAll('#examples .sc-example-card').length===8&&!!document.querySelector('#examples a[href="plan-fact.html"]')&&!document.querySelector('[data-more-examples],#overview-more-examples,.sc-overview-catalog')`),'Overview keeps four examples; all examples include the executable recipe');
   await evaluate(`location.hash='start'`); await settle();
   await evaluate(`document.querySelector('#dashboard-task-form button[type="submit"]').click()`);
   assert(await evaluate(`document.querySelector('[data-task-result]').hidden && document.querySelector('#task-goal').getAttribute('aria-invalid')==='true'`),'Blank task must be rejected without losing entered values');
   await evaluate(`(()=>{const values={goal:'Сравнить план и факт <img src=x onerror=alert(1)>',audience:'Руководители регионов',data:'Данных пока нет, предложи структуру',context:'Телефон и компьютер; полный месяц'};Object.keys(values).forEach(name=>{const el=document.querySelector('#dashboard-task-form').elements[name];el.value=values[name];el.dispatchEvent(new Event('input',{bubbles:true}));});document.querySelector('#dashboard-task-form button[type="submit"]').click();})()`); await settle();
   assert(await evaluate(`(()=>{const x=document.querySelector('#dashboard-task-prompt');return !document.querySelector('[data-task-result]').hidden && !x.querySelector('img') && x.textContent.includes('Руководители регионов') && x.textContent.includes('Данных пока нет') && x.textContent.includes('skill/dashboard-build/SKILL.md') && x.textContent.includes('Публикацию согласуй отдельно') && document.activeElement.matches('[data-task-result-title]');})()`),'Task must include inputs, kit instructions, demo boundary, safe text and focus');
+  assert(await evaluate(`(()=>{const result=document.querySelector('[data-task-result]'),title=result.querySelector('h3'),button=result.querySelector('[data-copy-task]');return !result.querySelector('details').open&&button.getBoundingClientRect().top<title.getBoundingClientRect().bottom+80&&document.querySelector('#dashboard-task-prompt').textContent.includes('tools/build-screen.py');})()`),'Result actions precede the folded prompt and name the existing compiler');
+  for(const width of [390,1280]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+    await evaluate(`document.querySelector('#dashboard-task-form button[type=submit]').click()`);await settle();
+    assert(await evaluate(`(()=>{const r=document.querySelector('[data-download-task]').getBoundingClientRect(),bar=document.querySelector('.sc-bar').getBoundingClientRect();return r.top>=bar.bottom&&r.bottom<innerHeight&&document.documentElement.scrollWidth<=innerWidth+1;})()`),'Copy/download are visible immediately after submit at '+width);
+    const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(evidence,'docs-task-result-'+width+'.png'),Buffer.from(shot.data,'base64'));
+  }
   await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedTask=text;}}});document.querySelector('[data-copy-task]').click()`); await settle();
   assert(await evaluate(`window.copiedTask===document.querySelector('#dashboard-task-prompt').textContent&&document.querySelector('[data-copy-task-status]').textContent.includes('скопирован')`),'Copy must use the prepared task');
   await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied');}}});document.querySelector('[data-copy-task]').click()`); await settle();
   assert(await evaluate(`document.querySelector('[data-copy-task-status]').textContent.includes('вручную')`),'Clipboard denial must explain manual recovery');
   await visit('index.html#start',1280);
   assert(await evaluate(`document.querySelector('#task-goal').value.includes('Сравнить план и факт')&&document.querySelector('#task-data').value.includes('Данных пока нет')`),'Task draft must survive reload in the current session');
+  assert(await evaluate(`document.querySelector('.sc-task-options').open`),'Saved optional task details remain discoverable');
+  for(const width of [390,1280]){
+    await visit('index.html#start',width);
+    await evaluate(`document.querySelector('#dashboard-task-form').reset();document.querySelector('.sc-task-options').open=false;document.querySelector('#start h1').scrollIntoView({block:'start'});`);await settle();
+    assert(await evaluate(`!!document.querySelector('#start a[href="plan-fact.html"]')&&document.querySelectorAll('#dashboard-task-form :is(input,textarea)[required]').length===2&&!document.querySelector('.sc-task-options').open`),'Two required inputs and a direct working recipe');
+    const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(resolve(evidence,'docs-start-'+width+'.png'),Buffer.from(shot.data,'base64'));
+  }
   await evaluate(`sessionStorage.removeItem('dk-overview-task-v1')`);
   await visit('index.html',1280);
   await evaluate(`document.querySelector('.sc-topnav__link[data-section="rules"]').click()`); await settle();
@@ -130,6 +145,28 @@ try {
   assert(await evaluate(`document.querySelector('.sc-nav').hidden&&!document.querySelector('.sc-shell>.dk-wrap').inert&&!document.body.classList.contains('sc-menu-open')`), 'Escape must release page scrolling and restore focus');
   await evaluate(`document.querySelector('.sc-search-trigger').click();const q=document.querySelector('.sc-search input');q.value='Таблица';q.dispatchEvent(new Event('input'))`); await settle();
   assert(await evaluate(`document.querySelector('.sc-search').open&&!!document.querySelector('.sc-search__results a[href="component-table.html"]')`), 'Component search must work with folded groups');
+  for(const width of [390,1280]){
+    await visit('index.html',width);await evaluate(`document.querySelector('.sc-search-trigger').click()`);
+    for(const [query,href] of searchCases){
+      const links=await evaluate(`(()=>{const q=document.querySelector('.sc-search input');q.value=${JSON.stringify(query)};q.dispatchEvent(new Event('input'));return [...document.querySelectorAll('.sc-search__results a')].map(a=>a.getAttribute('href'));})()`);
+      assert(links[0]===href&&links.filter(x=>x===href).length===1,'Unique first search result for '+query+' at '+width);
+    }
+    await evaluate(`const q=document.querySelector('.sc-search input');q.value='график';q.dispatchEvent(new Event('input'));`);
+    assert(await evaluate(`![...document.querySelectorAll('.sc-search__results a')].some(a=>/tipograf|ikonki/.test(a.href))`),'A chart query does not match typography or icons by substring');
+    await evaluate(`document.querySelector('.sc-search input').value='zzzz-unavailable';document.querySelector('.sc-search input').dispatchEvent(new Event('input'));`);
+    assert(await evaluate(`!document.querySelector('.sc-search__results a')&&document.querySelector('.sc-search [role=status]').textContent.includes('Ничего не найдено')`),'Search empty state remains explicit');
+  }
+  // Реальный первый переход из инструкции в страницу того же compiler.
+  await visit('index.html#start',1280);
+  await evaluate(`document.querySelector('#start a[href="plan-fact.html"]').click()`);
+  for(let i=0;i<100;i++){
+    if(await evaluate(`document.querySelector('[data-dk-screen-config]')?.dataset.status==='ready'`))break;
+    if(i===99)throw Error('Executable quick-start recipe did not load');
+    await settle();
+  }
+  assert(await evaluate(`document.querySelector('[data-dk-screen-config]').dashboardScreen.getSnapshot().values.execution.value===50&&document.querySelector('[data-screen-source]').textContent.includes('Учебные')`),'The quick-start link opens a computed, labelled demo');
+  await evaluate(`document.querySelector('.dk-screen__filter .dk-select__trigger').click();document.querySelector('.dk-screen__filter [data-value="value-0"]').click()`);await settle();
+  assert(await evaluate(`document.querySelector('[data-dk-screen-config]').dashboardScreen.getSnapshot().values.execution.value===80`),'The published recipe path has working linked filters');
   await visit('component-table.html',1280);
   assert(await evaluate(`document.querySelectorAll('.sc-page-tabs a').length===4&&[...document.querySelectorAll('.sc-page-tabs a')].every(a=>document.getElementById(a.hash.slice(1)))&&!!document.querySelector('.sc-pager-docs a[rel="next"]')&&!!document.querySelector('.sc-hero .sc-status')`), 'Component page has block bar, neighbours and status');
   await visit('component-table.html',390);

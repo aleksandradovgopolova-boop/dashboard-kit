@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "sales-audit-demo",
+    "label": "Учебные продажи",
+    "kind": "demo",
+    "updatedAt": "2026-12-29T09:00:00Z"
+  },
+  "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-02"
+  },
+  "dimensions": [
+    {
+      "id": "region",
+      "label": "Регион"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "issued",
+      "label": "Факт",
+      "unit": "заказов",
+      "aggregation": "sum",
+      "description": "Факт за день"
+    },
+    {
+      "id": "plan",
+      "label": "План",
+      "unit": "заказов",
+      "aggregation": "sum",
+      "description": "План на тот же день"
+    }
+  ],
+  "rows": [
+    {
+      "id": "sales-0",
+      "label": "Север · 01 октября",
+      "date": "2026-12-01",
+      "dimensions": {
+        "region": "Север"
+      },
+      "values": {
+        "issued": 82,
+        "plan": 100
+      }
+    },
+    {
+      "id": "sales-1",
+      "label": "Север · 02 октября",
+      "date": "2026-12-01",
+      "dimensions": {
+        "region": "Юг"
+      },
+      "values": {
+        "issued": 115,
+        "plan": 100
+      }
+    },
+    {
+      "id": "sales-2",
+      "label": "Юг · 01 октября",
+      "date": "2026-12-02",
+      "dimensions": {
+        "region": "Север"
+      },
+      "values": {
+        "issued": 91,
+        "plan": 100
+      }
+    },
+    {
+      "id": "sales-3",
+      "label": "Юг · 02 октября",
+      "date": "2026-12-02",
+      "dimensions": {
+        "region": "Юг"
+      },
+      "values": {
+        "issued": 104,
+        "plan": 100
+      }
+    }
+  ]
+}

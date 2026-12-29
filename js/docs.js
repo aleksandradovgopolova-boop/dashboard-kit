@@ -289,16 +289,31 @@
       }
     });
   });
+  function searchWords(text) {
+    var forms = {кпэ:'kpi',кпи:'kpi',графики:'график',графиков:'график',таблицы:'таблица',таблиц:'таблица',фильтры:'фильтр',фильтров:'фильтр',кнопки:'кнопка',показатели:'показатель'};
+    return text.toLocaleLowerCase('ru').replace(/ё/g,'е').split(/[^a-zа-я0-9]+/).filter(Boolean).map(function (word) { return Object.prototype.hasOwnProperty.call(forms,word) ? forms[word] : word; });
+  }
+  function searchScore(item, words) {
+    var title = searchWords(item.text), aliases = ((siteMap.searchAliases || {})[item.href] || []).map(searchWords);
+    var query = words.join(' '), name = title.join(' ');
+    function contains(terms) { return words.every(function (word) { return terms.some(function (term) { return term.startsWith(word); }); }); }
+    if (name === query) return 0;
+    if (name.startsWith(query)) return 1;
+    if (contains(title)) return 2;
+    if (aliases.some(function (terms) { return terms.join(' ') === query; })) return 3;
+    if (aliases.some(contains)) return 4;
+    return contains(title.concat(searchWords(item.group || ''))) ? 5 : -1;
+  }
   function renderSearch() {
-    var query = search.value.trim().toLocaleLowerCase('ru');
+    var query = search.value.trim(), words = searchWords(query);
     results.replaceChildren(); status.textContent = '';
     resultsTitle.textContent = query ? 'Результаты' : 'Разделы и компоненты';
-    var matches = (query ? searchEntries : entries).filter(function (item) { return (item.text + ' ' + item.group).toLocaleLowerCase('ru').includes(query); });
+    var matches;
     if (query) {
-      function score(item) { var title = item.text.toLocaleLowerCase('ru'); return title === query ? 0 : (title.startsWith(query) ? 1 : (title.includes(query) ? 2 : 3)); }
-      matches.sort(function (a, b) { return score(a) - score(b); });
+      matches = words.length ? searchEntries.map(function (item) { return {item:item,score:searchScore(item,words)}; })
+        .filter(function (row) { return row.score >= 0; }).sort(function (a,b) { return a.score-b.score; }).map(function (row) { return row.item; }) : [];
     } else {
-      matches = matches.filter(function (item) { return item.href === 'showcase.html#sborka-po-zadache' || item.href.startsWith('component-'); }).slice(0, 8);
+      matches = entries.filter(function (item) { return item.href === 'showcase.html#sborka-po-zadache' || item.href.startsWith('component-'); }).slice(0, 8);
     }
     matches.forEach(function (item) {
       var a = document.createElement('a'); a.href = item.href;
