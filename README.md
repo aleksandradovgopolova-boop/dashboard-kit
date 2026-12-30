@@ -1,6 +1,6 @@
 # Dashboard Kit
 
-Компоненты и инструменты для сборки аналитических дашбордов на HTML, CSS и JavaScript. Помогают собрать экран с показателями, графиками, таблицами и фильтрами в одном стиле — вручную или вместе с ИИ-помощником. Статическому ядру не нужен фреймворк.
+**Компоненты и инструменты для сборки аналитических дашбордов на HTML, CSS и JavaScript.** Помогают собрать экран с показателями, графиками, таблицами и фильтрами в одном стиле — вручную или вместе с ИИ-помощником. Статическому ядру не нужен фреймворк.
 
 **[Открыть пример](https://aleksandradovgopolova-boop.github.io/dashboard-kit/plan-fact.html)** · [Документация](https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html) · [Подготовить своё задание](https://aleksandradovgopolova-boop.github.io/dashboard-kit/index.html#start--task)
 
