@@ -26,6 +26,15 @@
   // Session-only recovery avoids persisting task details on a shared computer.
   var storageKey = 'dk-overview-task-v1';
   var enteredBeforeReady = names.some(function (name) { return !!form.elements[name].value; });
+  var earlyFocus = enteredBeforeReady && form.contains(document.activeElement) ? document.activeElement : null;
+  if (earlyFocus && location.hash === '#start--task' && document.readyState !== 'complete') {
+    // The browser may focus its fragment only after deferred scripts finish.
+    window.addEventListener('load',function () {
+      requestAnimationFrame(function () {
+        if (document.activeElement === document.getElementById('start--task')) earlyFocus.focus({preventScroll:true});
+      });
+    },{once:true});
+  }
   try {
     var saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
     names.forEach(function (name) { if (!enteredBeforeReady && saved && typeof saved[name] === 'string') form.elements[name].value = saved[name]; });
