@@ -28,7 +28,7 @@ def render(pages, component_render):
  # Static hero illustration; the task form is the only page-specific component.
  start = start.replace('</head>', '''<link rel="stylesheet" href="css/page.overview.css?v=20261229-start">
 <script src="js/dk-form.js?v=20261209-fix" defer></script>
-<script src="js/docs-overview.js?v=20261230-task-paths" defer></script>
+<script src="js/docs-overview.js?v=20261230-first-submit" defer></script>
 </head>''')
  start = start.replace('tools/component_pages/p1_controls.py', 'tools/docs_guide.py')
  # This task page needs the matching copy handler even with yesterday's docs cache.

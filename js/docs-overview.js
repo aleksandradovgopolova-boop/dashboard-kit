@@ -65,7 +65,13 @@
       result.scrollIntoView({block:'center',behavior:'auto'});
     }
   });
-  form.querySelector('button[type=submit]').disabled = false;
+  var submitButton = form.querySelector('button[type=submit]');
+  // Keep blur validation from moving the target between pointer press and click.
+  // The ordinary click/submit path still validates and focuses the first error.
+  submitButton.addEventListener('pointerdown',function (event) {
+    if (event.button === 0) event.preventDefault();
+  });
+  submitButton.disabled = false;
   var loading = form.querySelector('[data-task-loading]');
   if (loading) loading.hidden = true;
   if (enteredBeforeReady) save();
