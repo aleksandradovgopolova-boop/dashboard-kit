@@ -63,6 +63,7 @@
   document.querySelector('[data-edit-task]').addEventListener('click',function () {
     // Returning to answers also cancels pending copy UI, without clearing the task.
     output.dataset.taskRevision = String(++revision);
+    status.textContent = '';
     var goal = form.elements.goal;
     goal.focus({preventScroll:true});
     goal.scrollIntoView({block:'center',behavior:'auto'});
