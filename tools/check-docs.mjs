@@ -265,5 +265,31 @@ try {
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39}); await settle();
   assert(await evaluate('document.querySelector("#varianty-i-razmery .dk-tablewrap").scrollLeft>0'), 'Keyboard must scroll overflow table');
+  // A real deferred task-script request must not erase or defocus early input.
+  const coldTask=await openView();
+  await coldTask.send('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+  await coldTask.send('Network.enable');
+  await coldTask.send('Network.setCacheDisabled',{cacheDisabled:true});
+  await coldTask.send('Page.addScriptToEvaluateOnNewDocument',{source:"try{sessionStorage.setItem('dk-overview-task-v1',JSON.stringify({goal:'Старый черновик',data:'Старые данные'}))}catch(_){}"});
+  let deferredTaskRequest;
+  const pauseTask=message=>{if(message.sessionId===coldTask.sessionId&&message.method==='Fetch.requestPaused')deferredTaskRequest=message.params.requestId;};
+  browser.on(pauseTask);
+  await coldTask.send('Fetch.enable',{patterns:[{urlPattern:'*js/docs-overview.js*',requestStage:'Request'}]});
+  try{
+    await coldTask.send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/index.html#start--task`});
+    for(let i=0;i<100&&!await coldTask.evaluate("!!document.querySelector('#task-goal')");i++)await coldTask.settle();
+    assert(await coldTask.evaluate("document.querySelector('#task-goal').getBoundingClientRect().height>0&&document.querySelector('#dashboard-task-form button[type=submit]').disabled"),'Cold task form is visible before its deferred script');
+    await coldTask.evaluate("document.querySelector('#task-goal').focus()");
+    await coldTask.send('Input.insertText',{text:'Ранний ввод пользователя'});
+    assert(deferredTaskRequest,'Actual task script request is paused');
+    await coldTask.send('Fetch.continueRequest',{requestId:deferredTaskRequest});deferredTaskRequest=null;
+    await coldTask.send('Fetch.disable');
+    for(let i=0;i<100&&await coldTask.evaluate("document.readyState!=='complete'||document.querySelector('#dashboard-task-form button[type=submit]').disabled");i++)await coldTask.settle();
+    await coldTask.settle();
+    assert(await coldTask.evaluate("document.querySelector('#task-goal').value==='Ранний ввод пользователя'&&document.activeElement.id==='task-goal'"),'Late fragment focus and old session draft do not interrupt early form input');
+  }finally{
+    if(deferredTaskRequest)await coldTask.send('Fetch.continueRequest',{requestId:deferredTaskRequest}).catch(()=>{});
+    await coldTask.send('Fetch.disable');browser.off(pauseTask);
+  }
   console.log(`PASS: overview/routes/sections, sidebar, sheet, catalog filter, ${pages.length} component pages, both themes at 320/768/1280/1536px, native wheel chaining and keyboard table scroll`);
 } finally { if (browser) await browser.close(); server.close(); }
