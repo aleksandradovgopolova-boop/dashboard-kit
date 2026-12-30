@@ -272,7 +272,12 @@ def build() -> dict[str, str]:
     # Тот же compiler/renderer, что у tools/build-screen.py; второй примерный
     # runtime не нужен. Только пути ресурсов относятся к корню документации.
     from screen_spec import read_json, validate, render as render_screen
-    out["plan-fact.html"] = render_screen(validate(read_json(ROOT/"examples/spec/plan-fact.json")), prefix="")
+    public_recipe = render_screen(validate(read_json(ROOT/"examples/spec/plan-fact.json")), prefix="")
+    # Docs navigation belongs only to this public example, never to SDK exports.
+    actions = '<div class="dk-head__actions">'
+    if public_recipe.count(actions) != 1:
+        raise ValueError("Public recipe action slot must be unambiguous")
+    out["plan-fact.html"] = public_recipe.replace(actions, actions + '<a class="dk-btn" href="index.html#start--task">Подготовить своё задание</a>', 1)
     index = [{"slug": p["slug"], "title": p["title"], "group": p["group"], "status": p["status"], "description": p["purpose"]} for p in pages]
     out["js/docs-index.js"] = (
         "/* СОБРАНО tools/build-component-pages.py — указатель страниц компонентов для\n"

@@ -696,11 +696,18 @@
   if (!button) return;
   button.addEventListener('click', async function () {
     var status = document.querySelector('[data-copy-task-status]');
+    var prompt = document.getElementById('dashboard-task-prompt');
+    var result = document.querySelector('[data-task-result]');
+    if (result.hidden || !prompt.textContent) return;
+    var revision = prompt.dataset.taskRevision;
+    var text = prompt.textContent;
+    function current() { return !result.hidden && prompt.dataset.taskRevision === revision; }
     try {
-      await navigator.clipboard.writeText(document.getElementById('dashboard-task-prompt').textContent);
+      await navigator.clipboard.writeText(text);
+      if (!current()) return;
       status.textContent = 'Запрос скопирован. Вставьте его помощнику и добавьте свои данные.';
     } catch (_) {
-      var prompt = document.getElementById('dashboard-task-prompt');
+      if (!current()) return;
       prompt.closest('details').open = true;
       prompt.tabIndex = 0;
       prompt.focus({preventScroll:true});

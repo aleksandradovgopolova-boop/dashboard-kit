@@ -16,6 +16,13 @@
   var output = document.getElementById('dashboard-task-prompt');
   var status = document.querySelector('[data-copy-task-status]');
   var names = ['goal','audience','data','context'];
+  var revision = 0;
+  function invalidate() {
+    output.dataset.taskRevision = String(++revision);
+    output.textContent = '';
+    result.hidden = true;
+    status.textContent = '';
+  }
   // Session-only recovery avoids persisting task details on a shared computer.
   var storageKey = 'dk-overview-task-v1';
   var enteredBeforeReady = names.some(function (name) { return !!form.elements[name].value; });
@@ -28,7 +35,7 @@
     var draft = {};
     names.forEach(function (name) { draft[name] = form.elements[name].value; });
     try { sessionStorage.setItem(storageKey,JSON.stringify(draft)); } catch (_) {}
-    result.hidden = true; status.textContent = '';
+    invalidate();
   }
   form.addEventListener('input',save);
   dkForm(form,{
@@ -42,6 +49,7 @@
         'Если задача подходит под поддерживаемый plan-fact, используй tools/build-screen.py и examples/spec/plan-fact.json как исполнимую опору, адаптировав описание и исходные данные. Границы: docs/screen-spec.md. Не выдавай этот рецепт за сборщик любых экранов.',
         'Сам предложи структуру, показатели и визуализации под задачу. Уточни недостающий контекст и доступ к источнику. Не выдумывай значения, формулы и доступы. Если данных пока нет, предложи структуру данных и обозначь демонстрационные значения.',
         'Собери работающий дашборд. Проверь расчёты, согласованность фильтров, состояния, клавиатуру и отображение на телефоне и компьютере в обеих темах. Выполни применимые проверки кита. Покажи результат и назови непроверенные сценарии. Публикацию согласуй отдельно.');
+      output.dataset.taskRevision = String(++revision);
       output.textContent = lines.join('\n'); result.hidden = false; status.textContent = '';
       result.querySelector('details').open = false;
       document.querySelector('[data-task-result-title]').focus({preventScroll:true});
@@ -52,7 +60,13 @@
   var loading = form.querySelector('[data-task-loading]');
   if (loading) loading.hidden = true;
   if (enteredBeforeReady) save();
+  document.querySelector('[data-edit-task]').addEventListener('click',function () {
+    var goal = form.elements.goal;
+    goal.focus({preventScroll:true});
+    goal.scrollIntoView({block:'center',behavior:'auto'});
+  });
   document.querySelector('[data-download-task]').addEventListener('click',function () {
+    if (result.hidden || !output.textContent) return;
     var blob = new Blob([output.textContent],{type:'text/plain;charset=utf-8'});
     var url = URL.createObjectURL(blob), link = document.createElement('a');
     link.href = url; link.download = 'dashboard-task.txt'; link.click();
