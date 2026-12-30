@@ -1,0 +1,22 @@
+schema_version: 1
+kind: research.evidence
+id: EV-18785
+request_id: RR-18782
+statement: Название перехода должно описывать назначение.
+evidence_type: documented_fact
+source:
+  title: USWDS • Link
+  url: https://designsystem.digital.gov/components/link/
+  type: official_documentation
+  is_primary: true
+citation:
+  locator: L425
+  quote: Link text should describe the destination
+captured_at: '2026-12-30'
+captured_by: Codex
+freshness:
+  volatile: false
+reliability:
+  level: high
+  rationale: Первичная документация подтверждает паттерн. Эффект в продукте ещё не измерен.
+status: active

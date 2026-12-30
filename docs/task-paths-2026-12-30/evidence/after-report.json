@@ -1,0 +1,378 @@
+{
+  "phase": "after",
+  "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+  "views": [
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "state": {
+        "ready": true,
+        "edit": true,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-A-1280-light.png",
+        "pngSha256": "d58d76ea713e642e28013b0e915c6fb0826f4c64efc677372f69179e93d3e280",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:02.302Z"
+      }
+    },
+    {
+      "path": "A-keyboard",
+      "width": 1280,
+      "theme": "light",
+      "shot": {
+        "png": "after-A-keyboard-1280-light.png",
+        "pngSha256": "41b016ecb55afb381338f1d12a0dc1df413e1ee6c65436e52b3b2d96618e5b45",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:02.485Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "light",
+      "bridge": {
+        "links": [
+          {
+            "href": "index.html#start--task",
+            "text": "Подготовить своё задание"
+          }
+        ],
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-B-1280-light.png",
+        "pngSha256": "9a373c91f410991927d30b93e168e7d03f3fe24220a69a325f8720139224a758",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:04.428Z"
+      }
+    },
+    {
+      "path": "B-keyboard",
+      "width": 1280,
+      "theme": "light",
+      "shot": {
+        "png": "after-B-keyboard-1280-light.png",
+        "pngSha256": "ece6f0cd0789a3b550e7c41b812ed5a0dc3ec7accc8f99f89eec6875ffc257a6",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:05.739Z"
+      }
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "dark",
+      "state": {
+        "ready": true,
+        "edit": true,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-A-1280-dark.png",
+        "pngSha256": "dc401185bec1c750fa84d807b5bab8956a5437c51a79cd886abc2a851696f79f",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:06.136Z"
+      }
+    },
+    {
+      "path": "A-keyboard",
+      "width": 1280,
+      "theme": "dark",
+      "shot": {
+        "png": "after-A-keyboard-1280-dark.png",
+        "pngSha256": "754c868408ca16490407fb6f1af07c1087e9ccead8609f3794a599c7bc30a355",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:06.320Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "dark",
+      "bridge": {
+        "links": [
+          {
+            "href": "index.html#start--task",
+            "text": "Подготовить своё задание"
+          }
+        ],
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-B-1280-dark.png",
+        "pngSha256": "2f5cfffb0da9573f04b1658af991d3fc6b1d928ab13643679e5b5a1c2d1e9bca",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:08.158Z"
+      }
+    },
+    {
+      "path": "B-keyboard",
+      "width": 1280,
+      "theme": "dark",
+      "shot": {
+        "png": "after-B-keyboard-1280-dark.png",
+        "pngSha256": "1362e4b42a665a4818cccd9112ec5d85b124191631e68ad00e9a48b055c93993",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:09.479Z"
+      }
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "state": {
+        "ready": true,
+        "edit": true,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-A-390-light.png",
+        "pngSha256": "a930b3310e8981937c88cbc681410638026711827957e177aac938f0a2adaff4",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:09.890Z"
+      }
+    },
+    {
+      "path": "A-keyboard",
+      "width": 390,
+      "theme": "light",
+      "shot": {
+        "png": "after-A-keyboard-390-light.png",
+        "pngSha256": "eeba4cc991fc34ba6601144fbd619f7150b37496d56cf6cbd7a7b2144c5cad59",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:10.040Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "light",
+      "bridge": {
+        "links": [
+          {
+            "href": "index.html#start--task",
+            "text": "Подготовить своё задание"
+          }
+        ],
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-B-390-light.png",
+        "pngSha256": "e315b6042ad4ed839ac9759655386aecc5ca8bb20bb4e1da899010dda8b06528",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:11.842Z"
+      }
+    },
+    {
+      "path": "B-keyboard",
+      "width": 390,
+      "theme": "light",
+      "shot": {
+        "png": "after-B-keyboard-390-light.png",
+        "pngSha256": "92ee88da7300ed712bf39648eddb6b154e4fa73fdc76ed298578680c24b73a9a",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:13.147Z"
+      }
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "dark",
+      "state": {
+        "ready": true,
+        "edit": true,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-A-390-dark.png",
+        "pngSha256": "ffdf9db42171cc692f41fb899b7900e881721c560a059a7f562510415160c3c3",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:13.579Z"
+      }
+    },
+    {
+      "path": "A-keyboard",
+      "width": 390,
+      "theme": "dark",
+      "shot": {
+        "png": "after-A-keyboard-390-dark.png",
+        "pngSha256": "dc505e9d19c7b3e1f03372bf544db0d7709a0c8583d90f227c0f44d832ebc8f1",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:13.724Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "dark",
+      "bridge": {
+        "links": [
+          {
+            "href": "index.html#start--task",
+            "text": "Подготовить своё задание"
+          }
+        ],
+        "overflow": false
+      },
+      "shot": {
+        "png": "after-B-390-dark.png",
+        "pngSha256": "eda71876cfbf5ed5f343d2036b645fd09bf397bc7734eae5e7a9921a310fd774",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:15.510Z"
+      }
+    },
+    {
+      "path": "B-keyboard",
+      "width": 390,
+      "theme": "dark",
+      "shot": {
+        "png": "after-B-keyboard-390-dark.png",
+        "pngSha256": "0a77d3dcc87a5c6050e0f29d453b6e33492648c62af40a0f406cb551d8e6fc7c",
+        "sourceSha": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+        "capturedAt": "2026-12-30T11:40:16.823Z"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "preservedFourAnswers": true,
+      "focusGoal": true,
+      "unchangedUrl": true,
+      "returnWithoutInvalidation": true
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "staleClipboardSuccess": false
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "oldFailureAfterReturnWithoutInput": "pass",
+      "oldGenerationFailure": "pass",
+      "currentClipboardDenialRecovery": "pass",
+      "emptyGoalErrorFocus": "pass",
+      "downloadCurrentText": "pass"
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "light",
+      "sameTabLink": true,
+      "draftPreserved": true,
+      "backToExample": true
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "dark",
+      "preservedFourAnswers": true,
+      "focusGoal": true,
+      "unchangedUrl": true,
+      "returnWithoutInvalidation": true
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "dark",
+      "staleClipboardSuccess": false
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "dark",
+      "oldFailureAfterReturnWithoutInput": "pass",
+      "oldGenerationFailure": "pass",
+      "currentClipboardDenialRecovery": "pass",
+      "emptyGoalErrorFocus": "pass",
+      "downloadCurrentText": "pass"
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "dark",
+      "sameTabLink": true,
+      "draftPreserved": true,
+      "backToExample": true
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "preservedFourAnswers": true,
+      "focusGoal": true,
+      "unchangedUrl": true,
+      "returnWithoutInvalidation": true
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "staleClipboardSuccess": false
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "oldFailureAfterReturnWithoutInput": "pass",
+      "oldGenerationFailure": "pass",
+      "currentClipboardDenialRecovery": "pass",
+      "emptyGoalErrorFocus": "pass",
+      "downloadCurrentText": "pass"
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "light",
+      "sameTabLink": true,
+      "draftPreserved": true,
+      "backToExample": true
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "dark",
+      "preservedFourAnswers": true,
+      "focusGoal": true,
+      "unchangedUrl": true,
+      "returnWithoutInvalidation": true
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "dark",
+      "staleClipboardSuccess": false
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "dark",
+      "oldFailureAfterReturnWithoutInput": "pass",
+      "oldGenerationFailure": "pass",
+      "currentClipboardDenialRecovery": "pass",
+      "emptyGoalErrorFocus": "pass",
+      "downloadCurrentText": "pass"
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "dark",
+      "sameTabLink": true,
+      "draftPreserved": true,
+      "backToExample": true
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

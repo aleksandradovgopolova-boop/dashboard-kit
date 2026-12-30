@@ -63,6 +63,8 @@ try {
   const assert = (condition, message) => { if (!condition) throw Error(message); };
   const evidence = process.env.DK_EVIDENCE_DIR ? resolve(process.env.DK_EVIDENCE_DIR) : await mkdtemp(resolve(tmpdir(), 'dashboard-kit-docs-'));
   await mkdir(evidence, {recursive:true});
+  const publicRecipe=await readFile(resolve(root,'plan-fact.html'),'utf8');
+  assert(publicRecipe.includes('href="index.html#start--task">Подготовить своё задание</a>'),'Public plan/fact links directly to a personal task');
   const pages = (await readdir(root)).filter(name => name.startsWith('component-') && name.endsWith('.html'));
   // Обе темы покрывают все страницы и ширины, но ждут отрисовки независимо.
   const checkTheme = async (theme, {send, evaluate, visit}) => {
@@ -128,6 +130,21 @@ try {
   assert(await evaluate(`window.copiedTask===document.querySelector('#dashboard-task-prompt').textContent&&document.querySelector('[data-copy-task-status]').textContent.includes('скопирован')`),'Copy must use the prepared task');
   await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied');}}});document.querySelector('[data-copy-task]').click()`); await settle();
   assert(await evaluate(`(()=>{const p=document.querySelector('#dashboard-task-prompt'),r=p.getBoundingClientRect();return p.closest('details').open&&document.activeElement===p&&getSelection().toString()===p.textContent&&r.top>=document.querySelector('.sc-bar').getBoundingClientRect().bottom&&r.top<innerHeight&&document.querySelector('[data-copy-task-status]').textContent.includes('вручную');})()`),'Clipboard denial opens, focuses and selects the prompt for manual recovery');
+  // Revise the existing answers; a late clipboard operation belongs to its own generation.
+  const originalTaskAnswers=await evaluate(`[...document.querySelectorAll('#dashboard-task-form [name]')].map(x=>[x.name,x.value])`);
+  const taskUrl=await evaluate('location.href');
+  await evaluate(`document.querySelector('[data-edit-task]').click()`);await settle();
+  assert(await evaluate(`document.activeElement.id==='task-goal'&&!document.querySelector('[data-task-result]').hidden`),'Edit returns to the goal without discarding a ready task');
+  assert(await evaluate('location.href')===taskUrl&&JSON.stringify(await evaluate(`[...document.querySelectorAll('#dashboard-task-form [name]')].map(x=>[x.name,x.value])`))===JSON.stringify(originalTaskAnswers),'Edit preserves all four answers and URL');
+  await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>{window.failReturnedTaskCopy=reject;})}});document.querySelector('[data-copy-task]').click();document.querySelector('[data-edit-task]').click();window.failReturnedTaskCopy(Error('late denial after return'));`);await settle();
+  assert(await evaluate(`document.activeElement.id==='task-goal'&&!document.querySelector('[data-task-result]').hidden&&!document.querySelector('[data-copy-task-status]').textContent`),'Late clipboard denial after Edit without input preserves goal focus and the ready task');
+  for(const outcome of ['resolve','reject']){
+    await evaluate(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>{window.finishOldTaskCopy=resolve;window.failOldTaskCopy=reject;})}});document.querySelector('[data-copy-task]').click();document.querySelector('#task-goal').dispatchEvent(new Event('input',{bubbles:true}));`);
+    assert(await evaluate(`document.querySelector('[data-task-result]').hidden&&!document.querySelector('#dashboard-task-prompt').textContent&&!document.querySelector('[data-copy-task-status]').textContent`),'First input invalidates the old text and copy status');
+    await evaluate(`document.querySelector('#dashboard-task-form').requestSubmit()`);await settle();
+    await evaluate(outcome==='resolve'?'window.finishOldTaskCopy()':"window.failOldTaskCopy(Error('old clipboard denial'))");await settle();
+    assert(await evaluate(`!document.querySelector('[data-copy-task-status]').textContent&&document.activeElement.matches('[data-task-result-title]')&&!document.querySelector('#dashboard-task-prompt').closest('details').open`),'Late '+outcome+' neither claims the new task was copied nor steals its focus');
+  }
   await visit('index.html#start',1280);
   assert(await evaluate(`document.querySelector('#task-goal').value.includes('Сравнить план и факт')&&document.querySelector('#task-data').value.includes('Данных пока нет')`),'Task draft must survive reload in the current session');
   assert(await evaluate(`document.querySelector('.sc-task-options').open`),'Saved optional task details remain discoverable');
@@ -170,6 +187,7 @@ try {
   }
   // Реальный первый переход из инструкции в страницу того же compiler.
   await visit('index.html#start',1280);
+  assert(await evaluate(`document.querySelector('#start--task').tabIndex===-1`),'Task fragment is a named keyboard landing point');
   await evaluate(`document.querySelector('#start a[href="plan-fact.html"]').click()`);
   for(let i=0;i<100;i++){
     if(await evaluate(`document.querySelector('[data-dk-screen-config]')?.dataset.status==='ready'`))break;
@@ -247,5 +265,31 @@ try {
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39}); await settle();
   assert(await evaluate('document.querySelector("#varianty-i-razmery .dk-tablewrap").scrollLeft>0'), 'Keyboard must scroll overflow table');
+  // A real deferred task-script request must not erase or defocus early input.
+  const coldTask=await openView();
+  await coldTask.send('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+  await coldTask.send('Network.enable');
+  await coldTask.send('Network.setCacheDisabled',{cacheDisabled:true});
+  await coldTask.send('Page.addScriptToEvaluateOnNewDocument',{source:"try{sessionStorage.setItem('dk-overview-task-v1',JSON.stringify({goal:'Старый черновик',data:'Старые данные'}))}catch(_){}"});
+  let deferredTaskRequest;
+  const pauseTask=message=>{if(message.sessionId===coldTask.sessionId&&message.method==='Fetch.requestPaused')deferredTaskRequest=message.params.requestId;};
+  browser.on(pauseTask);
+  await coldTask.send('Fetch.enable',{patterns:[{urlPattern:'*js/docs-overview.js*',requestStage:'Request'}]});
+  try{
+    await coldTask.send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/index.html#start--task`});
+    for(let i=0;i<100&&!await coldTask.evaluate("!!document.querySelector('#task-goal')");i++)await coldTask.settle();
+    assert(await coldTask.evaluate("document.querySelector('#task-goal').getBoundingClientRect().height>0&&document.querySelector('#dashboard-task-form button[type=submit]').disabled"),'Cold task form is visible before its deferred script');
+    await coldTask.evaluate("document.querySelector('#task-goal').focus()");
+    await coldTask.send('Input.insertText',{text:'Ранний ввод пользователя'});
+    assert(deferredTaskRequest,'Actual task script request is paused');
+    await coldTask.send('Fetch.continueRequest',{requestId:deferredTaskRequest});deferredTaskRequest=null;
+    await coldTask.send('Fetch.disable');
+    for(let i=0;i<100&&await coldTask.evaluate("document.readyState!=='complete'||document.querySelector('#dashboard-task-form button[type=submit]').disabled");i++)await coldTask.settle();
+    await coldTask.settle();
+    assert(await coldTask.evaluate("document.querySelector('#task-goal').value==='Ранний ввод пользователя'&&document.activeElement.id==='task-goal'"),'Late fragment focus and old session draft do not interrupt early form input');
+  }finally{
+    if(deferredTaskRequest)await coldTask.send('Fetch.continueRequest',{requestId:deferredTaskRequest}).catch(()=>{});
+    await coldTask.send('Fetch.disable');browser.off(pauseTask);
+  }
   console.log(`PASS: overview/routes/sections, sidebar, sheet, catalog filter, ${pages.length} component pages, both themes at 320/768/1280/1536px, native wheel chaining and keyboard table scroll`);
 } finally { if (browser) await browser.close(); server.close(); }

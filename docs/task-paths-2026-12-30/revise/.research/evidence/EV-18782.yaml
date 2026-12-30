@@ -1,0 +1,22 @@
+schema_version: 1
+kind: research.evidence
+id: EV-18782
+request_id: RR-18781
+statement: Не запрашивать повторно уже введённые сведения.
+evidence_type: documented_fact
+source:
+  title: GOV.UK • Question pages
+  url: https://design-system.service.gov.uk/patterns/question-pages/
+  type: official_documentation
+  is_primary: true
+citation:
+  locator: L195
+  quote: Make sure to only ask for a piece of information once within a single journey.
+captured_at: '2026-12-30'
+captured_by: Codex
+freshness:
+  volatile: false
+reliability:
+  level: high
+  rationale: Первичная документация подтверждает паттерн. Эффект в продукте ещё не измерен.
+status: active

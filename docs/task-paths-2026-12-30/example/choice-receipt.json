@@ -1,0 +1,295 @@
+{
+  "decision_source": "Current delegated task explicitly asks to select/record before implementation; implementation selection, not a claim of a new human visual approval.",
+  "baseCommit": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+  "mechanism": "installed ai_ops_kit.ui.experience_contract.record_experience_choice",
+  "experience_choice": {
+    "option": "minimal",
+    "name": "Minimal",
+    "tradeoff": "Меньше функций видимо; Может потребовать больше кликов",
+    "rationale": "Выбор исполнителя в рамках текущего поручения: обычная ссылка в публичном docs-слое tools/build-component-pages.py на index.html#start--task в той же вкладке. Цена — место в шапке. screen_spec.render/default build и автономные экспорты остаются без навигации сайта; workflow не меняется."
+  },
+  "generated_stories": [
+    {
+      "id": "example-default",
+      "title": "От примера к своему заданию — Default",
+      "screen": "example",
+      "state": "default",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-default",
+      "title": "От примера к своему заданию — default",
+      "screen": "example",
+      "state": "default",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "default",
+          "condition": "Прямой вход",
+          "visual": "Понятная ссылка отделена от фильтров и данных"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-loading",
+      "title": "От примера к своему заданию — loading",
+      "screen": "example",
+      "state": "loading",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "loading",
+          "condition": "Документация загружается",
+          "visual": "Стандартная ссылка работает без обработчика, целевой раздел не скрыт"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-empty",
+      "title": "От примера к своему заданию — empty",
+      "screen": "example",
+      "state": "empty",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "empty",
+          "condition": "Нет черновика",
+          "visual": "Пустая форма без значений демо"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-error",
+      "title": "От примера к своему заданию — error",
+      "screen": "example",
+      "state": "error",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "error",
+          "condition": "Хранилище недоступно",
+          "visual": "Форма остаётся доступной без ложного сообщения о восстановлении"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-success",
+      "title": "От примера к своему заданию — success",
+      "screen": "example",
+      "state": "success",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "success",
+          "condition": "Есть черновик в текущей вкладке",
+          "visual": "Виден раздел задания, данные пользователя сохранены, фильтры примера не перенесены"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-early_input",
+      "title": "От примера к своему заданию — early_input",
+      "screen": "example",
+      "state": "early_input",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "early_input",
+          "condition": "Ввод до готовности JS",
+          "visual": "Набранное не перезаписано черновиком"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-back",
+      "title": "От примера к своему заданию — back",
+      "screen": "example",
+      "state": "back",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "back",
+          "condition": "Назад из задания",
+          "visual": "Возврат к примеру в той же вкладке без цикла переходов"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-Автор задания",
+      "title": "От примера к своему заданию — Автор задания",
+      "screen": "example",
+      "state": "default",
+      "role": "Автор задания",
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "role": {
+          "name": "Автор задания",
+          "views": [
+            "example"
+          ]
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-responsive-mobile",
+      "title": "От примера к своему заданию — Responsive mobile",
+      "screen": "example",
+      "state": "default",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "viewport": {
+          "name": "mobile",
+          "min_width": 320,
+          "layout": "Одна колонка, перенос действий без обрезки"
+        },
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "example-responsive-desktop",
+      "title": "От примера к своему заданию — Responsive desktop",
+      "screen": "example",
+      "state": "default",
+      "role": null,
+      "components": [
+        "a",
+        "dk-head",
+        "dk-form",
+        "dk-select"
+      ],
+      "parameters": {
+        "viewport": {
+          "name": "desktop",
+          "min_width": 1280,
+          "layout": "Действия рядом без перекрытия"
+        },
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    }
+  ]
+}

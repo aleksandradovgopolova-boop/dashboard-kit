@@ -1,0 +1,701 @@
+{
+  "phase": "extras",
+  "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+  "views": [
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "before": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(76, 88, 110)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false
+      },
+      "hover": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "color(srgb 0.883087 0.886233 0.893048 / 0.748)",
+        "color": "rgb(32, 38, 51)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-hover-light.png",
+          "pngSha256": "bec8adc24967bc928d9a86d3900629681af9713be137a90b79fb1e8c40acfe71",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:37.197Z"
+        }
+      },
+      "focus": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "rgb(32, 38, 51)",
+        "color": "rgb(232, 235, 242)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-focus-1280-light.png",
+          "pngSha256": "d075668475c644d180a5fe68a9f16f88a6b24767923a70fbbbb657ac5d997ed0",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:37.376Z"
+        }
+      }
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "light",
+      "before": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "color(srgb 1 1 1 / 0.72)",
+        "color": "rgb(76, 88, 110)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false
+      },
+      "hover": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "color(srgb 0.883087 0.886233 0.893048 / 0.748)",
+        "color": "rgb(32, 38, 51)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-hover-light.png",
+          "pngSha256": "b30b310f833e00735954b213bd7c2ebd40c65553a33cbd89933ed29355975fa8",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:38.040Z"
+        }
+      },
+      "focus": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "color(srgb 0.883087 0.886233 0.893048 / 0.748)",
+        "color": "rgb(32, 38, 51)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-focus-1280-light.png",
+          "pngSha256": "535316b486903c3319c092ab15e6d1dd02b30e155f87ee722f4dabe1eab47d01",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:38.185Z"
+        }
+      }
+    },
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "dark",
+      "before": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(184, 192, 207)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false
+      },
+      "hover": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "color(srgb 0.299554 0.320258 0.356083 / 0.694)",
+        "color": "rgb(245, 246, 250)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-hover-dark.png",
+          "pngSha256": "950d15a9e3d6ee36ab40d71eed1e7992c2421334a1c233108a4328bbe5a167b7",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:38.715Z"
+        }
+      },
+      "focus": {
+        "box": {
+          "x": 485.421875,
+          "y": 1010.375,
+          "width": 171.28125,
+          "height": 44
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "rgb(245, 246, 250)",
+        "color": "rgb(18, 20, 25)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-focus-1280-dark.png",
+          "pngSha256": "a990a21aaa754b0facf1a08fc48d87ff2d229a915618d248e17c83e2c05981f3",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:38.881Z"
+        }
+      }
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "dark",
+      "before": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "color(srgb 0.188235 0.211765 0.25098 / 0.66)",
+        "color": "rgb(184, 192, 207)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false
+      },
+      "hover": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "color(srgb 0.299554 0.320258 0.356083 / 0.694)",
+        "color": "rgb(245, 246, 250)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-hover-dark.png",
+          "pngSha256": "8bc79499a625d21abf6f3a1706947fdc0a6b5b5bae94f0f353c7de540096c6c2",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:39.436Z"
+        }
+      },
+      "focus": {
+        "box": {
+          "x": 946.4375,
+          "y": 36.546875,
+          "width": 209.015625,
+          "height": 32
+        },
+        "padding": [
+          "6px",
+          "12px",
+          "6px",
+          "12px"
+        ],
+        "inner": [
+          12,
+          12,
+          7,
+          8
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "color(srgb 0.299554 0.320258 0.356083 / 0.694)",
+        "color": "rgb(245, 246, 250)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-focus-1280-dark.png",
+          "pngSha256": "500584167f28a4d58424285e68f8eac9e1ea9e8425babad5dd3326f464aa6fd6",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:39.583Z"
+        }
+      }
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "before": {
+        "box": {
+          "x": 14,
+          "y": 1222.375,
+          "width": 362,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          107.359375,
+          107.359375,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(76, 88, 110)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false
+      },
+      "hover": null,
+      "focus": {
+        "box": {
+          "x": 14,
+          "y": 1222.375,
+          "width": 362,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          107.359375,
+          107.359375,
+          12,
+          12
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "rgb(32, 38, 51)",
+        "color": "rgb(232, 235, 242)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-focus-390-light.png",
+          "pngSha256": "cdfac0ca2b430ebe8dea4e46f27fa1487f5f8d03ae486a87247e43cb7acd238a",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:40.060Z"
+        }
+      }
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "light",
+      "before": {
+        "box": {
+          "x": 24,
+          "y": 66,
+          "width": 217.015625,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          16,
+          16,
+          13,
+          14
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "color(srgb 1 1 1 / 0.72)",
+        "color": "rgb(76, 88, 110)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false
+      },
+      "hover": null,
+      "focus": {
+        "box": {
+          "x": 24,
+          "y": 66,
+          "width": 217.015625,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          16,
+          16,
+          13,
+          14
+        ],
+        "focus": true,
+        "hover": false,
+        "background": "rgb(32, 38, 51)",
+        "color": "rgb(232, 235, 242)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-focus-390-light.png",
+          "pngSha256": "92ee88da7300ed712bf39648eddb6b154e4fa73fdc76ed298578680c24b73a9a",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:40.516Z"
+        }
+      }
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "dark",
+      "before": {
+        "box": {
+          "x": 14,
+          "y": 1222.375,
+          "width": 362,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          107.359375,
+          107.359375,
+          12,
+          12
+        ],
+        "focus": false,
+        "hover": true,
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(184, 192, 207)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false
+      },
+      "hover": null,
+      "focus": {
+        "box": {
+          "x": 14,
+          "y": 1222.375,
+          "width": 362,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          107.359375,
+          107.359375,
+          12,
+          12
+        ],
+        "focus": true,
+        "hover": true,
+        "background": "rgb(245, 246, 250)",
+        "color": "rgb(18, 20, 25)",
+        "outline": "none",
+        "gap": "10px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-A-focus-390-dark.png",
+          "pngSha256": "41a1f00767c142062b70d4fdef93d4acdb9c07497fda821a4f0c37c738d56126",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:41.133Z"
+        }
+      }
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "dark",
+      "before": {
+        "box": {
+          "x": 24,
+          "y": 66,
+          "width": 217.015625,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          16,
+          16,
+          13,
+          14
+        ],
+        "focus": false,
+        "hover": false,
+        "background": "color(srgb 0.188235 0.211765 0.25098 / 0.66)",
+        "color": "rgb(184, 192, 207)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false
+      },
+      "hover": null,
+      "focus": {
+        "box": {
+          "x": 24,
+          "y": 66,
+          "width": 217.015625,
+          "height": 44
+        },
+        "padding": [
+          "12px",
+          "16px",
+          "12px",
+          "16px"
+        ],
+        "inner": [
+          16,
+          16,
+          13,
+          14
+        ],
+        "focus": true,
+        "hover": false,
+        "background": "rgb(245, 246, 250)",
+        "color": "rgb(18, 20, 25)",
+        "outline": "none",
+        "gap": "8px",
+        "overflow": false,
+        "shot": {
+          "png": "extras-B-focus-390-dark.png",
+          "pngSha256": "0a77d3dcc87a5c6050e0f29d453b6e33492648c62af40a0f406cb551d8e6fc7c",
+          "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+          "capturedAt": "2026-12-30T11:37:41.594Z"
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "B",
+      "case": "fresh form, no demo data",
+      "status": "pass"
+    },
+    {
+      "path": "B",
+      "case": "storage denied, normal form still builds task",
+      "status": "pass"
+    },
+    {
+      "path": "B",
+      "case": "cold JS delayed, early input and focus survive old draft",
+      "status": "pass",
+      "shot": {
+        "png": "extras-B-cold-390.png",
+        "pngSha256": "9a9440fdb15efeaef3917203ab82a2326a35f626262e490eab491d666339549f",
+        "sourceSha": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+        "capturedAt": "2026-12-30T11:37:42.475Z"
+      }
+    },
+    {
+      "path": "B",
+      "case": "actual standalone CLI output works with no site navigation",
+      "width": 1280,
+      "status": "pass",
+      "exportHtmlSha256": "097c7c90e9ddcdd1cd52f99d839369cc56a099fb4c6c67a58d235873d56ccc8f"
+    },
+    {
+      "path": "B",
+      "case": "actual standalone CLI output works with no site navigation",
+      "width": 390,
+      "status": "pass",
+      "exportHtmlSha256": "097c7c90e9ddcdd1cd52f99d839369cc56a099fb4c6c67a58d235873d56ccc8f"
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}
