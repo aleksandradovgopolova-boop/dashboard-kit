@@ -1,0 +1,20 @@
+{
+  "reviewedCodeHead": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+  "completeJourneyCapture": "0d34994c0a97e1349b95907c34a74e4c7aa9c446",
+  "hoverFocusColdAndStandaloneCapture": "61582aea377dbdb03e3d92567f611ef93eee6d76",
+  "uiFilesIdenticalToReviewedHead": true,
+  "sha256": {
+    "index.html": "a81017c2fb4a77a1800dedc66128c6001dbdc6156485bc20e12100df81613481",
+    "plan-fact.html": "cdb71d7c3ec5cd2cae07d7d3f5082bf28dbb509cc9e2eb0185fd8db4daa9ccc5",
+    "js/docs.js": "889dd6693889e7330e671cc9402db86b2ccd430978a6a60f8715b3f6d7979edf",
+    "js/docs-overview.js": "c22de2d9d0d456aa13707d8bf28c5f9312754de4a89256f6846329a2b3e0e446",
+    "tools/docs_guide.py": "62cd8cf8a41aef869e9d7a688d77021a9b21e2ed4f19f07ac3d7b6d8be42cf00",
+    "tools/build-component-pages.py": "51f125fbb541cfb456afe5eb4850b9b5b579d433a3b93a32882e5a2661ec4c5d"
+  },
+  "scope": "Manual actual Chrome evidence, not an automated CI/UIEvidenceBundle acceptance claim. CI must target final PR head.",
+  "limits": [
+    "No physical devices or full screenreader audit",
+    "320px not part of this targeted manual pass",
+    "Does not close all1878; embedv3 unchanged and awaiting approval"
+  ]
+}
