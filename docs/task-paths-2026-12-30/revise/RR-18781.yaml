@@ -1,0 +1,13 @@
+schema_version: 1
+kind: research.request
+id: RR-18781
+title: Исправить готовое задание
+requested_by:
+  system: human
+decision_to_support:
+  description: Исправить цель перед копированием и не потерять данные и ограничения.
+  decision_maker: Владелец продукта
+questions:
+- Исправить цель перед копированием и не потерять данные и ограничения. Какой вариант подходит?
+required_confidence: high
+status: draft

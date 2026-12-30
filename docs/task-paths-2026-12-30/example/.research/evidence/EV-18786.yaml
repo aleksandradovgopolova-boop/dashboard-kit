@@ -1,0 +1,22 @@
+schema_version: 1
+kind: research.evidence
+id: EV-18786
+request_id: RR-18782
+statement: Ссылка должна быть понятна в контексте, в том числе с клавиатуры.
+evidence_type: documented_fact
+source:
+  title: W3C • WCAG 2.2 SC 2.4.4
+  url: https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html
+  type: official_documentation
+  is_primary: true
+citation:
+  locator: Summary
+  quote: Provide descriptive names or context for all links.
+captured_at: '2026-12-30'
+captured_by: Codex
+freshness:
+  volatile: false
+reliability:
+  level: high
+  rationale: Первичная документация подтверждает паттерн. Эффект в продукте ещё не измерен.
+status: active

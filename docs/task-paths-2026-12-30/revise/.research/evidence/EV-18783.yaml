@@ -1,0 +1,22 @@
+schema_version: 1
+kind: research.evidence
+id: EV-18783
+request_id: RR-18781
+statement: Указать, какое именно обязательное поле пропущено.
+evidence_type: documented_fact
+source:
+  title: USWDS • Form
+  url: https://designsystem.digital.gov/components/form/
+  type: official_documentation
+  is_primary: true
+citation:
+  locator: Identifying required fields
+  quote: indicate which field was not completed.
+captured_at: '2026-12-30'
+captured_by: Codex
+freshness:
+  volatile: false
+reliability:
+  level: high
+  rationale: Первичная документация подтверждает паттерн. Эффект в продукте ещё не измерен.
+status: active

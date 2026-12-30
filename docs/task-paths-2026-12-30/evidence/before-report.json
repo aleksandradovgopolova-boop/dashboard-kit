@@ -1,0 +1,86 @@
+{
+  "phase": "before",
+  "sourceSha": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+  "views": [
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "state": {
+        "ready": true,
+        "edit": false,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "before-A-1280-light.png",
+        "pngSha256": "b5bedd5500e5f40eb41b67e57dfb94fed59891ed6bb18f5c2989e18f466e6856",
+        "sourceSha": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+        "capturedAt": "2026-12-30T11:25:47.080Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 1280,
+      "theme": "light",
+      "bridge": {
+        "links": [],
+        "overflow": false
+      },
+      "shot": {
+        "png": "before-B-1280-light.png",
+        "pngSha256": "92b5459e7eb35248bfc18ca7e7a2a065a2ea068bd1f890a672665d7004a271e0",
+        "sourceSha": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+        "capturedAt": "2026-12-30T11:25:48.831Z"
+      }
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "state": {
+        "ready": true,
+        "edit": false,
+        "active": true,
+        "overflow": false
+      },
+      "shot": {
+        "png": "before-A-390-light.png",
+        "pngSha256": "18fe97570928dbb4df011049e54dcd173e47555cb73714699d8cc556891d8139",
+        "sourceSha": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+        "capturedAt": "2026-12-30T11:25:49.108Z"
+      }
+    },
+    {
+      "path": "B",
+      "width": 390,
+      "theme": "light",
+      "bridge": {
+        "links": [],
+        "overflow": false
+      },
+      "shot": {
+        "png": "before-B-390-light.png",
+        "pngSha256": "bb705034eb03d0bc7e72843dee445a5ce3e11672095d8e6746e50825d1150c49",
+        "sourceSha": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+        "capturedAt": "2026-12-30T11:25:50.571Z"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "A",
+      "width": 1280,
+      "theme": "light",
+      "staleClipboardSuccess": true
+    },
+    {
+      "path": "A",
+      "width": 390,
+      "theme": "light",
+      "staleClipboardSuccess": true
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

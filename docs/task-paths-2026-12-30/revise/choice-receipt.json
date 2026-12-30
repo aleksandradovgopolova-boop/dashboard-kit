@@ -1,0 +1,321 @@
+{
+  "decision_source": "Current delegated task explicitly asks to select/record before implementation; implementation selection, not a claim of a new human visual approval.",
+  "baseCommit": "25b2ad082bd04608bfa21308d4e50cdfd88c1d2e",
+  "mechanism": "installed ai_ops_kit.ui.experience_contract.record_experience_choice",
+  "experience_choice": {
+    "option": "minimal",
+    "name": "Minimal",
+    "tradeoff": "Меньше функций видимо; Может потребовать больше кликов",
+    "rationale": "Выбор исполнителя в рамках текущего поручения улучшить сайт: один вторичный переход к существующим ответам. Возврат к task-goal без очистки; цена — до других полей ещё Tab. Дублирующая форма и меню полей не нужны для четырёх ответов."
+  },
+  "generated_stories": [
+    {
+      "id": "revise-default",
+      "title": "Исправить готовое задание — Default",
+      "screen": "revise",
+      "state": "default",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-default",
+      "title": "Исправить готовое задание — default",
+      "screen": "revise",
+      "state": "default",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "default",
+          "condition": "Результат показан",
+          "visual": "Видны копирование, скачивание и изменение"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-loading",
+      "title": "Исправить готовое задание — loading",
+      "screen": "revise",
+      "state": "loading",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "loading",
+          "condition": "Скрипт ещё не готов",
+          "visual": "Причина ожидания видна, ранний ввод сохраняется"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-empty",
+      "title": "Исправить готовое задание — empty",
+      "screen": "revise",
+      "state": "empty",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "empty",
+          "condition": "Цель очищена",
+          "visual": "Старый результат недоступен, данные сохранены"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-error",
+      "title": "Исправить готовое задание — error",
+      "screen": "revise",
+      "state": "error",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "error",
+          "condition": "Отправлена пустая цель",
+          "visual": "Ошибка связана с полем и фокус на нём"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-success",
+      "title": "Исправить готовое задание — success",
+      "screen": "revise",
+      "state": "success",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "success",
+          "condition": "Повторное формирование",
+          "visual": "Заголовок результата в фокусе, копирование содержит новую цель ровно один раз"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-returned",
+      "title": "Исправить готовое задание — returned",
+      "screen": "revise",
+      "state": "returned",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "returned",
+          "condition": "Нажата кнопка изменения без правок",
+          "visual": "Фокус виден на #task-goal, URL не меняется, результат доступен, все четыре поля сохранены даже при свёрнутых деталях"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-edited",
+      "title": "Исправить готовое задание — edited",
+      "screen": "revise",
+      "state": "edited",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "edited",
+          "condition": "Первое изменение любого ответа",
+          "visual": "Старый результат скрыт. Статус копирования сброшен."
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-copy_pending",
+      "title": "Исправить готовое задание — copy_pending",
+      "screen": "revise",
+      "state": "copy_pending",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "state": {
+          "name": "copy_pending",
+          "condition": "Старое копирование завершается после правки и повторной сборки",
+          "visual": "Нет сообщения об успехе для новой версии. Поздний отказ не выделяет новый текст и не перехватывает фокус."
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-Автор задания",
+      "title": "Исправить готовое задание — Автор задания",
+      "screen": "revise",
+      "state": "default",
+      "role": "Автор задания",
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "role": {
+          "name": "Автор задания",
+          "views": [
+            "revise"
+          ]
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-responsive-mobile",
+      "title": "Исправить готовое задание — Responsive mobile",
+      "screen": "revise",
+      "state": "default",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "viewport": {
+          "name": "mobile",
+          "min_width": 320,
+          "layout": "Одна колонка, перенос действий без обрезки"
+        },
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    },
+    {
+      "id": "revise-responsive-desktop",
+      "title": "Исправить готовое задание — Responsive desktop",
+      "screen": "revise",
+      "state": "default",
+      "role": null,
+      "components": [
+        "dk-btn",
+        "dk-form",
+        "dk-area",
+        "dk-data-summary"
+      ],
+      "parameters": {
+        "viewport": {
+          "name": "desktop",
+          "min_width": 1280,
+          "layout": "Действия рядом без перекрытия"
+        },
+        "design": {
+          "type": "--type-body",
+          "inset": "--control-inset-md",
+          "padding": "--control-pad-md"
+        },
+        "experience": "minimal"
+      }
+    }
+  ]
+}

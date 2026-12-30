@@ -1,0 +1,22 @@
+schema_version: 1
+kind: research.evidence
+id: EV-18784
+request_id: RR-18782
+statement: Связать работающий пример с переходом к его воспроизведению.
+evidence_type: documented_fact
+source:
+  title: AG Grid • Quick Start
+  url: https://www.ag-grid.com/javascript-data-grid/getting-started/
+  type: official_documentation
+  is_primary: true
+citation:
+  locator: Example JavaScript Data Grid
+  quote: Below is a live example of the application running.
+captured_at: '2026-12-30'
+captured_by: Codex
+freshness:
+  volatile: false
+reliability:
+  level: high
+  rationale: Первичная документация подтверждает паттерн. Эффект в продукте ещё не измерен.
+status: active

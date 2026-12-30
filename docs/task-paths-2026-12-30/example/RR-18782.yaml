@@ -1,0 +1,14 @@
+schema_version: 1
+kind: research.request
+id: RR-18782
+title: От примера к своему заданию
+requested_by:
+  system: human
+decision_to_support:
+  description: После изучения плана и факта открыть собственную задачу без поиска по каталогу и без переноса демоданных.
+  decision_maker: Владелец продукта
+questions:
+- После изучения плана и факта открыть собственную задачу без поиска по каталогу и без переноса демоданных. Какой вариант
+  подходит?
+required_confidence: high
+status: draft
