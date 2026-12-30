@@ -65,6 +65,9 @@ try{
   assert.equal(await ev('document.querySelector("#brief-rows [data-block=focus] h2").textContent'),data.brief.focus,'Current roadmap goal '+width);
   assert.equal(await ev('Array.from(document.querySelectorAll(".mapstrip .node")).filter(n=>n.getClientRects().length).length'),8,"Eight visible artifacts");
   if(width===1280)assert(await ev('document.documentElement.scrollHeight<=innerHeight+1'),"Desktop viewport");
+  assert(data.brief.about?.trim(), 'README must provide the Dashboard Kit product description');
+  assert(await ev('document.querySelector("#about").getClientRects().length > 0 && document.querySelector("#about").getBoundingClientRect().bottom <= innerHeight'), 'Product description in the first viewport '+width);
+  assert.equal(await ev('document.querySelector("#about").innerText.trim()'),data.brief.about.trim(),'Current product description '+width);
   assert.equal(await ev('document.querySelector("#version").textContent'),data.version||'—','Do not display parent AI Ops version as product version');
   assert(await ev('document.querySelector("#src-text").textContent.length>0'),'Dated snapshot status');
   await ev('document.querySelector(".measure .eyebrow button").focus()');
