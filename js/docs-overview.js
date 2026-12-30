@@ -69,7 +69,8 @@
   // Keep blur validation from moving the target between pointer press and click.
   // The ordinary click/submit path still validates and focuses the first error.
   submitButton.addEventListener('pointerdown',function (event) {
-    if (event.button === 0) event.preventDefault();
+    var active = document.activeElement;
+    if (event.isPrimary && event.button === 0 && form.contains(active) && active.matches('input, select, textarea')) event.preventDefault();
   });
   submitButton.disabled = false;
   var loading = form.querySelector('[data-task-loading]');

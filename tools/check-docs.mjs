@@ -145,6 +145,26 @@ try {
     await evaluate(outcome==='resolve'?'window.finishOldTaskCopy()':"window.failOldTaskCopy(Error('old clipboard denial'))");await settle();
     assert(await evaluate(`!document.querySelector('[data-copy-task-status]').textContent&&document.activeElement.matches('[data-task-result-title]')&&!document.querySelector('#dashboard-task-prompt').closest('details').open`),'Late '+outcome+' neither claims the new task was copied nor steals its focus');
   }
+  // A blur error must not move the submit target out from under the first click/tap.
+  for(const width of [1280,390]){
+    await visit('index.html#start--task',width);
+    await send('Emulation.setTouchEmulationEnabled',{enabled:width===390,maxTouchPoints:5});
+    await evaluate(`document.querySelector('#dashboard-task-form').requestSubmit();document.querySelector('[data-edit-task]').click();document.querySelector('#task-goal').select();window.taskPointerSubmits=0;document.querySelector('#dashboard-task-form').addEventListener('submit',()=>window.taskPointerSubmits++,true)`);
+    await send('Input.insertText',{text:''});
+    const keptAnswers=await evaluate(`['data','audience','context'].map(n=>document.querySelector('#dashboard-task-form').elements[n].value)`);
+    await evaluate(`document.querySelector('#dashboard-task-form button[type=submit]').scrollIntoView({block:'center'})`);await settle();
+    const point=await evaluate(`(()=>{const b=document.querySelector('#dashboard-task-form button[type=submit]').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2,documentY:b.y+scrollY}})()`);
+    if(width===390)await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x,y:point.y,id:1}]});
+    else await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x:point.x,y:point.y});
+    assert(Math.abs(await evaluate(`document.querySelector('#dashboard-task-form button[type=submit]').getBoundingClientRect().y+scrollY`)-point.documentY)<1,'Submit geometry stays stable while pressed at '+width);
+    if(width===390)await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    else await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x:point.x,y:point.y});
+    await settle();
+    assert(await evaluate(`window.taskPointerSubmits===1&&document.activeElement.id==='task-goal'&&document.querySelector('#task-goal').getAttribute('aria-invalid')==='true'&&!document.querySelector('.sc-task-form .dk-form__alarm').hidden&&document.querySelector('[data-task-result]').hidden`),'First real pointer activation submits once and focuses the invalid goal at '+width);
+    assert(JSON.stringify(await evaluate(`['data','audience','context'].map(n=>document.querySelector('#dashboard-task-form').elements[n].value)`))===JSON.stringify(keptAnswers),'First failed submit preserves other answers');
+    await callPage(browser,sessionId,function(value){const g=document.querySelector('#task-goal');g.value=value;g.dispatchEvent(new Event('input',{bubbles:true}));},originalTaskAnswers.find(([name])=>name==='goal')[1]);
+  }
+  await send('Emulation.setTouchEmulationEnabled',{enabled:false});
   await visit('index.html#start',1280);
   assert(await evaluate(`document.querySelector('#task-goal').value.includes('Сравнить план и факт')&&document.querySelector('#task-data').value.includes('Данных пока нет')`),'Task draft must survive reload in the current session');
   assert(await evaluate(`document.querySelector('.sc-task-options').open`),'Saved optional task details remain discoverable');
