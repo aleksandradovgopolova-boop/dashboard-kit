@@ -11,9 +11,13 @@ import aiops_console as console
 class NativeConsoleChecks(unittest.TestCase):
     def test_current_child_uses_real_project_sources(self):
         data = console.verify_console(console.ROOT / 'product-console.html')
-        self.assertEqual(data['product_name'], 'dashboard-kit')
+        # Display copy follows the approved README; GitHub identity stays explicit.
+        self.assertEqual(data['product_name'], 'Dashboard Kit')
+        self.assertEqual({k:data['repo'][k] for k in ('owner','name')},
+                         {'owner':'aleksandradovgopolova-boop','name':'dashboard-kit'})
         self.assertTrue(data['standalone'])
-        self.assertTrue(data['product_tagline']['tagline'].startswith('Библиотека для быстрой сборки'))
+        self.assertEqual(data['product_tagline']['tagline'],
+                         'Компоненты и инструменты для сборки аналитических дашбордов на HTML, CSS и JavaScript.')
         self.assertIsNone(data['metrics']['observations'], 'No invented parent measurements')
         self.assertTrue(data['passport_sections'], 'Project passport is read by the native producer')
         console.verify_source_wiring(data)

@@ -31,6 +31,7 @@ jobs:
         timeout-minutes: 15
         env:
           DK_EVIDENCE_DIR: artifacts
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/test.py
       - name: Снимки примеров для галереи
         # Тот же скрипт, что при публикации на Pages; снимки уходят в артефакт прогона.
