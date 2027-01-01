@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.0-rc.17",
+  "version": "0.1.0-rc.18",
   "channel": "candidate",
   "dataContractVersion": 1,
   "files": {
@@ -74,7 +74,7 @@
     "js/dk-pager.js": "be7ef856e738e0a7d6ee1380a2e7e541d7666cb7ed103241b2f46bd271bd6268",
     "js/dk-period.js": "43eaeaa1c6974b12d254d9f25a1be14a03cd8095bfea38f140017fdd7da09d04",
     "js/dk-popover.js": "bcefa5ddcd10ff5e179b86742c15679877c315b58ff2a3871db1180a2bd6e451",
-    "js/dk-screen.js": "3c0b10539e47a1b027c8305b22bee0c7db20890e78d94fb55b45c80bda14a699",
+    "js/dk-screen.js": "e00255dd4d479d43b97a86b94195685beda7ad4ec48ae76fc29c0968efa388b5",
     "js/dk-select.js": "3d333b4e03d7793fc52cac11228d4970ec46495ed6af014784b7e3c99152b46d",
     "js/dk-slider.js": "8e8eecdafb12b763cfc856028028716f33f588453a1fbce72432fdeca352ef59",
     "js/dk-table.js": "e5b75840a74be1133150596c2fc55fed26c47dbb34fa39510eb540ad33050659",
@@ -109,5 +109,5 @@
     "vendor/licenses/Golos-Text-OFL.txt": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
     "vendor/licenses/Tabler-Icons-MIT.txt": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
   },
-  "contentDigest": "sha256:d76ce454da17c05d7c7e52949075dc651d6e522cac592f3406828d6dd9a11a83"
+  "contentDigest": "sha256:4609fa24f3be41656656180903d8f2ce08724505faa61cd9626b9e47cb41ff95"
 }
