@@ -43,8 +43,10 @@
         });
       });
     }
-    function calculate(request) {
-      var view = window.dkDashboard.select(data, request), named = window.dkMetrics.select(data, registry, request, options), values = {};
+    function calculate(request, rows) {
+      var selected = rows ? Object.assign({}, data, {rows: rows}) : data;
+      var selectionOptions = rows ? {grain: options.grain, coverage: {expectedRows: rows.length}} : options;
+      var view = window.dkDashboard.select(selected, request), named = window.dkMetrics.select(selected, registry, request, selectionOptions), values = {};
       bindings.forEach(function (binding, name) {
         if (binding.kind === 'named') values[name] = named.totals[binding.field];
         else {
@@ -53,7 +55,20 @@
           values[name] = {value: code === 'ready' ? metric.value : null, code: code, observed: metric.observed, total: metric.total, partial: metric.partial};
         }
       });
-      return {view: view, values: values};
+      // Only a confirmed, unambiguous full source can be partitioned. Otherwise
+      // keep the original global coverage/grain decisions for every group.
+      var partitionable = named.sourceCoverage.expected === named.sourceCoverage.actual && Object.keys(named.totals).every(function (name) {
+        return ['ready', 'partial-input', 'zero-denominator', 'overflow', 'empty'].includes(named.totals[name].code);
+      });
+      return {view: view, values: values, partitionable: partitionable};
+    }
+    function groupRows(result, key) {
+      if (!result.partitionable) return null;
+      var groups = new Map();
+      filteredRows(result.view).forEach(function (row) {
+        var value = key(row); if (!groups.has(value)) groups.set(value, []); groups.get(value).push(row);
+      });
+      return groups;
     }
     function format(name, value) {
       if (value === null) return 'Нет данных'; var definition = bindings.get(name);
@@ -89,12 +104,14 @@
       wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Дневные показатели: ' + value);
       var thead = node('thead'), header = node('tr'); header.append(node('th', 'Дата'));
       widget.props.metrics.forEach(function (name) { header.append(node('th', bindings.get(name).label)); }); thead.append(header); table.append(thead);
-      var tbody = node('tbody'), dates = [...new Set(filteredRows(result.view).map(function (row) { return row.date; }))].sort();
+      var tbody = node('tbody'), grouped = groupRows(result, function (row) { return row.date; });
+      var dates = (grouped ? [...grouped.keys()] : [...new Set(filteredRows(result.view).map(function (row) { return row.date; }))]).sort();
       dates.forEach(function (day) {
-        var request = groupQuery(dimension, value); request.period = {from: day, to: day}; var daily = calculate(request), row = node('tr');
+        var request = groupQuery(dimension, value); request.period = {from: day, to: day}; var daily = calculate(request, grouped ? grouped.get(day) : undefined), row = node('tr');
         row.append(node('td', window.dkFmt.date(day)));
         widget.props.metrics.forEach(function (name) { row.append(node('td', format(name, daily.values[name].value))); }); tbody.append(row);
       });
+      if (grouped) grouped.clear();
       table.append(tbody); wrap.append(table); dialogBody.append(wrap); opener.focus(); details.open();
     }
     function panel(widget, result) {
@@ -129,10 +146,11 @@
           var definition = bindings.get(name), th = node('th', definition.label + (definition.unit === '%' ? '' : ', ' + definition.unit));
           th.dataset.sortable = name; th.dataset.type = 'number'; header.append(th);
         }); thead.append(header); table.append(thead);
-        var tbody = node('tbody'), values = [...new Set(filteredRows(result.view).map(function (row) { return row.dimensions[widget.props.dimension]; }))].sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+        var tbody = node('tbody'), grouped = groupRows(result, function (row) { return row.dimensions[widget.props.dimension]; });
+        var values = (grouped ? [...grouped.keys()] : [...new Set(filteredRows(result.view).map(function (row) { return row.dimensions[widget.props.dimension]; }))]).sort(function (a, b) { return a.localeCompare(b, 'ru'); });
         if (widget.props.sort === 'desc') values.reverse();
         values.forEach(function (value) {
-          var metrics = calculate(groupQuery(widget.props.dimension, value)).values, row = node('tr'); row.dataset.group = value;
+          var metrics = calculate(groupQuery(widget.props.dimension, value), grouped ? grouped.get(value) : undefined).values, row = node('tr'); row.dataset.group = value;
           var cell = node('td');
           if (widget.props.details) {
             var button = node('button', value, 'dk-btn dk-btn--ghost dk-btn--sm'); button.type = 'button'; button.dataset.openDetails = value;
@@ -141,6 +159,7 @@
           row.append(cell);
           widget.props.metrics.forEach(function (name) { var td = node('td', format(name, metrics[name].value)); td.dataset.sort = metrics[name].value === null ? '' : String(metrics[name].value); row.append(td); }); tbody.append(row);
         });
+        if (grouped) grouped.clear();
         table.append(tbody); wrap.append(table); body.append(wrap); var tableApi = window.dkTable(table); disposables.push(tableApi); first.setAttribute('aria-sort', widget.props.sort === 'desc' ? 'descending' : 'ascending');
       }
       return column;
